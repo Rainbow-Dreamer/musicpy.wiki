@@ -1,30 +1,30 @@
 # Welcome to the musicpy wiki!
 
-Musicpy is a music programming language designed for writing music based on music theory in very handy syntax for musicians. 
+### Musicpy is a music programming language designed for writing music based on music theory in very handy syntax for musicians. 
 
-Musicpy can not only compose music, it also has many algorithms in analyzing music notes, including complex chord detection based on music theory, 
+### Musicpy can not only compose music, it also has many algorithms in analyzing music notes, including complex chord detection based on music theory, 
 
-split main melody and chords for any music and so on. In the wiki, I am going to talk about the data structure and basic grammar of this language, and how to use it. 
+### split main melody and chords for any music and so on. In the wiki, I am going to talk about the data structure and basic grammar of this language, and how to use it. 
 
-The initial purpose of why I design this language is to write music in codes with handy syntax, and the most important thing is, this language is completely designed for music theory, which means you can do anything you want in music theory when using this language.
+### The initial purpose of why I design this language is to write music in codes with handy syntax, and the most important thing is, this language is completely designed for music theory, which means you can do anything you want in music theory when using this language.
 
-For the data structure of musicpy, just see the page "Data Structre of musicpy".
+### For the data structure of musicpy, just see the page "Data Structre of musicpy".
 
-For the basic grammar of musicpy, just see the page "Basic Grammar of musicpy".
+### For the basic grammar of musicpy, just see the page "Basic Grammar of musicpy".
 
-For how to use musicpy, just see the page "how to use musicpy".
+### For how to use musicpy, just see the page "how to use musicpy".
 
-I will add more pages for explaning more details of musicpy.
+### I will add more pages for explaning more details of musicpy.
 
-Musicpy是一门音乐编程语言，是设计给音乐人通过乐理逻辑在非常简洁的语法下创作音乐的。
+### Musicpy是一门音乐编程语言，是设计给音乐人通过乐理逻辑在非常简洁的语法下创作音乐的。
 
-Musicpy不只可以用来写代码作曲，它还有一些我自己开发的音乐分析算法，包括判断任何一组音组成的和弦类型的乐理逻辑算法，分离出一首曲子的主旋律与和弦部分的算法。
+### Musicpy不只可以用来写代码作曲，它还有一些我自己开发的音乐分析算法，包括判断任何一组音组成的和弦类型的乐理逻辑算法，分离出一首曲子的主旋律与和弦部分的算法。
 
-在百科部分，我将主要讲解musicpy的数据结构设计，基础语法以及如何使用这门音乐编程语言。
+### 在百科部分，我将主要讲解musicpy的数据结构设计，基础语法以及如何使用这门音乐编程语言。
 
-我写这门语言的初衷就是能够用简洁的代码来作曲，更重要的是这门语言完全融入了乐理逻辑，
+### 我写这门语言的初衷就是能够用简洁的代码来作曲，更重要的是这门语言完全融入了乐理逻辑，
 
-因此你可以在乐理上面做出各种尝试。
+### 因此你可以在乐理上面做出各种尝试。
 
-musicpy的数据结构，基础语法，以及如何使用，请到对应的pages查看，我之后会加入更多的pages解释musicpy的细节。
+### musicpy的数据结构，基础语法，以及如何使用，请到对应的pages查看，我之后会加入更多的pages解释musicpy的细节。
 
