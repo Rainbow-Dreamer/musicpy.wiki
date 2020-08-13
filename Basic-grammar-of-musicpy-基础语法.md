@@ -135,7 +135,7 @@ modes（可以选择重新写入一个midi文件或者往一个midi文件追加�
 
 * ### 播放和弦
 ### b = chd('C', 'maj7', intervals=1, duration=2)
-### play(a, 150)
+### play(b, 150)
 以150的BPM播放一个C大七和弦的分解和弦。<br /><br />
 
 * ### 播放任意一段musicpy语言代码
