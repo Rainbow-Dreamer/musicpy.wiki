@@ -15,8 +15,8 @@ musicpy这门语言可以让你用非常简洁的语法，来表达一段音乐�
 ### note(音符类)的构成:
 ### name &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;音名 (C, D, E, G#, Gb, ...) 为一个表示音名的字符串
 ### num &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 八度的数字 (和音名一起确定一个音的音高) 为一个正整数
-### duration &nbsp;音符的长度，单位为小节，比如duration = 1 表示音符长度为1个小节
-### volume &nbsp;&nbsp;&nbsp;音符的力度，对应的是midi文件里的音符的力度，范围从0到127
+### duration &nbsp;音符的长度，单位为小节，比如duration = 1 表示音符长度为1个小节，默认值为1
+### volume &nbsp;&nbsp;&nbsp;音符的力度，对应的是midi文件里的音符的力度，范围从0到127，默认值为100
 
 ## chord类（和弦类）
 
