@@ -13,8 +13,8 @@ musicpy这门语言可以让你用非常简洁的语法，来表达一段音乐�
 这样就是把音符A5赋值给了a。
 
 ### note(音符类)的构成:
-### name &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;音名 (C, D, E, G#, Gb, ...) 为一个表示音名的字符串
-### num &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 八度的数字 (和音名一起确定一个音的音高) 为一个正整数
+### name &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;音名 (C, D, E, G#, Gb, ...)， 为一个表示音名的字符串
+### num &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 八度的数字， (和音名一起确定一个音的音高) 为一个正整数
 ### duration &nbsp;音符的长度，单位为小节，比如duration = 1 表示音符长度为1个小节，默认值为1
 ### volume &nbsp;&nbsp;&nbsp;音符的力度，对应的是midi文件里的音符的力度，范围从0到127，默认值为100
 
@@ -24,11 +24,20 @@ musicpy这门语言可以让你用非常简洁的语法，来表达一段音乐�
 
 初始化一个和弦实例，只需要给一个音符的列表即可。还可以设定duration（所有音符的长度设置），interval（音符之间的间隔，用列表表示）。这里比较人性化的一个地方是，你在给定音符列表时无需先用note类初始化，而只需要直接写音符的名字（字符串）就行了。
 
-比如： Cmaj7 = chord(['C5', 'E5', 'G5', 'B5'])
+比如： 
+### Cmaj7 = chord(['C5', 'E5', 'G5', 'B5'])
 
 这样就写出了一个C大七和弦了。我们可以用play函数播放这个和弦：
 
-play(Cmaj7)
+### play(Cmaj7)
+
+### chord(和弦类)的构成: notes, duration=None, interval=None, rootpitch=5
+### notes &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;音符列表，为一个记载着这个和弦（或者曲子）所有音符的列表
+### duration &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 和弦的每个音符各自的音符长度，默认为None，如果为None则按照音符本身的长度，
+如果为一个整数或者列表则对音符的长度进行调整。
+### interval &nbsp;每两个连续音符之间的间隔，单位为小节，为一个记载着音符间隔的列表（如果在初始化时是整数，则设定为全部的间隔都为此整数）
+### rootpitch &nbsp;&nbsp;&nbsp;如果传入的音符列表的元素不是音符类型，而是表示音符的字符串，则会尝试用toNote函数转化为音符类型，
+如果音符字符串没有八度数，只有音名的情况下，会使用rootpitch来当做音符的八度数，默认值为5。
 
 ## scale类（音阶类）
 
