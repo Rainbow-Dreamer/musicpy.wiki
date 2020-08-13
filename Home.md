@@ -8,11 +8,11 @@
 
 ### The initial purpose of why I design this language is to write music in codes with handy syntax, and the most important thing is, this language is completely designed for music theory, which means you can do anything you want in music theory when using this language.
 
-### For the data structure of musicpy, just see the page "Data Structre of musicpy".
+### For the data structure of musicpy, just see the page "Data structre of musicpy".
 
-### For the basic grammar of musicpy, just see the page "Basic Grammar of musicpy".
+### For the basic grammar of musicpy, just see the page "Basic grammar of musicpy".
 
-### For how to use musicpy, just see the page "how to use musicpy".
+### For how to use musicpy, just see the page "How to use musicpy".[### For the data structure of musicpy, just see the page "Data structre of musicpy".](https://github.com/Rainbow-Dreamer/musicpy/wiki/Data-structure-of-musicpy-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84)
 
 ### I will add more pages for explaning more details of musicpy.
 
