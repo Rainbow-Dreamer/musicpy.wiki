@@ -40,13 +40,21 @@ musicpy这门语言可以让你用非常简洁的语法，来表达一段音乐�
 这个类可以表示一个特定的音阶。使用这个类可以快速按照音的间隔来构建调式，比如大调的音的排列是全全半全全全半（全代表全音，半代表半音），那么如果想构建一个C大调音阶，就可以写
 ### scale('C5', interval = [2, 2, 1, 2, 2, 2, 1], name='major')
 这样就得到了以C5为根音的C大调音阶，表示出来是这样：
-### scale name: C5 None scale
+### scale name: C5 major scale
 ### scale intervals: [2, 2, 1, 2, 2, 2, 1]
 ### scale notes: [C5, D5, E5, F5, G5, A5, B5, C6]
 当然，对于大部分知名的调式来说，只需要输入调式的名称就行了。比如
 ### scale('C5', 'major')
 就可以得到以C5为根音的C大调音阶，
+### scale name: C5 major scale
+### scale intervals: [2, 2, 1, 2, 2, 2, 1]
+### scale notes: [C5, D5, E5, F5, G5, A5, B5, C6]
+比如
 ### scale('C5', 'minor')
-得到以C5为根音的C小调音阶，等等。
+得到以C5为根音的C小调音阶，
+### scale name: C5 minor scale
+### scale intervals: [2, 1, 2, 2, 1, 2, 2]
+### scale notes: [C5, D5, D#5, F5, G5, G#5, A#5, C6]
+等等。
 在database.py里面的scaleTypes是所有musicpy自带的调式，用户也可以自己定制调式。
 
