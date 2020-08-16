@@ -9,7 +9,7 @@ The initial purpose of why I design this language is to write music in codes wit
 
 For the data structure of musicpy, just see the page ["Data structre of musicpy"](https://github.com/Rainbow-Dreamer/musicpy/wiki/Data-structure-of-musicpy-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84).
 
-For the basic grammar of musicpy, just see the page ["Basic grammar of musicpy"](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-grammar-of-musicpy-%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95).
+For the basic grammar of musicpy, just see the page ["Basic grammar of musicpy"](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-grammar-of-musicpy-Part-1-%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95%EF%BC%88%E4%B8%80%EF%BC%89).
 
 For how to use musicpy, just see the page ["How to use musicpy"](https://github.com/Rainbow-Dreamer/musicpy/wiki/How-to-use-musicpy-%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8musicpy).
 
@@ -25,5 +25,5 @@ Musicpy不只可以用来写代码作曲，它还有一些我自己开发的音�
 
 因此你可以在乐理上面做出各种尝试。
 
-musicpy的[数据结构](https://github.com/Rainbow-Dreamer/musicpy/wiki/Data-structure-of-musicpy-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84)，[基础语法](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-grammar-of-musicpy-%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95)，以及[如何使用](https://github.com/Rainbow-Dreamer/musicpy/wiki/How-to-use-musicpy-%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8musicpy)，请到对应的pages查看，我之后会加入更多的pages解释musicpy的细节。
+musicpy的[数据结构](https://github.com/Rainbow-Dreamer/musicpy/wiki/Data-structure-of-musicpy-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84)，[基础语法](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-grammar-of-musicpy-Part-1-%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95%EF%BC%88%E4%B8%80%EF%BC%89)，以及[如何使用](https://github.com/Rainbow-Dreamer/musicpy/wiki/How-to-use-musicpy-%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8musicpy)，请到对应的pages查看，我之后会加入更多的pages解释musicpy的细节。
 
