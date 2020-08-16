@@ -361,4 +361,4 @@ add函数还有一个参数start，可以用来设定B要从A的什么地方开�
 或者
 ### A | n
 
-## [下一章 Basic grammar of musicpy Part 2 基础语法（二）](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-grammar-of-musicpy--Part-2-%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95%EF%BC%88%E4%BA%8C%EF%BC%89)
+## 下一章 [Basic grammar of musicpy Part 2 基础语法（二）](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-grammar-of-musicpy--Part-2-%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95%EF%BC%88%E4%BA%8C%EF%BC%89)
