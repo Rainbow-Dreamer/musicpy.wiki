@@ -1,1 +1,1 @@
-I will add this later
+# 在这一部分，我将会讲解如何使用musicpy这门语言来做一些音乐上比较实际的应用。
