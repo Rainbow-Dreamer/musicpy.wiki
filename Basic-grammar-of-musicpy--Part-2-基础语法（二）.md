@@ -393,5 +393,7 @@ step为提取和弦时每一步跳过多少个音阶内的音，默认值为2，
 
         (一段有恐怖氛围的音乐)
      
-    
- 
+这几个例子大家都可以直接复制粘贴到代码编辑器里运行，就可以马上听到对应的音乐了。（不要忘记最开始要先from musicpy.musicpy import *，也就是要记得
+先import musicpy这个库）
+
+## 下一章 [Basic grammar of musicpy Part 2 基础语法（三）](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-grammar-of-musicpy--Part-2-%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95%EF%BC%88%E4%BA%8C%EF%BC%89)
