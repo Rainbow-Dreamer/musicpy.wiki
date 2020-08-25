@@ -79,7 +79,7 @@ exp函数有两个模式，'tail'和'whole'，在tail模式中，传入的是一
 
 你想要这首曲子的BPM（曲速）为150，然后四个声部分别的开始时间为0, 8, 8, 16 (单位为小节)， 0的意思就是从曲子的最开头就开始。
 
-乐曲类型的乐器部分是对应General Midi的0~127号乐器，可以直接输入0~127的数字选择对应的乐器，也可以输入乐器的名字，关于General Midi的128个乐器的
+乐曲类型的乐器部分是对应General Midi的0 ~ 127号乐器，可以直接输入0 ~ 127的数字选择对应的乐器，也可以输入乐器的名字，关于General Midi的128个乐器的
 
 名称和数字对应的字典可以到database.py这个文件里查看。
 
@@ -99,7 +99,7 @@ channels 每个音轨对应的通道的列表（可以留空不写）
 
 按照我们现在的要求，可以这样构建一个乐曲类型：
 
-### new_piece = piece([A, B, C, D],
+    new_piece = piece([A, B, C, D],
                       ['Acoustic Grand Piano', 'Electric Bass (finger)', 'Orchestral Harp', 'Synth Drum'],
                       150,
                       [0, 8, 8, 16],
