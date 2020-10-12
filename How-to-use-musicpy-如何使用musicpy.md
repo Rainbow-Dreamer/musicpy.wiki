@@ -117,7 +117,7 @@ get_off_drums的默认值为True。
 
 这个乐理逻辑算法判断和弦类型的速度也很快，对于绝大部分的和弦都是极速判断出结果。
 
-这个和弦判断的算法在detect函数里，detect函数本身的内容就是这个和弦判断的算法，接下来讲讲detect函数的用法。
+这个和弦判断的算法在detect函数里，detect函数本身的内容就是这个和弦判断的算法，接下来讲讲detect函数的用法。（伴随着算法的更新改进，一直有新的乐理配置参数加入，所以最后是省略号）
 
     detect(a,
            mode='chord',
@@ -131,7 +131,8 @@ get_off_drums的默认值为True。
            whole_detect=True,
            return_fromchord=False,
            two_show_interval=True,
-           poly_chord_first=False)
+           poly_chord_first=False,
+           ...)
 
 * a是和弦类型，里面包含着一组音符，或者a也可以是一个表示音符的字符串的列表，列表的元素可以是音符类型或者只是表示音符的字符串（可以只有音名，没有八度数，在这种情况下会按照标准化和弦的规则来对音名进行和弦的构建）。比如
 
