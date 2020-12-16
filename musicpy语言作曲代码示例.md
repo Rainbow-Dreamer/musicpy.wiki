@@ -136,4 +136,4 @@
 
 ## 后续会有更多作曲示例，敬请期待
 
-### （打开musicpy文件夹里musicpy editor.pyw这个我专门为musicpy这门语言编写的代码编辑器，复制粘贴代码进去输入框就可以马上听到音乐了。musicpy editor.pyw这个程序需要的额外的库有pillow, pygame,如果电脑里还没有安装这两个库请先安装，以正常使用此编辑器。或者也可以在cmd里面pip install musicpy之后，在python的IDE里面先输入from musicpy import *然后再复制粘贴代码运行）
+### （打开musicpy文件夹里musicpy editor.pyw这个我专门为musicpy这门语言编写的代码编辑器，复制粘贴代码进去输入框就可以马上听到音乐了。musicpy editor.pyw这个程序需要的额外的库有pillow, pygame,如果电脑里还没有安装这两个库请先安装，以正常使用此编辑器。）
