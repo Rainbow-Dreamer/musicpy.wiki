@@ -136,4 +136,4 @@
 
 ## 后续会有更多作曲示例，敬请期待
 
-### （打开musicpy文件夹里musicpy editor.pyw这个我专门为musicpy这门语言编写的代码编辑器，复制粘贴代码进去输入框就可以马上听到音乐了。musicpy editor.pyw这个程序需要的额外的库有pillow, pygame,如果电脑里还没有安装这两个库请先安装，以正常使用此编辑器。或者你也可以打开你用的python的IDE，先写from musicpy import *，然后直接复制粘贴代码运行，不过需要注意的是播放音乐的play函数的语法在我写的代码编辑器里是有我设计的语法糖的，play函数可以在代码编辑器里简化成"/"放在开头，后面直接跟着音乐代码，不需要括号，比如/r*2, instrument=5这样，如果是在python的IDE里运行代码，请将例子中的任何有"/"开头的语句换成"play(斜杠后的语句)"才可以正常地运行，比如play(r*2, instrument=5)。在IDE里运行代码之前要记得先在cmd里运行pip install musicpy）
+### （打开musicpy文件夹里musicpy editor.pyw这个我专门为musicpy这门语言编写的代码编辑器，复制粘贴代码进去输入框就可以马上听到音乐了。musicpy editor.pyw这个程序需要的额外的库有pillow, pygame,如果电脑里还没有安装这两个库请先安装，以正常使用此编辑器。或者你也可以打开你用的python的IDE，先写from musicpy import \*，然后直接复制粘贴代码运行，不过需要注意的是播放音乐的play函数的语法在我写的代码编辑器里是有我设计的语法糖的，play函数可以在代码编辑器里简化成"/"放在开头，后面直接跟着音乐代码，不需要括号，比如/r*2, instrument=5这样，如果是在python的IDE里运行代码，请将例子中的任何有"/"开头的语句换成"play(斜杠后的语句)"才可以正常地运行，比如play(r*2, instrument=5)。在IDE里运行代码之前要记得先在cmd里运行pip install musicpy）
