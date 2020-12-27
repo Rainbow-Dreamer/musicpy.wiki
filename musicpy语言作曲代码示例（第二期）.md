@@ -39,12 +39,8 @@
 
 ### 5.
 ### 吉他分解和弦演奏 (nylon string)
-### piano = C('CM7',4, 1)^2 | C('G7sus', 3, 1)^2 | C('A7sus', 3, 1)^2 | C('FM7', 3, 1)^2
-### bass = chord('C3') % (1,1)
-### import random
-### drum = concat([chord(random.choice(['D2','E2','G2'])) for i in range(32)]) % (1/4, 1/4)
-### #/P([piano, bass, drum], [1, 34, 1], 100, [0, 0, 0], channels=[1,2,9]) * 2
-### /(piano%(1/4, 1/8) * 2)-octave, 100, instrument=25<br/><br/>
+### guitar = C('CM7',4, 1)^2 | C('G7sus', 3, 1)^2 | C('A7sus', 3, 1)^2 | C('FM7', 3, 1)^2
+### /(guitar%(1/4, 1/8) * 2)-octave, 100, instrument=25<br/><br/>
 
 ### 6.
 ### 吉他分解和弦演奏另一个和弦进行 (nylon string)
