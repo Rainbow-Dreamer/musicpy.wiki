@@ -98,12 +98,13 @@ track_names 每个音轨的名字（可以留空不写）
 channels 每个音轨对应的通道的列表（可以留空不写）
 
 按照我们现在的要求，可以这样构建一个乐曲类型：
-
-    new_piece = piece([A, B, C, D],
-                      ['Acoustic Grand Piano', 'Electric Bass (finger)', 'Orchestral Harp', 'Synth Drum'],
-                      150,
-                      [0, 2, 2, 4],
-                      ['piano', 'bass', 'harp', 'drum'])
+```python
+new_piece = piece([A, B, C, D],
+                  ['Acoustic Grand Piano', 'Electric Bass (finger)', 'Orchestral Harp', 'Synth Drum'],
+                  150,
+                  [0, 2, 2, 4],
+                  ['piano', 'bass', 'harp', 'drum'])
+```
 其中鼓点的轨道也可以让对应channel为9，这样乐器就可以选择General Midi中专门的鼓的类型了，比如Standard, Room, Electronic等等。
 
 乐器的数字为1的时候是Standard的鼓组（当对应的channel为9的时候）。
