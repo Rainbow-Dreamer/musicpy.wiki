@@ -3,7 +3,9 @@
 ## 读取midi文件，转换成和弦类型，以便于进行各种乐理上的操作
 使用read函数可以读取一个midi文件，将midi文件的内容转换成和弦类型。
 
-### read(name, trackind=1, mode='find', is_file=False, merge=False, get_off_drums=True)
+```python
+read(name, trackind=1, mode='find', is_file=False, merge=False, get_off_drums=True)
+```
 
 * read函数的第一个参数name是midi文件名（包括.mid的后缀），
 
@@ -41,13 +43,17 @@ merge的默认值为False。
 
 get_off_drums的默认值为True。
 
+
 ### read函数使用示例：
+
 
 比如现在有一个midi文件'Clair de Lune.mid'，这个midi文件只有一个有音符的轨道，里面存储着整首曲子的所有音符的信息，
 
 这个midi文件放在musicpy的文件夹里，现在使用read函数读取
 
-### bpm, A, start_time = read('Clair de Lune.mid')
+```python
+bpm, A, start_time = read('Clair de Lune.mid')
+```
 
 因为mode的默认值是find，所以默认是使用find模式读取midi文件，也就是智能查找第一个有音符信息的轨道，转换成和弦类型，
 
@@ -67,7 +73,9 @@ get_off_drums的默认值为True。
 
 实际上play函数里面就有使用到write函数，然后调用电脑的播放器播放midi文件进行演奏。
 
-### write(name_of_midi, chord1, tempo=80, track=0, channel=0, time1=0, track_num=1, mode='new2', instrument=None, save_as_file=True, midi_io=None)
+```python
+write(name_of_midi, chord1, tempo=80, track=0, channel=0, time1=0, track_num=1, mode='new2', instrument=None, save_as_file=True, midi_io=None)
+```
 
 * name_of_midi是想要的midi文件名，形成的midi文件的名字。
 
@@ -136,15 +144,21 @@ detect(a,
 ```
 * a是和弦类型，里面包含着一组音符，或者a也可以是一个表示音符的字符串的列表，列表的元素可以是音符类型或者只是表示音符的字符串（可以只有音名，没有八度数，在这种情况下会按照标准化和弦的规则来对音名进行和弦的构建）。比如
 
-### detect(chord(['A5','C5','E5','B5']))
+```python
+detect(chord(['A5','C5','E5','B5']))
+```
 
 或者
 
-### detect(['A5','C5','E5','G5'])
+```python
+detect(['A5','C5','E5','G5'])
+```
 
 或者
 
-### detect(['A','C','E','G'])
+```python
+detect(['A','C','E','G'])
+```
 
 都会进行对于一组音符A5, C5, E5, G5构成的和弦类型的乐理逻辑判断。
 
