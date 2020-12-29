@@ -33,20 +33,32 @@ split_melody(x,
 接下来我把具体的操作描述一下。
 
 首先我们把曲子准备好，可以是任意的midi文件，然后使用read函数读取（read函数的使用我在《如何使用musicpy》的章节里有写）你想要分离的音轨。（记得把midi文件的文件路径写对才能正确读取）比如
-### a, tempo, start_time = read('example.mid')
+```python
+a, tempo, start_time = read('example.mid')
+```
 (read函数返回的是一个3个元素的tuple，分别为曲子的和弦类型，曲子的速度(BPM)，曲子开始的时间(单位为小节))
 然后我们可以使用
-### example_melody = a.split_melody(mode='hold')
+```python
+example_melody = a.split_melody(mode='hold')
+```
 得到example这首曲子的主旋律组成的新的和弦类型，然后我们可以使用play函数或者write函数把主旋律写进新的midi文件，(play函数的name可以不写，输出的midi文件的名字默认为temp.mid)
-### play(melody, tempo, name='example melody.mid')
+```python
+play(melody, tempo, name='example melody.mid')
+```
 或者
-### write('example melody.mid', melody, tempo)
+```python
+write('example melody.mid', melody, tempo)
+```
 然后example的主旋律的midi文件就会生成在musicpy文件夹里了，大家可以拿去编曲宿主或者其他需要的场合使用。
 
 使用split_chord函数可以提取一首曲子的和弦音，其实就是做和split_melody互补的事情，具体操作和上面的差不多，只是输出的midi文件变成了一首曲子的和弦音，比如叫做example_chords。
 
 使用split_all函数可以同时得到一首曲子的主旋律与和弦音的2个和弦类型，大家都可以用一样的方法分别输出为新的midi文件。但是split_all这个函数在mode='hold'的时候，
-除了返回主旋律与和弦音的2个和弦类型之外，还会返回第3个返回值shift，这个值表示的是和弦音开始的小节比主旋律开始的小节往后了多少小节（如果和弦音是在主旋律之前开始，shift的值就是负数），shift这个返回值很有用，当你对主旋律或者和弦音作出修改之后，想要在musicpy里重新合并为一首新的曲子，又想要和之前最开始的曲子的开始位置一样的时候，就可以用example_melody & (example_chords, shift)来得到跟之前的曲子开始位置一样的新的曲子。
+除了返回主旋律与和弦音的2个和弦类型之外，还会返回第3个返回值shift，这个值表示的是和弦音开始的小节比主旋律开始的小节往后了多少小节（如果和弦音是在主旋律之前开始，shift的值就是负数），shift这个返回值很有用，当你对主旋律或者和弦音作出修改之后，想要在musicpy里重新合并为一首新的曲子，又想要和之前最开始的曲子的开始位置一样的时候，就可以用
+```python
+example_melody & (example_chords, shift)
+```
+来得到跟之前的曲子开始位置一样的新的曲子。
 
 对于不同的曲子，设置不同的3个容许阈值可能会让效果更好，默认的3个容许阈值可以适用于大部分流行或者爵士钢琴曲。
 
