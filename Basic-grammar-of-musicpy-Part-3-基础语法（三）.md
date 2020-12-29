@@ -14,11 +14,15 @@
 
 这串音符是很典型的阿尔贝蒂低音的左手琶音伴奏型。使用和弦类型的get函数可以很方便地从和弦A提取这串音符。
 
-### A.get([1, 3, 2, 3, 1.1, 3, 2, 3])
+```python
+A.get([1, 3, 2, 3, 1.1, 3, 2, 3])
+```
 
 得到的结果是
 
-### [C5, G5, E5, G5, C6, G5, E5, G5] with interval [0, 0, 0, 0, 0, 0, 0, 0]
+```python
+[C5, G5, E5, G5, C6, G5, E5, G5] with interval [0, 0, 0, 0, 0, 0, 0, 0]
+```
 
 这里的1, 2, 3表示的是和弦A里的第几个音，1.1这种小数表示的是第几个音（小数点前的数字）升高几个八度（小数点后的数字）。
 
@@ -26,40 +30,54 @@
 
 进阶写法：
 
-### A @ [1, 3, 2, 3, 1.1, 3, 2, 3]
+```python
+A @ [1, 3, 2, 3, 1.1, 3, 2, 3]
+```
 
 ## 构建一套和弦处理规则，适用于任何和弦类型
 
 最简单的方法是使用python自带的lambda函数的语法，比如：
 
-### rules = lambda x: C(x) @ [1, 2, 3, 1.1, 2.1, 3, 1.1, 2.1] % (1/8, 1/8) * 2
+```python
+rules = lambda x: C(x) @ [1, 2, 3, 1.1, 2.1, 3, 1.1, 2.1] % (1/8, 1/8) * 2
+```
 现在rules是一个和弦处理规则（作为函数来使用），可以输入和弦名，然后把这个和弦按照第1个音，第2个音，第三个音，第1个音高1个八度，
 
 第二个音高1个八度， 第三个音，第1个音高1个八度，第二个音高1个八度的顺序组成一个新的和弦类型（一段和弦伴奏），然后把这段和弦伴奏
 
 的每个音符的长度都设置为0.5个小节，每个音符的间隔也都设置为0.5个小节，然后把这段和弦伴奏重复两遍。
 
-### A = rules('Cmajor') | rules('C7sus4') | rules('G7/B') - octave | rules('Cmajor')
+```python
+A = rules('Cmajor') | rules('C7sus4') | rules('G7/B') - octave | rules('Cmajor')
+```
 
 现在我们可以用和弦处理规则rules去对C大三和弦，C属七挂四和弦，G属七和弦/B，C大三和弦来进行处理，然后通过'|'符号连接，形成一段小曲子。
 
 以115的BPM（曲速）播放曲子片段A
 
-### play(A, 115)
+```python
+play(A, 115)
+```
 
 除了可以使用python自带的lambda函数，也可以使用musicpy里面的函数exp来实现构建和弦规则。
 
 exp函数有两个模式，'tail'和'whole'，在tail模式中，传入的是一个接在一个和弦类型之后的处理规则，比如
 
-### rules = exp('up(2).reverse()', mode='tail')
+```python
+rules = exp('up(2).reverse()', mode='tail')
+```
 
 此时rules就是把一个和弦类型整体升高两个半音，然后把音倒序排列。rules本身是一个函数，可以直接把和弦类型传进去，比如
 
-### rules(C('Dmaj7'))
+```python
+rules(C('Dmaj7'))
+```
 
 在whole模式中，只需要写和lambda函数的表达式一样的内容即可，参数obj_name是lambda变量的名字，默认值为'x',比如：
 
-### rules = exp('(x / 1) % ([1/4, 1/2, 1/2], [1/4, 1/4, 1/2])', mode='whole')
+```python
+rules = exp('(x / 1) % ([1/4, 1/2, 1/2], [1/4, 1/4, 1/2])', mode='whole')
+```
 
 此时rules是一个和弦处理规则（是一个可以直接传入和弦类型的函数），得到一个和弦类型的第1转位，然后把和弦的音符长度分别设置为1/4, 1/2, 1/2（单位为小节），
 
@@ -67,7 +85,9 @@ exp函数有两个模式，'tail'和'whole'，在tail模式中，传入的是一
 
 使用lambda函数来表达就是
 
-### rules = lambda x: (x / 1) % ([1/4, 1/2, 1/2], [1/4, 1/4, 1/2])
+```python
+rules = lambda x: (x / 1) % ([1/4, 1/2, 1/2], [1/4, 1/4, 1/2])
+```
 
 ## piece类（乐曲类型），用来处理多个音轨以及每个音轨有自己的乐器的曲子
 
@@ -113,11 +133,15 @@ new_piece = piece([A, B, C, D],
 
 要写入这首乐曲到midi文件，只需要
 
-### play(new_piece)
+```python
+play(new_piece)
+```
 
 即可，play函数是写入midi文件之后直接播放，可以马上听到乐曲，如果只是写入midi文件不播放，那么就写
 
-### write(你想要的midi文件名, new_piece)
+```python
+write(你想要的midi文件名, new_piece)
+```
 
 play和write函数会检查你传入的是不是乐曲类型，如果是，那么就会把乐曲类型的完整信息写入midi文件，
 
@@ -125,6 +149,8 @@ play和write函数会检查你传入的是不是乐曲类型，如果是，那�
 
 每个轨道的通道也会对应你给的channel（如果有给的话）。因此写入的midi文件就是一首完整的有多个乐器和声部的乐曲了。
 
-### piece(...)的简化写法是
-### P(...)
+```python
+piece(...)的简化写法是
+P(...)
+```
 ## 下一章 [Basic grammar of musicpy Part 4 基础语法（四）](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-grammar-of-musicpy-Part-4-%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95%EF%BC%88%E5%9B%9B%EF%BC%89)
