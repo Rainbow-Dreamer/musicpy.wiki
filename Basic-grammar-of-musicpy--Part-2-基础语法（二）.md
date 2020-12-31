@@ -1,5 +1,5 @@
 ## 目录
-- [和弦类型的基础语法](wiki/Basic-grammar-of-musicpy--Part-2-基础语法（二）)
+- [和弦类型的基础语法](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-grammar-of-musicpy-Part-1-%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95%EF%BC%88%E4%B8%80%EF%BC%89#和弦类型的基础语法)
   - [得到一个和弦的所有音符的音名](#得到一个和弦的所有音符的音名)
   - [对两个和弦或者两个音乐片段进行合并连接声部合并声部拼接](#对两个和弦或者两个音乐片段进行合并连接声部合并声部拼接)
   - [对一个和弦内的音符做出修改](#对一个和弦内的音符做出修改)
