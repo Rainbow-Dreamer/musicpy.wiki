@@ -77,3 +77,70 @@ a = (rule(C('Cmaj7',4)) |
 /a * 2, 150, instrument=5
 ```
 
+### 8.
+### 大调中借用lydian调式的和弦进行
+```python
+a = (C('Cmaj7') | C('D7') | C('Fmaj7',3) | C('Cmaj7/-3')) % (1, 1/4) * 4
+b_duration = [3/4, 1/8, 1/8, 3/4, 1/8, 1/8, 1/4, 1/4, 1/2, 1/2, 1/2]
+b_interval = b_duration
+b = (chord('G5, F5, E5, F5, E5, D5, E5, D5, C5, B4, G4')
+        % (b_duration, b_interval)) * 2
+song = build([5, a, 0],
+             [49, b, 4],
+             bpm=165)
+/song
+```
+
+### 8.
+### 大调中借用lydian调式的和弦进行（附带和声，第二段旋律线）
+```python
+a = (C('Cmaj7') | C('D7') | C('Fmaj7',3) | C('Cmaj7/-3')) % (1, 1/4) * 4
+b_duration = [3/4, 1/8, 1/8, 3/4, 1/8, 1/8, 1/4, 1/4, 1/2, 1/2, 1/2]
+b_interval = b_duration
+b = (chord('G5, F5, E5, F5, E5, D5, E5, D5, C5, B4, G4')
+        % (b_duration, b_interval))
+cmajor = scale('C5', 'major')
+b_harmony = (chord([cmajor(cmajor.names().
+             index(i.name)+1)[2]-octave for i in b])
+                % (b_duration, b_interval))
+b_harmony.setvolume('all', 80)
+b &= b_harmony
+b *= 2
+song = build([5, a, 0],
+             [49, b, 4],
+             bpm=165)
+
+/song
+```
+
+### 9.
+### 例子8的进阶写法（更简洁的写法，是我最近新加入的高级语法）
+```python
+a = (C('Cmaj7') | C('D7') | C('Fmaj7',3) | C('Cmaj7/-3')) % (1, 1/4) * 4
+b = chord('G5[3/4;3/4], F5[.8;.8], E5[.8;.8], F5[3/4;3/4], E5[.8;.8], D5[.8;.8], E5[.4;.4], D5[.4;.4], C5[.2;.2], B4[.2;.2], G4[.2;.2]') * 2
+song = build([5, a, 0],
+             [49, b, 4],
+             bpm=165)
+/song
+```
+
+### 10.
+### 轻松氛围音乐
+```python
+a = C('CM9') @ [1,3,5,2.1,4.1,5.1] % (1, 1/8) | 1/4
+bass = chord('C2, A#1') % ([1, 1], [1, 1]) * 4
+piano = (a | a - 2) * 4
+string = C('CM9', 4) % (1, 0)
+string |= string - 2
+string.setvolume('all', 50)
+/P([piano, bass, string%4], [9, 34, 49], 80, [0, 0, 0])
+```
+
+### 11.
+### 超好听的6451和弦配置（进阶写法）
+```python
+q = S('C major', 4)
+r = q%(64516458, 1/2, 0.3/4, 5)
+r = [i('omit7')^2 for i in r]
+/r*2, instrument=5
+```
