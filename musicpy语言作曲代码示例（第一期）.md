@@ -38,7 +38,7 @@ play(t2 + (t2 - 3), 100, instrument=47)
 ### 6. 
 ```python
 q = scale('C4', 'major')
-r = q%(6451, 0.3/4, 0.5/4, 5)
+r = q%(6451, 0.5/4, 0.3/4, 5)
 r = [i.omit(3).inversion_highest(3) for i in r]
 /r*2, instrument=47
 ```
@@ -46,7 +46,7 @@ r = [i.omit(3).inversion_highest(3) for i in r]
 ### 7. 
 ```python
 q = scale('C4', 'major')
-r = q%(6451, 0.3/4, 0.5/4, 5)
+r = q%(6451, 0.5/4, 0.3/4, 5)
 r = [i.omit(4).inversion_highest(2) for i in r]
 /r*2, instrument=47
 ```
@@ -64,7 +64,7 @@ part2.setvolume('all', 80)
 ### 9.
 ```python
 q = scale('C4', 'major')
-r = q%(64516458, 0.3/4, 2/4, 5)
+r = q%(64516458, 1/2, 0.3/4, 5)
 r = [i.omit(4).inversion_highest(2) for i in r]
 /r*2, instrument=5
 ```
