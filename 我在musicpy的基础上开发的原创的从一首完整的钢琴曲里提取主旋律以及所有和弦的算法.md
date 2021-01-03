@@ -32,7 +32,7 @@ split_melody(x,
 
 - get_off_overlap_notes: 这个参数是为了应对有些midi文件音符大量重叠（同音重叠）可能造成算法无法达到预期效果的情况，设置为True的时候会检测midi文件中有无重叠音符的情况，并且把重叠的音符全部去重。
 
-- average_degree_length: 算法中的每过几个小节计算当前平均的音高。旋律归类容许阈值（melody tolerance）
+- average_degree_length: 算法中的每过几个小节计算当前平均的音高。默认值为8小节。
 
 - melody_degree_tol: 这个是最近我改进了这个算法之后新加入的第3个容许阈值，叫做旋律音级归类容许阈值（melody degree tolerance），主要用来判断和弦音有来回转折的情况，比如阿尔贝蒂低音这种情况，可以让主旋律与和弦音更加灵活地分离，能够更加提高分离主旋律与和弦音的纯度。默认值为B4这个音。
 
