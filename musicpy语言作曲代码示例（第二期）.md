@@ -144,3 +144,22 @@ r = q%(64516458, 1/2, 0.3/4, 5)
 r = [i('omit7')^2 for i in r]
 /r*2, instrument=5
 ```
+
+### 13.
+### 轻松的都市风格氛围音乐（有转调）
+```python
+a = C('CM9') @ [1,3,5,2.1,4.1,5.1] % (1, 1/8) | 1/4
+bass = chord('C2, A#1') % ([1, 1], [1, 1]) * 4
+piano = (a | a - 2) * 4
+string = C('CM9', 4) % (1, 0)
+string |= string - 2
+string.setvolume('all', 50)
+string %= 4
+oboe1 = chord('B5[.16;.16], C6[.16;.16], D6[1;1], C6[.2;.2], E6[.2;.2], D6[1;1], C6[7/8;7/8]')
+part1 = P([piano | piano-4, bass | bass-4, string | string-4, oboe1 | oboe1-4], 
+          [9, 34, 49, 'Pan Flute'], 
+          90,
+          [0, 0, 0, 3+7/8])
+/part1
+```
+
