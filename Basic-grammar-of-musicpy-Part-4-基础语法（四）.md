@@ -32,7 +32,9 @@ chord('C, E, G, B, D')
 [C4, E4, G4, B4, D5] with interval [0, 0, 0, 0, 0]
 ```
 chord函数既可以接收音名组成的字符串，也可以接收由音名字符串组成的列表，比如
+```python
 chord(['C', 'E', 'G', 'B', 'D'])
+```
 会得到
 ```python
 [C4, E4, G4, B4, D5] with interval [0, 0, 0, 0, 0]
