@@ -19,3 +19,4 @@
 
 ## 我在musicpy的基础上开发的专业乐理分析算法
 * [我在musicpy的基础上开发的原创的从一首完整的钢琴曲里提取主旋律以及所有和弦的算法](https://github.com/Rainbow-Dreamer/musicpy/wiki/%E6%88%91%E5%9C%A8musicpy%E7%9A%84%E5%9F%BA%E7%A1%80%E4%B8%8A%E5%BC%80%E5%8F%91%E7%9A%84%E5%8E%9F%E5%88%9B%E7%9A%84%E4%BB%8E%E4%B8%80%E9%A6%96%E5%AE%8C%E6%95%B4%E7%9A%84%E9%92%A2%E7%90%B4%E6%9B%B2%E9%87%8C%E6%8F%90%E5%8F%96%E4%B8%BB%E6%97%8B%E5%BE%8B%E4%BB%A5%E5%8F%8A%E6%89%80%E6%9C%89%E5%92%8C%E5%BC%A6%E7%9A%84%E7%AE%97%E6%B3%95)
+* [我在musicpy的基础上开发的原创的按照乐理逻辑判断任意一组音组成的和弦类型的算法](https://github.com/Rainbow-Dreamer/musicpy/wiki/%E6%88%91%E5%9C%A8musicpy%E7%9A%84%E5%9F%BA%E7%A1%80%E4%B8%8A%E5%BC%80%E5%8F%91%E7%9A%84%E5%8E%9F%E5%88%9B%E7%9A%84%E6%8C%89%E7%85%A7%E4%B9%90%E7%90%86%E9%80%BB%E8%BE%91%E5%88%A4%E6%96%AD%E4%BB%BB%E6%84%8F%E4%B8%80%E7%BB%84%E9%9F%B3%E7%BB%84%E6%88%90%E7%9A%84%E5%92%8C%E5%BC%A6%E7%B1%BB%E5%9E%8B%E7%9A%84%E7%AE%97%E6%B3%95)
