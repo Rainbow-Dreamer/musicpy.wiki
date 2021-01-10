@@ -136,8 +136,7 @@ write(name_of_midi, chord1, tempo=80, track=0, channel=0, time1=0, track_num=1, 
 detect(a,
        mode='chord',
        inv_num=False,
-       rootpitch=5,
-       ignore_sort_from=False,
+       rootpitch=4,
        change_from_first=True,
        original_first=True,
        ignore_add_from=True,
@@ -146,6 +145,8 @@ detect(a,
        return_fromchord=False,
        two_show_interval=True,
        poly_chord_first=False,
+       root_position_return_first=True,
+       alter_notes_show_degree=False,
        ...)
 ```
 * a是和弦类型，里面包含着一组音符，或者a也可以是一个表示音符的字符串的列表，列表的元素可以是音符类型或者只是表示音符的字符串（可以只有音名，没有八度数，在这种情况下会按照标准化和弦的规则来对音名进行和弦的构建）。比如
