@@ -570,7 +570,9 @@ toScale('G lydian', 6)
 
 简写为
 
+```python
 S('C major')
+```
 
 S表示的是音阶scale的首字母大写
 
