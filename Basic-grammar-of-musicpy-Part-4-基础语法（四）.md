@@ -211,3 +211,17 @@ S('Ab minor').standard()
 >>> ['Ab', 'Bb', 'Cb', 'Db', 'Eb', 'Fb', 'Gb']
 S('C minor').standard()
 >>> ['C', 'D', 'Eb', 'F', 'G', 'Ab', 'Bb']
+```
+还有relative_note函数，接收两个参数，都是表示音名的字符串，可以返回后面的音名用标准音名标记法表示前面的音名。比如
+```python
+relative_note('C', 'D')
+>>> Dbb
+relative_note('A', 'A#')
+>>> A♮
+relative_note('F', 'E')
+>>> E#
+relative_note('B', 'C')
+>>> Cb
+relative_note('G', 'F')
+>>> Fx
+```
