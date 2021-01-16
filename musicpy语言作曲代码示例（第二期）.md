@@ -1,7 +1,7 @@
 ### 1.
 ### 非功能和声游戏bgm（正常速度，165BPM）
 ```python
-a = C('Cm7',4,1,1/8) @ [1,3,4,2.1,4.1] | 1/2
+a = C('Cm7',4,1,1/8) @ [1,3,4,2.1,4.1] | 3/8
 piano = a % 4 | (a - 3) % 4
 bass = (chord('C2, C2, G2, C2, A#2, C2, C3, C2') % 4) % (1/8, 1/8)
 bass += (bass - 3)
@@ -11,7 +11,7 @@ bass += (bass - 3)
 ### 2.
 ### 非功能和声游戏bgm（speedcore，500BPM）
 ```python
-a = C('Cm9',4,1,1/8) @ [1,3,5,2.1,4.1] | 1/2
+a = C('Cm9',4,1,1/8) @ [1,3,5,2.1,4.1] | 3/8
 piano = a % 4 | (a + 3) % 4
 bass = (chord('C2, C2, G2, C2, A#2, C2, C3, C2') % 4) % (1/8, 1/8)
 bass += (bass + 3)
@@ -23,7 +23,7 @@ drum = concat([chord(random.choice(['D2','E2','G2'])) for i in range(64)]) % (1/
 ### 3.
 ### 非功能和声游戏bgm（doom metal，25BPM）
 ```python
-a = C('Cm9',2,1/4,1/8) @ [1,3,5,2.1,4.1] | 1/2
+a = C('Cm9',2,1/4,1/8) @ [1,3,5,2.1,4.1] | 3/8
 piano = a % 4 | (a + 3) % 4
 bass = (chord('C2, C2, G2, C2, A#2, C2, C3, C2') % 4) % (1/8, 1/8)
 bass += (bass + 3)
