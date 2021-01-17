@@ -5,8 +5,8 @@ play((getchord_by_interval('D#4', [5,7,10,7,5], 1/2, 1/8)*3 + getchord_by_interv
 ```
 ### 2. 
 ```python
-a = C('Am7')
-play(a.rest(1/8)*4 + a.up(2).rest(1/8)*4 + chd(a[1].up(3), 'maj7').set(interval=1/8))
+a = C('Am7') % (1/8,0)
+play(a%4 | a.up(2)%4 | chd(a[1].up(3), 'maj7').set(interval=1/8))
 ```
 ### 演奏出A小七和弦后接休止符半拍4遍，然后B小七和弦后接休止符半拍4遍，然后C大七和弦分解和弦1遍。
 ### (以上这两个例子都是没有使用进阶写法的，使用进阶写法可以让musicpy语言看起来更加紧凑，简短)
