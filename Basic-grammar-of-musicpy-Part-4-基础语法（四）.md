@@ -8,6 +8,8 @@
   - [play函数在选择乐器的时候可以用简写](#play函数在选择乐器的时候可以用简写)
   - [构建乐曲类型可以使用另一种语法，相对更直观一点](#构建乐曲类型可以使用另一种语法相对更直观一点)
   - [得到一个音阶的所有音按照标准音名标记法的列表](#得到一个音阶的所有音按照标准音名标记法的列表)
+  - [得到一段音乐的关于一个调式的负面和声](#得到一段音乐的关于一个调式的负面和声)
+  - [得到一段音乐的逆行(retrograde)与反行(inversion)](#得到一段音乐的逆行(retrograde)与反行(inversion))
 
 
 ## chord函数可以解析音符的字符串
@@ -241,4 +243,16 @@ a.negative_harmony(S('C major'))
 a @ S('C major')
 # 如果有其他参数，可以用元组
 a @ (S('C major'), True)
+```
+
+## 得到一段音乐的逆行(retrograde)与反行(inversion)
+十二音技法里有两个很重要的概念，逆行与反行，具体的定义我在这里不多做描述，大家可以去网上查，这里主要讲怎么写。  
+```python
+# 和弦类型a的逆行
+a.retrograde()
+# 和弦类型a的反行
+a.pitch_inversion()
+# 两者结合着来
+a.retrograde().pitch_inversion()
+a.pitch_inversion().retrograde()
 ```
