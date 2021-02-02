@@ -162,4 +162,52 @@ part1 = P([piano | piano-4, bass | bass-4, string | string-4, oboe1 | oboe1-4],
           [0, 0, 0, 3+7/8])
 /part1
 ```
+### 14.
+### 电子游戏8-bit曲风
+```python
+chord_part1 = (C('Cm', 5, 1/8) | 1/4 | C('Bb', 4, 1/8) | 1/4 |
+               C('Ab', 4, 1/8) | 1/4 | C('Bb', 4, 1/2) | 3/8)
+chord_part2 = (C('Cm', 5, 1/8) | 1/4 | C('Bb', 4, 1/8) | 1/4 |
+               C('Abmaj7', 4, 1/8) | 1/4 | C('Gsus', 4, 5/8) | 1/4)
+chord_part3 = (C('Cm', 5, 1/8) | 1/4 | C('Bb', 4, 1/8) | 1/4 |
+               C('Gm', 4, 1/8) | 1/4 | C('Gm', 4, 1/8) |
+               chord('Eb5, Bb5, Ab5, G5',1/8,1/8) | 1/4)
+chord_part4 = (C('Cm', 5, 1/8) | 1/4 | C('Bb', 4, 1/8) | 1/4 |
+               C('Ab', 4, 1/8) | 1/4 | chord('Bb4[1/8;0], D5[3/8;0], \
+               F5[3/8;1/8], Bb4[1/4;.], D5[1/4;.]') |
+               C('Csus',5,1)@2 | C('C',5,1)@2)
+chord_part = (chord_part1 % 3 | chord_part2 | (chord_part1 % 3) |
+              chord_part2 | chord_part1 % 3 | chord_part3 | chord_part4)
+bass_part1 = chord('C2[15/8;.], G1[1/8;.], C2[2;.], Ab1[2;.], Bb1[1.5;.], G1[1/2;.]')
+bass_part2 = (chord('C2')*32 + chord('Ab1')*16 + chord('Bb1')*12 +
+              chord('G1')*4) % (1/8,1/8)
+bass_part3 = (chord('Ab1')*8 + chord('Bb1')*8 + chord('C2')*8 +
+              chord('D2')*4 + chord('Eb2')*4) % (1/8,1/8)
+bass_part4 = (chord('Ab1')*8 + chord('Bb1')*8 + chord('G2')*8 +
+              chord('C2,C2,C2,D2') + chord('Eb2')*4) % (1/8,1/8)
+bass_part5 = (chord('Ab1')*8 + chord('Bb1')*8 + chord('C2')*8 +
+              C('Csus',2)@[1,2,3,1,1.1,2,3,1]) % (1/8,1/8)
+bass_part = bass_part1 | bass_part2 | bass_part3 | bass_part4 | bass_part5
+play(piece([bass_part, chord_part], [81, 81], 130, [0, 1/4]))
+```
 
+### 15.
+### 日系摇滚前奏
+```python
+guitar = ((C('Cmaj7')@1)@[1,2,3,4,1,2,3,2] |
+(C('Fmaj7',3)^2)@[1,2,3,4,1,2,3,2] |
+(C('G7sus',3)^2)@[1,2,3,4,1,2,3,2] |
+C('Am11',3)@[1,2,4,6,1,4,6,4] |
+(C('Cmaj7')@1)@[1,2,3,4,1,2,3,2] |
+C('Fadd9',3).up(2,2)@[1,2,3,4,1,2,3,2] |
+(C('G7sus',3)^2)@[1,2,3,4,1,2,3,2] |
+C('Am11',3)@[1,2,4,6,1,4,6,4]) % (1/2,1/8)
+bass1 = chord('D2[.8;.],E2[.8;.],D2[.8;.],E2[1;.], F2[1;.], G2[1;.], A1[.2;.], A2[.8;.], G2[.8;.], E2[.8;.], D2[.8;.]')
+bass2 = (chord('E2')*8 + chord('F1')*8 + chord('G1')*8 + chord('A1,A1,E2,A1,A2,A1,G2,D2')) % (1/8,1/8) % 4
+bass = bass1 | bass2
+string1 = chord('B5[1;.],C6[1;.],D6[.2;.],E6[.2;.],\
+F6[.2;.],E6[.2;.],C6[1;.],B5[.2;.],C6[.2;.],G5[1;.],\
+F5[.2;.],E5[.2;.],C5[1;.],D5[.4;.],E5[.4;.],F5[.4;.],\
+E5[.4;.],D5[.2;.],G5[.2;.],E5[1;.]')
+/piece([guitar%3, bass, string1], [28, 34, 49], 135, [0, 4-3/8, 12])
+```
