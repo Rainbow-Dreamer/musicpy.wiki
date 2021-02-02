@@ -164,6 +164,8 @@ new_piece = piece([A, B, C, D],
 
 ```python
 play(new_piece)
+# 或者
+new_piece.play()
 ```
 
 即可，play函数是写入midi文件之后直接播放，可以马上听到乐曲，如果只是写入midi文件不播放，那么就写
