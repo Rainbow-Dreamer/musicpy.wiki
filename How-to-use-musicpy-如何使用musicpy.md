@@ -40,19 +40,14 @@ read(name,
   mode的默认值为find。
 
 * is_file: 是用来处理当第一个参数name传入的是一个midi文件流的情况。第一个参数name如果是midi文件流，
-
 is_file需要设置为True以进行正常的读取。默认值为False，第一个参数为midi文件名的时候用不到这个参数。
 
 * merge: 设置为True的时候，在all模式下，会合并所有读取到的非空的轨道到一个新的和弦类型，
-
 按照每个轨道的开始时间，重新计算每个音符的长度的间隔，并且排序好，返回的是BPM，合并过后的和弦类型，最早的音符的开始时间。
-
 merge的默认值为False。
 
 * get_off_drums: 设置为True的时候，在all模式下，会智能查找内容为鼓的轨道（channel为9或者乐器名中含有drum），
-
 并且在转换和弦类型之前过滤掉这些轨道，只转换那些不是鼓的轨道，返回的列表中的轨道都为不是鼓的轨道。
-
 get_off_drums的默认值为True。
 
 * to_piece: 设置为True的时候，在mode为'all'的时候，会把读取的midi文件转换为piece类型，每个乐器和轨道的信息都会存储在里面，默认值为False。
