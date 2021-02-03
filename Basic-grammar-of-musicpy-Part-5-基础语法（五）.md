@@ -104,3 +104,24 @@ a = read('example.mid', mode='all', to_piece=True)
 ```
 
 ## 按照吉他的品格数和吉他定弦标准来得到和弦类型
+你可以使用`guitar_chord`函数，通过吉他的6根弦的品格数和吉他定弦标准(可以不设置，默认为6弦吉他标准定弦)来得到和弦类型
+```python
+guitar_chord(frets,
+             return_chord=False,
+             tuning=['E2', 'A2', 'D3', 'G3', 'B3', 'E4'],
+             duration=0.25,
+             interval=0,
+             **detect_args)
+# frets: 你按吉他的6根弦从最低音的弦到最高音的弦的品格数的列表，品格数为一个整数，如果是空弦就写0，如果是不弹的弦就写None
+# return_chord: 是否返回和弦类型，为False的时候会判断你按的品格数弹出来是什么和弦，返回的具体的和弦名称，默认值为False。
+# tuning: 吉他的定弦，默认值为6弦吉他的标准定弦，你也可以自己定制想要的吉他定弦
+# duration: 返回的和弦类型的音符长度的列表
+# interval: 返回的和弦类型的音符间隔的列表
+# detect_args: 判断和弦的具体类型的参数，也就是detect函数的参数，以关键字参数设置
+
+# 比如吉他的C大三和弦在前三品的一个标准按法是5弦3品，4弦2品，3弦空弦，2弦1品，1弦空弦，那么就可以写
+>>> guitar_chord([None, 3, 2, 0, 1, 0], True)
+[C3, E3, G3, C4, E4] with interval [0, 0, 0, 0, 0]
+>>> guitar_chord([None, 3, 2, 0, 1, 0])
+'Cmajor'
+```
