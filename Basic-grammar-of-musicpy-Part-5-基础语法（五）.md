@@ -48,7 +48,7 @@ pitch_bend(value, time=None, channel=None, track=0, mode='cents')
 # value: 音符的音高变化的量
 # time: 音符的音高变化的位置，单位为小节，如果不设置，则以pitch_bend类型插入和弦类型的具体位置为准
 # channel: 音符的音高变化的midi通道，一般不需要设置
-# track: 音符的音高变化的midi轨道，一般不需要设置
+# track: 音符的音高变化的midi通道，一般不需要设置
 
 # pitch_bend类型插入到和弦类型中
 # 只需要把pitch_bend类型当做一个音符类型插入到和弦类型中就行了
@@ -94,9 +94,9 @@ bpm, a, start_time = read('example.mid')
 a = a.only_notes()
 ```
 
-## 读取一个midi文件转换成为piece类型(含有每个轨道的乐器信息)
-`read`函数现在有了可以在读取midi文件时把每个midi轨道的乐器类型和音符，速度变化，弯音等信息转换成为piece类型的功能，  
-转换后的piece类型会存储读取的midi文件的所有的轨道的名字，轨道编号，音符，乐器类型，开始时间，速度，以及任何的速度变化信息和弯音信息，  
+## 读取一个midi文件转换成为piece类型(含有每个midi通道的乐器信息)
+`read`函数现在有了可以在读取midi文件时把每个midi通道的乐器类型和音符，速度变化，弯音等信息转换成为piece类型的功能，  
+转换后的piece类型会存储读取的midi文件的所有的midi通道的名字，midi通道编号，音符，乐器类型，开始时间，速度，以及任何的速度变化信息和弯音信息，  
 并且可以使用musicpy的乐理系统的所有功能进行编辑。
 ```python
 # 把to_piece参数设置为True，mode参数设置为'all'，即可把整个midi文件转换成为piece类型
@@ -124,4 +124,73 @@ guitar_chord(frets,
 [C3, E3, G3, C4, E4] with interval [0, 0, 0, 0, 0]
 >>> guitar_chord([None, 3, 2, 0, 1, 0])
 'Cmajor'
+```
+
+## piece类型的编辑操作一览
+piece类型(乐曲类型)可以存储一整首多个不同乐器和不同midi通道的曲子的信息，你除了可以对一个乐曲类型里的任何一个midi通道进行和弦类型的编辑以外，  
+在整个乐曲类型层面上也有很多可以编辑的操作。
+```python
+# 首先构建一个乐曲类型，A,B,C,D都是已经写好的和弦类型
+a = piece(tracks=[A, B, C, D],
+          instruments_list=[1, 35, 1, 49],
+          tempo=150,
+          start_times=[0, 8, 8, 16],
+          channels=[0,1,2,9],
+          track_names=['piano', 'electric bass', 'drums', 'strings'])
+
+# 如果想要完全重复这个乐曲类型n遍，那么可以写
+b = a | n
+
+# 如果想要对这个乐器类型的所有midi通道进行复制粘贴n遍的操作，那么可以写
+b = a * n
+b = a % n
+# 分别对应不同的add模式，可以参考和弦类型的对应的符号化写法的运作逻辑
+
+# 可以使用index值查看一个乐曲类型的某一个midi通道的信息，以1作为第1个midi通道
+# 使用a[n]的语法可以得到第n个midi通道的midi通道编号，midi通道名称，乐器类型，开始时间与和弦类型组成的信息的字符串
+>>> first = a[1]
+'track 1 channel 0 piano| instrument: Acoustic Grand Piano | start time: 0 | [C4, E4, G4, B4] with interval [0, 0, 0, 0]'
+# 使用a(n)的语法可以得到一个列表，元素依次为第n个midi通道的和弦类型，乐器类型，BPM，开始时间
+>>> first = a(1)
+[[C4, E4, G4, B4] with interval [0, 0, 0, 0], 'Acoustic Grand Piano', 150, 0]
+
+# 升高/降低整首曲子n个半音，同样也是与音符类型，和弦类型相同的语法，可以使用up/down函数或者+/-的进阶语法
+b = a.up()
+b = +a
+b = a + 2
+b = a.down()
+b = -a
+b = a - 2
+
+# 可以往指定的位置添加实时的速度变化
+a.add_tempo_change(bpm=100, start_time=None, ind=None, track_ind=None)
+# bpm: 想要变化到的速度，单位为BPM
+# start_time: 速度变化发生的时间，单位为小节，如果不设置则以ind为准
+# ind: 速度变化信息插入的位置，需要和track_ind配合使用
+# track_ind: 可以选择在第几个midi通道插入速度的信息，以0为第1个midi通道，ind是选择的midi通道里放在第几个位置
+# 如果ind和track_ind没有设置，那么就默认往第一个midi通道的最后添加速度变化的信息
+
+# 可以往指定的位置添加实时的弯音（pitch bend可以模拟出音符的弯音，滑音，颤音等效果）
+a.add_pitch_bend(value, time=1, channel='all', track=0, mode='cents', ind=None)
+# value: 音符的音高变化的量
+# time: 音符的音高变化发生的时间，单位为小节
+# channel: 选择往第几个通道插入pitch bend信息，以0作为第1个midi通道，如果为'all'则往所有的midi通道插入相同的pitch bend信息
+# track: midi轨道，一般情况下不用设置
+# mode: 弯音信息的单位，之前有详细的说明
+# ind: 弯音信息插入的位置，如果time有设置则以time的位置为准
+
+# 查看乐曲类型个midi通道数量
+>>> len(a)
+4
+
+# 添加新的midi通道
+a.append(new_track, new_instrument, new_start_time)
+# new_track: 新添加的midi通道的和弦类型
+# new_instrument: 新添加的midi通道的乐器类型
+# new_start_time: 新添加的midi通道的开始时间
+# 由于乐曲类型的channels和track_names可以为None，因此在添加新的midi通道时
+# 只选择接收最重要的信息，如果想要添加新的midi通道的midi通道编号和名称，可以写
+a.channels.append(3)
+a.track_names.append('Harp')
+# 当然在写这些之前你需要确认你在构建当前的乐曲类型时channels和track_names没有设置为None
 ```
