@@ -182,7 +182,7 @@ a.add_tempo_change(bpm=100, start_time=None, ind=None, track_ind=None)
 # bpm: 想要变化到的速度，单位为BPM
 # start_time: 速度变化发生的时间，单位为小节，如果不设置则以ind为准
 # ind: 速度变化信息插入的位置，需要和track_ind配合使用
-# track_ind: 可以选择在第几个midi通道插入速度的信息，以0为第1个midi通道，ind是选择的midi通道里放在第几个位置
+# track_ind: 可以选择在第几个midi通道插入速度的信息，以0作为第1个midi通道，ind是选择的midi通道里放在第几个位置
 # 如果ind和track_ind没有设置，那么就默认往第一个midi通道的最后添加速度变化的信息
 
 # 可以往指定的位置添加实时的弯音（pitch bend可以模拟出音符的弯音，滑音，颤音等效果）
