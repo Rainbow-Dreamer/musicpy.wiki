@@ -150,7 +150,7 @@ a = piece(tracks=[A, B, C, D],
           instruments_list=[1, 35, 1, 49],
           tempo=150,
           start_times=[0, 8, 8, 16],
-          channels=[0,1,2,9],
+          channels=[0,1,9,2],
           track_names=['piano', 'electric bass', 'drums', 'strings'])
 
 # 如果想要完全重复这个乐曲类型n遍，那么可以写
