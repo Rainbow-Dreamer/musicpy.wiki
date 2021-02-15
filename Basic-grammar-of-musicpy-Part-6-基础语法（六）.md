@@ -1,6 +1,7 @@
 ## 目录
 - [把一个和弦类型的所有音符统一升降音](#把一个和弦类型的所有音符统一升降音)
 - [把和弦类型根据里面的速度变化重新量化音符长度和音符间隔](#把和弦类型根据里面的速度变化重新量化音符长度和音符间隔)
+- [将一个乐曲类型合并为一个和弦类型](#将一个乐曲类型合并为一个和弦类型)
 
 
 ## 把一个和弦类型的所有音符统一升降音
@@ -29,3 +30,11 @@ bpm, b, start_time = read('example.mid', mode='all', merge=True) # b是读取exa
 b = b.normalize_tempo(bpm=100, start_time=0) # bpm参数是想要统一的速度，start_time参数是和弦类型开始演奏的时间，单位为小节，默认值为0
 # 在这里我们把b这个和弦类型的速度统一为100BPM
 ```
+# 将一个乐曲类型合并为一个和弦类型
+```python
+a = read('example.mid', mode='all', to_piece=True) # a是读取example.mid这个midi文件之后转换为的乐曲类型
+bpm, b, start_time = a.merge() # 使用乐曲类型的内置函数merge可以得到(bpm, 合并后的和弦类型, 开始时间)的元祖，开始时间的单位为小节
+a.merge(add_labels=True) # merge函数有一个参数add_labels, 为True的时候会往乐曲类型的每个轨道的每个音符加入值为当前通道的index的新属性track_num，
+# index是以第一个通道为0作为开始的当前的通道数，每个通道里的音符的track_num在之后可以被调用，可以记录音符在合并前来自于哪一个轨道, add_labels的默认值为True
+```
+
