@@ -31,6 +31,8 @@ b = b.normalize_tempo(bpm=100, start_time=0) # bpm参数是想要统一的速度
 # 在这里我们把b这个和弦类型的速度统一为100BPM
 ```
 # 将一个乐曲类型合并为一个和弦类型
+有的时候我们需要吧一个乐曲类型(piece类型)，也就是拥有多个不同的音轨和多种不同的乐器的乐理类型的所有音轨的音符都合并为一个和弦类型，
+以便于一些剪辑和乐理功能的操作（因为有很多乐理功能是和弦类型独有的），那么我们可以使用乐曲类型的内置函数merge。
 ```python
 a = read('example.mid', mode='all', to_piece=True) # a是读取example.mid这个midi文件之后转换为的乐曲类型
 bpm, b, start_time = a.merge() # 使用乐曲类型的内置函数merge可以得到(bpm, 合并后的和弦类型, 开始时间)的元祖，开始时间的单位为小节
