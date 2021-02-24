@@ -236,7 +236,7 @@ ctrl + q 关闭编辑器
 ctrl + r 运行当前的代码  
 ctrl + g 开灯/关灯  
 ctrl + b 打开设置  
-ctrl + c, ctrl + a, ctrl + v, ctrl + x这些快捷键组合与大部分的文本编辑器的功能相同，分别为复制，全选，粘贴，剪切
+ctrl + c, ctrl + a, ctrl + v, ctrl + x, ctrl + z, ctrl + y这些快捷键组合与大部分的文本编辑器的功能相同，分别为复制，全选，粘贴，剪切，撤销，恢复
 
 这个musicpy编辑器我之后还会多加完善，希望大家用的开心~
 ```
