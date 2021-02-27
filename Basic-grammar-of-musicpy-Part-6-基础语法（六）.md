@@ -47,6 +47,8 @@ a.merge(add_labels=True) # merge函数有一个参数add_labels, 为True的时�
 
 (话说到目前为止，我用musicpy读取过各种各样的midi文件，只有神主的midi文件是这样的，23333333，不过也让我丰富了read函数的特殊情况处理功能，也不是坏事)
 ```python
+# 读取《东方红魔乡》的第一首曲子，也就是标题主题曲《赤より紅い夢》的官方midi文件，也就是ZUN自己做的并且公开在游戏里的midi文件
+# th06自然指的是东方系列正作游戏的第六作，前五作为旧作，都是在90年代末发行的。《东方红魔乡》作为第六作，也是新作的第一作。
 a = read('th06_01.mid', mode='all', get_off_drums=False, to_piece=True, split_channels=True)
 >>> print(a)
 th06_01
