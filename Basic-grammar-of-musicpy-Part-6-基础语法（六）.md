@@ -90,4 +90,7 @@ e = C('bbm11', 3)
 
 f = S('A major')
 f = S('a major')
+
+g = chord('C5, Eb5, G5, A#5, D#6, Bb6, F5')
+g = chord('c5, eb5, g5, a#5, d#6, bb6, f5')
 ```
