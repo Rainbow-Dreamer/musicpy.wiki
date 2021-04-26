@@ -135,3 +135,34 @@ a.add_volume(value, ind, start_time=1, mode='percentage') # value, start_time, m
 
 ## 新增音轨(track)类型
 在piece类型中，可以包含多个不同的音轨，目前新增的音轨类型就表示着每一个音轨所包含的信息，包括和弦类型，乐器类型，开始时间，速度(bpm)，pan和volume等等。
+piece类型的__getitem__内置函数(也就是a[index]的语法,a为乐曲类型，index为音轨的索引，以1作为第1条音轨)的返回值现在改为音轨类型(track类型)，  
+有着完整的和piece类型一样的信息，并且可以进行提取类型信息的操作。  
+在build函数中，现在也可以把音轨类型作为参数传进去构建乐曲类型。
+现在在显示乐曲类型和音轨类型的时候，会在开头显示当前显示的乐理类型是乐曲类型还是音轨类型，表示方法为：[piece]表示乐曲类型，[track]表示音轨类型。
+```python
+A, B, C, D = [C('C') for i in range(4)]
+a = piece([A, B, C, D], [1, 47, 35, 2], 150, [0, 2, 2, 8], name='demo') # a是一个piece类型(乐曲类型)
+print(a)
+>>> [piece] demo
+    BPM: 150
+    track 1 | instrument: Acoustic Grand Piano | start time: 0 | [C4, E4, G4] with interval [0, 0, 0]
+    track 2 | instrument: Orchestral Harp | start time: 2 | [C4, E4, G4] with interval [0, 0, 0]
+    track 3 | instrument: Electric Bass (pick) | start time: 2 | [C4, E4, G4] with interval [0, 0, 0]
+    track 4 | instrument: Bright Acoustic Piano | start time: 8 | [C4, E4, G4] with interval [0, 0, 0]
+
+print(a[1]) # 打印出第1条音轨
+>>> [track] demo
+    BPM: 150
+    instrument: Acoustic Grand Piano | start time: 0 | [C4, E4, G4] with interval [0, 0, 0]
+
+# 音轨类型的构建语法
+b = track(content, instrument, start_time, tempo=None, track_name=None, channel=None, name=None, pan=None, volume=None)
+# content为和弦类型，之后的其他参数可以参考乐曲类型的参数
+
+c = build(track(A, 1, 0),
+          track(B, 1, 2),
+          track(C, 47, 2),
+          track(D, 35, 8),
+          bpm=150,
+          name='demo') # 用build函数构建乐曲类型，可以将任意多个音轨类型作为参数传进去
+```
