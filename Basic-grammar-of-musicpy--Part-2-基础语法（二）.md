@@ -591,11 +591,11 @@ S('C major').pattern(6451)
 S('C major').pattern('6451')
 ```
 
-pattern函数的其他参数：
-
-interval为和弦进行里每个和弦的音符之间的间隔，默认值为0，也就是每个和弦的音符都是一起弹。
+pattern函数的其他参数(按照先后顺序)：
 
 duration为和弦进行里每个和弦的音符的长度，默认值为0.25，也就是音符长度为1个小节。
+
+interval为和弦进行里每个和弦的音符之间的间隔，默认值为0，也就是每个和弦的音符都是一起弹。
 
 num为按照级数提取调式内的和弦时，每一个和弦提取几个音，比如num为3就是提取三和弦, num为4就是提取七和弦等等。
 
@@ -607,6 +607,7 @@ step为提取和弦时每一步跳过多少个音阶内的音，默认值为2，
 
 ```python
 S('C major') % 6451
+S('C major') % (6451, 1/2, 0)
 ```
 
 ## 下一章 [Basic grammar of musicpy Part 3 基础语法（三）](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-grammar-of-musicpy-Part-3-%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95%EF%BC%88%E4%B8%89%EF%BC%89)
