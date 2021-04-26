@@ -177,7 +177,8 @@ print(a)
     track 4 | instrument: Bright Acoustic Piano | start time: 8 | [C4, E4, G4] with interval [0, 0, 0]
     track 5 | instrument: Electric Piano 1 | start time: 12 | [D4, F#4, A4] with interval [0, 0, 0]
 
-# 音轨类型也可以单独播放，也是使用play函数进行播放，如果音轨类型有设定速度，则使用音轨类型自带的速度，否则按照play函数的bpm参数来设定速度
+# 音轨类型也可以单独播放，也是使用play函数进行播放，如果音轨类型有设定速度，
+# 则使用音轨类型自带的速度，否则按照play函数的bpm参数来设定速度
 play(b)
 b.play()
 ```
