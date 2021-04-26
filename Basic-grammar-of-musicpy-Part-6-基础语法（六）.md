@@ -140,8 +140,8 @@ piece类型的__getitem__内置函数(也就是a[index]的语法,a为乐曲类�
 在build函数中，现在也可以把音轨类型作为参数传进去构建乐曲类型。
 现在在显示乐曲类型和音轨类型的时候，会在开头显示当前显示的乐理类型是乐曲类型还是音轨类型，表示方法为：[piece]表示乐曲类型，[track]表示音轨类型。
 ```python
-A, B, C, D = [C('C') for i in range(4)]
-a = piece([A, B, C, D], [1, 47, 35, 2], 150, [0, 2, 2, 8], name='demo') # a是一个piece类型(乐曲类型)
+A1, B1, C1, D1 = [C('C') for i in range(4)]
+a = piece([A1, B1, C1, D1], [1, 47, 35, 2], 150, [0, 2, 2, 8], name='demo') # a是一个piece类型(乐曲类型)
 print(a)
 >>> [piece] demo
     BPM: 150
@@ -159,10 +159,25 @@ print(a[1]) # 打印出第1条音轨
 b = track(content, instrument, start_time, tempo=None, track_name=None, channel=None, name=None, pan=None, volume=None)
 # content为和弦类型，之后的其他参数可以参考乐曲类型的参数
 
-c = build(track(A, 1, 0),
-          track(B, 1, 2),
-          track(C, 47, 2),
-          track(D, 35, 8),
+c = build(track(A1, 1, 0),
+          track(B1, 1, 2),
+          track(C1, 47, 2),
+          track(D1, 35, 8),
           bpm=150,
           name='demo') # 用build函数构建乐曲类型，可以将任意多个音轨类型作为参数传进去
+
+b = track(C('D'), 5, 12)
+a.append(b) # 音轨类型可以被添加进乐曲类型，使用乐曲类型的内置函数append。这一行是把音轨类型b添加进乐曲类型a
+print(a)
+>>> [piece] demo
+    BPM: 150
+    track 1 | instrument: Acoustic Grand Piano | start time: 0 | [C4, E4, G4] with interval [0, 0, 0]
+    track 2 | instrument: Orchestral Harp | start time: 2 | [C4, E4, G4] with interval [0, 0, 0]
+    track 3 | instrument: Electric Bass (pick) | start time: 2 | [C4, E4, G4] with interval [0, 0, 0]
+    track 4 | instrument: Bright Acoustic Piano | start time: 8 | [C4, E4, G4] with interval [0, 0, 0]
+    track 5 | instrument: Electric Piano 1 | start time: 12 | [D4, F#4, A4] with interval [0, 0, 0]
+
+# 音轨类型也可以单独播放，也是使用play函数进行播放，如果音轨类型有设定速度，则使用音轨类型自带的速度，否则按照play函数的bpm参数来设定速度
+play(b)
+b.play()
 ```
