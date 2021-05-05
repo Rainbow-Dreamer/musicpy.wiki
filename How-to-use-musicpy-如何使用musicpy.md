@@ -219,9 +219,7 @@ play函数的参数设置可以用英文的逗号跟在代码的后面，比如b
 会得到Cmaj7（原位和弦的时候会返回一个列表，列表里是这个和弦类型的各种版本的称呼）。
 这个语法等价于表示一个和弦的musicpy代码放在detect函数里面，detect函数的参数配置也可以用英文的逗号跟在代码的后面。
 ```
-点击鼠标右键可以弹出IDE的菜单，可以选择播放选中的musicpy语句，也可以选择可视化播放选中的musicpy语句，可视化的窗口是我写的另一个音乐相关的项目，  
-
-智能钢琴[Ideal Piano](https://github.com/Rainbow-Dreamer/Ideal-Piano)的主体。
+点击鼠标右键可以弹出IDE的菜单，可以选择播放选中的musicpy语句，也可以选择可视化播放选中的musicpy语句，可视化的窗口是我写的另一个音乐相关的项目，智能钢琴[Ideal Piano](https://github.com/Rainbow-Dreamer/Ideal-Piano)的主体。
 
 在鼠标右键菜单中，可以选择导入midi文件，（在文件栏里也有）选择一个midi文件之后会自动生成一个默认参数的read函数的代码，并且赋值给一个变量new_midi_file，
 变量名可以自行修改。停止播放是用来在播放musicpy代码时，如果只想听一段，不想听完整首曲子，那么可以马上停止播放。使用搜索功能可以搜索关键词。
