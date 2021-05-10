@@ -11,7 +11,7 @@ The initial purpose of why I design this language is to write music in codes wit
 
 I am trying my best to completely transform the entire music theory system into pure mathematical models (and structures) and computerized system in this project, to build a whole system of music theory that the computers could understand easily, which makes everybody can do researches in designing and developing algorithms about music theory and music itself, intellectualized analysis of music, making experimental music and so on in the world of musicpy. (and of course you can use musicpy to compose any genres of music you like, classical music, jazz, rock, pop, edm and so on)
 
-For the data structure of musicpy, just see the page ["Data structre of musicpy"](https://github.com/Rainbow-Dreamer/musicpy/wiki/Data-structure-of-musicpy-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84).
+For the data structure of musicpy, just see the page ["Data structre of musicpy"](https://github.com/Rainbow-Dreamer/musicpy/wiki/Data-structures-of-musicpy-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84).
 
 For the basic grammar of musicpy, just see the page ["Basic grammar of musicpy"](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-grammar-of-musicpy-Part-1-%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95%EF%BC%88%E4%B8%80%EF%BC%89).
 
