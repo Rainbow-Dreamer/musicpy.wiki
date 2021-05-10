@@ -46,7 +46,7 @@ Musicpy不只可以用来写代码作曲，它还有一些我自己开发的音�
 
 让大家可以在musicpy这个世界里研究任何跟音乐，乐理相关的算法，智能分析，实验性作曲等等。（除此之外，你可以用musicpy来写任何你喜欢的类型的音乐，古典音乐，爵士，摇滚，流行，电音，等等）
 
-musicpy的[数据结构](https://github.com/Rainbow-Dreamer/musicpy/wiki/Data-structure-of-musicpy-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84)，[基础语法](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-grammar-of-musicpy-Part-1-%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95%EF%BC%88%E4%B8%80%EF%BC%89)，以及[如何使用](https://github.com/Rainbow-Dreamer/musicpy/wiki/How-to-use-musicpy-%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8musicpy)，请到对应的pages查看，我之后会加入更多的pages解释musicpy的细节。
+musicpy的[数据结构](https://github.com/Rainbow-Dreamer/musicpy/wiki/Data-structures-of-musicpy-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84)，[基础语法](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-grammar-of-musicpy-Part-1-%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95%EF%BC%88%E4%B8%80%EF%BC%89)，以及[如何使用](https://github.com/Rainbow-Dreamer/musicpy/wiki/How-to-use-musicpy-%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8musicpy)，请到对应的pages查看，我之后会加入更多的pages解释musicpy的细节。
 
 ## 目录
 * [musicpy的数据结构](https://github.com/Rainbow-Dreamer/musicpy/wiki/Data-structures-of-musicpy-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84)
