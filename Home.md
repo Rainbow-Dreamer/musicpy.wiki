@@ -1,4 +1,6 @@
-# Welcome to the musicpy wiki!
+# Welcome to musicpy wiki!
+
+[English [中文](#欢迎来到musicpy百科)]
 
 Musicpy is a python domain-specific language designed for writing music based on music theory in very handy syntax for musicians. 
 
@@ -16,6 +18,10 @@ For the basic grammar of musicpy, just see the page ["Basic grammar of musicpy"]
 For how to use musicpy, just see the page ["How to use musicpy"](https://github.com/Rainbow-Dreamer/musicpy/wiki/How-to-use-musicpy-%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8musicpy).
 
 I will add more pages for explaning more details of musicpy.
+
+# 欢迎来到musicpy百科！
+
+[[English](#Welcometomusicpywiki) 中文]
 
 Musicpy是一门基于python的领域特定语言，是设计给音乐人通过乐理逻辑在非常简洁的语法下创作音乐的。
 
