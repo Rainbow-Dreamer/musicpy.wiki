@@ -225,3 +225,4 @@ print(a.split(note))
 # 和弦类型直接提取是以1作为第1个元素的，并不是列表的以0作为第1个元素，如果想要和列表提取一样，可以从和弦类型的
 # 音符列表(a.notes, 此处a为一个和弦类型)进行提取，此时就是以0作为第1个元素了。
 ```
+## 下一章 [Basic syntax of musicpy Part 6 基本语法（七）](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-7-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%B8%83%EF%BC%89)
