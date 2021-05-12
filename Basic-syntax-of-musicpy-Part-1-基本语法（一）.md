@@ -532,5 +532,5 @@ p.modulation(scale('A', 'major'), scale('A', 'minor'))
 这样就把音乐片段p从A大调转到A小调啦~
 
 
-## 下一章 [Basic syntax of musicpy Part 2 基础语法（二）](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy--Part-2-%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95%EF%BC%88%E4%BA%8C%EF%BC%89)
+## 下一章 [Basic syntax of musicpy Part 2 基本语法（二）](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy--Part-2-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%BA%8C%EF%BC%89)
 
