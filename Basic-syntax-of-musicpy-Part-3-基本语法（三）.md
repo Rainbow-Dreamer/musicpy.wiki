@@ -1,4 +1,4 @@
-## 在基础语法的第三章继续为大家讲解其他的音符，和弦，音阶类型的一些语法，以及介绍在写有多个声部和多个乐器的曲子时需要用到的一个新的数据类型：piece类（乐曲类）。
+## 在基本语法的第三章继续为大家讲解其他的音符，和弦，音阶类型的一些语法，以及介绍在写有多个声部和多个乐器的曲子时需要用到的一个新的数据类型：piece类（乐曲类）。
 
 ## 目录
   - [对一个和弦内的音符按照索引值提取，包括高八度和低八度的音符变换](#对一个和弦内的音符按照索引值提取包括高八度和低八度的音符变换)
@@ -170,4 +170,4 @@ play和write函数会检查你传入的是不是乐曲类型，如果是，那�
 piece(...)的简化写法是
 P(...)
 ```
-## 下一章 [Basic syntax of musicpy Part 4 基础语法（四）](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-4-%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95%EF%BC%88%E5%9B%9B%EF%BC%89)
+## 下一章 [Basic syntax of musicpy Part 4 基本语法（四）](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-4-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E5%9B%9B%EF%BC%89)
