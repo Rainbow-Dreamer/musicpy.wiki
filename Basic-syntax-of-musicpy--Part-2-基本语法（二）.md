@@ -1,5 +1,5 @@
 ## 目录
-- [和弦类型的基础语法](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-grammar-of-musicpy-Part-1-%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95%EF%BC%88%E4%B8%80%EF%BC%89#和弦类型的基础语法)
+- [和弦类型的基本语法](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-grammar-of-musicpy-Part-1-%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95%EF%BC%88%E4%B8%80%EF%BC%89#和弦类型的基本语法)
   - [得到一个和弦的所有音符的音名](#得到一个和弦的所有音符的音名)
   - [对两个和弦或者两个音乐片段进行合并连接（声部合并，声部拼接）](#对两个和弦或者两个音乐片段进行合并连接声部合并声部拼接)
   - [对一个和弦内的音符做出修改](#对一个和弦内的音符做出修改)
@@ -15,7 +15,7 @@
   - [把一个和弦标准化](#把一个和弦标准化)
   - [把一个和弦按照音高数进行排序](#把一个和弦按照音高数进行排序)
   - [按照设定的音阶得到一个和弦的负面和声](#按照设定的音阶得到一个和弦的负面和声)
-- [音阶类型的基础语法](#音阶类型的基础语法)
+- [音阶类型的基本语法](#音阶类型的基本语法)
   - [按照音程关系或者调式名构建音阶](#按照音程关系或者调式名构建音阶)
   - [转调的具体实例](#转调的具体实例)
   - [关于音阶类的几个重要的内置方法的介绍](#关于音阶类的几个重要的内置方法的介绍)
@@ -424,7 +424,7 @@ scale notes: [C5, D5, D#5, F5, G5, G#5, A#5, C6]
 
 还有一个参数sort，为True的时候，会把和弦a转换为负面和声版本之后，将音符按照音高从低到高排序。默认值为True。
 
-# 音阶类型的基础语法
+# 音阶类型的基本语法
 
 ## 按照音程关系或者调式名构建音阶
 
@@ -610,4 +610,4 @@ S('C major') % 6451
 S('C major') % (6451, 1/2, 0)
 ```
 
-## 下一章 [Basic syntax of musicpy Part 3 基础语法（三）](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-3-%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95%EF%BC%88%E4%B8%89%EF%BC%89)
+## 下一章 [Basic syntax of musicpy Part 3 基本语法（三）](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-3-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%B8%89%EF%BC%89)
