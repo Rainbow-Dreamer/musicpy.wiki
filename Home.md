@@ -2,7 +2,7 @@
 
 [English [中文](#欢迎来到musicpy百科)]
 
-Musicpy is a python domain-specific language designed for writing music based on music theory in very handy syntax for musicians. 
+Musicpy is a python domain-specific music programming language designed for writing music based on music theory in very handy syntax for musicians. 
 
 Musicpy can not only compose music, but also has many algorithms in analyzing music notes, including complex chord detection based on music theory, 
 split main melody and chords for any music and so on. In the wiki, I am going to talk about the data structure and basic syntax of this language, and how to use it. 
@@ -32,7 +32,7 @@ I will add more pages for explaning more details of musicpy.
 
 [[English](#Welcome-to-musicpy-wiki) 中文]
 
-Musicpy是一门基于python的领域特定语言，是设计给音乐人通过乐理逻辑在非常简洁的语法下创作音乐的。
+Musicpy是一门基于python的领域特定的音乐编程语言，是设计给音乐人通过乐理逻辑在非常简洁的语法下创作音乐的。
 
 Musicpy不只可以用来写代码作曲，它还有一些我自己开发的音乐分析算法，包括判断任何一组音组成的和弦类型的乐理逻辑算法，分离出一首曲子的主旋律与和弦部分的算法。
 
