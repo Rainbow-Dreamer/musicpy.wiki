@@ -173,7 +173,7 @@ chord_interval: 每个和弦之间的间隔，可以是一个数值或者列表
 merge: 如果为True，返回将和弦进行里的所有和弦合并之后的和弦类型，如果为False，返回和弦进行里的和弦类型的列表
 
 chord_progression_example = chord_progression(['F', 'G', 'Am', 'Em'])
-chord_progression_example = chord_progression([C('F',), 'G', 'Am', 'Em'])
+chord_progression_example = chord_progression([('F',4), ('G',4), ('C',5), ('Am',4)])
 chord_progression_example = chord_progression([C('F')^2, C('G')^2, C('Am')^2, C('Em')^2])
 print(chord_progression_example)
 >>> [F4, C5, A5, G4, D5, B5, A4, E5, C6, E4, B4, G5] with interval [0, 0, 0.25, 0, 0, 0.25, 0, 0, 0.25, 0, 0, 0]
