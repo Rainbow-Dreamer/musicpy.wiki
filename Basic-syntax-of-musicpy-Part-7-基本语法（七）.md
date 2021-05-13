@@ -203,7 +203,7 @@ print(C('Am7').info())
 ```python
 A3 = N('A3')
 print(A3('sus'))
->>> [A4, D5, E5] with interval [0, 0, 0]
+>>> [A3, D4, E4] with interval [0, 0, 0]
 # 也同样支持转位，复合和弦等C函数支持解析的和弦名称的语法
 ```
 
