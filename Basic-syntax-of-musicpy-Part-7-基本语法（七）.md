@@ -2,7 +2,7 @@
 - [新增鼓点类型的支持，以及一套全新的写鼓点的语法](#新增鼓点类型的支持以及一套全新的写鼓点的语法)
 - [鼓点类型的构建与用法介绍](#鼓点类型的构建与用法介绍)
 - [构建一个和弦进行](#构建一个和弦进行)
-
+- [查看一个和弦类型的乐理分析信息](#查看一个和弦类型的乐理分析信息)
 
 ## 新增鼓点类型的支持，以及一套全新的写鼓点的语法
 在2021年的5月初加入了鼓点类型，是一个全新的乐理类型，可以读取一个遵循特定语法规则的字符串并且转换为鼓点。  
@@ -167,6 +167,29 @@ intervals:每个和弦的音符间隔，可以是一个数值或者列表
 volumes: 默认的每个和弦的音符的音量大小，可以是一个数值或者列表，如果为None则不进行设置
 chord_interval: 每个和弦之间的间隔，可以是一个数值或者列表
 merge: 如果为True，返回将和弦进行里的所有和弦合并之后的和弦类型，如果为False，返回和弦进行里的和弦类型的列表
+
+chord_progression_example = chord_progression(['F', 'G', 'Am', 'Em'])
+chord_progression_example = chord_progression([C('F',), 'G', 'Am', 'Em'])
+chord_progression_example = chord_progression([C('F')^2, C('G')^2, C('Am')^2, C('Em')^2])
+print(chord_progression_example)
+>>> [F4, C5, A5, G4, D5, B5, A4, E5, C6, E4, B4, G5] with interval [0, 0, 0.25, 0, 0, 0.25, 0, 0, 0.25, 0, 0, 0]
+# 如果对于每个和弦的音符排列(比如转位或者按照一定的音符排列模式演奏等等)有更高的要求，建议使用和弦类型传入，和弦类型也可以直接写旋律，
+# 如果是字符串就仅限于C函数可以解析的范围内。
 ```
 
 ## 查看一个和弦类型的乐理分析信息
+使用和弦类型的内置函数`info`可以查看一个和弦类型的音符组成的和弦类型，根音，和弦的特殊性（原位，转位还是复合和弦等等）。
+```python
+print(chord('A,C,F').info())
+>>> chord name: Fmajor/A
+    root position: Fmajor
+    root: F
+    chord speciality: inverted chord
+    inversion: 1st inversion
+
+print(C('Am7').info())
+>>> chord name: Am7
+    root position: Am7
+    root: A
+    chord speciality: root position
+```
