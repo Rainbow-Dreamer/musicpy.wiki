@@ -270,7 +270,7 @@ a.split_bars()
 ```python
 ## If you want to get the number of occurrences of the note named F# in chord type a, you can write
 a.count('F#')
-# You can also specify the number of octaves and count only the tones with the same name and octave
+# You can also specify the number of octaves and count only the notes with the same name and octave
 a.count('F#5')
 ```
 
