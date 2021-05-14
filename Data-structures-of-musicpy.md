@@ -87,7 +87,7 @@ scale name: C5 major scale
 scale intervals: [2, 2, 1, 2, 2, 2, 1]
 scale notes: [C5, D5, E5, F5, G5, A5, B5, C6]
 ```
-Of course, for most of the well-known tunings, you only need to enter the name of the tuning. For example
+Of course, for most of the well-known scales, you only need to enter the name of the scale. For example
 ```python
 scale('C5', 'major')
 ```
@@ -108,7 +108,7 @@ scale intervals: [2, 1, 2, 2, 2, 1, 2, 2]
 scale notes: [C5, D5, D#5, F5, G5, G#5, A#5, C6]
 ```
 etc.
-The scaleTypes in database.py are all musicpy's own tunings, but users can also customize their own tunings.
+The scaleTypes in database.py are all musicpy's own scales, but users can also customize their own scales.
 
 The composition of scale (scale class):
 
@@ -125,7 +125,7 @@ The composition of scale (scale class):
 - pitch When the start (the main note of the scale) has only the name of the note and no octave when building the scale, pitch is used as the octave of the main note of the scale, the default value is 4.
 
 The built-in methods of the scale class are rich in musical logic functions, such as harmonic functions, tonic chord, dominant chord, subdominant chord, secondary dominant chord of a degree, and so on.
-Extraction of natural triads and natural seventh chords from the scale in a certain number of steps, transposition in a circle of fifths in a certain number of steps in clockwise or counterclockwise direction, relational tuning, and negative harmonies (parallel tuning).
-Parallel tuning, negative harmony (mirror harmony), chord progression extraction by step, transposition in the specified key, derivation of the tuning from a certain level of the note, 
+Extraction of natural triads and natural seventh chords from the scale in a certain number of steps, transposition in a circle of fifths in a certain number of steps in clockwise or counterclockwise direction, relational key, and negative harmonies (parallel key).
+Parallel key, negative harmony (mirror harmony), chord progression extraction by step, transposition in the specified key, derivation of the key from a degree of the note, 
 The standardized note name notation (the ascending and descending notation of the note names in each key) is obtained, etc. I will explain the details in the section on basic syntax and how to use it.
 
