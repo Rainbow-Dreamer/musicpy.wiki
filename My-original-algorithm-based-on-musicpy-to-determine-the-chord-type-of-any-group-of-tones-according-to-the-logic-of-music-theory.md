@@ -1,5 +1,3 @@
-# My original algorithm based on musicpy to determine the chord type of any group of notes according to the logic of music theory
-
 One of the most successful algorithms I've developed in musicpy so far is this original algorithm that determines the type of chord formed by any set of notes according to the logic of music theory.
 
 The code part of this algorithm is in the detect function in the musicpy.py file.  
