@@ -1,7 +1,8 @@
+# Data structures of musicpy
+
 musicpy is a language that allows you to express the notes, rhythms, etc. of a piece of music in a very simple syntax, and can be easily exported to a midi file format. There is a lot of music theory involved in this library, so I recommend that you understand at least some of it before using it. If you have a good understanding of music theory, you should be able to use it quickly after reading the tutorials I have written.
 
 ## Contents
-
   - [note](#note)
   - [chord](#chord)
   - [scale](#scale)
@@ -10,7 +11,6 @@ In musicpy, the basic classes are note, chord and scale. These classes are the b
 First of all, we need to declare that all note lengths and note intervals in musicpy are in 4/4 beat measures, which can be integers, decimals or fractions. The tempo is in BPM, which is the number of beats you can play in 1 minute. In 4/4 time, 1 bar is 4 beats, 1 beat is 1/4 bar, that is, the number of bars played per minute is BPM/4. all bars in musicpy are treated as 4/4 time.
 
 ## note
-
 Initializing an instance of note just gives you a note name (one of CDEFGAB) and a pitch (a positive integer), and now you can use that note to do anything in the music. You can also set the duration and volume of the note. The note length defaults to 0.25 (1/4 bar) and the volume defaults to 100.
 
 For example. 
@@ -20,11 +20,9 @@ a = note('A', 5)
 ```
 
 This assigns the note A5 to a, which is represented as follows.
-
 ```python
 A5
 ```
-
 represents the note name and the number of octaves, which together determine the pitch.
 
 The composition of note (note class):
@@ -50,7 +48,6 @@ Even without mentioning experimental music, the language can be used to write an
 
 
 ## chord
-
 This should be the most important class. In musicpy, a chord class is defined as "a set of notes", which is perhaps more general than the definition of a chord in music theory.
 This definition is perhaps more general than the definition of chords in music theory, because a complete piece of music can fit into a chord class, and it does in this library2333
 
@@ -59,14 +56,12 @@ interval (the interval between notes, expressed as a list). One of the more user
 Instead, you can just write the names of the notes (strings).
 
 For example. 
-
 ```python
 Cmaj7 = chord(['C5', 'E5', 'G5', 'B5'])
 ```
 
 This writes a C major seventh chord. We can play this chord with the play function: play(Cmaj7)
 This C major seventh chord is represented as follows.
-
 ```python
 [C5, E5, G5, B5] with interval [0, 0, 0, 0]
 ```
@@ -83,48 +78,37 @@ Composition of chord (chord class):
 
 
 ## scale
-
 This class can represent a specific scale. Using this class you can quickly build a scale according to the interval of the tones, for example, the arrangement of the major tones is full full half full full half
 (whole for whole tone, half for half tone), so if you want to build a C major scale, you can write
-
 ```python
 scale('C5', interval = [2, 2, 1, 2, 2, 2, 2, 1], name='major')
 ```
-
 This gives us the C major scale with C5 as the root note, expressed as follows
-
 ```python
 scale name: C5 major scale
 scale intervals: [2, 2, 1, 2, 2, 2, 1]
 scale notes: [C5, D5, E5, F5, G5, A5, B5, C6]
 ```
-
 Of course, for most of the well-known tunings, you only need to enter the name of the tuning. For example
-
 ```python
 scale('C5', 'major')
 ```
-
 and you get the C major scale with C5 as the root note.
-
 ```python
 scale name: C5 major scale
 scale intervals: [2, 2, 1, 2, 2, 2, 2, 1]
 scale notes: [C5, D5, E5, F5, G5, A5, B5, C6]
 ```
-
 For example
-
 ```python
 scale('C5', 'minor')
 ```
-
 Get the C minor scale with C5 as the root note.
-
 ```python
-scale name: C5 minor scalescale intervals: [2, 1, 2, 2, 2, 1, 2, 2]scale notes: [C5, D5, D#5, F5, G5, G#5, A#5, C6]
+scale name: C5 minor scale
+scale intervals: [2, 1, 2, 2, 2, 1, 2, 2]
+scale notes: [C5, D5, D#5, F5, G5, G#5, A#5, C6]
 ```
-
 etc.
 The scaleTypes in database.py are all musicpy's own tunings, but users can also customize their own tunings.
 
