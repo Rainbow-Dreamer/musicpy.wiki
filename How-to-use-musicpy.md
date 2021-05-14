@@ -1,14 +1,12 @@
 ### In this section, I'll explain how to use the language musicpy for some more practical applications in music.
 
 ## Contents
-
   - [Read midi files and convert them to chord types for various music theory operations](#Read-midi-files-and-convert-them-to-chord-types-for-various-music-theory-operations)
   - [Write chord types to midi files for easy viewing and editing in DAW](#Write-chord-types-to-midi-files-for-easy-viewing-and-editing-in-DAW)
   - [Music logic algorithm to determine the type of chord formed by any set of tones](#Music-logic-algorithm-to-determine-the-type-of-chord-formed-by-any-set-of-tones)
   - [I wrote an efficient IDE specifically for musicpy for everyone to use](#I-wrote-an-efficient-IDE-specifically-for-musicpy-for-everyone-to-use)
 
 ## Read midi files and convert them to chord types for various music theory operations
-
 Using the read function you can read a midi file and convert the contents of the midi file to chord types.
 
 ```python
@@ -27,30 +25,30 @@ read(name,
 
 * mode: reading mode, divided into 'find', 'all' and normal mode. 1.
 
-  1. In find mode, the value of mode is 'find', the read function will intelligently find the first track of the midi file with note information, and convert it to chord type, along with the first track of the midi file.
+    1. In find mode, the value of mode is 'find', the read function will intelligently find the first track of the midi file with note information, and convert it to chord type, along with the first track of the midi file.
 
-     It converts it to chord type and returns it along with BPM and note start time (in bars), in the order of BPM, chord type and start time.
+       It converts it to chord type and returns it along with BPM and note start time (in bars), in the order of BPM, chord type and start time.
 
-  2. In all mode, with mode 'all', the read function looks for all non-empty tracks (tracks with note information) in the midi file and converts each track to a chord type.
+    2. In all mode, with mode 'all', the read function looks for all non-empty tracks (tracks with note information) in the midi file and converts each track to a chord type.
 
-     The result is a list with a tuple of the BPM of each track, the chord type of each track, and the start time (in bars) of each track.
+       The result is a list with a tuple of the BPM of each track, the chord type of each track, and the start time (in bars) of each track.
 
-  3. When the value of mode is set to something other than find or all, the reading is performed in normal mode, extracting the contents of the corresponding track according to the value of the trackind parameter, and converting it to a chord type.
+    3. When the value of mode is set to something other than find or all, the reading is performed in normal mode, extracting the contents of the corresponding track according to the value of the trackind parameter, and converting it to a chord type.
 
-     The result is also BPM, chord type and start time.
+       The result is also BPM, chord type and start time.
 
   The default value of mode is find.
 
 * is_file: is used to handle the case when the first parameter name is passed in as a midi file stream. If the first parameter name is a midi file stream, the
-  is_file needs to be set to True for normal reading. The default value is False, which is not used when the first parameter is a midi file name.
+is_file needs to be set to True for normal reading. The default value is False, which is not used when the first parameter is a midi file name.
 
 * merge: When set to True, in all mode, all non-empty tracks read will be merged into a new chord type.
-  The length of each note is recalculated and sorted according to the start time of each track, returning the BPM, the merged chord type, and the start time of the earliest note.
-  The default value for merge is False.
+The length of each note is recalculated and sorted according to the start time of each track, returning the BPM, the merged chord type, and the start time of the earliest note.
+The default value for merge is False.
 
 * get_off_drums: When set to True, in all mode, it intelligently finds tracks with drums (channel 9 or drum in the instrument name), and filters them before converting the chord type.
-  and filters out these tracks before converting chord types, and only converts tracks that are not drums, returning a list of tracks that are not drums.
-  The default value of get_off_drums is True.
+and filters out these tracks before converting chord types, and only converts tracks that are not drums, returning a list of tracks that are not drums.
+The default value of get_off_drums is True.
 
 * to_piece: When set to True, when mode is 'all', it will convert the read midi file to piece type, and the information of each instrument and track will be stored in it, the default value is False.
 
@@ -104,19 +102,19 @@ write(name_of_midi, chord1, tempo=80, track=0, channel=0, time1=0, track_num=1, 
 
 * mode is the mode to write the midi file, divided into six modes: 'quick', 'new', 'new2', 'm', 'm+', 'multi'. 1.
 
-  1. quick mode is the fastest way to write a chord type (a chord type can hold all the notes of the next song) or a note type to a single track.
-     Creating and writing a new midi file, or overwriting an existing midi file with the same name (which only supports writing a single track), is much faster than any other mode (except multi).
-     The multi mode has the same method of writing tracks as the quick mode, so it is as fast as the quick mode. 2.
+    1. quick mode is the fastest way to write a chord type (a chord type can hold all the notes of the next song) or a note type to a single track.
+        Creating and writing a new midi file, or overwriting an existing midi file with the same name (which only supports writing a single track), is much faster than any other mode (except multi).
+        The multi mode has the same method of writing tracks as the quick mode, so it is as fast as the quick mode. 2.
 
-  2. new mode, create and write a new midi file, or overwrite the original midi file with the same name, only supports writing a single track.
+    2. new mode, create and write a new midi file, or overwrite the original midi file with the same name, only supports writing a single track.
 
-  3. new2 mode, does exactly the same thing as new mode, the difference is that new mode uses midiutil as the last tool to write midi file information, while new2 mode uses mido as the last tool to write midi file information.
+    3. new2 mode, does exactly the same thing as new mode, the difference is that new mode uses midiutil as the last tool to write midi file information, while new2 mode uses mido as the last tool to write midi file information.
 
-  4. m mode and m+ mode both append to existing midi files, the difference being that m mode starts at the head of the midi file (adding new notes directly, not overwriting existing notes), while m+ mode starts at the top of the midi file (adding new notes directly, not overwriting existing notes).
+    4. m mode and m+ mode both append to existing midi files, the difference being that m mode starts at the head of the midi file (adding new notes directly, not overwriting existing notes), while m+ mode starts at the top of the midi file (adding new notes directly, not overwriting existing notes).
 
-     The difference is that m+ mode writes from the end of the midi file (adding new notes directly without overwriting the existing ones) and m+ mode writes from the end of the midi file. In m mode, setting the time1 parameter allows you to select the start position of the notes to be appended. 5.
+       The difference is that m+ mode writes from the end of the midi file (adding new notes directly without overwriting the existing ones) and m+ mode writes from the end of the midi file. In m mode, setting the time1 parameter allows you to select the start position of the notes to be appended. 5.
 
-  5. multi mode supports writing multiple tracks of note types at once, but only receives piece types (music types), which I will also explain in the basic syntax.
+    5. multi mode supports writing multiple tracks of note types at once, but only receives piece types (music types), which I will also explain in the basic syntax.
 
 * The instrument parameter is the instrument type of the track you want to write, corresponding to the instrument of General Midi, numbered from 0 to 127, you can enter the instrument name (the instrument name in the instrument list of General Midi), or you can enter the number (0 to 127) directly.
 
@@ -137,7 +135,6 @@ The algorithm has many logical parameters that can be set, and different logical
 The algorithm is also very fast in determining chord types, and the results are very fast for most of the chords.
 
 The algorithm for determining chords is in the detect function, which itself contains the algorithm for determining chords, and the usage of the detect function is described next. (Along with the update of the algorithm, new parameters are added all the time, so the last is an ellipsis)
-
 ```python
 detect(a,
        mode='chord',
@@ -154,14 +151,11 @@ detect(a,
        alter_notes_show_degree=False,
        ...)
 ```
-
 An example of the specific usage is as follows.
-
 ```python
 detect('A5, C5, E5, G5')
 >> Am7
 ```
-
 The musical logic of the notes A5, C5, E5, G5 is analyzed and the chord type (including the root note's name) `Am7` is returned.
 
 If you want to know the complete details of this algorithm, please see my wiki for this algorithm.  
@@ -181,7 +175,6 @@ First of all, type musicpy code in the box above, and the box below will show yo
 I also added a light-on/light-off function for the input and output screens, so that you can switch back and forth between the black-on-white theme and the white-on-black theme to suit the tastes of different programmers. At the same time, you can choose your own font type and font size, as well as customize the background color of the editor's widget, font color and the color of the mouse cursor on the widget. All parameters in the settings file config.py can be modified, and you don't need to open config.py to modify it, just open the editor, then click File - Settings in the upper left corner, modify the parameters in the pop-up settings window, and then click the Save button. Some parameters need to restart the editor after modification to see the modified effect, which I will talk about in the next part of the introduction of the parameters in the settings.
 
 The description of the parameters in the settings.
-
 * bakground_image: You can choose the file path of the background image, click the "Change" button to open a file browser box, select the file path of the background image you want to set, you can also manually enter the file path. Click "Save" to reload the background image after modification.
 
 * background_places: the position of the background image, the first item is the x (horizontal) coordinates, the second item is the y (vertical) coordinates, the upper left corner of the editor as 0, 0 (origin), x from the left to the right to increase, y from the top to the bottom to increase. Clicking save after the modification will reload the position of the background image.
@@ -213,7 +206,6 @@ The description of the parameters in the settings.
 Without print if you check the box, when you type a line of code, in each line, if there is something that can be shown, the box below will be shown, equivalent to automatically adding print. real-time run if you check the box, the editor will run the code you wrote in real time when the code you wrote changes, and the result will be shown in the box below (if you do not use print to check the box). In this musicpy editor, in addition to the live run, auto-completion, no-print checkboxes and the file bar, there is also a save button, which saves the current code as a file; a run button, which runs the current code, and displays the error message in the box below if the current code runs with an error, and does not affect the normal work of the editor. When running in real time, if the current code will run with errors, nothing will be shown in the box below, at this time click the run button to see the error message; the auto line feed button, you can make the following box show the running result automatically line feed.
 
 This musicpy editor has several very useful functions, which will be introduced one by one.
-
 ```python
 1. Adding '/' before a line of musicpy code will play the music represented by this code directly and internally, without opening any player on your computer.
 At the same time it will also generate the midi file corresponding to the current musicpy code in the musicpy folder. This syntax is equivalent to putting this line of code inside the play function.
@@ -227,7 +219,6 @@ Then you can hear the music corresponding to this musicpy language directly.
 will return a list of the various versions of the chord type called Cmaj7 (in-situ chords).
 This syntax is equivalent to representing a musicpy code for a chord placed inside the detect function. The parameters of the detect function can also be configured with English commas following the code.
 ```
-
 Click the right mouse button to bring up the IDE menu, you can choose to play the selected musicpy statement, you can also choose to play the selected musicpy statement visually, the visualization window is another music-related project I wrote, Intelligent Piano [Ideal Piano](https://github.com/Rainbow-) Dreamer/Ideal-Piano) in its body.
 
 In the right mouse menu, you can choose to import a midi file, (also available in the file bar) and after selecting a midi file a code for the read function with default parameters is automatically generated and assigned to a variable new_midi_file.
@@ -266,7 +257,6 @@ alt + z plays the selected musicpy code
 alt + x to play the selected musicpy code visually
 
 I will improve this musicpy editor afterwards, hope you will have fun with it!
-
 ```
 (The following algorithms are the algorithms I have developed in musicpy, most of them already have very good results, I will find time to write these algorithms to the wiki later)
 Algorithm for separating the main melody from the chords of any song
