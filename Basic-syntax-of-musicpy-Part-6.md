@@ -1,5 +1,4 @@
 ## Contents
-
 - [Uniformly raise and lower all notes of a chord type](#Uniformly-raise-and-lower-all-notes-of-a-chord-type)
 - [Re-quantize the chord type with note length and note interval according to the velocity change inside](#Re-quantize-the-chord-type-with-note-length-and-note-interval-according-to-the-velocity-change-inside)
 - [Combining a piece type into a chord type](#Combining-a-piece-type-into-a-chord-type)
@@ -12,7 +11,6 @@
 - [Extracting real-time velocity changes or bends in a chord type](#Extracting-real-time-velocity-changes-or-bends-in-a-chord-type)
 
 ## Uniformly raise and lower all notes of a chord type
-
 ```python
 ## Let's say a chord type has notes C5, Eb5, G5, A#5, D#6, Bb6, F5 (a random melody).
 # If we want to unify the notes with a rising and falling sign, convert all the notes with a falling sign to the equivalent of the notes with a rising sign in pitch
@@ -26,9 +24,7 @@ a = a.standard_notation()
 ```
 
 ## Re-quantize the chord type with note length and note interval according to the velocity change inside
-
 For example, now we have a chord type that holds a piece with some tempo types (velocity change types), i.e. different parts of a piece will have different velocities. If we want to unify the velocity of the whole piece, but still want to keep the different velocities of the previous parts, then we need to re-quantize the different velocities of each part in proportion to the velocity we want to unify If we want to unify the tempo of the whole song, but still want to keep the different tempo of the previous parts, then we need to recalculate the note length and note spacing of each part in proportion to the different tempo of each part relative to the desired unified tempo. In some classical music midi files, there are many complex, frequent, fast and subtle tempo changes, and unifying the tempo of the whole piece can facilitate the music theory processing afterwards, because unifying the tempo is equivalent to recalculating the note lengths and note intervals of each part to the actual equivalent of the relatively unified tempo. The note lengths and note intervals of each tempo are recalculated to their actual equivalents, which facilitates algorithmic processing during the analysis of the music theory (since there is no need to consider the actual playing time changes due to tempo changes in each part)
-
 ```python
 # Use the built-in function normalize_tempo to re-quantize notes according to the type of tempo change stored in a chord type.
 # The normalize_tempo function supports both chord types (chord types) and piece types (piece types)
@@ -40,12 +36,9 @@ bpm, b, start_time = read('example.mid', mode='all', merge=True) # b is the chor
 b = b.normalize_tempo(bpm=100, start_time=0) # The bpm parameter is the tempo you want to harmonize, and the start_time parameter is the time in bars when the chord type starts playing, the default is 0
 # Here we unify the speed of the chord type b to 100 BPM
 ```
-
 ## Combining a piece type into a chord type
-
 Sometimes we need to merge all the notes of a piece type, i.e. a music theory type with many different tracks and many different instruments, into one chord type.
 To facilitate the manipulation of some editing and music theory functions (since many music theory functions are unique to chord types), then we can use the built-in function merge of the piece type.
-
 ```python
 a = read('example.mid', mode='all', to_piece=True) # a is the music type converted to after reading the midi file example.mid
 bpm, b, start_time = a.merge() # Use the built-in merge function of the music type to get the (bpm, merged chord type, start_time) meta ancestor, with the start time in bars
@@ -54,11 +47,9 @@ a.merge(add_labels=True) # The merge function has a parameter add_labels, which 
 ```
 
 ## When reading a midi file with all the notes of different instruments in one midi channel, how to convert it to a song type
-
 I was recently reading some official midi files from the East and found that ZUN seems to basically put all the notes of all the different instruments in one midi channel. Each midi channel can have its own instrument settings, its own notes, and each midi channel can also have its own name and midi channel number. However, when I tried to read some of ZUN's official midi files (downloaded from THBWiki), I found that ZUN's midi files put all the notes of all the midi channels of different instruments in one midi channel, and each note has a midi channel number attribute to distinguish which midi channel each note belongs to. I had to design some algorithm to assign these notes to the midi channel they belong to, and set the instruments for each midi channel, and then it was easy to convert the midi file to the music type. And since ZUN puts all the notes of all the different midi channels (corresponding to different instruments) in one midi channel, the interval between notes is not the interval between the notes in each midi channel after separation, I need to recalculate the correct interval of notes for each midi channel, as well as the length of the notes, and the start time of each midi channel start time. If you encounter this situation when reading a midi file, set split_channels to True when using the read function to do the above, and generally speaking, in this case the drum tracks are also put together, so get_off_drums should remember to set to False, otherwise it will directly exclude This midi channel is excluded.
 
 (That said, so far, I have used musicpy to read all kinds of midi files, only God's midi file is like this, 23333333, but also let me enrich the special case handling function of the read function, is not a bad thing)
-
 ```python
 # Read the official midi file of the first song of "Oriental Red Devil Country", which is the title theme song "Red Yori Red I Dream", that is, the midi file that ZUN made itself and made public in the game
 # th06 naturally refers to the sixth work of the Oriental series of the main game, the first five as the old work, all released in the late 90s. The first five were released in the late 90's. "Red Devil Country East", the sixth game, is also the first of the new ones.
@@ -79,14 +70,11 @@ track 10 channel 12 | instrument: Acoustic Grand Piano | start time: 1.479166666
 ```
 
 ## New attribute of song name and BPM display for music type
-
 When building a song type, you can use the name parameter to set the name of the song type, that is, the song name.
 In the second line, the BPM of the song will be displayed.
 
 ## Added support for lowercase note names
-
 In April 2021, support for lowercase names was added. Now the latest version of musicpy can write lowercase names when building any music type, and it works fine, for example
-
 ```python
 a = note('A', 5)
 a = note('a', 5)
@@ -111,12 +99,10 @@ g = chord('c5, eb5, g5, a#5, d#6, bb6, f5')
 ```
 
 ## Added support for adjusting the left and right mix position of a track and the overall volume of a track
-
 When you build a piece type (music type), each track has its own individual instrument and you want to adjust the left and right channel placement of each track.  
 For example, for track 1 I want to move the channel to the very left side, for track 2 I want to stay in the middle, and for track 3 I want to move to the slightly right side.  
 At this point you can use the built-in function `add_pan` of type piece to set the left and right channel mix position for the specified track.  
 The pan type is a special type used to store the left and right channel mix positions, and is constructed with the syntax
-
 ```python
 pan_1 = pan(value, start_time=1, mode='percentage')
 # When mode == 'percentage', value refers to the percentage of the left and right channels, and the value is an integer or decimal number from 0 to 100, indicating 0% to 100%,
@@ -132,7 +118,6 @@ a.add_pan(value, ind, start_time=1, mode='percentage') # value, start_time, mode
 If you want to adjust the overall volume level of a given track, i.e. the angle of the volume knob of one of the tracks in the sequencer  
 You can use the built-in function `add_volume` of type piece to set the overall volume level for the specified track.  
 The volume type is used to store the overall volume level of a track, and is built with the syntax:
-
 ```python
 volume_1 = volume(value, start_time=1, mode='percentage')
 # When mode == 'percentage', value refers to the overall volume as a percentage, with values ranging from 0 to 100 as integers or decimals, indicating 0% to 100%,
@@ -151,13 +136,11 @@ will be converted to a list of empty elements, with the number of elements being
 Note: If you want to set the value of the pan and volume parameters, make sure the number of elements in the list is exactly the same as the number of tracks, and if there are some tracks you don't want to set, you can write an empty list in that track's place.
 
 ## Added track type
-
 The piece type can contain several different tracks. The new track types currently added represent the information contained in each track, including chord type, instrument type, start time, tempo (bpm), pan and volume, etc.
 The `__getitem__` built-in function of the piece type (that is, the syntax of a[index], where a is the track type and index is the index of the track, with 1 being the first track) now returns the track type (track type).  
 It has the same complete information as the piece type and can be used to extract type information.  
 In the build function, the track type can now also be passed as a parameter to build the track type.  
 Now when displaying the piece type and track type, it will show at the beginning whether the currently displayed music type is a piece type or a track type, as follows: [piece] for the piece type and [track] for the track type.
-
 ```python
 A1, B1, C1, D1 = [C('C') for i in range(4)]
 a = piece([A1, B1, C1, D1], [1, 47, 35, 2], 150, [0, 2, 2, 8], name='demo') # a is a piece type (track type)
@@ -201,28 +184,47 @@ print(a)
 play(b)
 b.play()
 ```
-
 A track type (track type) is a type that can store information about a track individually, and can be added to a piece type (music type), and a music type is composed of several different tracks, although the data structure is not implemented as a collection of track types, but as a summary of the same kind of information for each of the multiple tracks, but I have implemented a track type that can be added to a music function, and a way to extract any track from a track type and rebuild it into a track type, and the track types themselves can be played separately. The build function allows you to pass any number of track types to be built into a track type.
 
 The track types represent the information contained in each track, including chord type, instrument type, start time, tempo (bpm), pan and volume, etc.
 
 ## Calculating the range of bars between two indices in a chord type
-
 Using the built-in function `count_bars` of a chord type, you can calculate the range of bars between two indices, for example, if there is a chord type with 100 notes.  
 We want to calculate the range of bars between the 2nd note and the 10th note, i.e. the range that starts with the number of bars where the 2nd note is and ends with the number of bars where the 10th note is.  
 Or maybe we want the number of bars (the range of bars) that pass between the 2nd note and the 10th note. We can write it like this.
 
 ```python
-count_bars(ind1, ind2, bars_range=True)# ind1, ind2 is the index (the first note) of the beginning and ending note, as an integer# ind1 is the index of the first note, and bars_range is True, which returns the range of bars as a list [number of starting bars, number of ending bars]# False returns the length of the bars elapsed between the two indices, the value is a numeric valuea = chord('A5, B5, C6, G5, G#5, ...') % (duration, interval) # chord a has 100 notesbar_length = a.count_bars(2, 10)print(bar_length)>>> [1.5, 7.5]bar_length = a.count_bars(2, 10, False)print(bar_length)>>> 6# The values here are for example only
+count_bars(ind1, ind2, bars_range=True)
+# ind1, ind2 is the index (the first note) of the beginning and ending note, as an integer
+# ind1 is the index of the first note, and bars_range is True, which returns the range of bars as a list [number of starting bars, number of ending bars]
+# False returns the length of the bars elapsed between the two indices, the value is a numeric value
+a = chord('A5, B5, C6, G5, G#5, ...') % (duration, interval) # chord a has 100 notes
+bar_length = a.count_bars(2, 10)
+print(bar_length)
+>>> [1.5, 7.5]
+bar_length = a.count_bars(2, 10, False)
+print(bar_length)
+>>> 6
+# The values here are for example only
 ```
-
 ## Extracting real-time velocity changes or bends in a chord type
-
 Using the built-in function `split` of a chord type, you can extract any music theory type contained in a chord type, i.e. from the list of notes of the chord type.  
 This function makes it easy to extract note types, realtime velocity change types, bend types, and other musical types from a chord type by passing in the type name.
-
 ```python
-split(return_type, get_time=False, sort=False)# return_type is the type of music theory you want to extract, and the return value is the chord type consisting of this music theory type contained in the list of notes in the specified chord type.# get_time is True to calculate the start time for a realtime velocity change type or a bent note type that does not have a specified start time, and to specify the start time.# sort is True to sort the real time velocity change types or bend types in order of their start times.a = chord(['A5', 'B5', 'C5', tempo(150), 'D5', pitch_bend(50), 'E5', 'F5', tempo(170)])print(a.split(tempo))>>> [tempo change to 150, tempo change to 170] with interval [0, 0]print(a.split(pitch_bend))>>> [pitch bend up by 50.0 cents] with interval [0]print(a.split(note))>>> [A5, B5, C5, D5, E5, F5] with interval [0, 0, 0, 0, 0, 0, 0]# The chord type returned is the set of music types you want to extract and can be used as a list. Note that when you extract one of the music theory types using index# The chord type is extracted directly with 1 as the first element, not as a list with 0 as the first element. If you want to extract the same as a list, you can extract the chord type from the# If you want to extract the same as a list, you can do it from a list of notes (a.notes, where a is a chord type), where 0 is the first element.
+split(return_type, get_time=False, sort=False)
+# return_type is the type of music theory you want to extract, and the return value is the chord type consisting of this music theory type contained in the list of notes in the specified chord type.
+# get_time is True to calculate the start time for a realtime velocity change type or a bent note type that does not have a specified start time, and to specify the start time.
+# sort is True to sort the real time velocity change types or bend types in order of their start times.
+a = chord(['A5', 'B5', 'C5', tempo(150), 'D5', pitch_bend(50), 'E5', 'F5', tempo(170)])
+print(a.split(tempo))
+>>> [tempo change to 150, tempo change to 170] with interval [0, 0]
+print(a.split(pitch_bend))
+>>> [pitch bend up by 50.0 cents] with interval [0]
+print(a.split(note))
+>>> [A5, B5, C5, D5, E5, F5] with interval [0, 0, 0, 0, 0, 0, 0]
+# The chord type returned is the set of music types you want to extract and can be used as a list. Note that when you extract one of the music theory types using index
+# The chord type is extracted directly with 1 as the first element, not as a list with 0 as the first element. If you want to extract the same as a list, you can extract the chord type from the
+# If you want to extract the same as a list, you can do it from a list of notes (a.notes, where a is a chord type), where 0 is the first element.
 ```
+## Next chapter [Basic syntax of musicpy Part 7](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-7)
 
-## Next chapter [Basic syntax of musicpy Part 7](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-7-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%B8%83%EF%BC%89)
