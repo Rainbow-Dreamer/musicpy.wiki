@@ -533,4 +533,4 @@ p.modulation(scale('A', 'major'), scale('A', 'minor'))
 This will shift the music clip p from A major to A minor.
 
 
-## Next chapter [Basic syntax of musicpy Part 2](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy--Part-2-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%BA%8C%EF%BC%89)
+## Next chapter [Basic syntax of musicpy Part 2](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-2)
