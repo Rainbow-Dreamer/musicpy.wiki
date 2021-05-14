@@ -717,7 +717,8 @@ Each time it skips two tones in the scale, C, two tones to E, then two tones to 
 Advanced writing method.
 
 ```python
-S('C major') % 6451S('C major') % (6451, 1/2, 0)
+S('C major') % 6451
+S('C major') % (6451, 1/2, 0)
 ```
 
 ## Next chapter [Basic syntax of musicpy Part 3](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-3)
