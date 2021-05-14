@@ -66,7 +66,7 @@ This C major seventh chord is represented as follows.
 
 Composition of chord (chord class):
 
-- notes, a list of all the notes of the chord (or tune)
+- notes, a list of all the notes of the chord (or piece)
 
 - duration The length of each note of the chord, default is None, or the length of the note itself if it is None, or the length of the note if it is an integer or a list.
 
@@ -76,8 +76,8 @@ Composition of chord (chord class):
 
 
 ## scale
-This class can represent a specific scale. Using this class you can quickly build a scale according to the interval of the tones, for example, the arrangement of the major tones is full full half full full half
-(whole for whole tone, half for half tone), so if you want to build a C major scale, you can write
+This class can represent a specific scale. Using this class you can quickly build a scale according to the interval of the notes, for example, the arrangement of the major notes is full full half full full half
+(whole for whole note, half for half note), so if you want to build a C major scale, you can write
 ```python
 scale('C5', interval = [2, 2, 1, 2, 2, 2, 2, 1], name='major')
 ```
@@ -116,7 +116,7 @@ The composition of scale (scale class):
 
 - mode The name of the scale, such as major, minor, dorian, lydian, etc.
 
-- interval The interval of a scale, 1 for a semitone, 2 for a whole tone, 3 for an increasing second, and so on, in the form of a list, e.g. the interval of a major scale is [2,2,1,2,2,2,1].
+- interval The interval of a scale, 1 for a seminote, 2 for a whole note, 3 for an increasing second, and so on, in the form of a list, e.g. the interval of a major scale is [2,2,1,2,2,2,1].
 
 - name is used as the name of the scale when the interval is entered directly instead of the mode to build the scale
 
@@ -126,6 +126,6 @@ The composition of scale (scale class):
 
 The built-in methods of the scale class are rich in musical logic functions, such as harmonic functions, dominant chords, genus chords, subordinate chords, subordinate chords of a certain level, and so on.
 Extraction of natural triads and natural seventh chords from the scale in a certain number of steps, transposition in a circle of fifths in a certain number of steps in clockwise or counterclockwise direction, relational tuning, and negative harmonies (parallel tuning).
-Parallel tuning, negative harmony (mirror harmony), chord progression extraction by step, transposition in the specified key, derivation of the tuning from a certain level of the tone, 
-The standardized tone name notation (the ascending and descending notation of the tone names in each key) is obtained, etc. I will explain the details in the section on basic syntax and how to use it.
+Parallel tuning, negative harmony (mirror harmony), chord progression extraction by step, transposition in the specified key, derivation of the tuning from a certain level of the note, 
+The standardized note name notation (the ascending and descending notation of the note names in each key) is obtained, etc. I will explain the details in the section on basic syntax and how to use it.
 
