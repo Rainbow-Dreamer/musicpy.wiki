@@ -1,5 +1,3 @@
-# Basic syntax of musicpy Part 2
-
 ## Contents
 
 - [Basic syntax of chord types](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-1#basic-syntax-of-chord-types)
