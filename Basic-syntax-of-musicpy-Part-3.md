@@ -154,7 +154,7 @@ The play and write functions will check if what you pass in is the type of music
 That is, each part is written to a separate track, each track has its own separate instrument, its own start time, its own name (if one is given), and the channel of each track corresponds to the channel you gave it (if given). So the written midi file is a complete piece of music with multiple instruments and voices.
 
 ```python
-piece(...) could be written in simplified form asP(...)
+piece(...) could be written in simplified form as P(...)
 ```
 
 ## Next chapter [Basic syntax of musicpy Part 4](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-4)
