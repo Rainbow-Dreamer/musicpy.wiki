@@ -1,7 +1,6 @@
 ### The third chapter of the basic syntax continues with some syntax for other note, chord, and scale types, as well as introducing a new data type that needs to be used when writing pieces with multiple voices and multiple instruments: the piece class (musical class).
 
 ## Contents
-
   - [Extracting the notes within a chord by index value, including the higher and lower octaves of the note shift](#Extracting-the-notes-within-a-chord-by-index-value-including-the-higher-and-lower-octaves-of-the-note-shift)
   - [Build a set of chord processing rules for any chord type](#Build-a-set-of-chord-processing-rules-for-any-chord-type)
   - [View a list of note intervals and note lengths for a chord type](#View-a-list-of-note-intervals-and-note-lengths-for-a-chord-type)
@@ -40,7 +39,6 @@ The easiest way to do this is to use the syntax of python's own lambda function,
 ```python
 rules = lambda x: C(x) @ [1, 2, 3, 1.1, 2.1, 3, 1.1, 2.1] % (1/8, 1/8) * 2
 ```
-
 Now rules is a chord processing rule (used as a function) that allows you to enter a chord name and then form a new chord type (a chord accompaniment) with this chord in the order of 1st note, 2nd note, 3rd note, 1st note 1 octave higher, 2nd note 1 octave higher, 3rd note, 1st note 1 octave higher, 2nd note 1 octave higher, and then put this Then set the length of each note of the chord accompaniment to 0.5 bars and the interval of each note to 0.5 bars, and repeat the chord accompaniment twice.
 
 ```python
@@ -86,11 +84,11 @@ rules = lambda x: (x / 1) % ([1/4, 1/2, 1/2], [1/4, 1/4, 1/2])
 ```
 
 ## View a list of note intervals and note lengths for a chord type
-
 ```python
 a = C('Dmaj7')
 ## View a list of note intervals for a chord type
->>> print(a.interval)[0, 0, 0, 0]
+>>> print(a.interval)
+[0, 0, 0, 0]
 
 # View a list of note lengths for a chord type
 >>> print(a.get_duration())
@@ -98,7 +96,6 @@ a = C('Dmaj7')
 ```
 
 ## View a list of note volumes for a chord type
-
 ```python
 a = C('Dmaj7')
 a.setvolume([80,80,100,100])
@@ -136,7 +133,6 @@ track_names: the name of each track (can be left blank)
 channels: a list of the channels corresponding to each track (can be left blank)
 
 For our current requirements, we can build a music type like this.
-
 ```python
 new_piece = piece([A, B, C, D],
                   ['Acoustic Grand Piano', 'Electric Bass (finger)', 'Orchestral Harp', 'Synth Drum'],
@@ -144,7 +140,6 @@ new_piece = piece([A, B, C, D],
                   [0, 2, 2, 4],
                   ['piano', 'bass', 'harp', 'drum'])
 ```
-
 where the drum track can also be made to correspond to channel 9, so that the instrument can choose the type of drums specialized in General Midi, such as Standard, Room, Electronic, etc.
 
 When the number of the instrument is 1, it is the Standard drum set (when the corresponding channel is 9).
@@ -170,8 +165,8 @@ The play and write functions will check if what you pass in is the type of music
 That is, each part is written to a separate track, each track has its own separate instrument, its own start time, its own name (if one is given), and the channel of each track corresponds to the channel you gave it (if given). So the written midi file is a complete piece of music with multiple instruments and voices.
 
 ```python
-piece(...) could be written in simplified form as P(...)
+piece(...) could be written in simplified form as
+P(...)
 ```
-
 ## Next chapter [Basic syntax of musicpy Part 4](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-4)
 
