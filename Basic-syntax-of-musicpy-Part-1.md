@@ -22,7 +22,7 @@
   - [Get the interval relationship of a chord](#Get-the-interval-relationship-of-a-chord)
   - [Indexing a chord, slicing (by indexing worth to a certain note of a chord, or a fragment of a range)](#Indexing-a-chord-slicing-by-indexing-worth-to-a-certain-note-of-a-chord-or-a-fragment-of-a-range)
   - [Play a chord, a note, or any piece of musicpy language code](#Play-a-chord-a-note-or-any-piece-of-musicpy-language-code)
-  - [Ascending and descending (up and down) a chord](#Ascending-and-descending-up-and-down-a-chord)
+  - [Raise or lower a chord](#Raise-or-lower-a-chord)
   - [Sequencing a chord](#Sequencing-a-chord)
   - [Transpose a chord (or a piece)](#Transpose-a-chord-or-a-piece)
 
@@ -420,9 +420,10 @@ A.play(150)
 Play chord A with a BPM of 150
 
 
-## Ascending and descending (up and down) a chord
+## Raise or lower a chord
 If you want to raise or lower a chord (or of course a melody or musical fragment), then you can use the up and down functions.
 Given a chord A, the
+
 ```python
 A.up(x)
 ```
@@ -477,18 +478,19 @@ or
 ```python
 A - (x, k)
 ```
-where k denotes the first few tones. For example
+where k denotes the index of the note. For example
 ```python
 chd('C','maj').up(1)
 ```
 gives a new chord, each note of which is a semitone higher than the previous chord.
-The constituent tones are C#, F, G#.
+The notes of the chord are C#, F, G#.
+
 ```python
 chd('C','maj').up(1,1)
 ```
-will get a new chord with only the first note raised a semitone and the constituent tones C#, E, G.
+will get a new chord with only the first note raised a semitone and the notes of the chord are C#, E, G.
 
-If you want to raise and lower each note differently, then you can let x equal a list where each element of the list is the number of chromatic tones raised and lowered.
+If you want to raise and lower each note differently, then you can let x equal a list where each element of the list is the number of chromatic notes raised and lowered.
 For example.
 ```python
 A.up([1,2,0,-1])
