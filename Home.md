@@ -26,7 +26,7 @@ I will add more pages for explaning more details of musicpy.
 * [musicpy codes examples](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy-composition-code-examples-part-1)
 - The analyzing algorithms based on music theory I designed using musicpy
   - [split the main melody and chords from a piece of music](https://github.com/Rainbow-Dreamer/musicpy/wiki/My-original-algorithm-for-extracting-the-main-melody-and-all-chords-from-a-complete-piano-piece-based-on-musicpy)
-  - [analyze and detect chord types of any set of notes based on music theory](https://github.com/Rainbow-Dreamer/musicpy/wiki/My-original-algorithm-based-on-musicpy-to-determine-the-chord-type-of-any-group-of-tones-according-to-the-logic-of-music-theory)
+  - [analyze and detect chord types of any set of notes based on music theory](https://github.com/Rainbow-Dreamer/musicpy/wiki/My-original-algorithm-based-on-musicpy-to-determine-the-chord-type-of-any-group-of-notes-according-to-the-logic-of-music-theory)
 
 # 欢迎来到musicpy百科！
 
