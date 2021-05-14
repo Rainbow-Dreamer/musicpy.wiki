@@ -1,7 +1,5 @@
 ### 1.
-
 ### Non-functional harmony game bgm (normal speed, 165BPM)
-
 ```python
 a = C('Cm7',4,1,1/8) @ [1,3,4,2.1,4.1] | 3/8
 piano = a % 4 | (a - 3) % 4
@@ -11,9 +9,7 @@ bass += (bass - 3)
 ```
 
 ### 2.
-
 ### Non-functional harmonic game bgm (speedcore, 500BPM)
-
 ```python
 a = C('Cm9',4,1,1/8) @ [1,3,5,2.1,4.1] | 3/8
 piano = a % 4 | (a + 3) % 4
@@ -25,9 +21,7 @@ drum = concat([chord(random.choice(['D2','E2','G2'])) for i in range(64)]) % (1/
 ```
 
 ### 3.
-
 ### Non-functional harmony game bgm (doom metal, 25BPM)
-
 ```python
 a = C('Cm9',2,1/4,1/8) @ [1,3,5,2.1,4.1] | 3/8
 piano = a % 4 | (a + 3) % 4
@@ -39,9 +33,7 @@ drum = concat([chord(random.choice(['D2','E2','G2'])) for i in range(64)]) % (1/
 ```
 
 ### 4.
-
 ### Scary atmosphere soundtrack
-
 ```python
 a = C('Caug9') @ [1,3,5,2.1,4.1,5.1] % (1, 1/8) | 1/4
 bass = chord('C2, A#1') % ([1, 1], [1, 1]) * 4
@@ -53,18 +45,14 @@ string.setvolume(60)
 ```
 
 ### 5.
-
 ### Guitar breakup chord play (nylon string)
-
 ```python
 guitar = C('CM7',4, 1)^2 | C('G7sus', 3, 1)^2 | C('A7sus', 3, 1)^2 | C('FM7', 3, 1)^2
 /(guitar%(1/4, 1/8) * 2)-octave, 100, instrument=25
 ```
 
 ### 6.
-
 ### Guitar breakup chords to play another chord progression (nylon string)
-
 ```python
 guitar = (C('CM7',4, 1/4, 1/8)^2 | C('G7sus', 3, 1/4, 1/8)^2 
 | C('A7sus', 3, 1/4, 1/8)^2 | C('Em7', 3, 1/4, 1/8)^2 | 
@@ -74,9 +62,7 @@ C('AbM7', 3, 1/4, 1/8)^2 | C('G7sus', 3, 1/4, 1/8)^2)
 ```
 
 ### 7.
-
 ### Electric pianos play chord progressions, playing intra-chord tones according to certain rules
-
 ```python
 rule = lambda x: x @ [1, 3, 4, 2.1, 3.1, 4, 1.1, 3.1] % (1/4, 1/8)
 rule2 = lambda x: x @ [1, 3, 4, 2.1, 3.1, 4, 2.1, 3.1] % (1/4, 1/8)
@@ -92,9 +78,7 @@ a = (rule(C('Cmaj7',4)) |
 ```
 
 ### 8.
-
 ### Chord progressions in major keys borrowed from the lydian mode
-
 ```python
 a = (C('Cmaj7') | C('D7') | C('Fmaj7',3) | C('Cmaj7/-3')) % (1, 1/4) * 4
 b_duration = [3/4, 1/8, 1/8, 3/4, 1/8, 1/8, 1/4, 1/4, 1/2, 1/2, 1/2]
@@ -108,17 +92,29 @@ song = build([5, a, 0],
 ```
 
 ### 9.
-
 ### Chord progressions in major keys borrowed from lydian modes (with accompanying harmonies, second melodic line)
-
 ```python
-a = (C('Cmaj7') | C('D7') | C('Fmaj7',3) | C('Cmaj7/-3')) % (1, 1/4) * 4b_duration = [3/4, 1/8, 1/8, 3/4, 1/8, 1/8, 1/4, 1/4, 1/2, 1/2, 1/2]b_interval = b_durationb = (chord('G5, F5, E5, F5, E5, D5, E5, D5, C5, B4, G4')        % (b_duration, b_interval))cmajor = scale('C5', 'major')b_harmony = (chord([cmajor(cmajor.names().             index(i.name) + 1)[2]-octave for i in b])                % (b_duration, b_interval))b_harmony.setvolume(80)b &= b_harmonyb *= 2song = build([5, a, 0],             [49, b, 4],             bpm=165)/song
+a = (C('Cmaj7') | C('D7') | C('Fmaj7',3) | C('Cmaj7/-3')) % (1, 1/4) * 4
+b_duration = [3/4, 1/8, 1/8, 3/4, 1/8, 1/8, 1/4, 1/4, 1/2, 1/2, 1/2]
+b_interval = b_duration
+b = (chord('G5, F5, E5, F5, E5, D5, E5, D5, C5, B4, G4')
+        % (b_duration, b_interval))
+cmajor = scale('C5', 'major')
+b_harmony = (chord([cmajor(cmajor.names().
+             index(i.name) + 1)[2]-octave for i in b])
+                % (b_duration, b_interval))
+b_harmony.setvolume(80)
+b &= b_harmony
+b *= 2
+song = build([5, a, 0],
+             [49, b, 4],
+             bpm=165)
+
+/song
 ```
 
 ### 10.
-
 ### Advanced writeup of example 8 (a more concise writeup, a new advanced syntax I recently added)
-
 ```python
 a = (C('Cmaj7') | C('D7') | C('Fmaj7',3) | C('Cmaj7/-3')) % (1, 1/4) * 4
 b = chord('G5[3/4; 3/4], F5[.8;.8], E5[.8;.8], F5[3/4; 3/4], E5[.8;.8], D5[.8;.8], E5[.4;.4], D5[.4;.4], C5[.2;.2], B4[.2;.2], G4[.2 ;.2]') * 2
@@ -129,9 +125,7 @@ song = build([5, a, 0],
 ```
 
 ### 11.
-
 ### Relaxing ambient music
-
 ```python
 a = C('CM9') @ [1,3,5,2.1,4.1,5.1] % (1, 1/8) | 1/4
 bass = chord('C2, A#1') % ([1, 1], [1, 1]) * 4
@@ -143,9 +137,7 @@ string.setvolume(50)
 ```
 
 ### 12.
-
 ### Super nice 6451 chord configuration (advanced writing)
-
 ```python
 q = S('C major', 4)
 r = q%(64516458, 1/2, 0.3/4, 5)
@@ -154,9 +146,7 @@ r = [i('omit7')^2 for i in r]
 ```
 
 ### 13.
-
 ### Relaxed urban style ambient music (with transposition)
-
 ```python
 a = C('CM9') @ [1,3,5,2.1,4.1,5.1] % (1, 1/8) | 1/4
 bass = chord('C2, A#1') % ([1, 1], [1, 1]) * 4
@@ -172,11 +162,8 @@ part1 = P([piano | piano-4, bass | bass-4, string | string-4, oboe1 | oboe1-4],
           [0, 0, 0, 3+7/8])
 /part1
 ```
-
 ### 14.
-
 ### Video game 8-bit song style
-
 ```python
 chord_part1 = (C('Cm', 5, 1/8) | 1/4 | C('Bb', 4, 1/8) | 1/4 |
                C('Ab', 4, 1/8) | 1/4 | C('Bb', 4, 1/2) | 3/8)
@@ -205,9 +192,7 @@ play(piece([bass_part, chord_part], [81, 81], 130, [0, 1/4]))
 ```
 
 ### 15.
-
 ### Japanese rock prelude
-
 ```python
 guitar = ((C('Cmaj7')@1)@[1,2,3,4,1,2,3,2] |
 (C('Fmaj7',3)^2)@[1,2,3,4,1,2,3,2] |
