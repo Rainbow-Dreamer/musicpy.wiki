@@ -121,7 +121,8 @@ chord([])
 will give you
 
 ```python
-[] with interval []Please note that when connecting an empty chord to another chord, only the + sign can be used, the other two types of connections, | and &, do not work.Both require at least one value in the list of the chord's interval. For examplechord([]) + C('Am') | C('F') | C('G')A null chord can be used as an initial chord for adding new chords in a loop, or as a chord type when treated as a piece(you can add new melodies or chord notes to it).
+[] with interval []
+Please note that when connecting an empty chord to another chord, only the + sign can be used, the other two types of connections, | and &, do not work.Both require at least one value in the list of the chord's interval. For examplechord([]) + C('Am') | C('F') | C('G')A null chord can be used as an initial chord for adding new chords in a loop, or as a chord type when treated as a piece(you can add new melodies or chord notes to it).
 ```
 
 ## Advanced syntax for setting length and volume of notes
@@ -235,7 +236,11 @@ play(a, instrument=instrument)
 For example, we now use the piece function to construct a musical type
 
 ```python
-new_piece = piece([A, B, C, D],                  ['Acoustic Grand Piano', 'Electric Bass (finger)', 'Orchestral Harp', 'Synth Drum'],                  150,                  [0, 2, 2, 4],                  ['piano', 'bass', 'harp', 'drum'])
+new_piece = piece([A, B, C, D],
+                  ['Acoustic Grand Piano', 'Electric Bass (finger)', 'Orchestral Harp', 'Synth Drum'],
+                  150,
+                  [0, 2, 2, 4],
+                  ['piano', 'bass', 'harp', 'drum'])
 ```
 
 Using the build function, it is possible to construct music types with an alternative syntax, one that puts all the information for one track in a list as track 1, all the information for the next track in the next list as track 2
@@ -243,7 +248,11 @@ and so on, with the order of the parameters for each track's information being [
 The build function can receive a list of any number of tracks. The default value for the speed of the track (BPM) is 80. To specify the speed of the track, you must use the keyword argument bpm=speed, which can be written, for example, as
 
 ```python
-new_piece = build(['Acoustic Grand Piano', A, 0, 1, 'piano'],                  ['Electric Bass (finger)', B, 2, 2, 'bass'],                  ['Orchestral Harp', B, 2, 3, 'harp'],                  ['Synth Drum', D, 4, 4, 'drum'],                  bpm=150)
+new_piece = build(['Acoustic Grand Piano', A, 0, 1, 'piano'],
+                  ['Electric Bass (finger)', B, 2, 2, 'bass'],
+                  ['Orchestral Harp', B, 2, 3, 'harp'],
+                  ['Synth Drum', D, 4, 4, 'drum'],
+                  bpm=150)
 ```
 
 ## Get a list of all the notes of a scale according to the standard notation
@@ -269,13 +278,33 @@ For example, the sound of `S('D# major')` is `scale notes: [D#4, F4, G4, G#4, A#
 note names have one and only one, making the arithmetic logic more concise. However, if you want to get the scale's tones according to the standard notation of note names, you can use the built-in function standard for the scale type, for example
 
 ```python
-S('Gb major').standard()>>> ['Gb', 'Ab', 'Bb', 'Cb', 'Db', 'Eb', 'F']S('D# major').standard()>> ['D#', 'E#', 'Fx', 'G#', 'A#', 'B#', 'Cx']S('Eb major').standard()>> ['Eb', 'F', 'G', 'Ab', 'Bb', 'C', 'D']S('C# minor').standard()>> ['C#', 'D#', 'E', 'F#', 'G#', 'A', 'B']S('Ab minor').standard()>> ['Ab', 'Bb', 'Cb', 'Db', 'Eb', 'Fb', 'Gb']S('C minor').standard()>>> ['C', 'D', 'Eb', 'F', 'G', 'Ab', 'Bb']
+S('Gb major').standard()
+>>> ['Gb', 'Ab', 'Bb', 'Cb', 'Db', 'Eb', 'F']
+S('D# major').standard()
+>>> ['D#', 'E#', 'Fx', 'G#', 'A#', 'B#', 'Cx']
+S('Eb major').standard()
+>>> ['Eb', 'F', 'G', 'Ab', 'Bb', 'C', 'D']
+S('C# minor').standard()
+>>> ['C#', 'D#', 'E', 'F#', 'G#', 'A', 'B']
+S('Ab minor').standard()
+>>> ['Ab', 'Bb', 'Cb', 'Db', 'Eb', 'Fb', 'Gb']
+S('C minor').standard()
+>>> ['C', 'D', 'Eb', 'F', 'G', 'Ab', 'Bb']
 ```
 
 There is also the relative_note function, which takes two arguments, both of which are strings that represent the sound name, and can return the name of the subsequent sound using the standard sound name notation for the preceding sound name. For example
 
 ```python
-relative_note('C', 'D')>> Dbbrelative_note('A', 'A#')>>> A♮relative_note('F', 'E')>>> E#relative_note('B', 'C')>>> Cbrelative_note('G', 'F')>>> Fx
+relative_note('C', 'D')
+>>> Dbb
+relative_note('A', 'A#')
+>>> A♮
+relative_note('F', 'E')
+>>> E#
+relative_note('B', 'C')
+>>> Cb
+relative_note('G', 'F')
+>>> Fx
 ```
 
 ## Get the negative harmony of a piece of music about a key
@@ -298,7 +327,9 @@ a.negative_harmony(S('C major'))
 The abbreviated way is
 
 ```python
-a @ S('C major')# If you have other arguments, you can use a tuplea @ (S('C major'), True)
+a @ S('C major')
+# 如果有其他参数，可以用元组
+a @ (S('C major'), True)
 ```
 
 ## Get the retrograde and inversion of a piece of music
@@ -306,7 +337,13 @@ a @ S('C major')# If you have other arguments, you can use a tuplea @ (S('C majo
 There are two very important concepts in the twelve-tone technique, retrograde and inversion, the specific definition I do not describe here, you can go online to check, here mainly about how to write.  
 
 ```python
-# The retrograde of the chord type aa.retrograde()# The inverse of chord type aa.pitch_inversion()# Combine the twoa.retrograde().pitch_inversion()a.pitch_inversion().retrograde()
+# 和弦类型a的逆行
+a.retrograde()
+# 和弦类型a的反行
+a.pitch_inversion()
+# 两者结合着来
+a.retrograde().pitch_inversion()
+a.pitch_inversion().retrograde()
 ```
 
 ## Next chapter [Basic syntax of musicpy Part 5](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-5-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%BA%94%EF%BC%89)
