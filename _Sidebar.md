@@ -1,4 +1,4 @@
-## Home
+## Introduction 序言
 * [Home](https://github.com/Rainbow-Dreamer/musicpy/wiki)
 
 ## Data structures of musicpy 数据结构
