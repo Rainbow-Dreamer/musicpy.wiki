@@ -13,7 +13,6 @@ Now for my algorithm. First, find all the groups of notes that are spaced at 0, 
 In musicpy I wrote this original algorithm for separating the main melody and chord tones of a tune as a function called split_melody, which can separate the main melody of a tune with a chord type as a new chord type. There is also the split_chord function that separates out chord tones as new chord types. The split_all function returns 2 chord types, the main melody and chord tones of the tune.
 
 The arguments to the split_melody function are, in order
-
 ```python
 split_melody(x,
              mode='index',
@@ -23,7 +22,6 @@ split_melody(x,
              average_degree_length=8,
              melody_degree_tol=toNote('B4'))
 ```
-
 - x: the chord type you want to separate the main melody from the chord tones (a chord type itself can store a complete tune for a single instrument, such as a piano piece)
 
 - mode: an expression of what is returned after separating the main melody, mode='index' returns the position of all the main melody notes in x (the first note), mode='notes' returns a list of all the main melody notes, mode='hold' returns a new chord type composed of all the main melody notes, whose note intervals The note spacing is recalculated so that it is the same as the spacing of the remaining notes after the chord tones are actually removed.
@@ -41,41 +39,31 @@ split_melody(x,
 Next I will describe how to do this.
 
 First we prepare the tune, which can be any midi file, and then use the read function to read (I wrote about the use of the read function in the chapter "How to use musicpy") the track you want to separate. (Remember to write the file path of the midi file correctly in order to read it correctly) for example
-
 ```python
 a, tempo, start_time = read('example.mid')
 ```
-
 (the read function returns a tuples with 3 elements, respectively the chord type of the tune, the tempo of the tune (BPM), and the start time of the tune (in bars))
 Then we can use
-
 ```python
 example_melody = a.split_melody(mode='hold')
 ```
-
 Then we can use the play function or write function to write the main melody into a new midi file (the name of the play function can be left out, the name of the output midi file is temp.mid by default)
-
 ```python
 play(melody, tempo, name='example melody.mid')
 ```
-
 or
-
 ```python
 write('example melody.mid', melody, tempo)
 ```
-
 Then the midi file of the main melody of example will be generated in the musicpy folder, which you can take to compose the host tune or use in other occasions as needed.
 
 You can use split_chord function to extract chord tones of a song, which is actually doing the same thing as split_melody, similar to the above, but the output midi file becomes a chord tone of a song, for example, called example_chords.
 
 Using the split_all function you can get both the main melody and chord tones of a song in 2 chord types, and everyone can output them as new midi files in the same way. But the split_all function, when mode='hold'
 This value indicates how many bars later the chord starts than the main melody (if the chord starts before the main melody, the shift value is a negative number).
-
 ```python
 example_melody & (example_chords, shift)
 ```
-
 to get a new tune that starts at the same position as the previous tune.
 
 For different tunes, setting different 3 tolerance thresholds may give better results. The default 3 tolerance thresholds will work for most pop or jazz piano tunes.
