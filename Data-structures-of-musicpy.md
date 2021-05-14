@@ -1,0 +1,149 @@
+musicpy is a language that allows you to express the notes, rhythms, etc. of a piece of music in a very simple syntax, and can be easily exported to a midi file format. There is a lot of music theory involved in this library, so I recommend that you understand at least some of it before using it. If you have a good understanding of music theory, you should be able to use it quickly after reading the tutorials I have written.
+
+## Contents
+
+  - [note](#note)
+  - [chord](#chord)
+  - [scale](#scale)
+
+In musicpy, the basic classes are note, chord and scale. These classes are the basis of music code. musicpy has a lot of music theory functions, so let's start with the most basic ones.  
+First of all, we need to declare that all note lengths and note intervals in musicpy are in 4/4 beat measures, which can be integers, decimals or fractions. The tempo is in BPM, which is the number of beats you can play in 1 minute. In 4/4 time, 1 bar is 4 beats, 1 beat is 1/4 bar, that is, the number of bars played per minute is BPM/4. all bars in musicpy are treated as 4/4 time.
+
+## note
+
+Initializing an instance of note just gives you a note name (one of CDEFGAB) and a pitch (a positive integer), and now you can use that note to do anything in the music. You can also set the duration and volume of the note. The note length defaults to 0.25 (1/4 bar) and the volume defaults to 100.
+
+For example. 
+
+```python
+a = note('A', 5)
+```
+
+This assigns the note A5 to a, which is represented as follows.
+
+```python
+A5
+```
+
+represents the note name and the number of octaves, which together determine the pitch.
+
+The composition of note (note class):
+
+- name The name of the note (C, D, E, G#, Gb, ...) , a string representing the name of the note
+
+- num the number of octaves, (together with the note name, it determines the pitch of a note) as a positive integer
+
+- duration the length of the note in bars, e.g. duration = 1 means that the note is 1 bar long, the default value is 0.25
+
+- volume The intensity of the note, corresponding to the intensity of the note in the midi file, ranging from 0 to 127, with a default value of 100
+
+- The pitch number of a note, C0 is 12, each octave has 12 notes, for example, the pitch number of C1 is 24, the pitch number of D1 is 26, the pitch number of C5 is 72, and so on, each note will automatically calculate its own pitch number corresponding to its name and octave number and store it, which is very useful afterwards. (The pitch number is the midi number that corresponds to the note in the common standard for midi files)
+
+Because of this basic property of pitch number, the note class itself is equivalent to a pure number, i.e. it can be used as a pure number, and the chord class is a collection of note classes.
+It also means that the chord class itself is equivalent to a set of all numbers, and can be treated as a vector or even a matrix
+(For example, the concatenation of multiple chords can be seen as a concatenation of vectors, and therefore as a matrix).
+Therefore, the data structures of this language are designed in such a way that notes, chords, and scales can be used for mathematical operations.
+For example, operations in the field of linear algebra, operations in the field of discrete mathematics, and so on. It is also possible to build a set of algorithms for musical logic based on the data structure of the language.
+It is possible to combine pure mathematical logic to perform various aspects of musical analysis. Many experiments in the field of modern music, such as sequentialism, incidental music, and postmodernism (e.g., minimalist music), have been developed.
+Post-modernist music (e.g., minimalist music) can all theoretically be created rigorously on the basis of the purely digital data structures of this language.
+Even without mentioning experimental music, the language can be used to write any classical, jazz, or pop music.
+
+
+## chord
+
+This should be the most important class. In musicpy, a chord class is defined as "a set of notes", which is perhaps more general than the definition of a chord in music theory.
+This definition is perhaps more general than the definition of chords in music theory, because a complete piece of music can fit into a chord class, and it does in this library2333
+
+To initialize a chord instance, you just need to give a list of notes. You can also set the duration (the length of all notes), the
+interval (the interval between notes, expressed as a list). One of the more user-friendly things here is that you don't need to initialize the note list with the note class first.
+Instead, you can just write the names of the notes (strings).
+
+For example. 
+
+```python
+Cmaj7 = chord(['C5', 'E5', 'G5', 'B5'])
+```
+
+This writes a C major seventh chord. We can play this chord with the play function: play(Cmaj7)
+This C major seventh chord is represented as follows.
+
+```python
+[C5, E5, G5, B5] with interval [0, 0, 0, 0]
+```
+
+Composition of chord (chord class):
+
+- notes, a list of all the notes of the chord (or tune)
+
+- duration The length of each note of the chord, default is None, or the length of the note itself if it is None, or the length of the note if it is an integer or a list.
+
+- interval The interval between each two consecutive notes, in bars, as a list of note intervals (if initialized as an integer, set all intervals to this integer)
+
+- rootpitch If the element of the note list is not a note type, but a string representing a note, it will be converted to a note type using the toNote function. If the note string does not have an octave, but only the name of the note, the rootpitch will be used as the octave of the note, with a default value of 4.
+
+
+## scale
+
+This class can represent a specific scale. Using this class you can quickly build a scale according to the interval of the tones, for example, the arrangement of the major tones is full full half full full half
+(whole for whole tone, half for half tone), so if you want to build a C major scale, you can write
+
+```python
+scale('C5', interval = [2, 2, 1, 2, 2, 2, 2, 1], name='major')
+```
+
+This gives us the C major scale with C5 as the root note, expressed as follows
+
+```python
+scale name: C5 major scale
+scale intervals: [2, 2, 1, 2, 2, 2, 1]
+scale notes: [C5, D5, E5, F5, G5, A5, B5, C6]
+```
+
+Of course, for most of the well-known tunings, you only need to enter the name of the tuning. For example
+
+```python
+scale('C5', 'major')
+```
+
+and you get the C major scale with C5 as the root note.
+
+```python
+scale name: C5 major scale
+scale intervals: [2, 2, 1, 2, 2, 2, 2, 1]
+scale notes: [C5, D5, E5, F5, G5, A5, B5, C6]
+```
+
+For example
+
+```python
+scale('C5', 'minor')
+```
+
+Get the C minor scale with C5 as the root note.
+
+```python
+scale name: C5 minor scalescale intervals: [2, 1, 2, 2, 2, 1, 2, 2]scale notes: [C5, D5, D#5, F5, G5, G#5, A#5, C6]
+```
+
+etc.
+The scaleTypes in database.py are all musicpy's own tunings, but users can also customize their own tunings.
+
+The composition of scale (scale class):
+
+- start The main note of the scale (start note), which is a note class
+
+- mode The name of the scale, such as major, minor, dorian, lydian, etc.
+
+- interval The interval of a scale, 1 for a semitone, 2 for a whole tone, 3 for an increasing second, and so on, in the form of a list, e.g. the interval of a major scale is [2,2,1,2,2,2,1].
+
+- name is used as the name of the scale when the interval is entered directly instead of the mode to build the scale
+
+- notels The list of notes, see the list of notes in the chord class, a scale itself is a definite set of notes, so notels is all the notes in a scale class
+
+- pitch When the start (the main note of the scale) has only the name of the note and no octave when building the scale, pitch is used as the octave of the main note of the scale, the default value is 4.
+
+The built-in methods of the scale class are rich in musical logic functions, such as harmonic functions, dominant chords, genus chords, subordinate chords, subordinate chords of a certain level, and so on.
+Extraction of natural triads and natural seventh chords from the scale in a certain number of steps, transposition in a circle of fifths in a certain number of steps in clockwise or counterclockwise direction, relational tuning, and negative harmonies (parallel tuning).
+Parallel tuning, negative harmony (mirror harmony), chord progression extraction by step, transposition in the specified key, derivation of the tuning from a certain level of the tone, 
+The standardized tone name notation (the ascending and descending notation of the tone names in each key) is obtained, etc. I will explain the details in the section on basic syntax and how to use it.
+
