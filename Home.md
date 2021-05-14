@@ -11,22 +11,22 @@ The initial purpose of why I design this language is to write music in codes wit
 
 I am trying my best to completely transform the entire music theory system into pure mathematical models (and structures) and computerized system in this project, to build a whole system of music theory that the computers could understand easily, which makes everybody can do researches in designing and developing algorithms about music theory and music itself, intellectualized analysis of music, making experimental music and so on in the world of musicpy. (and of course you can use musicpy to compose any genres of music you like, classical music, jazz, rock, pop, edm and so on)
 
-For the data structure of musicpy, just see the page ["Data structre of musicpy"](https://github.com/Rainbow-Dreamer/musicpy/wiki/Data-structures-of-musicpy-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84).
+For the data structure of musicpy, just see the page ["Data structre of musicpy"](https://github.com/Rainbow-Dreamer/musicpy/wiki/Data-structures-of-musicpy).
 
-For the basic syntax of musicpy, just see the page ["Basic syntax of musicpy"](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-1-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%B8%80%EF%BC%89).
+For the basic syntax of musicpy, just see the page ["Basic syntax of musicpy"](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-1).
 
-For how to use musicpy, just see the page ["How to use musicpy"](https://github.com/Rainbow-Dreamer/musicpy/wiki/How-to-use-musicpy-%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8musicpy).
+For how to use musicpy, just see the page ["How to use musicpy"](https://github.com/Rainbow-Dreamer/musicpy/wiki/How-to-use-musicpy).
 
 I will add more pages for explaning more details of musicpy.
 
 ## Contents
-* [Data structures of musicpy](https://github.com/Rainbow-Dreamer/musicpy/wiki/Data-structures-of-musicpy-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84)
-* [Basic syntax of musicpy](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-1-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%B8%80%EF%BC%89)
-* [How to use musicpy](https://github.com/Rainbow-Dreamer/musicpy/wiki/How-to-use-musicpy-%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8musicpy)
-* [musicpy codes examples](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy%E8%AF%AD%E8%A8%80%E4%BD%9C%E6%9B%B2%E4%BB%A3%E7%A0%81%E7%A4%BA%E4%BE%8B%EF%BC%88%E7%AC%AC%E4%B8%80%E6%9C%9F%EF%BC%89)
+* [Data structures of musicpy](https://github.com/Rainbow-Dreamer/musicpy/wiki/Data-structures-of-musicpy)
+* [Basic syntax of musicpy](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-1)
+* [How to use musicpy](https://github.com/Rainbow-Dreamer/musicpy/wiki/How-to-use-musicpy)
+* [musicpy codes examples](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy-composition-code-examples-part-1)
 - The analyzing algorithms based on music theory I designed using musicpy
-  - [split the main melody and chords from a piece of music](https://github.com/Rainbow-Dreamer/musicpy/wiki/%E6%88%91%E5%9C%A8musicpy%E7%9A%84%E5%9F%BA%E7%A1%80%E4%B8%8A%E5%BC%80%E5%8F%91%E7%9A%84%E5%8E%9F%E5%88%9B%E7%9A%84%E4%BB%8E%E4%B8%80%E9%A6%96%E5%AE%8C%E6%95%B4%E7%9A%84%E9%92%A2%E7%90%B4%E6%9B%B2%E9%87%8C%E6%8F%90%E5%8F%96%E4%B8%BB%E6%97%8B%E5%BE%8B%E4%BB%A5%E5%8F%8A%E6%89%80%E6%9C%89%E5%92%8C%E5%BC%A6%E7%9A%84%E7%AE%97%E6%B3%95)
-  - [analyze and detect chord types of any set of notes based on music theory](https://github.com/Rainbow-Dreamer/musicpy/wiki/%E6%88%91%E5%9C%A8musicpy%E7%9A%84%E5%9F%BA%E7%A1%80%E4%B8%8A%E5%BC%80%E5%8F%91%E7%9A%84%E5%8E%9F%E5%88%9B%E7%9A%84%E6%8C%89%E7%85%A7%E4%B9%90%E7%90%86%E9%80%BB%E8%BE%91%E5%88%A4%E6%96%AD%E4%BB%BB%E6%84%8F%E4%B8%80%E7%BB%84%E9%9F%B3%E7%BB%84%E6%88%90%E7%9A%84%E5%92%8C%E5%BC%A6%E7%B1%BB%E5%9E%8B%E7%9A%84%E7%AE%97%E6%B3%95)
+  - [split the main melody and chords from a piece of music](https://github.com/Rainbow-Dreamer/musicpy/wiki/My-original-algorithm-for-extracting-the-main-melody-and-all-chords-from-a-complete-piano-piece-based-on-musicpy)
+  - [analyze and detect chord types of any set of notes based on music theory](https://github.com/Rainbow-Dreamer/musicpy/wiki/My-original-algorithm-based-on-musicpy-to-determine-the-chord-type-of-any-group-of-tones-according-to-the-logic-of-music-theory)
 
 # 欢迎来到musicpy百科！
 
