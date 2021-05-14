@@ -484,7 +484,9 @@ The new chord is obtained after standardizing chord A.
 
 The definition of standardization here is
 
-    1. if there are repeated note names within the chord (even in different octaves), then only the lowest pitch (smallest number of octaves) is kept.2. limit all tones to two octaves, i.e. to the 15th of the lowest note, and if there are tones that are more than two octaves higher than the lowest pitch semitone.   If there is a tone that is more than two octaves higher than the lowest note, then subtract an octave down until all the tones are within two octaves of the lowest note.3. standardize all the note names into a format with no ascending and descending signs or only # signs, and if there are b signs, convert them to equal pitch names with # signs in the twelve mean meters.
+1. if there are repeated note names within the chord (even in different octaves), then only the lowest pitch (smallest number of octaves) is kept.  
+2. limit all tones to two octaves, i.e. to the 15th of the lowest note, and if there are tones that are more than two octaves higher than the lowest pitch semitone.If there is a tone that is more than two octaves higher than the lowest note, then subtract an octave down until all the tones are within two octaves of the lowest note.  
+3. standardize all the note names into a format with no ascending and descending signs or only # signs, and if there are b signs, convert them to equal pitch names with # signs in the twelve mean meters.
 
 After standardization, the pitch of the lowest note of the chord is the same as before standardization. The chord returned is the new chord after the chord A has been normalized.
 
@@ -521,7 +523,9 @@ negative_harmony(scale('C', 'major'))
 gets
 
 ```python
-scale name: C5 minor scalescale intervals: [2, 1, 2, 2, 1, 2, 2]scale notes: [C5, D5, D#5, F5, G5, G#5, A#5, C6]
+scale name: C5 minor scale
+scale intervals: [2, 1, 2, 2, 1, 2, 2]
+scale notes: [C5, D5, D#5, F5, G5, G#5, A#5, C6]
 ```
 
 There is also a parameter sort, which, when True, will sort the notes by pitch from lowest to highest after converting the chord a to a negative harmonic version. The default value is True.
@@ -595,13 +599,23 @@ pickchord_by_degree has many other parameters that can be used to extract natura
 The parameters of pickchord_by_degree are, in order
 
 ```python
-degree1: the degree of the chord to pick, as a positive integerduration: the length of the returned note of the chord type, default is 1/4interval: the interval of the chord type, default is 0num: the number of notes of the extracted chord, the default value is 3, i.e. the natural triad is extracted, if it is 4, the natural 7th chord is extracted, and so on.step: the number of steps of the extracted chord to find the next chord note in the scale, the default value is 2, i.e. stacking by thirds.
+degree1: the degree of the chord to pick, as a positive integer
+duration: the length of the returned note of the chord type, default is 1/4
+interval: the interval of the chord type, default is 0
+num: the number of notes of the extracted chord, the default value is 3, i.e. the natural triad is extracted, if it is 4, the natural 7th chord is extracted, and so on.
+step: the number of steps of the extracted chord to find the next chord note in the scale, the default value is 2, i.e. stacking by thirds.
 ```
 
 Since the pickchord_by_degree function can be abbreviated to a pair of parentheses, you can add a pair of parentheses directly after a scale type, and then write the parameters of the pickchord_by_degree function inside, which is more concise, for example
 
 ```python
-# Build a C major scale called c_major_scalec_major_scale = S('C major')# Extract the 3rd degree natural 7th chord of the C major scalea = c_major_scale(3, num=4)>> print(a)# Show the chord. The natural 7th chord of the 3rd degree of the C major scale is the Em7 chord[E4, G4, B4, D5] with interval [0, 0, 0, 0]
+# Build a C major scale called c_major_scale
+c_major_scale = S('C major')
+# Extract the 3rd degree natural 7th chord of the C major scale
+a = c_major_scale(3, num=4)
+>>> print(a)
+# Show the chord. The natural 7th chord of the 3rd degree of the C major scale is the Em7 chord
+[E4, G4, B4, D5] with interval [0, 0, 0, 0]
 ```
 
 ## Transposing a mode according to the circle of fifths
