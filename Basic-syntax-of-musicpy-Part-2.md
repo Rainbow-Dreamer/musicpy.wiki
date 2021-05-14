@@ -23,7 +23,7 @@
   - [Transposing a mode according to the circle of fifths](#Transposing-a-mode-according-to-the-circle-of-fifths)
   - [Selecting chords of a scale according to the harmony function](#Selecting-chords-of-a-scale-according-to-the-harmony-function)
   - [Get the relational and parallel keys of a mode](#Get-the-relational-and-parallel-keys-of-a-mode)
-  - [The up/down tuning of a scale (overall up/down or up/down of individual notes)](#The-updown-tuning-of-a-scale-overall-updown-or-updown-of-individual-notes)
+  - [The up/down transpose of a scale (overall up/down or up/down of individual notes)](#The-updown-transpose-of-a-scale-overall-updown-or-updown-of-individual-notes)
   - [Parsing of a scale (mode) name](#Parsing-of-a-scale-mode-name)
   - [Extract chord progressions by chord scale](#Extract-chord-progressions-by-chord-scale)
 
@@ -149,7 +149,7 @@ A - 'B5'
 ```
 If the chord A has the note B5, a new chord with the note B5 removed is returned, if not, the unmodified chord A is returned.
 ## Adding a lowest note to a chord (adding a bass note)
-For example, if chord A is a G major chord (G major triad) with the tones G5, B5, D6, and we want to add a C note as the lowest note to the chord A.
+For example, if chord A is a G major chord (G major triad) with the notes G5, B5, D6, and we want to add a C note as the lowest note to the chord A.
 Then we can write
 ```python
 A.on('C5')
@@ -354,7 +354,7 @@ or
 ```python
 A.inv('E')
 ```
-That is, putting the second note of the chord A to the lowest note gives a chord with the tones E, C, G.
+That is, putting the second note of the chord A to the lowest note gives a chord with the notes E, C, G.
 Note that this is different from the normal first inversion of a C major triad (E, G, C).
 
 Generally speaking, a chord is inversioned in the classical sense by raising the lowest note (the root note in the first inversion) by an octave.
@@ -375,7 +375,7 @@ For example, if chord A has 5 notes, and the highest ones are distributed in oct
 ```python
 A.inoctave()
 ```
-will return a chord type that puts all the tones of chord A into the same octave, with the number of octaves being the number of octaves of the first note of chord A.
+will return a chord type that puts all the notes of chord A into the same octave, with the number of octaves being the number of octaves of the first note of chord A.
 
 ## Normalizing a chord
 To normalize a chord A, you can use the standardize function
@@ -387,8 +387,8 @@ The new chord is obtained after standardizing chord A.
 The definition of standardization here is
 
     1. if there are repeated note names within the chord (even in different octaves), then only the lowest pitch (smallest number of octaves) is kept.
-    2. limit all tones to two octaves, i.e. to the 15th of the lowest note, and if there are tones that are more than two octaves higher than the lowest pitch semitone.
-       If there is a tone that is more than two octaves higher than the lowest note, then subtract an octave down until all the tones are within two octaves of the lowest note.
+    2. limit all notes to two octaves, i.e. to the 15th of the lowest note, and if there are notes that are more than two octaves higher than the lowest pitch semitone.
+       If there is a tone that is more than two octaves higher than the lowest note, then subtract an octave down until all the notes are within two octaves of the lowest note.
     3. standardize all the note names into a format with no ascending and descending signs or only # signs, and if there are b signs, convert them to equal pitch names with # signs in the twelve mean meters.
 After standardization, the pitch of the lowest note of the chord is the same as before standardization. The chord returned is the new chord after the chord A has been normalized.
 
@@ -435,7 +435,7 @@ There is also a parameter sort, which, when True, will sort the notes by pitch f
 
 scale class (scale class), this class can represent a specific scale.
 
-Using this class, you can quickly build a scale according to the interval of the tones, for example, the arrangement of tones in a major key is all-all-half-all-all-half (all for whole tones, half for semitones).
+Using this class, you can quickly build a scale according to the interval of the notes, for example, the arrangement of notes in a major key is all-all-half-all-all-half (all for whole notes, half for semitones).
 
 So if you want to build a C major scale, you can write
 
@@ -445,7 +445,7 @@ scale('C5', interval = [2,2,1,2,2,2,2,1])
 
 This gives us the C major scale with C5 as the root note.
 
-Of course, for most of the well-known tunings, you only need to enter the name of the tuning. For example
+Of course, for most of the well-known scales, you only need to enter the name of the scale. For example
 
 ```python
 scale('C5', 'major')
@@ -459,7 +459,7 @@ scale('C5', 'minor')
 
 Get the C minor scale with C5 as the root note.
 
-The scaleTypes inside database.py are all the tunings that musicpy comes with, and users can also customize the tunings themselves.
+The scaleTypes inside database.py are all the scales that musicpy comes with, and users can also customize the scales themselves.
 
 ## A concrete example of transposing
 
@@ -477,7 +477,7 @@ This will shift the music clip p from A major to A minor.
 
 For example, if the 4th triad of C major is F and the 6th triad is Am, you can use the pickchord_by_degree function, where the parameter degree-1 is the number of chord steps and num is the number of chord steps. 
 
-num is the number of tones to pick, and step is the number of tones in the scale to span each time. By default, the
+num is the number of notes to pick, and step is the number of notes in the scale to span each time. By default, the
 
 ```python
 scale('C', 'major').pickchord_by_degree(5)
@@ -550,7 +550,7 @@ The relative_key function gets a relational key, such as a relational minor key 
 
 The parallel_key function gets the same major key as the dominant major key.
 
-## The up/down tuning of a scale (overall up/down or up/down of individual notes)
+## The up/down transpose of a scale (overall up/down or up/down of individual notes)
 
 The up and down functions for note types, chord types and their progression syntax are also available for scales.
 
@@ -606,7 +606,7 @@ num is the number of notes extracted for each chord in the mode by step, e.g. nu
 
 The default value of step is 2, which means that 2 notes of the scale are skipped each time (count one note by yourself), for example, the natural triad C E G of the C major scale at step 1.
 
-Each time it skips two tones in the scale, C, two tones to E, then two tones to G. (Here, skipping a few tones means taking a few steps forward, each step is to the next note in the scale)
+Each time it skips two notes in the scale, C, two notes to E, then two notes to G. (Here, skipping a few notes means taking a few steps forward, each step is to the next note in the scale)
 
 Advanced writing method.
 
