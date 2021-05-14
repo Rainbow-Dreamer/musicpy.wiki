@@ -39,7 +39,6 @@ Different settings of the logic parameters may lead to different results. The de
 The algorithm for determining chords is contained in the detect function, which itself is the algorithm for determining chords, and the usage of the detect function follows.
 
 (Along with the update of the algorithm, there are always new parameters added to the music configuration, so the last is an ellipsis)
-
 ```python
 detect(a,
        mode='chord',
@@ -56,15 +55,12 @@ detect(a,
        alter_notes_show_degree=False,
        ...)
 ```
-
 The detect function returns a string with the specific name of the chord type (including the name of the root note with the chord type) of the note composition entered.
 
 For example `Cmaj7`, `Cmaj9(omit 3)`, `Em/G`
-
 * a is a set of notes you enter, which can be represented in many different ways, either as a chord type, or as a list of note types.  
-  It can also be a list of strings that represent notes, or it can be a separate string (with notes separated by commas).  
-  The notes can have only the note name and no octave number, in which case the chord construction will be done for the note name according to the rules of normalized chords. For example
-
+It can also be a list of strings that represent notes, or it can be a separate string (with notes separated by commas).  
+The notes can have only the note name and no octave number, in which case the chord construction will be done for the note name according to the rules of normalized chords. For example
 ```python
 # These examples are all correct, they all perform a musical logic analysis on the group of notes A5, C5, E5, G5, and return the chord type (including the root note's name) for the group of notes.
 # (The chord-like functions that construct chords can receive more than the notes in the example, which can be found in the chapter on basic syntax (IV))
@@ -78,7 +74,6 @@ detect('A5, C5, E5, G5')
 detect('A, C, E, G')
 >> Am7
 ```
-
 * mode: Selects the mode parameter to determine whether the chord type or the scale type (tuning type) is the musical logic for a chord type consisting of a set of tones if `chord`, or the musical logic for a scale type (tuning type) consisting of a set of tones if `scale`. The default value is `chord`.
 
 * If inv_num: is True, the chord type is presented as "nth inversion" if it is an inversion of a chord, with n being a number, i.e. 1st inversion of a chord, 2nd inversion of a chord, etc. If inv_num is False, then If inv_num is False, the name of the transposed note is written, e.g. Am/C. The default value is False.
