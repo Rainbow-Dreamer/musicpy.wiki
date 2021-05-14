@@ -124,7 +124,7 @@ The composition of scale (scale class):
 
 - pitch When the start (the main note of the scale) has only the name of the note and no octave when building the scale, pitch is used as the octave of the main note of the scale, the default value is 4.
 
-The built-in methods of the scale class are rich in musical logic functions, such as harmonic functions, dominant chords, genus chords, subordinate chords, subordinate chords of a certain level, and so on.
+The built-in methods of the scale class are rich in musical logic functions, such as harmonic functions, tonic chord, dominant chord, subdominant chord, secondary dominant chord of a degree, and so on.
 Extraction of natural triads and natural seventh chords from the scale in a certain number of steps, transposition in a circle of fifths in a certain number of steps in clockwise or counterclockwise direction, relational tuning, and negative harmonies (parallel tuning).
 Parallel tuning, negative harmony (mirror harmony), chord progression extraction by step, transposition in the specified key, derivation of the tuning from a certain level of the note, 
 The standardized note name notation (the ascending and descending notation of the note names in each key) is obtained, etc. I will explain the details in the section on basic syntax and how to use it.
