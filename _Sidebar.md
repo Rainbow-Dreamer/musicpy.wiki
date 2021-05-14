@@ -1,7 +1,7 @@
 ## Home
 * [Home](https://github.com/Rainbow-Dreamer/musicpy/wiki)
 
-## 数据结构 Data structures of musicpy
+### Data structures of musicpy 数据结构
 * [Data structures of musicpy 数据结构](https://github.com/Rainbow-Dreamer/musicpy/wiki/Data-structures-of-musicpy-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84) 
  [[English version]](https://github.com/Rainbow-Dreamer/musicpy/wiki/Data-structures-of-musicpy)
 
