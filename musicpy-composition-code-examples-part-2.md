@@ -192,7 +192,7 @@ play(piece([bass_part, chord_part], [81, 81], 130, [0, 1/4]))
 ```
 
 ### 15.
-### Japanese rock prelude
+### J-rock intro
 ```python
 guitar = ((C('Cmaj7')@1)@[1,2,3,4,1,2,3,2] |
 (C('Fmaj7',3)^2)@[1,2,3,4,1,2,3,2] |
