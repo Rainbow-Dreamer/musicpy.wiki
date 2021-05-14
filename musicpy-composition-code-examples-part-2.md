@@ -62,7 +62,7 @@ C('AbM7', 3, 1/4, 1/8)^2 | C('G7sus', 3, 1/4, 1/8)^2)
 ```
 
 ### 7.
-### Electric pianos play chord progressions, playing intra-chord tones according to certain rules
+### Electric pianos play chord progressions, playing intra-chord notes according to certain rules
 ```python
 rule = lambda x: x @ [1, 3, 4, 2.1, 3.1, 4, 1.1, 3.1] % (1/4, 1/8)
 rule2 = lambda x: x @ [1, 3, 4, 2.1, 3.1, 4, 2.1, 3.1] % (1/4, 1/8)
