@@ -88,13 +88,23 @@ rules = lambda x: (x / 1) % ([1/4, 1/2, 1/2], [1/4, 1/4, 1/2])
 ## View a list of note intervals and note lengths for a chord type
 
 ```python
-a = C('Dmaj7')## View a list of note intervals for a chord type>>> print(a.interval)[0, 0, 0, 0]# View a list of note lengths for a chord type>>> print(a.get_duration())[0.25, 0.25, 0.25, 0.25]
+a = C('Dmaj7')
+## View a list of note intervals for a chord type
+>>> print(a.interval)[0, 0, 0, 0]
+
+# View a list of note lengths for a chord type
+>>> print(a.get_duration())
+[0.25, 0.25, 0.25, 0.25]
 ```
 
 ## View a list of note volumes for a chord type
 
 ```python
-a = C('Dmaj7')a.setvolume([80,80,100,100])# View a list of note volumes for a chord type>>> print(a.get_volume())[80, 80, 100, 100]
+a = C('Dmaj7')
+a.setvolume([80,80,100,100])
+# View a list of note volumes for a chord type
+>>> print(a.get_volume())
+[80, 80, 100, 100]
 ```
 
 ## piece class (music type) for dealing with multiple tracks and each track with its own instrument
@@ -128,7 +138,11 @@ channels: a list of the channels corresponding to each track (can be left blank)
 For our current requirements, we can build a music type like this.
 
 ```python
-new_piece = piece([A, B, C, D],                  ['Acoustic Grand Piano', 'Electric Bass (finger)', 'Orchestral Harp', 'Synth Drum'],                  150,                  [0, 2, 2, 4],                  ['piano', 'bass', 'harp', 'drum'])
+new_piece = piece([A, B, C, D],
+                  ['Acoustic Grand Piano', 'Electric Bass (finger)', 'Orchestral Harp', 'Synth Drum'],
+                  150,
+                  [0, 2, 2, 4],
+                  ['piano', 'bass', 'harp', 'drum'])
 ```
 
 where the drum track can also be made to correspond to channel 9, so that the instrument can choose the type of drums specialized in General Midi, such as Standard, Room, Electronic, etc.
@@ -140,7 +154,9 @@ Now the new_piece is an instrument type that stores the information we want abou
 To write this piece to a midi file, you just need
 
 ```python
-play(new_piece)# ornew_piece.play()
+play(new_piece)
+# or
+new_piece.play()
 ```
 
 That is, the play function is written to the midi file and then played directly, you can hear the music immediately, if you just write the midi file without playing, then write
