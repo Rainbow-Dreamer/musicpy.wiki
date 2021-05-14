@@ -1,5 +1,3 @@
-# Basic syntax of musicpy Part 1
-
 ## Contents
 
 - [Basic syntax of note types](#Basic-syntax-of-note-types)
