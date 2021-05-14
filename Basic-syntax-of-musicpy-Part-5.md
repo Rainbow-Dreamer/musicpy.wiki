@@ -1,7 +1,5 @@
 ## This section I will talk about some new features added in the beginning of 2021 (date of typing now: 2021/2/2)
-
 ## Contents
-
 - [Inserting real time bends, glissandos, and vibrato changes into a piece](#Inserting-real-time-bends-glissandos-and-vibrato-changes-into-a-piece)
 - [Another way to set the volume of a chord type](#Another-way-to-set-the-volume-of-a-chord-type)
 - [You can use the setvolume method to set the volume of a chord type](#You-can-use-the-setvolume-method-to-set-the-volume-of-a-chord-type)
@@ -21,10 +19,8 @@
 - [Get the most occurrences of a chord type](#Get-the-most-occurrences-of-a-chord-type)
 
 ## Inserting real-time tempo changes into a piece
-
 You can use tempo types (velocity types) to insert into a chord type, and you can set the exact position where the tempo type is inserted.  
 It is also possible to directly follow the position of the insertion as the position of the velocity change. Inserting a real-time tempo change allows you to dynamically change the tempo of your piece.
-
 ```python
 # tempo type construction
 tempo(bpm, start_time=None)
@@ -52,14 +48,11 @@ a = chord('C5, D5, E5, F5, G5, A5, B5, C6, tempo;150;1.5') % (1/8,1/8)
 ```
 
 ## Inserting real time bends, glissandos, and vibrato changes into a piece
-
 You can use the pitch_bend type (bend type) to insert into a chord type, which can change the pitch of a note in a fragment in real time, and can change the pitch very subtly.
 When constructing the pitch_bend type, three different units can be selected using the mode parameter:
-
 * semitone (any integer, decimal or fraction between -2 and 2, not including -2 and 2 itself)
 * Tone cents (1 semitone = 100 tone cents, any integer, decimal or fraction between -200 and 200, excluding -200 and 200 itself, tone cents is the default unit)
 * midi bend value (any integer between -8192 and 8192, excluding -8192 and 8192 itself)
-
 ```python
 # Syntax for constructing pitch_bend types
 pitch_bend(value, time=None, channel=None, track=0, mode='cents')
@@ -93,7 +86,6 @@ a = chord('C5, D5, E5, F5, G5, A5, B5, C6, pitch;1.37;1.5;semitones') % (1/8,1/8
 ```
 
 ## Another way to set the volume of a chord type
-
 ```python
 ## You can use the setvolume method to set the volume of a chord type
 a = C('Emaj7')
@@ -104,36 +96,29 @@ a = a % (1/8,1/8,80)
 ```
 
 ## Reading midi files will now also read tempo change information and bend information
-
 In the current version of musicpy, when reading a midi file with the `read` function, it also reads the real-time velocity change and bend information of the midi file.  
 It is converted to tempo type and pitch_bend type, and the time of occurrence parameter is stored in the information, so that when the `play` function is used again to play  
 chord type after reading the midi file, it will reproduce exactly the real time velocity changes and bends of the original midi file.
 
 ## Removing all types of a chord type except note types
-
 If you want to keep only the note types of a chord type and remove all other types (such as tempo types, pitch_bend types, etc.)  
 then you can use the built-in function `only_notes`.
-
 ```python
 bpm, a, start_time = read('example.mid')
 a = a.only_notes()
 ```
 
 ## read a midi file converted to a piece type (with instrument information for each midi channel)
-
 The `read` function now has the ability to convert each midi channel's instrument type and note, tempo change, bend, etc. into a piece type when reading the midi file.  
 The converted piece type will store all the midi channel names, midi channel numbers, notes, instrument type, start time, tempo, and any tempo change and bend information for the midi file read.  
 and can be edited using all the functions of musicpy's music theory system.
-
 ```python
 # Set the to_piece parameter to True and the mode parameter to 'all' to convert the entire midi file to a piece type
 a = read('example.mid', mode='all', to_piece=True)
 ```
 
 ## Get the chord type according to the guitar's fret count and guitar tuning standard
-
 You can use the `guitar_chord` function to get the chord type by the number of frets of the guitar's 6 strings and the guitar's string standard (which can be left unset, the default is the standard 6 string guitar tuning)
-
 ```python
 guitar_chord(frets,
              return_chord=False,
@@ -156,11 +141,9 @@ guitar_chord(frets,
 ```
 
 ## List of piece type editing operations
-
 The piece type (piece type) can store information about a whole song with several different instruments and different midi channels.  
 In addition to editing the chord type of any midi channel in a piece type, you can also edit the chord type of the whole piece type.  
 You can also do a lot of editing on the whole genre level.
-
 ```python
 # First build a piece type, A,B,C,D are all chord types already written
 a = piece(tracks=[A, B, C, D],
@@ -228,9 +211,7 @@ a.track_names.append('Harp')
 ```
 
 ## Calculate the actual playing time of a chord type according to the specified BPM
-
 You can use the built-in function `eval_time` to calculate the actual playing time of a chord type by specifying a BPM
-
 ```python
 a = C('Cmaj7') | C('Dm7') | C('E9sus') | C('Amaj9', 3)
 >>> a.eval_time(80)
@@ -243,59 +224,60 @@ eval_time(bpm, ind1=None, ind2=None, mode='seconds', start_time=0)
 ```
 
 ## Slicing chord types by range of bars
-
 If we want to extract a slice of a chord type from bar 6 to bar 8, we can use the built-in function ``cut``
-
 ```python
-cut(ind1=1, ind2=None, start_time=0)# ind1, ind2: the range of the number of bars to extract, ind2 if not set, then extract to the end, ind1 default value is 1, that is, from the beginning of the first bar to extract.# start_time: When reading a midi file, the notes of a midi channel will have their own start time, which can be set here as a chord type delay, the unit here is bars# The cut function returns a new chord type with a slice in the range of the specified number of barsa.cut(6, 8)# Extracts the part of the chord type a from the 6th bar to the 8th bar (from the beginning of the 6th bar to the beginning of the 8th bar)
+cut(ind1=1, ind2=None, start_time=0)
+# ind1, ind2: the range of the number of bars to extract, ind2 if not set, then extract to the end, ind1 default value is 1, that is, from the beginning of the first bar to extract.
+# start_time: When reading a midi file, the notes of a midi channel will have their own start time, which can be set here as a chord type delay, the unit here is bars
+# The cut function returns a new chord type with a slice in the range of the specified number of bars
+a.cut(6, 8)
+# Extracts the part of the chord type a from the 6th bar to the 8th bar (from the beginning of the 6th bar to the beginning of the 8th bar)
 ```
 
 ## Calculate the total number of bars of a chord type
-
 Use the built-in function ``bars`` to get the total number of bars of a chord type
-
 ```python
-a = C('Cmaj7') | C('Dm7') | C('E9sus') | C('Amaj9', 3)>>> a.bars()1.0
+a = C('Cmaj7') | C('Dm7') | C('E9sus') | C('Amaj9', 3)
+>>> a.bars()
+1.0
 ```
 
 ## Slice chord types according to the range of realistic playing times
-
 Using the built-in function `cut_time`, specifying a BPM, you can select a time range for slicing chord types.  
 For example, if chord type a is played at 100 BPM, and the part from the 10th to the 20th second is extracted, you can write
-
 ```python
-a.cut_time(100, 10, 20)# If the right side of the range is not set, then it will extract to the end by default, and the left side will default to extract from the very beginning
+a.cut_time(100, 10, 20)
+# If the right side of the range is not set, then it will extract to the end by default, and the left side will default to extract from the very beginning
 ```
 
 ## Extract the first n bars of a chord type
-
 ```python
 a.firstnbars(n)
 ```
 
 ## Extract the part of a chord type for a particular bar
-
 ```python
 a.get_bar(n)
 ```
 
 ## Extract the contents of each bar of a chord type
-
 ```python
-a.split_bars()# You can get a list of chord types consisting of parts of each bar of the chord type a
+a.split_bars()
+# You can get a list of chord types consisting of parts of each bar of the chord type a
 ```
 
 ## Count the number of occurrences of a note name within a chord type
-
 ```python
-## If you want to get the number of occurrences of the note named F# in chord type a, you can writea.count('F#')# You can also specify the number of octaves and count only the tones with the same name and octavea.count('F#5')
+## If you want to get the number of occurrences of the note named F# in chord type a, you can write
+a.count('F#')
+# You can also specify the number of octaves and count only the tones with the same name and octave
+a.count('F#5')
 ```
 
 ## Get the most occurrences of a chord type
-
 ```python
-a.most_appear()## The choices parameter sets which notes to select from, if not it defaults to all 12 notes
+a.most_appear()
+## The choices parameter sets which notes to select from, if not it defaults to all 12 notes
 ```
-
-## Next chapter [Basic syntax of musicpy Part 6](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-6-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E5%85%AD%EF%BC%89)
+## Next chapter [Basic syntax of musicpy Part 6](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-6)
 
