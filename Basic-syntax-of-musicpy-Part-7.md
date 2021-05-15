@@ -178,12 +178,12 @@ chord_progression_example = chord_progression([('F',4), ('G',4), ('C',5), ('Am',
 chord_progression_example = chord_progression([C('F')^2, C('G')^2, C('Am')^2, C('Em')^2])
 print(chord_progression_example)
 >>> [F4, C5, A5, G4, D5, B5, A4, E5, C6, E4, B4, G5] with interval [0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0, 0, 0.25, 0, 0, 0, 0]
-# If there is a higher requirement for the arrangement of the notes of each chord (such as transposition or playing in a certain pattern of note arrangement, etc.), it is recommended to pass in the chord type, and the chord type can also be written directly to the melody.
+# If there is a higher requirement for the arrangement of the notes of each chord (such as inversion or playing in a certain pattern of note arrangement, etc.), it is recommended to pass in the chord type, and the chord type can also be written directly to the melody.
 # If it is a string it is limited to the range that the C function can parse.
 ```
 
 ## View information about the musical analysis of a chord type
-Using the built-in function ``info`'' for chord types, you can view the chord type, root note, and chord peculiarities (original, inversion, compound, etc.) of a chord type's notes.
+Using the built-in function `info` for chord types, you can view the chord type, root note, and chord peculiarities (root position, inversion, polychord, etc.) of a chord type's notes.
 ```python
 print(chord('A,C,F').info())
 >>> chord name: Fmajor/A
@@ -205,7 +205,7 @@ Note types can be passed in as functions or generators to get chord types, e.g.
 A3 = N('A3')
 print(A3('sus'))
 >>> [A3, D4, E4] with interval [0, 0, 0]
-# Also supports transposition, compound chords, and other C functions that support the syntax of parsed chord names
+# Also supports inversion, polychords, and other C functions that support the syntax of parsed chord names
 ```
 
 ## Getting a chord type for a sus
