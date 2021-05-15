@@ -9,21 +9,21 @@
   - [Adding a rest to the end of a chord](#Adding-a-rest-to-the-end-of-a-chord)
   - [Chord name parsing structure](#Chord-name-parsing-structure)
   - [More advanced manipulation of a chord (alterations, omissions, polychords)](#More-advanced-manipulation-of-a-chord-alterations-omissions-polychords)
-  - [Chord transposition transposing a note to the highest note](#Chord-transposition-transposing-a-note-to-the-highest-note)
-  - [Chord transposition of a note to the lowest note](#Chord-transposition-of-a-note-to-the-lowest-note)
+  - [Invert a note of a chord to the highest note](#Invert-a-note-of-a-chord-to-the-highest-note)
+  - [Invert a note of a chord to the lowest note](#Invert-a-note-of-a-chord-to-the-lowest-note)
   - [Transpose all the notes of a chord to within one octave](#Transpose-all-the-notes-of-a-chord-to-within-one-octave)
   - [Normalizing a chord](#Normalizing-a-chord)
   - [Sorting a chord by pitch number](#Sorting-a-chord-by-pitch-number)
   - [Get the negative harmony of a chord according to the set scale](#Get-the-negative-harmony-of-a-chord-according-to-the-set-scale)
 - [Basic syntax of the scale types](#Basic-syntax-of-the-scale-types)
   - [Construct scales according to interval relationships or key names](#Construct-scales-according-to-interval-relationships-or-key-names)
-  - [A concrete example of transposing](#A-concrete-example-of-transposing)
+  - [A concrete example of modulation](#A-concrete-example-of-modulation)
   - [An introduction to some important built-in methods of the scale class](#An-introduction-to-some-important-built-in-methods-of-the-scale-class)
   - [Selecting the chords according to the number of steps in the scale](#Selecting-the-chords-according-to-the-number-of-steps-in-the-scale)
-  - [Transposing a mode according to the circle of fifths](#Transposing-a-mode-according-to-the-circle-of-fifths)
+  - [modulation according to the circle of fifths](#modulation-according-to-the-circle-of-fifths)
   - [Selecting chords of a scale according to the harmony function](#Selecting-chords-of-a-scale-according-to-the-harmony-function)
-  - [Get the relational and parallel keys of a mode](#Get-the-relational-and-parallel-keys-of-a-mode)
-  - [The up/down transpose of a scale (overall up/down or up/down of individual notes)](#The-updown-transpose-of-a-scale-overall-updown-or-updown-of-individual-notes)
+  - [Get the relative and parallel keys of a mode](#Get-the-relative-and-parallel-keys-of-a-mode)
+  - [The up/down transposition of a scale (overall up/down or up/down of individual notes)](#The-updown-transposition-of-a-scale-overall-updown-or-updown-of-individual-notes)
   - [Parsing of a scale (mode) name](#Parsing-of-a-scale-mode-name)
   - [Extract chord progressions by chord scale](#Extract-chord-progressions-by-chord-scale)
 
@@ -199,7 +199,7 @@ A | n
 
 ## Chord name parsing structure
 
-The trans function can be used to parse the full chord name and return the corresponding chord. It supports in-situ chord representation, transposed chord representation, polychord representation, etc.
+The trans function can be used to parse the full chord name and return the corresponding chord. It supports root position chord representation, inverted chord representation, polychord representation, etc.
 The first parameter of the trans function is the chord name, the second parameter is the pitch of the root note of the chord (the default value is 4), and the third parameter is the duration.
 The third parameter is duration (the length of the note, default is 0.25), and the fourth parameter is interval (the interval of the note, default is None, the returned chord interval is 0).
 For example
@@ -224,7 +224,7 @@ The inversion parsing can also take numbers, for example
 ```python
 trans('C/1')
 ```
-You can get the first transpose of the C major triad E, G, C
+You can get the first inversion of the C major triad E, G, C
 
 ```python
 trans('C/-1')
@@ -234,7 +234,7 @@ You can get the C major triad by putting the 1st note to the highest note of the
 ```python
 trans('C/1!')
 ```
-You can get the transitions E, C, G for a C major triad that puts the second note to the lowest note (as opposed to the traditional transitions)
+You can get the inversion E, C, G for a C major triad that puts the second note to the lowest note (as opposed to the traditional inversion)
 
 ```python
 trans('C')
@@ -328,8 +328,8 @@ The result is
 [C4, E4, B4] with interval [0, 0, 0]
 ```
 
-## Chord transposition transposing a note to the highest note
-For example, if chord A is a C major triad in the original positions C, E, G, and you want to transpose E to the highest note, then you can write
+## Invert a note of a chord to the highest note
+For example, if chord A is a C major triad in the original positions C, E, G, and you want to invert E to the highest note, then you can write
 ```python
 A.inversion_highest(2)
 ```
@@ -343,10 +343,10 @@ or
 ```python
 A ^ 2
 ```
-(A / -n means transpose the nth note of chord A to the highest note)
+(A / -n means invert the nth note of chord A to the highest note)
 
-## Chord transposition of a note to the lowest note
-For example, if chord A is a C major triad in the original position C, E, G, and you want to transpose E to the lowest note, then you can write
+## Invert a note of a chord to the lowest note
+For example, if chord A is a C major triad in the original position C, E, G, and you want to invert E to the lowest note, then you can write
 ```python
 A.inv(2)
 ```
@@ -461,7 +461,7 @@ Get the C minor scale with C5 as the root note.
 
 The scaleTypes inside database.py are all the scales that musicpy comes with, and users can also customize the scales themselves.
 
-## A concrete example of transposing
+## A concrete example of modulation
 
 For example, if you have a music clip p in A major, and you want to convert it to A minor, you can write:
 
@@ -512,9 +512,9 @@ a = c_major_scale(3, num=4)
 [E4, G4, B4, D5] with interval [0, 0, 0, 0]
 ```
 
-## Transposing a mode according to the circle of fifths
+## Modulation according to the circle of fifths
 
-The fifth function transposes the current mode by a circle of fifths, where the parameter step is the number of steps along the circle of fifths, if step is greater than 0 then it will be clockwise, if step is less than 0 then it will be counterclockwise. fourth function is the same, but with a circle of fourths instead.
+The `fifth` function transposes the current mode by a circle of fifths, where the parameter `step` is the number of steps along the circle of fifths, if step is greater than 0 then it will be clockwise, if step is less than 0 then it will be counterclockwise. `fourth` function is the same, but with a circle of fourths instead.
 
 ## Selecting chords of a scale according to the harmony function
 
@@ -544,13 +544,13 @@ A.secondary_dom(degree)
 
 where degree is the number of steps.
 
-## Get the relational and parallel keys of a mode
+## Get the relative and parallel keys of a mode
 
-The relative_key function gets a relational key, such as a relational minor key for a major key or a relational major key for a minor key.
+The relative_key function gets a relative key, such as a relative minor key for a major key or a relative major key for a minor key.
 
 The parallel_key function gets the same major key as the dominant major key.
 
-## The up/down transpose of a scale (overall up/down or up/down of individual notes)
+## The up/down transposition of a scale (overall up/down or up/down of individual notes)
 
 The up and down functions for note types, chord types and their progression syntax are also available for scales.
 
