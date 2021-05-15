@@ -29,11 +29,8 @@ drum_mapping = {
     '7': 35
 }
 ```
-Here different strings of numbers map to values that are midi's drum note values, different values represent different pitches, and in the case of drums it means different kinds of drums. For example, 0 maps to 36, 1 maps to Closed Hi-hat, and 2 maps to Electric Snare in the midi.  
-I have also written the names of the drums mapped to different values, see the dictionary drum_types. In short, 0,1,2 now correspond to the Big Drum, Pedal Cymbal and Snare respectively,  
-Now we can write a music theory type drum, whose first argument is a string, and in this string you can write drums according to the drum syntax I designed.  
-Very simple and powerful, you can play with a lot of macros for minimal operations.  
-The syntax I designed for writing drums has a total of 12 rules, plus some special cases.  
+Here different strings of numbers map to values that are midi's drum note values, different values represent different pitches, and in the case of drums it means different kinds of drums. For example, 0 maps to 36 which corresponds to Electric Bass Drum for midi, 1 maps to Closed Hi-hat, and 2 maps to Electric Snare. I have also written the names of the drums mapped to different values in the database, you can see the dictionary drum_types. In short, 0,1,2 now corresponds to big drum, pedal cymbal and snare drum respectively, now we can write a music theory type drum, its 1st parameter is a string, in this string you can write drums according to the drum syntax I designed, it's very simple and powerful, you can play a lot of macro's minimal operation.
+The syntax I designed for writing drums has a total of 12 rules, plus some special cases.
 
 ## Rule 1
 Monophonic mode, played sequentially with , (e.g. big drum, hihat, snare, hihat, big drum, hihat, snare, hihat)
@@ -56,7 +53,7 @@ If there is an interval between two drums (drums can be monophonic or polyphonic
 ## Rule 4
 Set the length for each drum beat. If you want to set the interval, you can insert the interval between two drum beats using the syntax of case 3, which can also be set as the second parameter.  
 that is, each drum beat can be followed by a `[length;interval;volume level]` setting block, and also drums played at the same time (drums that are joined with ;).  
-If the 2nd parameter is the same as the 1st, then it can also be omitted by writing . as in the advanced syntax for chords. If you write only the length and not the interval, the interval will be set equal to the length by default and the volume will be 100 by default, or you can pass the length list, the interval list, and the volume list into the build function of the drum type.
+If the 2nd parameter is the same as the 1st, then it can also be omitted by writing . as in the advanced syntax for chords, the default volume is 100, or you can pass the length list, the interval list, and the volume list into the build function of the drum type.
 ```python
 '0[1/4],1[1/4],2[1/4],1[1/4],0[1/4],1[1/4],2[1/4],1[1/4]'
 ```
