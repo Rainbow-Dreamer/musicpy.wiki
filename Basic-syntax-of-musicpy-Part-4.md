@@ -189,7 +189,7 @@ new_piece = build(['Acoustic Grand Piano', A, 0, 1, 'piano'],
 
 ## Get a list of all the notes of a scale according to the standard notation
 When we represent a scale, most commonly the major and minor scales, we usually prefer to use the standard notation to represent each note of the scale, which is a seven-note scale in which  
-C, D, E, F, G, A, B, all seven letters of the alphabet must appear once, and can be preceded by an ascending, a descending, a descending, a descending, a reverberating, etc., as long as they are equivalent to the corresponding notes in the scale.  
+C, D, E, F, G, A, B, all seven letters of the alphabet must appear once, and can be preceded by sharp signs, flat signs, double sharp signs, double flat signs, natural signs, etc., as long as they are equivalent to the corresponding notes in the scale.  
 It doesn't matter if it's not a natural note like `A#`, `Eb`. For example, the notes of the Eb major scale is represented by the standard notation
 ```
 Eb, F, G, Ab, Bb, C, D
@@ -199,7 +199,7 @@ The notes of the G# major scale are represented by the standard notation
 G#, A#, B#, C#, D#, E#, Fx
 ```
 In musicpy, if you just use the scale function or the S function to build a scale, then the names of the scales are all represented by default according to the standard 12-note notation in database.py.  
-For example, if you type `S('D# major')` the first note is `D#`, and if you type `S('Eb major')` the first note is `Eb`, then all subsequent notes are ascending notes only.  
+For example, if you type `S('D# major')` the first note is `D#`, and if you type `S('Eb major')` the first note is `Eb`, then all subsequent notes are sharp signed notes only.  
 For example, the sound of `S('D# major')` is `scale notes: [D#4, F4, G4, G#4, A#4, C5, D5, D#5]`,  
 `S('Gb major')` is `scale notes: [Gb4, G#4, A#4, B4, C#5, D#5, F5, F#5]`. This representation is intended to minimize the amount of arithmetic involved in processing note types, and to try to keep  
 note names have one and only one, making the arithmetic logic more concise. However, if you want to get the scale's notes according to the standard notation of note names, you can use the built-in function standard for the scale type, for example
