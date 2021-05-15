@@ -229,7 +229,7 @@ Advanced writing: (I designed symbolic writing for many functions of musicpy, it
 chd('A', 'm7') / 1
 ```
 The result is the same as chd('A', 'm7').inversion(1).
-You can also write the note you want to transpose after '/', and if the note is within a chord it will transpose that note to the lowest note, e.g.
+You can also write the note you want to invert after '/', and if the note is within a chord it will invert that note to the lowest note, e.g.
 ```python
 chd('A', 'm7') / 'E'
 ```
