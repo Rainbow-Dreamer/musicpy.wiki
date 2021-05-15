@@ -1,3 +1,5 @@
+# Data structures of musicpy
+
 musicpy is a language that allows you to express the notes, rhythms, etc. of a piece of music in a very simple syntax, and can be easily exported to a midi file format. There is a lot of music theory involved in this library, so I recommend that you understand at least some of it before using it. If you have a good understanding of music theory, you should be able to use it quickly after reading the tutorials I have written.
 
 ## Contents
@@ -25,15 +27,15 @@ represents the note name and the number of octaves, which together determine the
 
 The composition of note (note class):
 
-- name The name of the note (C, D, E, G#, Gb, ...) , a string representing the name of the note
+- name: the name of the note (C, D, E, G#, Gb, ...) , a string representing the name of the note
 
-- num the number of octaves, (together with the note name, it determines the pitch of a note) as a positive integer
+- num: the number of octaves, (together with the note name, it determines the pitch of a note) as a positive integer
 
-- duration the length of the note in bars, e.g. duration = 1 means that the note is 1 bar long, the default value is 0.25
+- duration: the length of the note in bars, e.g. duration = 1 means that the note is 1 bar long, the default value is 0.25
 
-- volume The intensity of the note, corresponding to the intensity of the note in the midi file, ranging from 0 to 127, with a default value of 100
+- volume: the intensity of the note, corresponding to the intensity of the note in the midi file, ranging from 0 to 127, with a default value of 100
 
-- The pitch number of a note, C0 is 12, each octave has 12 notes, for example, the pitch number of C1 is 24, the pitch number of D1 is 26, the pitch number of C5 is 72, and so on, each note will automatically calculate its own pitch number corresponding to its name and octave number and store it, which is very useful afterwards. (The pitch number is the midi number that corresponds to the note in the common standard for midi files)
+- degree: the pitch number of a note, C0 is 12, each octave has 12 notes, for example, the pitch number of C1 is 24, the pitch number of D1 is 26, the pitch number of C5 is 72, and so on, each note will automatically calculate its own pitch number corresponding to its name and octave number and store it, which is very useful afterwards. (The pitch number is the midi number that corresponds to the note in the common standard for midi files)
 
 Because of this basic property of pitch number, the note class itself is equivalent to a pure number, i.e. it can be used as a pure number, and the chord class is a collection of note classes.
 It also means that the chord class itself is equivalent to a set of all numbers, and can be treated as a vector or even a matrix
@@ -66,18 +68,17 @@ This C major seventh chord is represented as follows.
 
 Composition of chord (chord class):
 
-- notes, a list of all the notes of the chord (or piece)
+- notes: a list of all the notes of the chord (or piece)
 
-- duration The length of each note of the chord, default is None, or the length of the note itself if it is None, or the length of the note if it is an integer or a list.
+- duration: The length of each note of the chord, default is None, or the length of the note itself if it is None, or the length of the note if it is an integer or a list.
 
-- interval The interval between each two consecutive notes, in bars, as a list of note intervals (if initialized as an integer, set all intervals to this integer)
+- interval: The interval between each two consecutive notes, in bars, as a list of note intervals (if initialized as an integer, set all intervals to this integer)
 
-- rootpitch If the element of the note list is not a note type, but a string representing a note, it will be converted to a note type using the toNote function. If the note string does not have an octave, but only the name of the note, the rootpitch will be used as the octave of the note, with a default value of 4.
+- rootpitch: If the element of the note list is not a note type, but a string representing a note, it will be converted to a note type using the toNote function. If the note string does not have an octave, but only the name of the note, the rootpitch will be used as the octave of the note, with a default value of 4.
 
 
 ## scale
-This class can represent a specific scale. Using this class you can quickly build a scale according to the interval of the notes, for example, the arrangement of the major notes is full full half full full half
-(whole for whole note, half for half note), so if you want to build a C major scale, you can write
+This class can represent a specific scale. Using this class you can quickly build a scale according to the interval of the notes, for example, the arrangement of the major notes is whole whole half whole whole whole half (whole for whole step, half for half step), so if you want to build a C major scale, you can write
 ```python
 scale('C5', interval = [2, 2, 1, 2, 2, 2, 2, 1], name='major')
 ```
@@ -112,20 +113,20 @@ The scaleTypes in database.py are all musicpy's own scales, but users can also c
 
 The composition of scale (scale class):
 
-- start The main note of the scale (start note), which is a note class
+- start: The main note of the scale (start note), which is a note class
 
-- mode The name of the scale, such as major, minor, dorian, lydian, etc.
+- mode: The name of the scale, such as major, minor, dorian, lydian, etc.
 
-- interval The interval of a scale, 1 for a seminote, 2 for a whole note, 3 for an increasing second, and so on, in the form of a list, e.g. the interval of a major scale is [2,2,1,2,2,2,1].
+- interval: The interval of a scale, 1 for a seminote, 2 for a whole note, 3 for an increasing second, and so on, in the form of a list, e.g. the interval of a major scale is [2,2,1,2,2,2,1].
 
-- name is used as the name of the scale when the interval is entered directly instead of the mode to build the scale
+- name: is used as the name of the scale when the interval is entered directly instead of the mode to build the scale
 
-- notels The list of notes, see the list of notes in the chord class, a scale itself is a definite set of notes, so notels is all the notes in a scale class
+- notels: The list of notes, see the list of notes in the chord class, a scale itself is a definite set of notes, so notels is all the notes in a scale class
 
-- pitch When the start (the main note of the scale) has only the name of the note and no octave when building the scale, pitch is used as the octave of the main note of the scale, the default value is 4.
+- pitch: When the start (the main note of the scale) has only the name of the note and no octave when building the scale, pitch is used as the octave of the main note of the scale, the default value is 4.
 
 The built-in methods of the scale class are rich in musical logic functions, such as harmonic functions, tonic chord, dominant chord, subdominant chord, secondary dominant chord of a degree, and so on.
 Extraction of natural triads and natural seventh chords from the scale in a certain number of steps, transposition in a circle of fifths in a certain number of steps in clockwise or counterclockwise direction, relational key, and negative harmonies (parallel key).
 Parallel key, negative harmony (mirror harmony), chord progression extraction by step, transposition in the specified key, derivation of the key from a degree of the note, 
-The standardized note name notation (the ascending and descending notation of the note names in each key) is obtained, etc. I will explain the details in the section on basic syntax and how to use it.
+The standardized note name notation (the sharp and flat notation of the note names in each key) is obtained, etc. I will explain the details in the section on basic syntax and how to use it.
 
