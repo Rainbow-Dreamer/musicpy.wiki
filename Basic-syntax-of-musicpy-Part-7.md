@@ -29,7 +29,10 @@ drum_mapping = {
     '7': 35
 }
 ```
-Here different strings of numbers map to values that are midi's drum note values, different values represent different pitches, and in the case of drums it means different kinds of drums. For example, 0 maps to 36 which corresponds to Electric Bass Drum for midi, 1 maps to Closed Hi-hat, and 2 maps to Electric Snare. I have also written the names of the drums mapped to different values in the database, you can see the dictionary drum_types. In short, 0,1,2 now corresponds to big drum, pedal cymbal and snare drum respectively, now we can write a music theory type drum, its 1st parameter is a string, in this string you can write drums according to the drum syntax I designed, it's very simple and powerful, you can play a lot of macro's minimal operation.
+Here different strings of numbers map to values that are midi's drum note values, different values represent different pitches, and in the case of drums it means different kinds of drums.  
+For example, 0 maps to 36 which corresponds to Electric Bass Drum for midi, 1 maps to Closed Hi-hat, and 2 maps to Electric Snare.  
+I have also written the names of the drums mapped to different values in the database, you can see the dictionary drum_types.  
+In short, 0,1,2 now corresponds to big drum, pedal cymbal and snare drum respectively, now we can write a music theory type drum, its 1st parameter is a string, in this string you can write drums according to the drum syntax I designed, it's very simple and powerful, you can play a lot of macro's minimal operation.  
 The syntax I designed for writing drums has a total of 12 rules, plus some special cases.
 
 ## Rule 1
