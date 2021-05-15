@@ -106,5 +106,5 @@ Remember to run the code in cmd before running it in the IDE
 pip install musicpy
 ```
 
-## Next chapter [musicpy composition code examples part 2](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy%E8%AF%AD%E8%A8%80%E4%BD%9C%E6%9B%B2%E4%BB%A3%E7%A0%81%E7%A4%BA%E4%BE%8B%EF%BC%88%E7%AC%AC%E4%BA%8C%E6%9C%9F%EF%BC%89)
+## Next chapter [musicpy composition code examples part 2](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy-composition-code-examples-part-2)
 
