@@ -3,7 +3,7 @@
 ## Contents
   - [Read midi files and convert them to chord types for various music theory operations](#Read-midi-files-and-convert-them-to-chord-types-for-various-music-theory-operations)
   - [Write chord types to midi files for easy viewing and editing in DAW](#Write-chord-types-to-midi-files-for-easy-viewing-and-editing-in-DAW)
-  - [Music logic algorithm to determine the type of chord formed by any set of tones](#Music-logic-algorithm-to-determine-the-type-of-chord-formed-by-any-set-of-tones)
+  - [Music logic algorithm to determine the type of chord formed by any set of notes](#Music-logic-algorithm-to-determine-the-type-of-chord-formed-by-any-set-of-notes)
   - [I wrote an efficient IDE specifically for musicpy for everyone to use](#I-wrote-an-efficient-IDE-specifically-for-musicpy-for-everyone-to-use)
 
 ## Read midi files and convert them to chord types for various music theory operations
@@ -72,7 +72,7 @@ Now we can perform various music theory operations on chord type A.
 
 The chord type A stores information about the whole piece, including all the notes and their intervals.
 
-You can use many of the syntaxes mentioned in the basic syntax section to play with the music theory of chord type A, such as transpose, ascend, descend, slice, invert, etc.
+You can use many of the syntaxes mentioned in the basic syntax section to play with the music theory of chord type A, such as transpose, key changes upwards and downwards, slice, invert, etc.
 
 The algorithm for determining the tonality of a piece I am currently developing can also be used here directly, but it is still in the development stage and there is still a lot of room for improvement, see the detect_scale function for details.
 
@@ -124,7 +124,7 @@ You can also enter a number directly (any integer between 0 and 127).
 
 * midi_io is a parameter that acts as a pass-through parameter in function calls when save_as_file is set to False, and is used to pass a midi file stream between functions.
 
-## Music logic algorithm to determine the type of chord formed by any set of tones
+## Music logic algorithm to determine the type of chord formed by any set of notes
 
 This logic algorithm, which I developed entirely using the musicpy language and its data structures, can determine the composition of very complex chords.
 
@@ -159,7 +159,7 @@ detect('A5, C5, E5, G5')
 The musical logic of the notes A5, C5, E5, G5 is analyzed and the chord type (including the root note's name) `Am7` is returned.
 
 If you want to know the complete details of this algorithm, please see my wiki for this algorithm.  
-See the chapter I wrote for this algorithm in the wiki [my original algorithm for determining the chord type of any set of tones according to music logic, developed on the basis of musicpy](https://github.com/Rainbow-Dreamer/musicpy/wiki/%E6%88%91%E5%9C%) A8musicpy%E7%9A%84%E5%9F%BA%E7%A1%80%E4%B8%8A%E5%BC%80%E5%8F%91%E7%9A%84%E5%8E%9F%E5%88%9B%E7%9A%84%E6%8C%89%E7%85%A7%E4%B9%90%E7% 90%86%E9%80%BB%E8%BE%91%E5%88%A4%E6%96%AD%E4%BB%BB%E6%84%8F%E4%B8%80%E7%BB%84%E9%9F%B3%E7%BB%84%E6%88%90%E7%9A%84%E5%92%8C%E5%BC% A6%E7%B1%BB%E5%9E%8B%E7%9A%84%E7%AE%97%E6%B3%95)  
+See the chapter I wrote for this algorithm in the wiki [my original algorithm for determining the chord type of any set of notes according to music logic, developed on the basis of musicpy](https://github.com/Rainbow-Dreamer/musicpy/wiki/%E6%88%91%E5%9C%) A8musicpy%E7%9A%84%E5%9F%BA%E7%A1%80%E4%B8%8A%E5%BC%80%E5%8F%91%E7%9A%84%E5%8E%9F%E5%88%9B%E7%9A%84%E6%8C%89%E7%85%A7%E4%B9%90%E7% 90%86%E9%80%BB%E8%BE%91%E5%88%A4%E6%96%AD%E4%BB%BB%E6%84%8F%E4%B8%80%E7%BB%84%E9%9F%B3%E7%BB%84%E6%88%90%E7%9A%84%E5%92%8C%E5%BC% A6%E7%B1%BB%E5%9E%8B%E7%9A%84%E7%AE%97%E6%B3%95)  
 The exact meaning and usage of these parameters of the detect function are also written here.
 
 ## I wrote an efficient IDE specifically for musicpy for everyone to use
