@@ -72,7 +72,7 @@ Now we can perform various music theory operations on chord type A.
 
 The chord type A stores information about the whole piece, including all the notes and their intervals.
 
-You can use many of the syntaxes mentioned in the basic syntax section to play with the music theory of chord type A, such as transpose, key changes upwards and downwards, slice, invert, etc.
+You can use many of the syntaxes mentioned in the basic syntax section to play with the music theory of chord type A, such as modulation, key changes upwards and downwards, slice, invert, etc.
 
 The algorithm for determining the tonality of a piece I am currently developing can also be used here directly, but it is still in the development stage and there is still a lot of room for improvement, see the detect_scale function for details.
 
@@ -128,7 +128,7 @@ You can also enter a number directly (any integer between 0 and 127).
 
 This logic algorithm, which I developed entirely using the musicpy language and its data structures, can determine the composition of very complex chords.
 
-It can determine very complex chord compositions, including in-situ chords, transposed chords, omitted notes, voicings, polychords, etc. The algorithm has a number of logic parameters that can be set.
+It can determine very complex chord compositions, including root position chords, inverted chords, omitted notes, voicings, polychords, etc. The algorithm has a number of logic parameters that can be set.
 
 The algorithm has many logical parameters that can be set, and different logical parameters can lead to different results. The default parameter settings are the most widely used.
 
@@ -216,7 +216,7 @@ For example, in the editor write
 Then you can hear the music corresponding to this musicpy language directly.
 2. Add a '?' before a line of musicpy code (especially a chord code) You can get the name of the chord type according to the music logic, for example
 ? chord(['C','E','G','B'])
-will return a list of the various versions of the chord type called Cmaj7 (in-situ chords).
+will return a list of the various versions of the chord type called Cmaj7 (root position chords).
 This syntax is equivalent to representing a musicpy code for a chord placed inside the detect function. The parameters of the detect function can also be configured with English commas following the code.
 ```
 Click the right mouse button to bring up the IDE menu, you can choose to play the selected musicpy statement, you can also choose to play the selected musicpy statement visually, the visualization window is another music-related project I wrote, Intelligent Piano [Ideal Piano](https://github.com/Rainbow-) Dreamer/Ideal-Piano) in its body.
