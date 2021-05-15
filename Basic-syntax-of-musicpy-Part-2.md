@@ -552,7 +552,7 @@ The parallel_key function gets the same major key as the dominant major key.
 
 ## The up/down transposition of a scale (overall up/down or up/down of individual notes)
 
-The up and down functions for note types, chord types and their progression syntax are also available for scales.
+The up and down functions for note types, chord types and their advanced syntax are also available for scales.
 
 ## Parsing of a scale (mode) name
 
