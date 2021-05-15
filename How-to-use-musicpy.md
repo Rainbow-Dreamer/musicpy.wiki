@@ -100,7 +100,7 @@ write(name_of_midi, chord1, tempo=80, track=0, channel=0, time1=0, track_num=1, 
 
 * track_num is the number of tracks in the midi file you want to write.
 
-* mode is the mode to write the midi file, divided into six modes: 'quick', 'new', 'new2', 'm', 'm+', 'multi'. 1.
+* mode is the mode to write the midi file, divided into six modes: 'quick', 'new', 'new2', 'm', 'm+', 'multi'.
 
     1. quick mode is the fastest way to write a chord type (a chord type can hold all the notes of the next song) or a note type to a single track.
         Creating and writing a new midi file, or overwriting an existing midi file with the same name (which only supports writing a single track), is much faster than any other mode (except multi).
@@ -128,7 +128,7 @@ You can also enter a number directly (any integer between 0 and 127).
 
 This logic algorithm, which I developed entirely using the musicpy language and its data structures, can determine the composition of very complex chords.
 
-It can determine very complex chord compositions, including in-situ chords, transposed chords, omitted notes, voicings, compound chords, etc. The algorithm has a number of logic parameters that can be set.
+It can determine very complex chord compositions, including in-situ chords, transposed chords, omitted notes, voicings, polychords, etc. The algorithm has a number of logic parameters that can be set.
 
 The algorithm has many logical parameters that can be set, and different logical parameters can lead to different results. The default parameter settings are the most widely used.
 
