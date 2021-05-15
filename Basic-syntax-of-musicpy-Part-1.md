@@ -5,8 +5,8 @@
   - [Construct a note by entering the note name directly (note name + number of octaves)](#Construct-a-note-by-entering-the-note-name-directly-note-name--number-of-octaves)
   - [Set the note length and volume for existing notes](#Set-the-note-length-and-volume-for-existing-notes)
   - [Converting pitch numbers of notes to note types and getting pitch numbers from note types](#Converting-pitch-numbers-of-notes-to-note-types-and-getting-pitch-numbers-from-note-types)
-  - [The rise and fall of a note](#The-rise-and-fall-of-a-note)
-  - [The ascending and descending signs of notes are converted into each other](#The-ascending-and-descending-signs-of-notes-are-converted-into-each-other)
+  - [To raise or lower a note](#To-raise-or-lower-a-note)
+  - [The sharp and flat signs of notes are converted into each other](#The-sharp-and-flat-signs-of-notes-are-converted-into-each-other)
   - [Combining multiple notes to form a chord](#Combining-multiple-notes-to-form-a-chord)
 - [Basic syntax of chord types](#Basic-syntax-of-chord-types)
   - [Setting the interval and length of a chord](#Setting-the-interval-and-length-of-a-chord)
@@ -83,7 +83,7 @@ a.degree
 and that's it
 
 
-## The rise and fall of a note
+## To raise or lower a note
 ```python
 a.up(n)
 ```
@@ -95,19 +95,19 @@ means lower the a note by n semitones
 
 Advanced writing.
 ```python
-+++a #(note a up three semitones)
++++a #(note a raised by 3 semitones)
 ---a #(note a lowered three semitones)
-a + n #(note a ascending by n semitones)
-a - n #(note a descends by n semitones)
+a + n #(note a raised by n semitones)
+a - n #(note a lowered by n semitones)
 ```
 (analogous to the rising and falling notes of the chord class)
 
-## The ascending and descending signs of notes are converted into each other
+## The sharp and flat signs of notes are converted into each other
 For example, if the note a has the note name C#, then
 ```python
 ~a
 ```
-gets the descending representation of the note a
+gets the flat representation of the note a
 ```python
 Db
 ```
@@ -115,7 +115,7 @@ For example, if the note b has the sound name Eb, then
 ```python
 ~b
 ```
-gets the ascending representation of the note b
+gets the sharp representation of the note b
 ```python
 D#
 ```
@@ -170,10 +170,11 @@ chd('A4', 'm7'), and if you specify a specific pitch for the root note, for exam
 ```python
 Dmaj7 = chd('D6', 'maj7')
 ```
-In addition, the chd function has a very large number of parameters that can be used to set the chord's omission, ascending and descending notes, added notes, as well as the exact length of each note of the chord, the interval of the notes, etc.
+In addition, the chd function has a very large number of parameters that can be used to set the chord's omission, altered notes, added notes, as well as the exact length of each note of the chord, the interval of the notes, etc.
 You can even enter the intervals of the notes to build the chords (you can also set the value of cummulative to determine whether you want to enter the interval of each note to the root note or the interval between each two notes).
 In musicpy, the name of each interval is already defined and can be used directly, for example, the value of major_third is 4, which is the number of semitones in the major third.
 For example, to construct a C major seventh chord according to the intervals, you can write it like this
+
 ```python
 chd('C', interval=[major_third, perfect_fifth, major_seventh])
 ```
