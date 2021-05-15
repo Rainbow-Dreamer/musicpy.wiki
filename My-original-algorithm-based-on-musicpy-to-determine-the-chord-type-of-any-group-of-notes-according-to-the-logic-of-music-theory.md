@@ -14,9 +14,7 @@ Although even the exact same chord may be called differently in different contex
 
 The algorithm can determine a variety of complex chord types, including root position chords, transposed chords, chord voicings (various sequences of chord notes), compound chords, chords with altered notes, and chords with altered notes.
 
-complex chords, chords with altered voicings (e.g. 7th ascending 9th chord, 7th descending 9th ascending 13th chord), chords with omitted voicings (e.g. 7th descending 9th ascending 13th chord).
-
-chords with omitted notes (e.g. C major 9th chord with a 3rd omitted), chords with many repeated notes (one or more octaves apart).
+complex chords, chords with altered notes (e.g. C7#9, C7b9#13), chords with omitted notes (e.g. Cmaj9 (omit 3)), chords with many repeated notes (one or more octaves apart).
 
 It is also possible to display the pitch of a single note, to calculate the interval between two notes, etc. The algorithm can also determine chords with a combination of the above mentioned conditions.  
 
