@@ -11,8 +11,7 @@
 
 ## Added support for drum types, and a new set of syntax for writing drums
 Added in early May 2021, the drum type is a new music theory type that reads a string that follows a specific syntax rule and converts it to a drum beat.  
-I have designed a new syntax for writing drum beats, and have successfully written an interpreter function that can parse strings that conform to this syntax.  
-into a midi file of drum notes. I'll explain this syntax for drum beats in code.
+I have designed a new syntax for writing drum beats, and have successfully written an interpreter function that can parse strings that conform to this syntax into a midi file of drum notes. I'll explain this syntax for drum beats in code.
 
 First of all, you can define your own dictionary of numbers or letters or special characters to map to different midi drum notes, I have defined a default drum mapping dictionary in the database.  
 Here the length of numbers, letters and special characters can be greater than 1, which means you can write multiple digits, words and multiple special characters as a whole for mapping.
