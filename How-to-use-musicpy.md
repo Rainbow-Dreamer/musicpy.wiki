@@ -159,7 +159,7 @@ detect('A5, C5, E5, G5')
 The musical logic of the notes A5, C5, E5, G5 is analyzed and the chord type (including the root note's name) `Am7` is returned.
 
 If you want to know the complete details of this algorithm, please see my wiki for this algorithm.  
-See the chapter I wrote for this algorithm in the wiki [my original algorithm for determining the chord type of any set of notes according to music logic, developed on the basis of musicpy](https://github.com/Rainbow-Dreamer/musicpy/wiki/My-original-algorithm-based-on-musicpy-to-determine-the-chord-type-of-any-group-of-notes-according-to-the-logic-of-music-theory)
+See the chapter I wrote for this algorithm in the wiki [my original algorithm for determining the chord type of any set of notes according to music logic, developed on the basis of musicpy](https://github.com/Rainbow-Dreamer/musicpy/wiki/My-original-algorithm-based-on-musicpy-to-determine-the-chord-type-of-any-group-of-notes-according-to-the-logic-of-music-theory)  
 The exact meaning and usage of these parameters of the detect function are also written here.
 
 ## I wrote an efficient IDE specifically for musicpy for everyone to use
