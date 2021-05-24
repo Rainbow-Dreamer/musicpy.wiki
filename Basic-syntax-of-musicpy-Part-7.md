@@ -126,10 +126,10 @@ The numbered statement can be used as a general drumbeat when called after it is
 ```
 
 ## Caution
-1. Please note that when setting multiple drums that are played at the same time (or when setting all drums in a batch) when the parameter is a list, you must use `|` as the interval, and in the truncated statement you must use `.` In both cases, the interval between the three parameters can be used;  
-2. Please note that in syntax where multiple drums are played simultaneously, it is ungrammatical to use a block for each drum, e.g. '1[1/4;1/4];2[1/8;1/8]' is ungrammatical  
-3. If you want to set the length of each drum beat for multiple drums playing at the same time, put the setting block after the last drum beat.  
-If you are batch processing or batch setting all drums in a truncated statement using a list as a parameter, you can use `[]`
+1. Note that when the parameters are lists, `|` must be used as the interval when setting multiple drums that are played simultaneously (or when setting all drums in a batch), and `. ` as the interval, in both cases the interval between the three parameters can be `;`  
+2. Please note that in syntax where multiple drums are played at the same time, it is ungrammatical to use a set block for each drum,  
+e.g. `'1[1/4;1/4];2[1/8;1/8]'` is ungrammatical  
+3. If you want to set the length of each drum beat for multiple drums playing at the same time, put the setting block after the last drum beat, you can use a list as a parameter, in which case you must omit the brackets (`[]`). If you are batch processing in a truncated statement or if you are batch setting all drums using a list as a parameter, you can use `[]`
 
 ## Introduction to the construction and usage of drum types
 Drum types are similar to chord types in that they have a list of notes, can be repeated n times, merged, set overall note parameters, etc., and can also be played directly. Note that when you play a drum type using the play function (either using the built-in drum type function or the global function), the drum type is automatically coded into a track type and the midi channel number is set to 9 (starting from 0 as the first, i.e. the 10th midi channel, specifically for drum tracks).  
@@ -215,7 +215,7 @@ print(a1.sus(2))
 ```
 
 ## Delay the same chord type n times or play it n times at intervals
-Recently, the syntax to delay a chord type n times and play it n times at intervals has been added, using the & and | symbols, respectively.
+Recently, the syntax to delay a chord type n times and play it n times at intervals has been added, using the `&` and `|` symbols, respectively.
 These two symbols are used to play a chord type simultaneously or sequentially with another chord type, but now if you pass in an ancestor  
 then you can get the result of repeating the same chord type with a delay.
 ```python
@@ -230,8 +230,7 @@ print(a1 | (3, 1/8)) plays the chord type a1 3 times, each time after the other,
 ## Input chord name parsing with new add and sus syntax
 You can use the `C` function to parse a string of chord names to get the corresponding chord type, by adding parentheses to the chord type and entering the chord name.  
 You can also use the C function to input the chord name and then input advanced music theory operations such as alteration, omission, etc. with `,` as interval.  
-The syntax of add and sus has been added, so that by entering the number add you can add a certain number of degrees from the lowest note, and by entering the number sus you can get the previous chord type  
-sus2 or sus4 chords.
+The syntax of add and sus has been added, so that by entering `addN` you can add a certain number of degrees from the lowest note, and by entering `susN` you can get the previous chord type sus2 or sus4 chords.
 ```python
 print(C('C,add9'))
 >>> [C4, E4, G4, D5] with interval [0, 0, 0, 0]
