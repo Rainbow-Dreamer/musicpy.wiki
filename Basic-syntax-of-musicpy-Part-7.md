@@ -72,8 +72,7 @@ If only 1 parameter is written, then only the length of all drums is set in bulk
 Please note that the interval of the part where multiple drums are played at the same time will not be set, that is, the part where multiple drums were written to be played at the same time will still be played at the same time (interval of 0).  
 Only the set length and volume level will be set, and only the interval of the last note in the drums played at the same time will be set, because it is the interval between the next drum beat.  
 This batch setting can only be set at the beginning or at the end, i.e. at the position of the first drum beat or at the position of the last drum beat.  
-If there are parameters that you don't want to set (you want to follow the default or you want to follow each one individually), you can write `n` to indicate that you don't want to set them.  
-Write `.` to set the same value as the previous parameter. Also, the 3 arguments can be lists, in addition to numbers  
+If there are parameters that you don't want to set (you want to follow the default or you want to follow each one individually), you can write `n` to indicate that you don't want to set them, write `.` to set the same value as the previous parameter. Also, the 3 arguments can be lists, in addition to numbers  
 ```python
 '0,0;1,2,1,0,0;1;5,1;2,1,!1/4;1/4;1/4'
 '!1/4;1/4;1/4,0,0;1,2,1,0,0;1;5,1;2,1'
