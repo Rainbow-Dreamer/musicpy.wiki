@@ -35,45 +35,45 @@ In short, 0,1,2 now corresponds to bass drum, pedal cymbal and snare drum respec
 The syntax I designed for writing drums has a total of 12 rules, plus some special cases.
 
 ## Rule 1
-Monophonic mode, played sequentially with , (e.g. bass drum, hihat, snare, hihat, bass drum, hihat, snare, hihat)
+Monophonic mode, played sequentially with `,` (e.g. bass drum, hihat, snare, hihat, bass drum, hihat, snare, hihat)
 ```python
 '0,1,2,1,0,1,2,1'  
 ```
 
 ## Rule 2
-A pattern with several different drums playing at the same time, with ; indicating simultaneous playing, using comma-separated notes or successive playing
+A pattern with several different drums playing at the same time, with `;` indicating simultaneous playing, using comma-separated notes or successive playing
 ```python
 '0,0;1,2,1,0,0;1;5,1;2,1'
 ```
 
 ## Rule 3
-If there is an interval between two drums (drums can be monophonic or polyphonic), it is expressed as [n], and n can be any integer, decimal or fraction in bars.
+If there is an interval between two drums (drums can be monophonic or polyphonic), it is expressed as `[n]`, and n can be any integer, float or fraction in bars.
 ```python
 '0,[1],2,1,[1],0,2,1'
 ```
 
 ## Rule 4
 Set the length for each drum beat. If you want to set the interval, you can insert the interval between two drum beats using the syntax of case 3, which can also be set as the second parameter.  
-that is, each drum beat can be followed by a `[length;interval;volume level]` setting block, and also drums played at the same time (drums that are joined with ;).  
+that is, each drum beat can be followed by a `[length;interval;volume level]` setting block, and also drums played at the same time (drums that are joined with `;`).  
 If the 2nd parameter is the same as the 1st, then it can also be omitted by writing . as in the advanced syntax for chords, the default volume is 100, or you can pass the length list, the interval list, and the volume list into the build function of the drum type.
 ```python
 '0[1/4],1[1/4],2[1/4],1[1/4],0[1/4],1[1/4],2[1/4],1[1/4]'
 ```
 
 ## Rule 5
-Please note that if drums are played at the same time (drums that are joined with ;) for setting blocks, please put them after the last note
+Please note that if drums are played at the same time (drums that are joined with `;`) for setting blocks, please put them after the last note
 ```python
  '0[1/4;.] ,1[1/4;1/2],2[1/4;1/8],1;2[1/4;1/8],0[1/4],1[1/4;1/8;80],2[1/4],1[1/4]'
 ```
 
 ## Rule 6
-Batch set the length, interval and volume level of all drums, after the ! can be followed by 1 to 3 arguments, also similar to the syntax for drums played simultaneously, using the ; link.  
+Batch set the length, interval and volume level of all drums, after the `!` can be followed by 1 to 3 arguments, also similar to the syntax for drums played simultaneously, which uses the `;` to link together.  
 If only 1 parameter is written, then only the length of all drums is set in bulk, if 2 are written, then the length and interval of all drums is set, and the 3rd parameter is the volume level of all drums.  
 Please note that the interval of the part where multiple drums are played at the same time will not be set, that is, the part where multiple drums were written to be played at the same time will still be played at the same time (interval of 0).  
 Only the set length and volume level will be set, and only the interval of the last note in the drums played at the same time will be set, because it is the interval between the next drum beat.  
 This batch setting can only be set at the beginning or at the end, i.e. at the position of the first drum beat or at the position of the last drum beat.  
-If there are parameters that you don't want to set (you want to follow the default or you want to follow each one individually), you can write n to indicate that you don't want to set them.  
-Write . to set the same value as the previous parameter. Also, the 3 arguments can be lists, in addition to numbers  
+If there are parameters that you don't want to set (you want to follow the default or you want to follow each one individually), you can write `n` to indicate that you don't want to set them.  
+Write `.` to set the same value as the previous parameter. Also, the 3 arguments can be lists, in addition to numbers  
 ```python
 '0,0;1,2,1,0,0;1;5,1;2,1,!1/4;1/4;1/4'
 '!1/4;1/4;1/4,0,0;1,2,1,0,0;1;5,1;2,1'
@@ -83,8 +83,7 @@ Write . to set the same value as the previous parameter. Also, the 3 arguments c
 If no settings are made, the default drum length is 1/8, the drum interval is 1/8 (the intervals in the syntax played at the same time are all 0), and the volume level of the drums is 100
 
 ## Rule 8
-In the setting block, if there are parameters that you don't want to set, you can write n to indicate that you don't want to set them, and use it to set them if there is a batch setting statement afterwards. Please note that the batch setting statement
-will overwrite the settings of each drum block, unless n is written to indicate that it is not set
+In the setting block, if there are parameters that you don't want to set, you can write `n` to indicate that you don't want to set them, and use it to set them if there is a batch setting statement afterwards. Please note that the batch setting statement will overwrite the settings of each drum block, unless `n` is written to indicate that it is not set
 ```python
 '0[1/4;n;80],1[1/4;1/2],2[1/4;1/8],1[1/4];2[1/8]'
 ```
@@ -97,9 +96,9 @@ The syntax of multiple drums playing at the same time combined with a set block 
 The syntax of the batch setting here can be referred to the 6th case, except that it can only be written at the end in the bulge block, and also supports the same syntactic sugar without setting and the same value, and also the same parameters can be set as a list
 
 ## Rule 10
-If you want to repeat the same drum beat n times, you can add (n) after a drum beat, or you can add it after a drum beat with a set block.
+If you want to repeat the same drum beat n times, you can add `(n)` after a drum beat, or you can add it after a drum beat with a set block.
 Or it can be followed by a set block as well, in either case, the drum beat will be set first according to the set block, and then repeated n times
-For syntax where multiple drums are played at the same time, you only need to add (n) at the end to repeat n times, regardless of whether there is a set block or a batch set
+For syntax where multiple drums are played at the same time, you only need to add `(n)` at the end to repeat n times, regardless of whether there is a set block or a batch set
 ```python
 '0,1(3),2,1(3)'
 '0,1(3)[1/4;1/4],2,1(3)[1/4;1/4]'
@@ -108,31 +107,30 @@ For syntax where multiple drums are played at the same time, you only need to ad
 ```
 
 ## Rule 11
-If you want to batch one of the drum beats or repeat it n times, you can use {!1/4;1/4} and {n} and just write it as if it were a normal drum beat after a drum beat  
-It will follow the beginning to this truncated statement or the previous truncated statement as the drum passage to be batch processed, and the {} can be written inside the batch processing statement.  
-If you only write a number, it means repeat the drum passage n times, if you want to use a combination of the two, you can use the | connection, for example, {!1/4;1/4|2} means batch set  
-After the specified drum passage is repeated 2 times, the order of the two settings can be arbitrary  
+If you want to batch one of the drum beats or repeat it n times, you can use `{!1/4;1/4}` and `{n}` and just write it as if it were a normal drum beat after a drum beat  
+It will follow the beginning to this truncated statement or the previous truncated statement as the drum passage to be batch processed, and the the batch processing statement can be written inside `{}`.  
+If you only write a number, it means repeat the drum passage n times, if you want to use a combination of the two, you can use the `|` connection, for example, `{!1/4;1/4|2}` means batch set the specified drum passage and repeat 2 times, the order of the two settings can be arbitrary  
 ```python
 '0,1[1/4;1/4](3),2,1[1/4;1/4](3),{2},0,1[1/4;1/4](2),3,2,1[1/4;1/4](2),3,{2}'
 ```
 
 ## Rule 12
-If you want to number, or name, a section of drums, then you can write $n in the truncated statement, where n is the number, either a number or a letter, and can be greater than 1 in length.
-This can also be used in combination with the other two settings, so that if you want to use the numbered drum beat later on, you can write $n as if it were a normal drum beat
+If you want to number, or name, a section of drums, then you can write `$n` in the truncated statement, where `n` is the number, either a number or a letter, and can be greater than 1 in length.
+This can also be used in combination with the other two settings, so that if you want to use the numbered drum beat later on, you can write `$n` as if it were a normal drum beat
 ```python
 '0,1[1/4;1/4](3),2,1[1/4;1/4](3),{$1},0,1[1/4;1/4](2),3,2,1[1/4;1/4](2),3,{$2},$1,$2'
 ```
 The numbered statement can be used as a general drumbeat when called after it is defined, and the same can be done with set blocks, repeating statements like
 ```python
-'$1[1/4;1/4]' # The set block in this case indicates a bulk setting of $1, with parameters referable to case 6
+'$1[1/4;1/4]' # The set block in this case indicates a bulk setting of `$1`, with parameters referable to case 6
 '$1(2)' # repeat the numbered 1 drum passage 2 times
 ```
 
 ## Caution
-1. Please note that when setting multiple drums that are played at the same time (or when setting all drums in a batch) when the parameter is a list, you must use | as the interval, and in the truncated statement you must use . In both cases, the interval between the three parameters can be used. 2;  
+1. Please note that when setting multiple drums that are played at the same time (or when setting all drums in a batch) when the parameter is a list, you must use `|` as the interval, and in the truncated statement you must use `.` In both cases, the interval between the three parameters can be used;  
 2. Please note that in syntax where multiple drums are played simultaneously, it is ungrammatical to use a block for each drum, e.g. '1[1/4;1/4];2[1/8;1/8]' is ungrammatical  
 3. If you want to set the length of each drum beat for multiple drums playing at the same time, put the setting block after the last drum beat.  
-If you are batch processing or batch setting all drums in a truncated statement using a list as a parameter, you can use []
+If you are batch processing or batch setting all drums in a truncated statement using a list as a parameter, you can use `[]`
 
 ## Introduction to the construction and usage of drum types
 Drum types are similar to chord types in that they have a list of notes, can be repeated n times, merged, set overall note parameters, etc., and can also be played directly. Note that when you play a drum type using the play function (either using the built-in drum type function or the global function), the drum type is automatically coded into a track type and the midi channel number is set to 9 (starting from 0 as the first, i.e. the 10th midi channel, specifically for drum tracks).  
@@ -155,8 +153,7 @@ print(drum_example)
 ```
 
 ## Building a chord progression
-Earlier, when talking about the basic syntax of scale types, it was mentioned that scale types can extract chord progressions by steps, so if you are generating chord progressions directly from the perspective of chord names  
-You can use the `chord_progression` function, which is a global function and does not require any musical type as a prerequisite.
+Earlier, when talking about the basic syntax of scale types, it was mentioned that scale types can extract chord progressions by steps, so if you are generating chord progressions directly from the perspective of chord names, you can use the `chord_progression` function, which is a global function and does not require any musical type as a prerequisite.
 ```python
 chord_progression(chords,
                   durations=1 / 4,
@@ -251,8 +248,7 @@ print(C('Bb9,sus'))
 ```
 
 ## Detecting whether a note or chord exists within a scale
-If we want to see if a note or chord is contained within a scale, we can use the `in` keyword to determine that  
-You can determine whether a string indicating the name of a note (with or without the pitch), note type or chord type is contained within a scale type, for example
+If we want to see if a note or chord is contained within a scale, we can use the `in` keyword to determine whether a string indicating the name of a note (with or without the pitch), note type or chord type is contained within a scale type, for example
 ```python
 print('A' in S('C major'))
 >> True
@@ -262,8 +258,8 @@ print('Ab' in S('C major'))
 
 print('E4' in S('C major', 5)) 
 >>> True
-# The actual pitch number of the note will be ignored and True will be returned as long as the note name is in the scale, if you want to consider the pitch number
-# You can use 'E4' in S('C major', 5).getScale()
+# The actual pitch number of the note will be ignored and True will be returned as long as the note name is in the scale, if you want to consider the pitch number,
+# you can use 'E4' in S('C major', 5).getScale()
 
 print('A#' in S('Bb major')) # If it's a homophonic allophone (under the standard of the twelve averages), it will be judged as contained and return True
 >> True
