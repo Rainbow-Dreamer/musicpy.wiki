@@ -55,7 +55,7 @@ If there is an interval between two drums (drums can be monophonic or polyphonic
 ## Rule 4
 Set the length for each drum beat. If you want to set the interval, you can insert the interval between two drum beats using the syntax of case 3, which can also be set as the second parameter.  
 that is, each drum beat can be followed by a `[length;interval;volume level]` setting block, and also drums played at the same time (drums that are joined with `;`).  
-If the 2nd parameter is the same as the 1st, then it can also be omitted by writing . as in the advanced syntax for chords, the default volume is 100, or you can pass the length list, the interval list, and the volume list into the build function of the drum type.
+If the 2nd parameter is the same as the 1st, then it can also be omitted by writing `.` as in the advanced syntax for chords, the default volume is 100, or you can pass the length list, the interval list, and the volume list into the build function of the drum type.
 ```python
 '0[1/4],1[1/4],2[1/4],1[1/4],0[1/4],1[1/4],2[1/4],1[1/4]'
 ```
