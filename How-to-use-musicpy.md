@@ -19,11 +19,11 @@ read(name,
      to_piece=False)
 ```
 
-* name: the name of the midi file (including the .mid suffix), the
+* name: the name of the midi file (including the .mid suffix)
 
 * trackind: the number of tracks to read from the midi file, default value is 1 (that is, the second track of the midi file, because the first track is often used to mark the initial information of the midi file)
 
-* mode: reading mode, divided into 'find', 'all' and normal mode. 1.
+* mode: reading mode, divided into 'find', 'all' and normal mode
 
     1. In find mode, the value of mode is 'find', the read function will intelligently find the first track of the midi file with note information, and convert it to chord type, along with the first track of the midi file.
 
@@ -39,15 +39,13 @@ read(name,
 
   The default value of mode is find.
 
-* is_file: is used to handle the case when the first parameter name is passed in as a midi file stream. If the first parameter name is a midi file stream, the
-is_file needs to be set to True for normal reading. The default value is False, which is not used when the first parameter is a midi file name.
+* is_file: is used to handle the case when the first parameter name is passed in as a midi file stream. If the first parameter name is a midi file stream, is_file needs to be set to True for normal reading. The default value is False, which is not used when the first parameter is a midi file name.
 
 * merge: When set to True, in all mode, all non-empty tracks read will be merged into a new chord type.
 The length of each note is recalculated and sorted according to the start time of each track, returning the BPM, the merged chord type, and the start time of the earliest note.
 The default value for merge is False.
 
-* get_off_drums: When set to True, in all mode, it intelligently finds tracks with drums (channel 9 or drum in the instrument name), and filters them before converting the chord type.
-and filters out these tracks before converting chord types, and only converts tracks that are not drums, returning a list of tracks that are not drums.
+* get_off_drums: When set to True, in all mode, it intelligently finds tracks with drums (channel 9 or drum in the instrument name), and filters them before converting the chord type, and filters out these tracks before converting chord types, and only converts tracks that are not drums, returning a list of tracks that are not drums.
 The default value of get_off_drums is True.
 
 * to_piece: When set to True, when mode is 'all', it will convert the read midi file to piece type, and the information of each instrument and track will be stored in it, the default value is False.
@@ -104,7 +102,7 @@ write(name_of_midi, chord1, tempo=80, track=0, channel=0, time1=0, track_num=1, 
 
     1. quick mode is the fastest way to write a chord type (a chord type can hold all the notes of the next song) or a note type to a single track.
         Creating and writing a new midi file, or overwriting an existing midi file with the same name (which only supports writing a single track), is much faster than any other mode (except multi).
-        The multi mode has the same method of writing tracks as the quick mode, so it is as fast as the quick mode. 2.
+        The multi mode has the same method of writing tracks as the quick mode, so it is as fast as the quick mode.
 
     2. new mode, create and write a new midi file, or overwrite the original midi file with the same name, only supports writing a single track.
 
@@ -112,7 +110,7 @@ write(name_of_midi, chord1, tempo=80, track=0, channel=0, time1=0, track_num=1, 
 
     4. m mode and m+ mode both append to existing midi files, the difference being that m mode starts at the head of the midi file (adding new notes directly, not overwriting existing notes), while m+ mode starts at the top of the midi file (adding new notes directly, not overwriting existing notes).
 
-       The difference is that m+ mode writes from the end of the midi file (adding new notes directly without overwriting the existing ones) and m+ mode writes from the end of the midi file. In m mode, setting the time1 parameter allows you to select the start position of the notes to be appended. 5.
+       The difference is that m+ mode writes from the end of the midi file (adding new notes directly without overwriting the existing ones) and m+ mode writes from the end of the midi file. In m mode, setting the time1 parameter allows you to select the start position of the notes to be appended.
 
     5. multi mode supports writing multiple tracks of note types at once, but only receives piece types (music types), which I will also explain in the basic syntax.
 
