@@ -150,7 +150,7 @@ A - 'B5'
 If the chord A has the note B5, a new chord with the note B5 removed is returned, if not, the unmodified chord A is returned.
 ## Adding a lowest note to a chord (adding a bass note)
 For example, if chord A is a G major chord (G major triad) with the notes G5, B5, D6, and we want to add a C note as the lowest note to the chord A.
-Then we can write
+Then we can write (the parameter could be a string or a note instance)
 ```python
 A.on('C5')
 ```
@@ -162,7 +162,7 @@ This is expressed as
 
 Advanced writing.
 ```python
-A / 'C5'
+A % 'C5'
 ```
 
 ## Find what note is the first note in a chord
