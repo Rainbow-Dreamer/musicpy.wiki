@@ -386,10 +386,13 @@ The new chord is obtained after standardizing chord A.
 
 The definition of standardization here is
 
-    1. if there are repeated note names within the chord (even in different octaves), then only the lowest pitch (smallest number of octaves) is kept.
-    2. limit all notes to two octaves, i.e. to the 15th of the lowest note, and if there are notes that are more than two octaves higher than the lowest pitch semitone.
-       If there is a tone that is more than two octaves higher than the lowest note, then subtract an octave down until all the notes are within two octaves of the lowest note.
-    3. standardize all the note names into a format with no sharp and flat signs or only # signs, and if there are b signs, convert them to equal pitch names with # signs in the twelve mean meters.
+    1. If there are repeated note names within the chord (even in different octaves),
+       then only the lowest pitch (smallest number of octaves) is kept.
+    2. Limit all notes to within two octaves, i.e. to the 15th of the lowest note,
+       and if there are any notes that are more than two octaves higher than the lowest note,
+       then subtract these notes by an octave down until all the notes are within two octaves from the lowest note.
+    3. Standardize all the note names into a format with no sharp and flat signs or only # signs,
+       and if there are b signs, convert them to equal pitch names with # signs in the 12 equal temperament.
 After standardization, the pitch of the lowest note of the chord is the same as before standardization. The chord returned is the new chord after the chord A has been normalized.
 
 ## Sorting a chord by pitch number
