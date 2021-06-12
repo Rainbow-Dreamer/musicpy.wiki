@@ -377,8 +377,7 @@ B[-3:0]
 ## Play a chord, a note, or any piece of musicpy language code
 
 musicpy has a function called "play", which plays any statement that matches the correct syntax of musicpy, and generates a midi file at the same time.
-The first argument of the play function is the music phrase, followed by several important keyword arguments: tempo (tempo), name (name of the midi file), modes (option to rewrite a midi file), and
-modes (optionally re-write a midi file or append to a midi file, etc.).
+The first argument of the play function is the music phrase, followed by several important keyword arguments: tempo (tempo), name (name of the midi file), mode (optionally re-write a midi file or append to a midi file, etc.).
 * ### Play notes
 ```python
 a = note('A', 5)
