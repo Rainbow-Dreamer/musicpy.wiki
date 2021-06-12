@@ -376,7 +376,7 @@ B[-3:0]
 
 musicpy里面有一个函数叫做“play”, play函数可以播放任何符合musicpy正确语法的语句，并且同时生成midi文件。
 play函数的第一个参数是音乐语句，之后几个比较重要的关键字参数是tempo（速度），name（midi文件的名字），
-modes（可以选择重新写入一个midi文件或者往一个midi文件追加等等）。
+mode（可以选择重新写入一个midi文件或者往一个midi文件追加等等）。
 * ### 播放音符
 ```python
 a = note('A', 5)
