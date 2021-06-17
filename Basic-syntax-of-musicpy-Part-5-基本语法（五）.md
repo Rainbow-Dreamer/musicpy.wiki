@@ -55,12 +55,12 @@ a = chord('C5, D5, E5, F5, G5, A5, B5, C6, tempo;150;1.5') % (1/8,1/8)
 * midi弯音值 (-8192到8192之间的任意整数，不包括-8192和8192本身)
 ```python
 # 构建pitch_bend类型的语法
-pitch_bend(value, time=None, channel=None, track=0, mode='cents')
+pitch_bend(value, start_time=None, channel=None, track=0, mode='cents')
 # mode == 'cents' 选择音分作为单位，为默认值，mode如果不设置就选择音分作为单位
 # mode == 'semitones' 选择半音作为单位
 # mode == 'values' 选择midi弯音值作为单位
 # value: 音符的音高变化的量
-# time: 音符的音高变化的位置，单位为小节，如果不设置，则以pitch_bend类型插入和弦类型的具体位置为准
+# start_time: 音符的音高变化的位置，单位为小节，如果不设置，则以pitch_bend类型插入和弦类型的具体位置为准
 # channel: 音符的音高变化的midi通道，一般不需要设置
 # track: 音符的音高变化的midi通道，一般不需要设置
 
@@ -70,7 +70,7 @@ a = chord(['C5', 'D5', 'E5', pitch_bend(30), 'F5', 'G5', 'A5', 'B5', 'C6']) % (1
 play(a, 80)
 # 和弦类型a从开始到E5会以正常的音高演奏，之后的音符会调高30音分进行演奏（也就是0.3个半音）
 
-# 设定time可以选择在哪里开始变化音符的音高
+# 设定start_time可以选择在哪里开始变化音符的音高
 a = chord(['C5', 'D5', 'E5', 'F5', 'G5', 'A5', 'B5', pitch_bend(30, 1.5)]) % (1/8,1/8)
 play(a, 80)
 # 和弦类型a从开始到第1.5小节会以正常的音高演奏，之后的音符会调高30音分进行演奏（也就是0.3个半音）(以第1小节作为开头)
@@ -81,7 +81,7 @@ a = chord('C5, D5, E5, F5, G5, A5, B5, C6, pitch;30;1.5') % (1/8,1/8)
 a = chord('C5, D5, E5, F5, G5, A5, B5, C6, pitch;1.37;1.5;semitones') % (1/8,1/8)
 # 请注意，因为pitch_bend类型本身不是音符类型，只是一个通知改变音符的音高的信息，因此在写在一个字符串里的语法中
 # 没有使用括号设定音符类型的长度，间隔等的语法，比如pitch_bend;30(.8;.)这样是不行的。
-# 在写在一个字符串里的语法中，mode参数是第三个参数，在value和time之后，后面的两个参数分别是channel和track
+# 在写在一个字符串里的语法中，mode参数是第三个参数，在value和start_time之后，后面的两个参数分别是channel和track
 
 ```
 
@@ -186,13 +186,13 @@ a.add_tempo_change(bpm=100, start_time=None, ind=None, track_ind=None)
 # 如果ind和track_ind没有设置，那么就默认往第一个midi通道的最后添加速度变化的信息
 
 # 可以往指定的位置添加实时的弯音（pitch bend可以模拟出音符的弯音，滑音，颤音等效果）
-a.add_pitch_bend(value, time=1, channel='all', track=0, mode='cents', ind=None)
+a.add_pitch_bend(value, start_time=1, channel='all', track=0, mode='cents', ind=None)
 # value: 音符的音高变化的量
-# time: 音符的音高变化发生的时间，单位为小节
+# start_time: 音符的音高变化发生的时间，单位为小节
 # channel: 选择往第几个通道插入pitch bend信息，以0作为第1个midi通道，如果为'all'则往所有的midi通道插入相同的pitch bend信息
 # track: midi轨道，一般情况下不用设置
 # mode: 弯音信息的单位，之前有详细的说明
-# ind: 弯音信息插入的位置，如果time有设置则以time的位置为准
+# ind: 弯音信息插入的位置，如果start_time有设置则以start_time的位置为准
 
 # 查看乐曲类型个midi通道数量
 >>> len(a)
