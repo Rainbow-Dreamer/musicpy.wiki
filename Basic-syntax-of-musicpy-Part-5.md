@@ -55,12 +55,12 @@ When constructing the pitch_bend type, three different units can be selected usi
 * midi bend value (any integer between -8192 and 8192, excluding -8192 and 8192 itself)
 ```python
 # Syntax for constructing pitch_bend types
-pitch_bend(value, time=None, channel=None, track=0, mode='cents')
+pitch_bend(value, start_time=None, channel=None, track=0, mode='cents')
 # mode == 'cents' selects cents as unit, default value, mode selects cents as unit if not set
 # mode == 'semitones' selects semitones as the unit
 # mode == 'values' selects midi bend values as the unit
 # value: the amount of pitch change of the note
-# time: the position of the pitch change of the note in bars, if not set, the exact position of the pitch_bend type inserted into the chord type
+# start_time: the position of the pitch change of the note in bars, if not set, the exact position of the pitch_bend type inserted into the chord type
 # channel: midi channel for the pitch change of the note, usually not needed
 # track: midi channel for the pitch change of the note, usually not needed
 
@@ -81,7 +81,7 @@ a = chord('C5, D5, E5, F5, G5, A5, B5, C6, pitch;30;1.5') % (1/8,1/8)
 a = chord('C5, D5, E5, F5, G5, A5, B5, C6, pitch;1.37;1.5;semitones') % (1/8,1/8)
 # Note that since the pitch_bend type is not a note type per se, but just a message informing of a change in pitch of a note, in the syntax written in a string
 # There is no syntax for setting the length, interval, etc. of a note type using parentheses, e.g. pitch_bend;30(.8;.) This does not work.
-# In syntax written in a string, the mode argument is the third argument, after value and time, and the next two arguments are channel and track
+# In syntax written in a string, the mode argument is the third argument, after value and start_time, and the next two arguments are channel and track
 
 ```
 
@@ -188,11 +188,11 @@ a.add_tempo_change(bpm=100, start_time=None, ind=None, track_ind=None)
 # You can add real-time bend to the specified position (pitch bend can simulate the effect of note bend, glissando, vibrato, etc.)
 a.add_pitch_bend(value, time=1, channel='all', track=0, mode='cents', ind=None)
 # value: the amount of pitch change of the note
-# time: the time at which the pitch change of the note occurs, in bars
+# start_time: the time at which the pitch change of the note occurs, in bars
 # channel: select the channel to insert the pitch bend information into, 0 is the first midi channel, if 'all' then the same pitch bend information is inserted into all midi channels
 # track: midi track, normally no need to set it
 # mode: the unit of the bend information, as explained in detail before
-# ind: the position where the bend information is inserted, if time is set, then the position of time is used
+# ind: the position where the bend information is inserted, if start_time is set, then the position of start_time is used
 
 # View the number of midi channels of the music type
 >> len(a)
