@@ -6,7 +6,7 @@
 - [You can use the setvolume method to set the volume of a chord type](#You-can-use-the-setvolume-method-to-set-the-volume-of-a-chord-type)
 - [Reading midi files will now also read tempo change information and bend information](#Reading-midi-files-will-now-also-read-tempo-change-information-and-bend-information)
 - [Removing all types of a chord type except note types](#Removing-all-types-of-a-chord-type-except-note-types)
-- [read a midi file converted to a piece type (with instrument information for each midi channel)](#read-a-midi-file-converted-to-a-piece-type-with-instrument-information-for-each-midi-channel)
+- [Read a midi file converted to a piece type (with instrument information for each midi channel)](#read-a-midi-file-converted-to-a-piece-type-with-instrument-information-for-each-midi-channel)
 - [Get the chord type according to the guitar's fret count and guitar tuning standard](#Get-the-chord-type-according-to-the-guitars-fret-count-and-guitar-tuning-standard)
 - [List of piece type editing operations](#List-of-piece-type-editing-operations)
 - [Calculate the actual playing time of a chord type according to the specified BPM](#Calculate-the-actual-playing-time-of-a-chord-type-according-to-the-specified-BPM)
@@ -109,7 +109,7 @@ bpm, a, start_time = read('example.mid')
 a = a.only_notes()
 ```
 
-## read a midi file converted to a piece type (with instrument information for each midi channel)
+## Read a midi file converted to a piece type (with instrument information for each midi channel)
 The `read` function now has the ability to convert each midi channel's instrument type and notes, tempo changes, bends, etc. into a piece type when reading the midi file. The converted piece type stores the names of all the midi channels, the midi channel number, the notes, the instrument type, the start time, the tempo, and Any tempo change and bend information can be edited using all functions of musicpy's music theory system.
 ```python
 # Set the to_piece parameter to True and the mode parameter to 'all' to convert the entire midi file to a piece type
