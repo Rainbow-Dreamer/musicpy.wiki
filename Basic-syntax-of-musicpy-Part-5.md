@@ -110,9 +110,7 @@ a = a.only_notes()
 ```
 
 ## read a midi file converted to a piece type (with instrument information for each midi channel)
-The `read` function now has the ability to convert each midi channel's instrument type and note, tempo change, bend, etc. into a piece type when reading the midi file.  
-The converted piece type will store all the midi channel names, midi channel numbers, notes, instrument type, start time, tempo, and any tempo change and bend information for the midi file read.  
-and can be edited using all the functions of musicpy's music theory system.
+The `read` function now has the ability to convert each midi channel's instrument type and notes, tempo changes, bends, etc. into a piece type when reading the midi file. The converted piece type stores the names of all the midi channels, the midi channel number, the notes, the instrument type, the start time, the tempo, and Any tempo change and bend information can be edited using all functions of musicpy's music theory system.
 ```python
 # Set the to_piece parameter to True and the mode parameter to 'all' to convert the entire midi file to a piece type
 a = read('example.mid', mode='all', to_piece=True)
