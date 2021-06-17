@@ -1,5 +1,6 @@
 ## This section I will talk about some new features added in the beginning of 2021 (date of typing now: 2021/2/2)
 ## Contents
+- [Inserting real-time tempo changes into a piece](#Inserting-real-time-tempo-changes-into-a-piece)
 - [Inserting real time bends, glissandos, and vibrato changes into a piece](#Inserting-real-time-bends-glissandos-and-vibrato-changes-into-a-piece)
 - [Another way to set the volume of a chord type](#Another-way-to-set-the-volume-of-a-chord-type)
 - [You can use the setvolume method to set the volume of a chord type](#You-can-use-the-setvolume-method-to-set-the-volume-of-a-chord-type)
