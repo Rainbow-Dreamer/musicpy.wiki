@@ -87,7 +87,7 @@ will give you
 ```python
 [] with interval []
 ```
-An empty chord can be used as an initial chord for adding new chords in a loop, or as a chord type when treated as a piece (you can add new melodies or chord notes to it). For example
+An empty chord can be used as an initial chord for adding new chords in a loop, or as a chord type when treated as a piece (you can add new melodies or chord notes to it), for example
 ```python
 chord([]) | C('Am') | C('F') | C('G')
 ```
