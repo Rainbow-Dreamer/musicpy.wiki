@@ -2,7 +2,7 @@
 ## Contents
   - [chord function can parse the string of notes](#chord-function-can-parse-the-string-of-notes)
   - [The toNote function can now parse strings of note names without a specified pitch number](#The-toNote-function-can-now-parse-strings-of-note-names-without-a-specified-pitch-number)
-  - [How to build a null chord](#How-to-build-a-null-chord)
+  - [How to build an empty chord](#How-to-build-an-empty-chord)
   - [Advanced syntax for setting length and volume of notes](#Advanced-syntax-for-setting-length-and-volume-of-notes)
   - [Advanced syntax for chord setting note length and note interval and note volume](#Advanced-syntax-for-chord-setting-note-length-and-note-interval-and-note-volume)
   - [The play function can be abbreviated when selecting an instrument](#The-play-function-can-be-abbreviated-when-selecting-an-instrument)
@@ -78,19 +78,18 @@ N('B', pitch=5)
 ```
 will both get the note type B5.
 
-## How to build a null chord
-If you want to build a null chord with no notes, you can write
+## How to build an empty chord
+If you want to build an empty chord with no notes, you can write
 ```python
 chord([])
 ```
 will give you
 ```python
 [] with interval []
-Please note that when connecting an empty chord to another chord, only the + sign can be used, the other two types of connections, | and &, do not work.
-Both require at least one value in the list of the chord's interval. For example
-chord([]) + C('Am') | C('F') | C('G')
-A null chord can be used as an initial chord for adding new chords in a loop, or as a chord type when treated as a piece
-(you can add new melodies or chord notes to it).
+```
+An empty chord can be used as an initial chord for adding new chords in a loop, or as a chord type when treated as a piece (you can add new melodies or chord notes to it). For example
+```python
+chord([]) | C('Am') | C('F') | C('G')
 ```
 
 ## Advanced syntax for setting length and volume of notes
