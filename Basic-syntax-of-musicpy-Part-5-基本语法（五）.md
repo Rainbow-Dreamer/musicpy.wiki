@@ -161,11 +161,13 @@ b = a % n
 
 # 可以使用index值查看一个乐曲类型的某一个midi通道的信息，以1作为第1个midi通道
 # 使用a[n]的语法可以得到第n个midi通道的midi通道编号，midi通道名称，乐器类型，开始时间与和弦类型组成的信息的字符串
->>> first = a[1]
-'track 1 channel 0 piano| instrument: Acoustic Grand Piano | start time: 0 | [C4, E4, G4, B4] with interval [0, 0, 0, 0]'
+>>> a[1]
+[track] 
+BPM: 150
+channel 0| piano| instrument: Acoustic Grand Piano | start time: 0 | [C4, E4, G4, B4] with interval [0, 0, 0, 0]
 # 使用a(n)的语法可以得到一个列表，元素依次为第n个midi通道的和弦类型，乐器类型，BPM，开始时间
->>> first = a(1)
-[[C4, E4, G4, B4] with interval [0, 0, 0, 0], 'Acoustic Grand Piano', 150, 0]
+>>> a(1)
+[[C4, E4, G4, B4] with interval [0, 0, 0, 0], 'Acoustic Grand Piano', 150, 0, [], []]
 
 # 升高/降低整首曲子n个半音，同样也是与音符类型，和弦类型相同的语法，可以使用up/down函数或者+/-的进阶语法
 b = a.up()
