@@ -81,7 +81,7 @@ Use the write function to write any note type, chord type or any line of musicpy
 In fact, the write function is used in the play function, which then calls the computer's player to play the midi file and play it.
 
 ```python
-write(name_of_midi, chord1, tempo=80, track=0, channel=0, time1=0, track_num=1, mode='new2', instrument=None, save_as_file=True, midi_io=None)
+write(name_of_midi, chord1, tempo=80, track=0, channel=0, time1=0, track_num=1, instrument=None, save_as_file=True, midi_io=None)
 ```
 
 * name_of_midi is the name of the midi file you want to form.
@@ -98,25 +98,7 @@ write(name_of_midi, chord1, tempo=80, track=0, channel=0, time1=0, track_num=1, 
 
 * track_num is the number of tracks in the midi file you want to write.
 
-* mode is the mode to write the midi file, divided into six modes: 'quick', 'new', 'new2', 'm', 'm+', 'multi'.
-
-    1. quick mode is the fastest way to write a chord type (a chord type can hold all the notes of the next song) or a note type to a single track.
-        Creating and writing a new midi file, or overwriting an existing midi file with the same name (which only supports writing a single track), is much faster than any other mode (except multi).
-        The multi mode has the same method of writing tracks as the quick mode, so it is as fast as the quick mode.
-
-    2. new mode, create and write a new midi file, or overwrite the original midi file with the same name, only supports writing a single track.
-
-    3. new2 mode, does exactly the same thing as new mode, the difference is that new mode uses midiutil as the last tool to write midi file information, while new2 mode uses mido as the last tool to write midi file information.
-
-    4. m mode and m+ mode both append to existing midi files, the difference being that m mode starts at the head of the midi file (adding new notes directly, not overwriting existing notes), while m+ mode starts at the top of the midi file (adding new notes directly, not overwriting existing notes).
-
-       The difference is that m+ mode writes from the end of the midi file (adding new notes directly without overwriting the existing ones) and m+ mode writes from the end of the midi file. In m mode, setting the time1 parameter allows you to select the start position of the notes to be appended.
-
-    5. multi mode supports writing multiple tracks of note types at once, but only receives piece types (music types), which I will also explain in the basic syntax.
-
-* The instrument parameter is the instrument type of the track you want to write, corresponding to the instrument of General Midi, numbered from 0 to 127, you can enter the instrument name (the instrument name in the instrument list of General Midi), or you can enter the number (0 to 127) directly.
-
-You can also enter a number directly (any integer between 0 and 127).
+* instrument is the instrument type of the track you want to write, corresponding to the instrument of General Midi, numbered from 0 to 127, you can enter the instrument name (the instrument name in the instrument list of General Midi), or you can enter the number (0 to 127) directly.
 
 * When save_as_file is set to True, the midi file is written or generated locally and no value is returned. save_as_file is set to False, a midi file stream is returned. The default value is True.
 
