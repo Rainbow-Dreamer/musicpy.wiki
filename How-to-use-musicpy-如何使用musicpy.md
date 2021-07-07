@@ -83,7 +83,7 @@ bpm, A, start_time = read('Clair de Lune.mid')
 实际上play函数里面就有使用到write函数，然后调用电脑的播放器播放midi文件进行演奏。
 
 ```python
-write(name_of_midi, chord1, tempo=80, track=0, channel=0, time1=0, track_num=1, mode='new2', instrument=None, save_as_file=True, midi_io=None)
+write(name_of_midi, chord1, tempo=80, track=0, channel=0, time1=0, track_num=1, instrument=None, save_as_file=True, midi_io=None)
 ```
 
 * name_of_midi是想要的midi文件名，形成的midi文件的名字。
@@ -99,22 +99,6 @@ write(name_of_midi, chord1, tempo=80, track=0, channel=0, time1=0, track_num=1, 
 * time1是想要写入的曲子的起始时间（单位为小节）。
 
 * track_num是想要写入的midi文件的轨道数量。
-
-* mode是写入midi文件的模式，分为'quick', 'new', 'new2', 'm', 'm+', 'multi'六种模式。
-
-    1. quick模式是速度最快的把一个和弦类型（一个和弦类型可以存下一首曲子的所有音符）或者音符类型写入单个轨道的模式，
-      创建并写入一个全新的midi文件，或者覆盖原有的同名的midi文件（只支持写入单个轨道），速度比其他模式（除了multi模式）
-      都要快非常多，quick模式也是作为write函数的默认模式使用。multi模式里的写入轨道的方法和quick模式相同，因此速度和quick模式一样快。
-
-    2. new模式，创建并且写入一个全新的midi文件，或者覆盖原有的同名的midi文件，只支持写入单个轨道。
-
-    3. new2模式，和new模式做完全一样的事情，区别在于new模式使用midiutil作为最后写入midi文件信息的工具，而new2模式使用的是mido作为最后写入midi文件信息的工具。
-
-    4. m模式和m+模式都是往已存在的midi文件进行追加写入，区别在于m模式是从midi文件的头部开始追加写入（直接加上新的音符，不会覆盖掉原来就有的音符），
-
-       m+模式是从midi文件的末尾追加写入。在m模式中，设置time1参数可以选择追加写入的音符的开始位置。
-
-    5. multi模式支持一次性写入多个轨道的音符类型，但是只接收piece类型（乐曲类型），关于piece类型我在基础语法也会进行讲解。
 
 * instrument参数是想要写入的轨道的乐器类型，对应的是General Midi的乐器，编号从0~127,可以输入乐器名（General Midi的乐器列表里的乐器名），
 
