@@ -122,15 +122,23 @@ a.setvolume([80,80,100,100])
 
 tracks 每个音轨的和弦类型的列表
 
-instruments_list 每个音轨的乐器的列表
+instruments_list 每个音轨的乐器的列表（可以留空不写）
 
-tempo 曲速（BPM）
+tempo 曲速（BPM）（可以留空不写）
 
-start_times 每个音轨的开始时间的列表（单位为小节）
+start_times 每个音轨的开始时间的列表（单位为小节）（可以留空不写）
 
 track_names 每个音轨的名字（可以留空不写）
 
 channels 每个音轨对应的通道的列表（可以留空不写）
+
+name 乐曲的名字（可以留空不写）
+
+pan 每个音轨的左右声道混音位置的列表（可以留空不写）
+
+volume 每个音轨的整体音量大小的列表（可以留空不写）
+
+other_messages 乐曲的其他的midi信息(可支持的类型请看基础语法(八))（可以留空不写）
 
 按照我们现在的要求，可以这样构建一个乐曲类型：
 ```python
