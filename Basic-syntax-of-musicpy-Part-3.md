@@ -120,17 +120,25 @@ The dictionary of the 128 instruments of General Midi can be viewed in the file 
 
 The composition of the music types (in order of precedence) is
 
-tracks: A list of chord types for each track
+tracks: a list of chord types for each track
 
-instruments_list: A list of instruments for each track
+instruments_list: a list of instruments for each track
 
 tempo: the tempo of the track (BPM)
 
-start_times: A list of the start times of each track (in bars)
+start_times: a list of the start times of each track (in bars)
 
 track_names: the name of each track (can be left blank)
 
-channels: a list of the channels corresponding to each track (can be left blank)
+channels: a list of channel numbers corresponding to each track (can be left blank)
+
+name: the name of the piece (can be left blank)
+
+pan: a list of pan messages of each channel (can be left blank)
+
+volume: a list of volume messages of each channel (can be left blank)
+
+other_messages: other messages of the piece (you can see supported types of midi messages at Basic Syntax 8) (can be left blank)
 
 For our current requirements, we can build a music type like this.
 ```python
