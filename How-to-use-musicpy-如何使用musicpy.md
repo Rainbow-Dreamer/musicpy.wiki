@@ -83,7 +83,9 @@ bpm, A, start_time = read('Clair de Lune.mid')
 实际上play函数里面就有使用到write函数，然后调用电脑的播放器播放midi文件进行演奏。
 
 ```python
-write(name_of_midi, current_chord, tempo=80, track_ind=0, channel=0, time1=0, track_num=1, instrument=None, save_as_file=True, midi_io=None)
+write(name_of_midi, current_chord, tempo=80, track_ind=0, channel=0,
+      time1=0, track_num=1, instrument=None, save_as_file=True, midi_io=None,
+      **other_args, other_messages=None)
 ```
 
 * name_of_midi是想要的midi文件名，形成的midi文件的名字。
@@ -107,6 +109,16 @@ write(name_of_midi, current_chord, tempo=80, track_ind=0, channel=0, time1=0, tr
 * save_as_file参数设置为True的时候，在本地写入或者生成midi文件，不返回任何值。save_as_file设置为False的时候，返回一个midi文件流。默认值为True。
 
 * midi_io是在save_as_file设置为False的时候，在函数调用中起到传参作用的参数，用来在函数之间传递midi文件流。
+
+* other_args是其他的midi文件写入的一些配置参数，包括：  
+deinterleave=False,  
+ticks_per_quarternote=960,  
+remove_duplicates=False,  
+file_format=1,  
+adjust_origin=False,  
+eventtime_is_ticks=False  
+
+* other_messages是你想要写入midi文件的其他的midi信息，可支持的类型请看基础语法(八)
 
 ## 判断任意一组音组成的和弦类型的乐理逻辑算法
 
