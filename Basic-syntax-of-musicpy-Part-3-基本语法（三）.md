@@ -124,7 +124,7 @@ tracks 每个音轨的和弦类型的列表
 
 instruments_list 每个音轨的乐器的列表（可以留空不写）
 
-tempo 曲速（BPM）（可以留空不写）
+tempo 曲速（BPM）（可以留空不写，默认为120）
 
 start_times 每个音轨的开始时间的列表（单位为小节）（可以留空不写）
 
