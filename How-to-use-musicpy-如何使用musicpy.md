@@ -83,16 +83,16 @@ bpm, A, start_time = read('Clair de Lune.mid')
 实际上play函数里面就有使用到write函数，然后调用电脑的播放器播放midi文件进行演奏。
 
 ```python
-write(name_of_midi, chord1, tempo=80, track=0, channel=0, time1=0, track_num=1, instrument=None, save_as_file=True, midi_io=None)
+write(name_of_midi, current_chord, tempo=80, track_ind=0, channel=0, time1=0, track_num=1, instrument=None, save_as_file=True, midi_io=None)
 ```
 
 * name_of_midi是想要的midi文件名，形成的midi文件的名字。
 
-* chord1是想要写入的和弦类型，或者任意的musicpy的代码（只要最后得到的结果是和弦类型或者音符类型即可）。
+* current_chord是想要写入的和弦类型，或者任意的musicpy的代码（只要最后得到的结果是和弦类型或者音符类型即可）。
 
 * tempo是想要写入的曲子的BPM（曲速）。
 
-* track是想要写入的轨道编号。
+* track_ind是想要写入的轨道编号。
 
 * channel是想要写入的频道编号，需要注意的是9对应的是鼓的轨道。
 
