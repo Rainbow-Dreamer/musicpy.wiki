@@ -1,11 +1,11 @@
-### The third chapter of the basic syntax continues with some syntax for other note, chord, and scale types, as well as introducing a new data type that needs to be used when writing pieces with multiple voices and multiple instruments: the piece class (musical class).
+### The third chapter of the basic syntax continues with some syntax for other note, chord, and scale types, as well as introducing a new data type that needs to be used when writing pieces with multiple voices and multiple instruments: the piece class.
 
 ## Contents
   - [Extracting the notes within a chord by index value, including the higher and lower octaves of the note shift](#Extracting-the-notes-within-a-chord-by-index-value-including-the-higher-and-lower-octaves-of-the-note-shift)
   - [Build a set of chord processing rules for any chord type](#Build-a-set-of-chord-processing-rules-for-any-chord-type)
   - [View a list of note intervals and note lengths for a chord type](#View-a-list-of-note-intervals-and-note-lengths-for-a-chord-type)
   - [View a list of note volumes for a chord type](#View-a-list-of-note-volumes-for-a-chord-type)
-  - [piece class (music type) for dealing with multiple tracks and each track with its own instrument](#piece-class-music-type-for-dealing-with-multiple-tracks-and-each-track-with-its-own-instrument)
+  - [piece class for dealing with multiple tracks and each track with its own instrument](#piece-class-for-dealing-with-multiple-tracks-and-each-track-with-its-own-instrument)
 
 
 ## Extracting the notes within a chord by index value, including the higher and lower octaves of the note shift
@@ -104,7 +104,7 @@ a.setvolume([80,80,100,100])
 [80, 80, 100, 100]
 ```
 
-## piece class (music type) for dealing with multiple tracks and each track with its own instrument
+## piece class for dealing with multiple tracks and each track with its own instrument
 
 Let's say you now want to write a piece which is divided into four voices, the main melody (instrument: piano), the bass (instrument: electric bass), the chordal and ornamental notes (instrument: harp), and the drums (instrument: drum set).
 
@@ -114,11 +114,11 @@ Now let's say you have written melodies for each of the four voices, stored in t
 
 You want the piece to have a BPM of 150 and the four voices to start at 0, 2, 2, 4 (in bars), with 0 meaning from the very beginning of the piece.
 
-The instrument section of the music type corresponds to instruments 0 to 127 of the General Midi, you can directly enter the numbers 0 to 127 to select the corresponding instrument, or you can enter the name of the instrument.
+The instrument section of the piece class corresponds to instruments 0 to 127 of the General Midi, you can directly enter the numbers 0 to 127 to select the corresponding instrument, or you can enter the name of the instrument.
 
 The dictionary of the 128 instruments of General Midi can be viewed in the file database.py.
 
-The composition of the music types (in order of precedence) is
+The composition of the piece class (in order of precedence) is
 
 tracks: a list of chord types for each track
 
@@ -140,7 +140,7 @@ volume: a list of volume messages of each channel (can be left blank)
 
 other_messages: other messages of the piece (you can see supported types of midi messages at Basic Syntax 8) (can be left blank)
 
-For our current requirements, we can build a music type like this.
+For our current requirements, we can build a piece class like this.
 ```python
 new_piece = piece([A, B, C, D],
                   ['Acoustic Grand Piano', 'Electric Bass (finger)', 'Orchestral Harp', 'Synth Drum'],
@@ -168,7 +168,7 @@ That is, the play function is written to the midi file and then played directly,
 write(the name of the midi file you want, new_piece)
 ```
 
-The play and write functions will check if what you pass in is the type of music, and if it is, then they will write the full information about the type of music to the midi file.
+The play and write functions will check if what you pass in is a piece class, and if it is, then they will write the full information about the piece class to the midi file.
 
 That is, each part is written to a separate track, each track has its own separate instrument, its own start time, its own name (if one is given), and the channel of each track corresponds to the channel you gave it (if given). So the written midi file is a complete piece of music with multiple instruments and voices.
 
