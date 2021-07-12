@@ -155,3 +155,15 @@ by modifying `bpm` attribute.
 ```python
 new_song.bpm = 150 # change the default bpm of new_song to 150
 ```
+
+Adding, deleting and clearing channels
+=======
+
+Audio mixing and editing
+=======
+
+Generating and playing with waveforms
+=======
+
+Pitch shifter (make a whole sound module using only one recording audio file)
+=======
