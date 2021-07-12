@@ -1,4 +1,4 @@
-Importing
+Preparation before importing
 =======
 Firstly, navigate to `musicpy/musicpy` folder (if you use pip to install musicpy, this path could be found in `Lib/site-packages` folder in your python installation folder), open cmd/terminal and run `pip install -r "requirements for sampler.txt"` to install all of the required python modules and packages to run musicpy sampler.
 
@@ -53,3 +53,39 @@ You can use `make_esi` function to make an esi file easily:
 make_esi(path_of_sound_modules_folder, name_of_sound_modules_you_want_to_have)
 ```
 An esi file and ess file will be generated in the current working directory.
+
+Load sound modules
+=======
+You can load a sound module for each channel in a sampler object.
+```python
+new_song.load(channel_number, path_of_sound_modules) # channel number is 1-based
+new_song.load(1, 'piano') # load a folder named 'piano' with audio files as a sound module for the first channel
+```
+
+Play and export audio files
+=======
+You can convert musicpy data structures to an audio file using `export` function of the sampler object, or play using loaded sound modules
+in the sampler object using `play` function of the sampler object.  
+Supported musicpy data structures to export or play include note, chord, piece and track.  
+You can also specify using which channel to play or export if the input is not a piece type. If the input is a piece type, you can specify using which channel for each track using the `channels` attribute of the piece type.
+```python
+new_song.play(C('C')) # play a C major chord using the sampler object with loaded sound modules of channel 1
+new_song.play(C('C'), 2) # do the same thing except using channel 2
+new_song.play(C('C'), 2, bpm=165) # do the same thing except using channel 2 with BPM 165
+
+new_song.export(C('C'), mode='wav') # export a C major chord as a wav file, using sound modules of channel 1
+new_song.export(C('C'), mode='mp3') # export a C major chord as a mp3 file, using sound modules of channel 1
+new_song.export(C('C'), channel_num=2, mode='wav') # export a C major chord as a wav file, using sound modules of channel 2
+```
+
+Modify sampler's attributes
+=======
+You can change the channel names of the sampler object by modifying `channel_names` attribute.
+```python
+new_song.channel_names = ['Piano', 'Bass', 'Electric Guitar']
+>>> print(new_song)
+[Sampler] my first song
+Piano | not loaded
+Bass | not loaded
+Electric Guitar | not loaded
+```
