@@ -1,5 +1,7 @@
 musicpy is a language that allows you to express the notes, rhythms, etc. of a piece of music in a very simple syntax, and can be easily exported to a midi file format. There is a lot of music theory involved in this library, so I recommend that you understand at least some of it before using it. If you have a good understanding of music theory, you should be able to use it quickly after reading the tutorials I have written.
 
+#### Special reminder: In musicpy, the index of the music theory types starts from 1, such as chord type, scale type, piece type, etc. If the index is 0, the return value is the same as if the index was 1. If it is a property of a musical type that is a list, the index starts from 0, such as the interval and duration properties of a chord type. If you are not comfortable with this indexing method, you can use the equivalent indexing method by calling the property of the music theory types to standardize the indexing method to start from 0. For example, the chord type `chord[1]` is equivalent to `chord.notes[0]`.
+
 ## Contents
   - [note](#note)
   - [chord](#chord)
