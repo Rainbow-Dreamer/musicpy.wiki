@@ -167,3 +167,6 @@ Generating and playing with waveforms
 
 Pitch shifter (make a whole sound module using only one recording audio file)
 =======
+
+More about ESI sound module format
+=======
