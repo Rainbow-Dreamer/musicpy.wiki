@@ -19,7 +19,10 @@ There might be some warnings of pydub show up, but it doesn't matter.
 
 Initialize a sampler object
 =======
-Let's say we want to make a new song, we'll initialize a sampler called 'my first song' This song will contain 3 instruments, and 1 channel for each instrument, so there will be 3 channels in total.
+Let's say we want to make a new song, we'll initialize a sampler called 'my first song'.
+
+This song will contain 3 instruments, and 1 channel for each instrument, so there will be 3 channels in total.
+
 ```python
 new_song = sampler(3, name='my first song')
 ```
