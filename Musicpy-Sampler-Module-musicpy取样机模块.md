@@ -138,3 +138,20 @@ new_song.load(1, new_path_of_sound_modules)
 new_song.channel_sound_modules_name[0] = new_path_of_sound_modules
 new_song.reload_channel_sounds(1)
 ```
+
+You can change the name of the sampler object by modifying `name` attribute.
+```python
+new_song.name = 'another song'
+>>> print(new_song)
+[Sampler] another song
+Channel 1 | not loaded
+Channel 2 | not loaded
+Channel 3 | not loaded
+```
+
+Each sampler object will have a default bpm, it is used when you play or export without specifying bpm parameter.  
+The default value of the default bpm of a sampler object is 120. You can modify the default bpm of a sampler object  
+by modifying `bpm` attribute.
+```python
+new_song.bpm = 150 # change the default bpm of new_song to 150
+```
