@@ -6,6 +6,20 @@ You can also build basic waveforms that appeared on synthesizer, including sine 
 
 Making new timbres using these basic waveforms with musicpy sampler will probably be possible in the near future.
 
+## Contents
+- [Preparation before importing](#Preparation-before-importing)
+- [Initialize a sampler object](#Initialize-a-sampler-object)
+- [Supported sound modules](#Supported-sound-modules)
+- [Load sound modules](#Load-sound-modules)
+- [Play and export audio files](#Play-and-export-audio-files)
+- [Modify sampler's attributes](#Modify-samplers-attributes)
+- [Adding, deleting and clearing channels](#adding-deleting-and-clearing-channels)
+- [Audio mixing and editing](#audio-mixing-and-editing)
+- [Generating and playing with waveforms](#generating-and-playing-with-waveforms)
+- [Pitch shifter (make a whole sound module using only one recording audio file)](#pitch-shifter-make-a-whole-sound-module-using-only-one-recording-audio-file)
+- [More about ESI sound module format](#more-about-esi-sound-module-format)
+- [Some other reminders and thoughts](#Some-other-reminders-and-thoughts)
+
 Preparation before importing
 =======
 Firstly, navigate to `musicpy/musicpy` folder (if you use pip to install musicpy, this path could be found in `Lib/site-packages` folder in your python installation folder), open cmd/terminal and run `pip install -r "requirements for sampler.txt"` to install all of the required python modules and packages to run musicpy sampler.
@@ -169,4 +183,7 @@ Pitch shifter (make a whole sound module using only one recording audio file)
 =======
 
 More about ESI sound module format
+=======
+
+Some other reminders and thoughts
 =======
