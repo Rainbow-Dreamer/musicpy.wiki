@@ -68,6 +68,7 @@ You can load a sound module for each channel in a sampler object.
 ```python
 new_song.load(channel_number, path_of_sound_modules) # channel number is 1-based
 new_song.load(1, 'piano') # load a folder named 'piano' with audio files as a sound module for the first channel
+new_song.load(1, ess='piano.ess', esi='piano.esi') # load an esi file with an ess file as a sound module for the first channel
 ```
 
 Play and export audio files
@@ -77,13 +78,31 @@ in the sampler object using `play` function of the sampler object.
 Supported musicpy data structures to export or play include note, chord, piece and track.  
 You can also specify using which channel to play or export if the input is not a piece type. If the input is a piece type, you can specify using which channel for each track using the `channels` attribute of the piece type.
 ```python
+# play/export chord types examples
 new_song.play(C('C')) # play a C major chord using the sampler object with loaded sound modules of channel 1
 new_song.play(C('C'), 2) # do the same thing except using channel 2
 new_song.play(C('C'), 2, bpm=165) # do the same thing except using channel 2 with BPM 165
 
 new_song.export(C('C'), mode='wav') # export a C major chord as a wav file, using sound modules of channel 1
 new_song.export(C('C'), mode='mp3') # export a C major chord as a mp3 file, using sound modules of channel 1
-new_song.export(C('C'), channel_num=2, mode='wav') # export a C major chord as a wav file, using sound modules of channel 2
+new_song.export(C('C'), channel_num=2, mode='wav', filename='my first song.wav') # export a C major chord as a wav file,
+# using sound modules of channel 2, the name of the exported wav file is "my first song.wav"
+
+# play/export piece types examples
+rule1 = lambda x: x % (1 / 8, 1 / 8) @ [1, 2, 3, 2]
+part1 = rule1(C('D#', 5)) | rule1(C('F', 5)) | rule1(C('Gm', 5)) % 2
+part1_bass = chord('D#3[.2;.], F3[.2;.], G3[.2;.], G3[.4;.], F3[.4;.]')
+part1_harmony = part1_bass + perfect_fifth
+drums = drum('0,1,2,1,0,1,2,1').notes
+drums.setvolume(80)
+current_song = P([part1 % 2 | (part1 + octave) % 2, part1_bass % 4, part1_harmony % 2, drums % 4],
+                 tempo=120,
+                 start_times=[0, 0, 4, 4.03],
+                 channels=[0, 1, 1, 2])
+new_song.play(current_song) # play the piece type current_song
+new_song.export(current_song, filename='my first song.wav') # export the piece type current_song to a wav file named "my first song.wav"
+new_song.export(current_song, action='play') # this will play the piece type current_song, but firstly compiled it to an audio object, this is
+# different from play function which is playing on the fly, this method will be slower to start playing but will have more stable playing
 ```
 
 Modify sampler's attributes
@@ -96,4 +115,15 @@ new_song.channel_names = ['Piano', 'Bass', 'Electric Guitar']
 Piano | not loaded
 Bass | not loaded
 Electric Guitar | not loaded
+```
+
+You can change the channel mappings of the sampler object by modifying `channel_dict` attribute.
+```python
+# change some of the mappings of the 3rd channel of the sampler object
+# note that the mappings will always be a pitch maps to a file name (without file extensions)
+new_song.channel_dict[2]['C2'] = 'Kick'
+new_song.channel_dict[2]['E2'] = 'Snare'
+new_song.channel_dict[2]['F#2'] = 'CH1'
+```
+
 ```
