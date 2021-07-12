@@ -29,4 +29,27 @@ This song will contain 3 instruments, and 1 channel for each instrument, so ther
 
 ```python
 new_song = sampler(3, name='my first song')
+>>> print(new_song)
+[Sampler] my first song
+Channel 1 | not loaded
+Channel 2 | not loaded
+Channel 3 | not loaded
 ```
+Now you have initialized a sampler object with 3 channels. The `not loaded` text means that currently this channel has not loaded any sound modules yet.
+Next we need to know what types of sound modules that musicpy sampler currently support and could load successfully.
+
+Supported sound modules
+=======
+Musicpy sampler currently could load a folder of audio files as a sound module for each channel, the formats of the audio files could be mixed (for example, the folder could contains a mixture of wav, mp3, ogg files and so on). It is strongly recommended to name each audio file as a pitch, for example, `C5.wav`, which is a note name with an octave number. If the pitch name contains a flat sign, it is recommended to change it to an equivalent pitch name with a sharp sign (in twelve-tone equal temperament), for example, if it is `Ab5.wav`, change it to `G#5.wav`.
+
+If the names of some audio files are not pitches, you will need to change the default mappings from musicpy note names to the file names of these audio files in order to match the pitches with the corresponding audio files you want correctly. I will talk about this later.
+
+I am planning to add support for VST and sf2 files (which are 2 of the most commonly used sound modules format) in musicpy sampler in the future.
+
+Except loading a folder of audio files as a sound moudle, there is another sound moudle format that musicpy sampler currently supports. It is called `ESI`, and is a sound module format invented by myself, which could merge and combine a folder of audio files (and maybe with a settings file) into a single binary file that is more convenient to operate and store. You will need an extra `ESS` file to unzip or load `ESI` file into musicpy sampler, which stores the information of the names and sizes of the audio files you packed into the `ESI` file.
+
+You can use `make_esi` function to make an esi file easily:
+```python
+make_esi(path_of_sound_modules_folder, name_of_sound_modules_you_want_to_have)
+```
+An esi file and ess file will be generated in the current working directory.
