@@ -1,3 +1,5 @@
+I wrote a sampler module for musicpy to load sound modules and export audio files (including wav, mp3, ogg and so on) in June 2021, which will be very useful since now you are no longer limited to only midi files (You can take the midi files exported by musicpy and put in DAW to load sound modules and export audio files anyways). Some of the basic audio mixing and editing functionalities are already implemented, including reverse, pan, ADSR envelope (currenly only with audio volumes), fade in/out effects. 
+
 Preparation before importing
 =======
 Firstly, navigate to `musicpy/musicpy` folder (if you use pip to install musicpy, this path could be found in `Lib/site-packages` folder in your python installation folder), open cmd/terminal and run `pip install -r "requirements for sampler.txt"` to install all of the required python modules and packages to run musicpy sampler.
