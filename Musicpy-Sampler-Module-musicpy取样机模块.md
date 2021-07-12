@@ -117,7 +117,8 @@ Bass | not loaded
 Electric Guitar | not loaded
 ```
 
-You can change the channel mappings of the sampler object by modifying `channel_dict` attribute.
+You can change the channel mappings of the sampler object by modifying `channel_dict` attribute.  
+Change the mapping dictionary of some of the channels will be necessary if not all of the audio files in the sound modules folder loaded for some channels are named as pitches, and you are lazy to rename them.
 ```python
 # change some of the mappings of the 3rd channel of the sampler object
 # note that the mappings will always be a pitch maps to a file name (without file extensions)
@@ -126,4 +127,14 @@ new_song.channel_dict[2]['E2'] = 'Snare'
 new_song.channel_dict[2]['F#2'] = 'CH1'
 ```
 
+You can change the sound modules of each channel by 2 ways:
+```python
+# simply load new sound modules with new path for some of the channels
+new_song.load(1, new_path_of_sound_modules)
+
+# or modify the path of sound modules for some of the channels
+# in 'channel_sound_modules_name' attribute of the sampler object
+# and then reload for the channels which sound modules path has been modified
+new_song.channel_sound_modules_name[0] = new_path_of_sound_modules
+new_song.reload_channel_sounds(1)
 ```
