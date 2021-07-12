@@ -1,4 +1,10 @@
-I wrote a sampler module for musicpy to load sound modules and export audio files (including wav, mp3, ogg and so on) in June 2021, which will be very useful since now you are no longer limited to only midi files (You can take the midi files exported by musicpy and put in DAW to load sound modules and export audio files anyways). Some of the basic audio mixing and editing functionalities are already implemented, including reverse, pan, ADSR envelope (currenly only with audio volumes), fade in/out effects. 
+I wrote a sampler module for musicpy to load sound modules and export audio files (including wav, mp3, ogg and so on) in June 2021, which will be very useful since now you are no longer limited to only midi files (You can take the midi files exported by musicpy and put in DAW to load sound modules and export audio files anyways).
+
+Some of the basic audio mixing and editing functionalities are already implemented, including reverse, pan, ADSR envelope (currenly only with audio volumes), fade in/out effects.
+
+You can also build basic waveforms that appeared on synthesizer, including sine waves, sawtooth waves, square waves, triangle waves and white noises.
+
+Making new timbres using these basic waveforms with musicpy sampler will probably be possible in the near future.
 
 Preparation before importing
 =======
@@ -48,7 +54,7 @@ If the names of some audio files are not pitches, you will need to change the de
 
 I am planning to add support for VST and sf2 files (which are 2 of the most commonly used sound modules format) in musicpy sampler in the future.
 
-Except loading a folder of audio files as a sound moudle, there is another sound moudle format that musicpy sampler currently supports. It is called `ESI`, and is a sound module format invented by myself, which could merge and combine a folder of audio files (and maybe with a settings file) into a single binary file that is more convenient to operate and store. You will need an extra `ESS` file to unzip or load `ESI` file into musicpy sampler, which stores the information of the names and sizes of the audio files you packed into the `ESI` file.
+Except loading a folder of audio files as a sound module, there is another sound module format that musicpy sampler currently supports. It is called `ESI`, and is a sound module format invented by myself, which could merge and combine a folder of audio files (and maybe with a settings file) into a single binary file that is more convenient to operate and store. You will need an extra `ESS` file to unzip or load `ESI` file into musicpy sampler, which stores the information of the names and sizes of the audio files you packed into the `ESI` file.
 
 You can use `make_esi` function to make an esi file easily:
 ```python
