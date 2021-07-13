@@ -215,10 +215,8 @@ new_song.clear_channel(1) # clear the first channel
 # sound modules
 ```
 
-To clear all of the channels of the sampler object, use `clear_all_channels` method,
-note that this method is to delete all of the channels of the sampler object, so that the channel number
-of the sampler object will be 0 after you use this method because there are no channels in the sampler object
-(the name of the sampler object will not be reset)
+To clear all of the channels of the sampler object, use `clear_all_channels` method:  
+(note that this method is to delete all of the channels of the sampler object, so that the channel number of the sampler object will be 0 after you use this method because there are no channels in the sampler object, the name of the sampler object will not be reset)
 
 ```python
 new_song.clear_all_channels()
