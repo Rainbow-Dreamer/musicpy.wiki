@@ -129,6 +129,8 @@ new_song.channel_names = ['Piano', 'Bass', 'Electric Guitar']
 Piano | not loaded
 Bass | not loaded
 Electric Guitar | not loaded
+
+new_song.channel_names[0] = 'Piano 2' # change the name of the first channel to 'Piano 2'
 ```
 
 You can change the channel mappings of the sampler object by modifying `channel_dict` attribute.  
@@ -171,6 +173,28 @@ new_song.bpm = 150 # change the default bpm of new_song to 150
 
 Adding, deleting and clearing channels
 =======
+To add a new channel to the sampler object, use `add_new_channel` method:
+```python
+# this method takes one parameter "name", which is the name of the new channel,
+# if the name parameter is not specified, it will be "Channel number" where number is the new channel's number
+new_song.add_new_channel('Strings') 
+>>> print(new_song)
+[Sampler]
+Channel 1 | not loaded
+Channel 2 | not loaded
+Channel 3 | not loaded
+Channel 4 | not loaded
+Strings | not loaded
+
+new_song.add_new_channel()
+>>> print(new_song)
+[Sampler]
+Channel 1 | not loaded
+Channel 2 | not loaded
+Channel 3 | not loaded
+Strings | not loaded
+Channel 5 | not loaded
+```
 
 Audio mixing and editing
 =======
