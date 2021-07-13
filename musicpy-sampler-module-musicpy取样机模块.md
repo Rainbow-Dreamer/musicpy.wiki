@@ -164,8 +164,7 @@ Channel 3 | not loaded
 ```
 
 Each sampler object will have a default bpm, it is used when you play or export without specifying bpm parameter.  
-The default value of the default bpm of a sampler object is 120. You can modify the default bpm of a sampler object  
-by modifying `bpm` attribute.
+The default value of the default bpm of a sampler object is 120. You can modify the default bpm of a sampler object by modifying `bpm` attribute.
 ```python
 new_song.bpm = 150 # change the default bpm of new_song to 150
 ```
