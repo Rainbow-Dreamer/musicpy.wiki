@@ -131,6 +131,9 @@ Bass | not loaded
 Electric Guitar | not loaded
 
 new_song.channel_names[0] = 'Piano 2' # change the name of the first channel to 'Piano 2'
+
+# or you can use "set_channel_name" method to set the name of the channels, the indexing is 1-based
+new_song.set_channel_name(1, 'Piano 2') # change the name of the first channel to 'Piano 2'
 ```
 
 You can change the channel mappings of the sampler object by modifying `channel_dict` attribute.  
@@ -179,7 +182,7 @@ To add a new channel to the sampler object, use `add_new_channel` method:
 # if the name parameter is not specified, it will be "Channel number" where number is the new channel's number
 new_song.add_new_channel('Strings') 
 >>> print(new_song)
-[Sampler]
+[Sampler] my first song
 Channel 1 | not loaded
 Channel 2 | not loaded
 Channel 3 | not loaded
@@ -188,12 +191,39 @@ Strings | not loaded
 
 new_song.add_new_channel()
 >>> print(new_song)
-[Sampler]
+[Sampler] my first song
 Channel 1 | not loaded
 Channel 2 | not loaded
 Channel 3 | not loaded
 Strings | not loaded
 Channel 5 | not loaded
+```
+
+To delete a channel of the sampler object, use `delete_channel` method, the indexing is 1-based:
+```python
+new_song.delete_channel(1) # delete the first channel
+# or you can use del keyword, the indexing is also 1-based
+del new_song[1] # delete the first channel
+```
+
+To clear a channel of the sampler object, use 'clear_channel' method, the indexing is 1-based:  
+(clear a channel means to reset the channel's name, sound modules and other set attributes)
+```python
+new_song.clear_channel(1) # clear the first channel
+# the name of the first channel will be reset to 'Channel 1', and the sound modules will be reset
+# to 'not loaded' and the loaded sound modules will be unloaded if the first channel has loaded
+# sound modules
+```
+
+To clear all of the channels of the sampler object, use `clear_all_channels` method,
+note that this method is to delete all of the channels of the sampler object, so that the channel number
+of the sampler object will be 0 after you use this method because there are no channels in the sampler object
+(the name of the sampler object will not be reset)
+
+```python
+new_song.clear_all_channels()
+>>> print(new_song)
+[Sampler] my first song
 ```
 
 Audio mixing and editing
