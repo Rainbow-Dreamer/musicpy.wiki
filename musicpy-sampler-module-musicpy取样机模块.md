@@ -322,3 +322,11 @@ More about ESI sound module format
 
 Some other reminders and thoughts
 =======
+Note that the tempo changes and pitch bends will not work for musicpy sampler, but there are some ways to work out.  
+For tempo changes, with `normalize_tempo` function, you can normalize a chord type or a piece type's tempo changes  
+as the tempo changes will straightly appear on the durations and intervals of the notes, which will result in a  
+new chord type or piece type that is essentially the same as before but without tempo changes.  
+For pitch bends, the reason that why it is not working for musicpy sampler is that currently the supported sound modules
+are audio samples (audio files), which pitch cannot be modified primarily, so pitch bends are ignored by musicpy sampler.
+If you want to have pitch bends in the exported audio files, you can have audio samples that is pitch bend itself in the 
+sound modules and set a special pitch with pitch bends audio samples in the mappings of channels.
