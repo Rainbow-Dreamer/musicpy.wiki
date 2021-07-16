@@ -255,13 +255,23 @@ new_song.clear_all_channels()
 
 Audio mixing and editing
 =======
-Currently some basic audio mixing and editing functionalities are already implemented in musicpy sampler. Here we will go through all of them one by one.
+Currently some basic audio mixing and editing functionalities are already implemented in musicpy sampler. Here we will go through all of them one by one.  
+Note that different audio mixing effects can be combined with each other.
 
 ## Reverse a part of musicpy code
-You can add a reverse to the audio generating by musicpy code from the sampler by wrapping the musicpy code with `reverse` function:
+You can add a reverse effect to the audio generating by musicpy code from the sampler by wrapping the musicpy code with `reverse` function,  
+note that you can add reverse to any part of musicpy code as long as it results in note/chord/track/piece type, and then the exported  
+audio file will have only those parts of musicpy code which are wrapped by reverse function reversed.
 ```python
-a = C('cmaj9') % (1, 1/8)
-new_song.export(reverse(a), 1)
+a = C('Cmaj9') % (1, 1/8)
+new_song.export(reverse(a), 1) # export a Cmaj9 chord with a reverse effect
+
+current_song = P([A1, reverse(B1), C1, D1], channels=[0, 1, 2, 3])
+new_song.export(current_song) # export the piece type current_song with the track B1 having a reverse effect
+
+current_song2 = P([A1, B1, C1, D1], channels=[0, 1, 2, 3])
+new_song.export(reverse(current_song2)) # export the piece type current_song with the whole piece type having a reverse effect
+```
 
 Generating and playing with waveforms
 =======
