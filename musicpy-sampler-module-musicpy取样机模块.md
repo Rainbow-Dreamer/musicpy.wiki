@@ -93,20 +93,31 @@ Supported musicpy data structures to export or play include note, chord, piece a
 You can also specify using which channel to play or export if the input is not a piece type. If the input is a piece type, you can specify using which channel for each track using the `channels` attribute of the piece type.
 ```python
 play(self, current_chord, channel_num=1, bpm=None)
+
 # current_chord: the musicpy data structures you want to play by the sampler
+
 # channel_num: the index of channel used to play, 1-based, used when current_chord is note or chord type
+
 # bpm: the BPM (tempo) used to play, if not specified, the sampler will use its own default bpm
 
+
 export(self, obj, mode='wav', action='export', filename='Untitled.wav', channel_num=1, bpm=None)
+
 # obj: the musicpy data structures you want to play by the sampler
+
 # mode: the audio format of the exported audio file you want to have, supports wav, mp3, ogg and so on
-# action: when set to 'export' which is the default value, export the input musicpy data structures to an audio file;
-# when set to 'play', firstly convert the input musicpy data structures to an AudioSegment instance (an audio type in pydub),
-# then play the AudioSegment instance; when set to 'get', convert the input musicpy data structures to an AudioSegment instance
-# and return the AudioSegment instance for further use
+
+# action: when set to 'export' which is the default value, export the input musicpy data structures to
+# an audio file; when set to 'play', firstly convert the input musicpy data structures to an AudioSegment
+# instance (an audio type in pydub), then play the AudioSegment instance; when set to 'get', convert the
+# input musicpy data structures to an AudioSegment instance and return the AudioSegment instance for further use
+
 # filename: the file name of the exported audio file you want to have
+
 # channel_num: the index of channel used to export, 1-based, used when current_chord is note or chord type
+
 # bpm: the BPM (tempo) used to export, if not specified, the sampler will use its own default bpm
+
 
 # play/export chord types examples
 new_song.play(C('C')) # play a C major chord using the sampler object with loaded sound modules of channel 1
