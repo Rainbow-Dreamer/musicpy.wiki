@@ -272,7 +272,7 @@ new_song.export(reverse(current_song2)) # export the piece type current_song2 wi
 ```
 
 ## Set offset of a part of musicpy code
-You can add a offset to the audio generaing by musicpy code from the sampler by wrapping the musicpy code with `offset` function. The unit of the offset is bar (in 4/4 time signature). Add offset to the audio means the audio will start to play at the offset location. In other words, the audio before the offset location will be cut off. Like reverse, this effect also works for common musicpy data structures.
+You can add a offset to the audio generating by musicpy code from the sampler by wrapping the musicpy code with `offset` function. The unit of the offset is bar (in 4/4 time signature). Add offset to the audio means the audio will start to play at the offset location. In other words, the audio before the offset location will be cut off. Like reverse, this effect also works for common musicpy data structures.
 ```python
 a = C('Cmaj9') % (1, 1/8)
 new_song.export(offset(a, 1/8), 1) # export a Cmaj9 chord with an offset at 1/8 bar, which means the audio will
@@ -281,6 +281,18 @@ new_song.export(offset(a, 1/8), 1) # export a Cmaj9 chord with an offset at 1/8 
 current_song = P([A1, B1, C1, D1], channels=[0, 1, 2, 3])
 new_song.export(offset(current_song, 1)) # export the piece type current_song with an offset at 1 bar
 ```
+
+## Add fade in/out effects to a part of musicpy code
+You can add fade in/out effects to the audio generating by musicpy code from the sampler by wrapping the musicpy code with `fade_in` or `fade_out` function. Both of these 2 functions take a parameter `duration` which sets how much time the audio fades in/out, the time unit of duration is milliseconds, note that fade in/out means the volume of the audio gradually changes from 0% to 100% / from 100% to 0%. Also works for common musicpy data structures.
+```python
+a = C('Cmaj9') % (1, 1/8)
+new_song.export(fade_in(a, 500), 1) # export a Cmaj9 chord with an fade in effects of 0.5s, which means the audio will
+# fade in from the beginning by 0.5s
+
+new_song.export(fade_out(a, 500), 1) # export a Cmaj9 chord with an fade out effects of 0.5s, which means the audio will
+# fade out to the end by 0.5s
+```
+
 
 
 Generating and playing with waveforms
