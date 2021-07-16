@@ -259,9 +259,7 @@ Currently some basic audio mixing and editing functionalities are already implem
 Note that different audio mixing effects can be combined with each other.
 
 ## Reverse a part of musicpy code
-You can add a reverse effect to the audio generating by musicpy code from the sampler by wrapping the musicpy code with `reverse` function,  
-note that you can add reverse to any part of musicpy code as long as it results in note/chord/track/piece type, and then the exported  
-audio file will have only those parts of musicpy code which are wrapped by reverse function reversed.
+You can add a reverse effect to the audio generating by musicpy code from the sampler by wrapping the musicpy code with `reverse` function, note that you can add reverse to any part of musicpy code as long as it results in note/chord/track/piece type, and then the exported audio file will have only those parts of musicpy code which are wrapped by reverse function reversed.
 ```python
 a = C('Cmaj9') % (1, 1/8)
 new_song.export(reverse(a), 1) # export a Cmaj9 chord with a reverse effect
@@ -274,9 +272,7 @@ new_song.export(reverse(current_song2)) # export the piece type current_song2 wi
 ```
 
 ## Set offset of a part of musicpy code
-You can add a offset to the audio generaing by musicpy code from the sampler by wrapping the musicpy code with 'offset' function.  
-The unit of the offset is bar (in 4/4 time signature). Add offset to the audio means the audio will start to play at the offset location.  
-In other words, the audio before the offset location will be cut off. Like reverse, this effect also works for common musicpy data structures.
+You can add a offset to the audio generaing by musicpy code from the sampler by wrapping the musicpy code with `offset` function. The unit of the offset is bar (in 4/4 time signature). Add offset to the audio means the audio will start to play at the offset location. In other words, the audio before the offset location will be cut off. Like reverse, this effect also works for common musicpy data structures.
 ```python
 a = C('Cmaj9') % (1, 1/8)
 new_song.export(offset(a, 1/8), 1) # export a Cmaj9 chord with an offset at 1/8 bar, which means the audio will
