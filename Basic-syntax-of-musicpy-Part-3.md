@@ -130,7 +130,7 @@ The composition of the piece class (in order of precedence) is
 
 * track_names: the name of each track (can be left blank)
 
-* channels: a list of channel numbers corresponding to each track (can be left blank)
+* channels: a list of channel numbers corresponding to each track, 0-based (can be left blank)
 
 * name: the name of the piece (can be left blank)
 
