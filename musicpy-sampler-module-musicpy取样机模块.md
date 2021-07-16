@@ -265,35 +265,51 @@ a = C('Cmaj9') % (1, 1/8)
 new_song.export(reverse(a), 1) # export a Cmaj9 chord with a reverse effect
 
 current_song = P([A1, reverse(B1), C1, D1], channels=[0, 1, 2, 3])
-new_song.export(current_song) # export the piece type current_song with the track B1 having a reverse effect
+new_song.export(current_song)
+# export the piece type current_song with the track B1 having a reverse effect
 
 current_song2 = P([A1, B1, C1, D1], channels=[0, 1, 2, 3])
-new_song.export(reverse(current_song2)) # export the piece type current_song2 with the whole piece type having a reverse effect
+new_song.export(reverse(current_song2))
+# export the piece type current_song2 with the whole piece type having a reverse effect
 ```
 
 ## Set offset of a part of musicpy code
 You can add a offset to the audio generating by musicpy code from the sampler by wrapping the musicpy code with `offset` function. The unit of the offset is bar (in 4/4 time signature). Add offset to the audio means the audio will start to play at the offset location. In other words, the audio before the offset location will be cut off. Like reverse, this effect also works for common musicpy data structures.
 ```python
 a = C('Cmaj9') % (1, 1/8)
-new_song.export(offset(a, 1/8), 1) # export a Cmaj9 chord with an offset at 1/8 bar, which means the audio will
-# start to play at the place of 1/8 bar
+new_song.export(offset(a, 1/8), 1)
+# export a Cmaj9 chord with an offset at 1/8 bar, which means the audio will start to play at the place of 1/8 bar
 
 current_song = P([A1, B1, C1, D1], channels=[0, 1, 2, 3])
 new_song.export(offset(current_song, 1)) # export the piece type current_song with an offset at 1 bar
 ```
 
 ## Add fade in/out effects to a part of musicpy code
-You can add fade in/out effects to the audio generating by musicpy code from the sampler by wrapping the musicpy code with `fade_in` or `fade_out` function. Both of these 2 functions take a parameter `duration` which sets how much time the audio fades in/out, the time unit of duration is milliseconds, note that fade in/out means the volume of the audio gradually changes from 0% to 100% / from 100% to 0%. Also works for common musicpy data structures.
+You can add fade in/out effects to the audio generating by musicpy code from the sampler by wrapping the musicpy code with `fade_in` or `fade_out` function. Both of these 2 functions take a parameter `duration` which sets how much time the audio fades in/out, the time unit of duration is milliseconds, note that fade in/out means the volume of the audio gradually changes from 0% to 100% / from 100% to 0%. Also works for common musicpy data structures. There is also a `fade` function where you can set both of fade_in duration and fade_out duration.
 ```python
 a = C('Cmaj9') % (1, 1/8)
-new_song.export(fade_in(a, 500), 1) # export a Cmaj9 chord with an fade in effects of 0.5s, which means the audio will
-# fade in from the beginning by 0.5s
+new_song.export(fade_in(a, 500), 1)
+# export a Cmaj9 chord with a fade in effect of 0.5s, which means the audio will fade in from the beginning by 0.5s
 
-new_song.export(fade_out(a, 500), 1) # export a Cmaj9 chord with an fade out effects of 0.5s, which means the audio will
-# fade out to the end by 0.5s
+new_song.export(fade_out(a, 500), 1)
+# export a Cmaj9 chord with a fade out effect of 0.5s, which means the audio will fade out to the end by 0.5s
+
+new_song.export(fade(a, 500, 2000), 1)
+# export a Cmaj9 chord with a fade in effect of 0.5s and a fade out effect of 2s,
+# which means the audio will fade in from the beginning by 0.5 s and fade out to the end by 2s
 ```
 
+## Add ADSR envelope to a part of musicpy code
+You can add ADSR envelope to the audio generating by musicpy code from the sampler by wrapping the musicpy code with `adsr` function. Note that currently the ADSR envelope added to the musicpy code only controls volumes of the audio, which is the most classic way that ADSR envelope works. `adsr` function takes 4 parameters which respond to ADSR: `attack`, `decay`, `sustain`, `release`. `attack` specifies how much time the audio fades in from the beginning, `decay` specifies how much time the audio decrease its volume, `sustain` specifies the sustain level that the audio decreases to, `release` specifies how much time the audio fades out to the end. ADSR envelope is a tool that works well not only for musicpy data structures, but also for basic waveforms that could be generating from musicpy sampler, as there are many possibilities in terms of timbres when combining ADSR envelope with basic waveforms (sine waves, triangle waves, etc.), The time unit of attack, decay and release are all milliseconds, the volume level unit of sustain is percentage, where 0% is mute and 100% is the loudest (could be an integer or float).
+```python
+a = C('Cmaj9') % (1, 1/8)
+new_song.export(adsr(a, 500, 1000, 20, 2000), 1)
+# export a Cmaj9 chord with an ADSR envelope where attack = 0.5s, decay = 1s, sustain = 20%, release = 2s
+```
 
+## Panning and volume of channels
+The pannings and volumes of channels of a piece type (or track type) also works for musicpy sampler, 
+as they will work the same as the output midi files.
 
 Generating and playing with waveforms
 =======
