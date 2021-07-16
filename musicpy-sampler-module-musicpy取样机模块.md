@@ -126,8 +126,8 @@ new_song.play(C('C'), 2, bpm=165) # do the same thing except using channel 2 wit
 
 new_song.export(C('C'), mode='wav') # export a C major chord as a wav file, using sound modules of channel 1
 new_song.export(C('C'), mode='mp3') # export a C major chord as a mp3 file, using sound modules of channel 1
-new_song.export(C('C'), channel_num=2, mode='wav', filename='my first song.wav') # export a C major chord as a wav file,
-# using sound modules of channel 2, the name of the exported wav file is "my first song.wav"
+new_song.export(C('C'), channel_num=2, mode='wav', filename='my first song.wav') # export a C major chord as
+# a wav file, using sound modules of channel 2, the name of the exported wav file is "my first song.wav"
 
 # play/export piece types examples
 rule1 = lambda x: x % (1 / 8, 1 / 8) @ [1, 2, 3, 2]
@@ -141,9 +141,11 @@ current_song = P([part1 % 2 | (part1 + octave) % 2, part1_bass % 4, part1_harmon
                  start_times=[0, 0, 4, 4.03],
                  channels=[0, 1, 1, 2])
 new_song.play(current_song) # play the piece type current_song
-new_song.export(current_song, filename='my first song.wav') # export the piece type current_song to a wav file named "my first song.wav"
-new_song.export(current_song, action='play') # this will play the piece type current_song, but firstly compiled it to an audio object, this is
-# different from play function which is playing on the fly, this method will be slower to start playing but will have more stable playing
+new_song.export(current_song, filename='my first song.wav') # export the piece type current_song to
+# a wav file named "my first song.wav"
+new_song.export(current_song, action='play') # this will play the piece type current_song,
+# but firstly compiled it to an audio object, this is different from play function which is
+# playing on the fly, this method will be slower to start playing but will have more stable playing
 ```
 
 Modify sampler's attributes
