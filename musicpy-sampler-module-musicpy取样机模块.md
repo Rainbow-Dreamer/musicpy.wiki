@@ -330,7 +330,50 @@ audio(C('C'), new_song) # generate an AudioSegment object with the new_song samp
 ```
 
 ## Convert a list of audio objects to a chord type
+If you have a list of AudioSegment objects and wanted to convert it to a chord type, you can use `audio_chord` function.
+```python
+audio_chord(audio_list, interval=0, duration=1/4, volume=127)
 
+# audio_list: a list of AudioSegment objects to convert to chord type
+
+# interval: the intervals of the chord type, you can refer to the interval parameter in the constructor function of chord type
+
+# duration: the durations of the chord type, you can refer to the duration parameter in the constructor function of chord type
+
+# volume: the volumes of the chord type, you can refer to the volume parameter in the constructor function of chord type
+
+audio_chord([audio(C('Cmaj7') + i, new_song) for i in range(10)], 1/8, 1, 50)
+# generate a chord type of AudioSegment objects with interval = 1/8, duration = 1, volume = 50
+```
+
+## Load audio files from path into audio objects
+Loading sound modules into the sampler objects might be convenient to do a play or export operation for whole musicpy data strcutures, 
+but sometimes we need to operate on more single audio files one by one. You can use `sound` class to load an audio file from a file path 
+and could use its `sounds` attribute (which is an AudioSegment object) in a chord type or piece type as an audio clip. An AudioSegment object 
+could be used as a note in a chord type, and since piece type is built upon chord types, an AudioSegment object also works in piece types.
+```python
+sound(path, format=None)
+
+# path: the file path of the audio file you want to load
+
+# format: the audio file format of the audio file you want to load, if not specified,
+# then auto detect the audio file format from its filename extension
+
+sound_effect_1 = sound('sound effect.wav') # load an audio file 'sound effect.wav' as a sound object
+sound_effect_1.play() # you can use sound object's function play to play the audio
+sound_effect_1.stop() # stop playing the audio
+
+curren_audio = audio_chord([sound_effect_1.sounds, other_audio_objects])
+# used the sound object's sounds attribute as an audio clip
+```
+
+## Globally play and stop audio clips
+You can use `play_audio` function to globally play AudioSegment objects and sound objects 
+(and pitch objects as well, which will be talked about later), and you can use `stop` function to stop all sounds playing currently.
+```python
+play_audio(sound_effect_1) # play the audio clip of sound object sound_effect_1
+stop() # stop all sounds playing currently
+```
 
 Generating and playing with waveforms
 =======
