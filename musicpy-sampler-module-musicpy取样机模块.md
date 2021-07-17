@@ -460,6 +460,9 @@ write a new class that inherits SignalGenerator (which is set SignalGenerator as
 
 Pitch shifter (make a whole sound module using only one recording audio file)
 =======
+There is a pitch shifter written in musicpy sampler module to make pitch changes of audio clips. 
+You can change pitch of audio clips to higher or lower by not only semitones, but could be more 
+microtonal.
 
 More about ESI sound module format
 =======
