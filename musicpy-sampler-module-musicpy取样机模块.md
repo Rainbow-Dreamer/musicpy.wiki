@@ -437,6 +437,26 @@ The generated chord types of basic waveforms could be used as regular musicpy da
 sampler object, and could be put in a piece type (or a track type) to play/export by the sampler object (just don't forget you need to 
 load at least 1 sound module into the sampler object to play/export or you can modify the channel_sound_modules attribute)
 
+## Generate more general waveforms
+You can use `pulse` function to generate more general waveforms, where you can specify the duty cycle of the waveform. 
+Actually this still limits to only pulse waves (which includes square waves), but you can have a lot more new timbres from this function.
+```python
+pulse(freq=440, duty_cycle=0.5, duration=1000, volume=0)
+
+# freq: the frequency of the waveforms
+
+# duty_cycle: the duty cycle of the pulse wave, note that square waves have duty cycle of 50% (duty_cycle = 0.5)
+
+new_waveform = pulse(440, 0.2, 2000, 20)
+# generate a pulse wave of duty cycle of 20% with frequency 440 hz (A4), duration of 2s, volume of 20%
+```
+
+If you want to generate general waveforms from mathematical and statistical functions, you can import SignalGenerator class from pydub, 
+```python
+from pydub.generators import SignalGenerator
+```
+write a new class that inherits SignalGenerator (which is set SignalGenerator as a parent class), and override `__init__` and `generate` methods, where `__init__` is the constructor function and `generate` is the function that yields sample data as an iterator when called each time. You can refer to [here](https://github.com/jiaaro/pydub/blob/master/pydub/generators.py) to see how to override `generate` function of SignalGenerator to use mathematical and statistical functions to generate more general waveforms.
+
 
 Pitch shifter (make a whole sound module using only one recording audio file)
 =======
