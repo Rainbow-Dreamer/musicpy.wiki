@@ -543,10 +543,66 @@ pitch_1.export_sound_files(path='.', folder_name="someone's voice", start='A0', 
 
 >>> len(pitch_1) # you can use len(pitch) to get the length of the audio clips in the pitch object in milliseconds
 2000
+
+# the play and stop function of the pitch object are similar to the sound object
+pitch_1.play()
+pitch_1.stop()
 ```
 
 More about ESI sound module format
 =======
+ESI is a sound module format invented by myself to pack a folder of audio files (and maybe with a settings file) into a single 
+binary file that is more convenient to operate and store. The name of ESI stands for Easy Sampler Instrument. 
+Easy sampler is one of my other projects, which is a whole music sampler and tracker (or you can call it a simple DAW) that is fully 
+compatible with musicpy. You can use easy sampler to load sound modules and make music with musicpy, export audio files with various of 
+audio file formats. Easy sampler has GUI, so you can make music with musicpy and some helps from GUI. This project is on github (click [here](https://github.com/Rainbow-Dreamer/easy-sampler)), you could add a star or fork if you like it.
+
+In fact, the musicpy sampler module is a porting of easy sampler in musicpy. I firstly finished the development of easy sampler, and then 
+port the functionalities of easy sampler to musicpy, which results in a new module in musicpy called musicpy sampler. So musicpy sampler module 
+is essentially a non-GUI version of easy sampler. I almost port all of the functionalities of easy sampler to the musicpy sampler module, 
+so easy sampler and the musicpy sampler module share almost the same set of functionalities. As the name of ESI, this sound module format comes 
+from easy sampler, you can make, load and unzip ESI files in easy sampler.
+
+You can use `make_esi` function to make ESI sound modules from a folder of audio files. Each time you make an ESI file from a folder of audio files, you will have an ESS file generated together with the ESI file at the same file path. The ESS files is used to load or unzip ESI files, because the ESS files stores the informations of the names and file sizes of the audio files, which is used to split the data of the ESI files to become the same audio files as what before you make the ESI files. The name of ESS stands for Easy sampler Split. The ESS files are necessary for loading and unzipping ESI files.
+
+Besides audio files, you can also add a settings file in the folder to make ESI file, which is a text file (.txt) of some informations to set the mappings of the sound module's dictionary of a channel.  
+The format is very simple, you write a change of mappings with `pitch,value` on each line, note that the whitespaces will be counted into pitch and 
+value, so it is recommended to not add any whitespaces in each line.
+
+I will give an example of the format of the informations in a settings file.  
+If we want to change some of the mappings of a channel with drum sound module, for example,
+```python
+new_song.channel_dict[2]['C2'] = 'Kick'
+new_song.channel_dict[2]['E2'] = 'Snare'
+new_song.channel_dict[2]['F#2'] = 'CH1'
+```
+Then we can write this in the settings file in the drum sound modules folder:
+```
+C2,Kick
+E2,Snare
+F#2,CH1
+```
+and then use
+```python
+new_song.load(3, esi='drum.esi', ess='drum.ess')
+```
+to load drum sound modules (if the name of drum's ESI file is called drum.esi and ESS file is called drum.ess).
+
+You can use `unzip_esi` function to unzip ESI files into a folder of audio files (and a settings file if it has) for further uses. 
+You will need the ESS files corresponding to the ESI files to unzip correctly.
+```python
+unzip_esi(file_path, split_file_path, folder_name=None)
+
+# file_path: the file path of the ESI file
+
+# split_file_path: the file path of the ESS file
+
+# folder_name: the name of the folder you unzip to
+
+unzip('drum.esi', 'drum.ess', 'drum from esi')
+# unzip the audio files from drum.esi to a folder named 'drum from esi'
+```
+
 
 Some other reminders and thoughts
 =======
