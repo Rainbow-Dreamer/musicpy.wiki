@@ -540,6 +540,9 @@ pitch_1.export_sound_files(path='.', folder_name="someone's voice", start='A0', 
 
 # note that for both of generate_dict and export_sound_files methods, you can specify
 # the method to make pitch changes with mode parameter.
+
+>>> len(pitch_1) # you can use len(pitch) to get the length of the audio clips in the pitch object in milliseconds
+2000
 ```
 
 More about ESI sound module format
