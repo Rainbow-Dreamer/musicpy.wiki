@@ -437,24 +437,24 @@ get_wave(C('C') % (1, 1/8), 'sine', volume=20) # 产生一个C大三和弦的正
 至少要加载1个音源到取样机对象中才能播放/导出，或者你可以修改channel_sound_modules属性)
 
 ## 生成更加一般形式的波形
-你可以使用`pulse`函数来生成更多的通用波形，你可以指定波形的占空比。
+你可以使用`pulse`函数来生成更加一般形式的波形，你可以指定波形的占空比duty_cycle。
 实际上这仍然只限于脉冲波（包括方波），但你可以从这个函数中获得更多的新音色。
 ```python
 pulse(freq=440, duty_cycle=0.5, duration=1000, volume=0)
 
 # freq: 波形的频率
 
-# duty_cycle：脉冲波的占空比，注意方波的占空比是50%（ duty_cycle = 0.5)
+# duty_cycle：脉冲波的占空比，注意方波的占空比是50% (duty_cycle = 0.5)
 
 new_waveform = pulse(440, 0.2, 2000, 20)
-#产生一个占空比为20%的脉冲波，频率为440赫兹（A4），持续时间为2秒，音量为20%。
+# 产生一个占空比为20%的脉冲波，频率为440赫兹（A4），持续时间为2秒，音量为20%。
 ```
 
-如果你想从数学和统计函数中生成一般的波形，你可以从pydub导入SignalGenerator类。
+如果你想从数学和统计函数中生成更加一般形式的波形，你可以从pydub导入SignalGenerator类。
 ```python
 from pydub.generators import SignalGenerator
 ```
-写一个新的类，继承SignalGenerator（设置SignalGenerator为父类），并覆盖`__init__`和`generate`方法，其中`__init__`是构造函数，`generate`是每次调用时产生采样数据作为迭代器的函数。你可以参考[这里](https://github.com/jiaaro/pydub/blob/master/pydub/generators.py)，看看如何覆盖SignalGenerator的`generate`函数，使用数学和统计函数来生成更多的通用波形。
+写一个新的类，继承SignalGenerator（设置SignalGenerator为父类），并重载`__init__`和`generate`方法，其中`__init__`是构造函数，`generate`是每次调用时产生采样数据作为迭代器的函数。你可以参考[这里](https://github.com/jiaaro/pydub/blob/master/pydub/generators.py)，看看如何重载SignalGenerator的`generate`函数，使用数学和统计函数来生成更加一般形式的波形。
 
 
 变调器（只用一个录音音频文件就可以制作一个完整的音源)
