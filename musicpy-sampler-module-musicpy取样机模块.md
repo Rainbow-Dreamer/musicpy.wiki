@@ -2,7 +2,7 @@
 
 一些基本的混音和编辑功能已经实现，包括反向、平移、ADSR包络（目前只有音频音量）、淡入/淡出效果。
 
-你还可以建立合成器上出现的基本波形，包括正弦波、锯齿波、方波、三角波和白噪声。
+你还可以建立合成器上出现的基本波形，包括正弦波、锯齿波、方波、三角波和白噪音。
 
 用musicpy采样机的这些基本波形制作新的音色，可能在不久的将来就能实现。
 
@@ -120,13 +120,13 @@ export(self, obj, mode='wav', action='export', filename='Untitled.wav', channel_
 
 
 # 播放/导出和弦类型的例子
-new_song.play(C('C')) # 用加载了通道1的音源的采样机对象播放一个C大调和弦
+new_song.play(C('C')) # 用加载了通道1的音源的采样机对象播放一个C大三和弦
 new_song.play(C('C'), 2) # 除了使用通道2，做同样的事情
 new_song.play(C('C'), 2, bpm=165) #做同样的事情，除了使用通道2和BPM 165
 
-new_song.export(C('C'), mode='wav') # 输出一个C大调和弦为wav文件，使用通道1的音源
-new_song.export(C('C'), mode='mp3') # 将一个C大调和弦导出为mp3文件，使用通道1的音源。
-new_song.export(C('C'), channel_num=2, mode='wav', filename='my first song.wav') # 将一个 C 大调和弦导出为
+new_song.export(C('C'), mode='wav') # 输出一个C大三和弦为wav文件，使用通道1的音源
+new_song.export(C('C'), mode='mp3') # 将一个C大三和弦导出为mp3文件，使用通道1的音源。
+new_song.export(C('C'), channel_num=2, mode='wav', filename='my first song.wav') # 将一个 C大三和弦导出为
 # 一个 wav 文件，使用通道 2 的音源，导出的 wav 文件的名字是 "my first song.wav"
 
 #播放/导出棋子类型的例子
@@ -298,11 +298,11 @@ new_song.export(fade(a, 500, 2000), 1)
 ```
 
 ##将ADSR包络添加到musicpy代码的某个部分
-你可以通过用`adsr`函数包装musicpy代码，在采样机的musicpy代码生成的音频中添加ADSR包络。注意，目前添加到musicpy代码中的ADSR包络只控制音频的音量，这是ADSR包络工作的最经典方式。`adsr`函数需要4个响应ADSR的参数：`attack`, `decay`, `sustain`, `release`。`attack`指定音频从开始淡入的时间，`decay`指定音频减少音量的时间，`sustain`指定音频减少到的维持水平，`release`指定音频淡出到结束的时间。ADSR包络是一个很好的工具，不仅适用于musicpy的数据结构，也适用于musicpy采样机生成的基本波形，因为当ADSR包络与基本波形（正弦波、三角波等）结合时，在音色方面有很多可能性，攻击、衰减和释放的时间单位都是毫秒，持续的音量单位是百分比，其中0%是静音，100%是最大声（可以是整数或浮点数）。
+你可以通过用`adsr`函数包装musicpy代码，在采样机的musicpy代码生成的音频中添加ADSR包络。注意，目前添加到musicpy代码中的ADSR包络只控制音频的音量，这是ADSR包络工作的最经典方式。`adsr`函数需要4个响应ADSR的参数：`attack`(起音), `decay`(衰减), `sustain`(延持), `release`(释音)。`attack`指定音频从开始淡入的时间，`decay`指定音频减少音量的时间，`sustain`指定音频减少到的延持水平，`release`指定音频淡出到结束的时间。ADSR包络是一个很好的工具，不仅适用于musicpy的数据结构，也适用于musicpy采样机生成的基本波形，因为当ADSR包络与基本波形（正弦波、三角波等）结合时，在音色方面有很多可能性，起音、衰减和释音的时间单位都是毫秒，延持的音量单位是百分比，其中0%是静音，100%是最大声（可以是整数或小数）。
 ```python
 a = C('Cmaj9') % (1, 1/8)
 new_song.export(adsr(a, 500, 1000, 20, 2000), 1)
-# 输出一个带有ADSR包络的Cmaj9和弦，其中攻击=0.5s，衰减=1s，维持=20%，释放=2s
+# 输出一个带有ADSR包络的Cmaj9和弦，其中起音=0.5s，衰减=1s，延持=20%，释音=2s
 ```
 ## 平移和通道的音量
 一个作品类型（或音轨类型）的通道的平移和音量也适用于musicpy采样机。
@@ -321,9 +321,9 @@ audio(obj, sampler, channel_num=1, bpm=None)
 
 # channel_num：你想在采样机对象中使用的通道索引，以1为基准
 
-# bpm: 用于生成音频的BPM（节奏），如果没有指定，则使用采样机的默认bpm
+# bpm: 用于生成音频的BPM(速度)，如果没有指定，则使用采样机的默认bpm
 
-audio(C('C'), new_song) # 用new_song采样机对象的第一个通道生成一个C大调和弦的AudioSegment对象
+audio(C('C'), new_song) # 用new_song采样机对象的第一个通道生成一个C大三和弦的AudioSegment对象
 ```
 
 ##将一个音频对象的列表转换成和弦类型
@@ -377,7 +377,7 @@ stop() # 停止当前播放的所有声音
 
 生成和播放波形
 =======
-Musicpy采样机可以生成一些合成器上出现的基本波形，包括正弦波、锯齿波、方波、三角波和白噪声。这里我们将通过musicpy采样机模块中可以生成基本波形的功能。 
+Musicpy采样机可以生成一些合成器上出现的基本波形，包括正弦波、锯齿波、方波、三角波和白噪音。这里我们将通过musicpy采样机模块中可以生成基本波形的功能。 
 ## 正弦波
 要生成正弦波，你可以使用`sine`函数，这是一个全局函数（它不是采样机类的方法，而是全局使用的）。
 ```python
@@ -387,25 +387,25 @@ sine(freq=440, duration=1000, volume=0)
 
 # duration: 正弦波的持续时间，时间单位是毫秒
 
-# volume: 正弦波的体积，单位是百分比，从0%到100%，可以是整数或浮点数
+# volume: 正弦波的音量大小，单位是百分比，从0%到100%，可以是整数或小数
 
 sine_A4 = sine(440, 2000, 20) # 产生一个频率为440 hz（A4）、持续时间为2s、音量为20%的正弦波音频段
 ```
 
 ##三角波、锯齿波、方波
 要生成这些基本波形，参数与正弦波相同，你只需要把函数的名称从`正弦波`改为 
-`三角形`/`锯齿形`/`方形`。
+`三角波`/`锯齿波`/`方波`。
 
-## 白噪声
-为了产生白噪声，你可以使用`white_noise`函数
+## 白噪音
+为了产生白噪音，你可以使用`white_noise`函数
 ```python
 white_noise(duration=1000, volume=0)
 
-# duration: 白噪声的持续时间，时间单位是毫秒
+# duration: 白噪音的持续时间，时间单位是毫秒
 
-# volume: 白噪声的体积，单位是百分比，从0%到100%，可以是整数或浮点数
+# volume: 白噪音的音量大小，单位是百分比，从0%到100%，可以是整数或小数
 
-white_noise(2000, 20) # 产生一个持续时间为2s、音量为20%的白噪声
+white_noise(2000, 20) # 产生一个持续时间为2s、音量为20%的白噪音
 ```
 
 ##生成一个和弦类型的基本波形
@@ -428,10 +428,10 @@ get_wave(sound, mode='sine', bpm=120, volume=None)
 
 # bpm：基本波形的BPM（速度），这将决定生成的基本波形的绝对持续时间。
 
-# volume：基本波形的体积，可以是一个整数或浮点数，也可以是一个体积列表，单位是百分比。
-# 如果设置为 None，则使用 musicpy 数据结构的体积
+# volume：基本波形的音量大小，可以是一个整数或小数，也可以是一个音量大小列表，单位是百分比。
+# 如果设置为 None，则使用 musicpy 数据结构的音量大小
 
-get_wave(C('C') % (1, 1/8), 'sine', volume=20) # 产生一个C大调和弦的正弦波类型，音量为20%。
+get_wave(C('C') % (1, 1/8), 'sine', volume=20) # 产生一个C大三和弦的正弦波类型，音量为20%。
 ```
 生成的基本波形的和弦类型可以作为常规的musicpy数据结构用于 
 采样机对象的播放/导出功能中作为常规的musicpy数据结构使用，并且可以放在一个乐曲类型（或一个音轨类型）中，由采样机对象播放/导出（只是别忘了你需要 
@@ -455,7 +455,7 @@ new_waveform = pulse(440, 0.2, 2000, 20)
 ```python
 from pydub.generators import SignalGenerator
 ```
-写一个新的类，继承SignalGenerator（设置SignalGenerator为父类），并覆盖`__init__`和`generate`方法，其中`__init__`是构造函数，`generate`是每次调用时产生样本数据作为迭代器的函数。你可以参考[这里](https://github.com/jiaaro/pydub/blob/master/pydub/generators.py)，看看如何覆盖SignalGenerator的`generate`函数，使用数学和统计函数来生成更多的通用波形。
+写一个新的类，继承SignalGenerator（设置SignalGenerator为父类），并覆盖`__init__`和`generate`方法，其中`__init__`是构造函数，`generate`是每次调用时产生采样数据作为迭代器的函数。你可以参考[这里](https://github.com/jiaaro/pydub/blob/master/pydub/generators.py)，看看如何覆盖SignalGenerator的`generate`函数，使用数学和统计函数来生成更多的通用波形。
 
 
 变调器（只用一个录音音频文件就可以制作一个完整的音源)
@@ -467,7 +467,7 @@ from pydub.generators import SignalGenerator
 你可以使用`pitch`类从文件路径加载音频文件，你可以使用pitch对象做一些有趣的事情。
 
 你可以使用pitch对象的`pitch_shift`函数来改变音频片段的音调，单位是半音，可以是 
-单位是半音，可以是整数或浮点数，有两种方法来改变音高，'pydub'或'librosa'方法，你可以选择其中之一。
+单位是半音，可以是整数或小数，有两种方法来改变音高，'pydub'或'librosa'方法，你可以选择其中之一。
 我将在后面解释这两种方法的区别。音调变化的结果是一个AudioSegment对象。
 
 简而言之，你可以在一个半音值的pitch对象后面使用`+`和`-`来执行音高变化。
@@ -602,8 +602,7 @@ unzip('drum.esi', 'drum.ess', 'drum from esi')
 
 一些其他的提醒和想法
 =======
-注意，节奏变化和音高弯曲对musicpy采样机不起作用，但有一些方法可以解决。 
-对于速度变化，通过`normalize_tempo`函数，你可以将和弦类型或乐曲类型的速度变化正常化，因为速度变化会直接出现在音符的持续时间和间隔上，这将导致一个新的和弦类型或乐曲类型与以前基本相同，但没有速度变化。 
-对于音高弯曲，为什么它在musicpy采样机上不起作用的原因是，目前支持的音源
-是音频样本（音频文件），其音高主要不能被修改，所以音高弯曲被musicpy sampler忽略了。
-如果你想在导出的音频文件中使用音高弯曲，你可以在音源中使用音高弯曲的音频样本，并在通道的映射中设置一个特殊的音高弯曲的音频样本。
+注意，速度变化和弯音在musicpy采样机中不起作用，但有一些方法可以解决。 
+对于速度变化，通过`normalize_tempo`函数，你可以将和弦类型或乐曲类型的速度变化标准化，因为速度变化会直接出现在音符的持续时间和间隔上，这将导致生成的新的和弦类型或乐曲类型与之前的本质上是相同的，但没有速度变化。 
+对于弯音，为什么它在musicpy采样机上不起作用的原因是，目前支持的音源是音频采样（音频文件），其音高主要不能被修改，所以弯音被musicpy sampler忽略了。
+如果你想在导出的音频文件中使用弯音，你可以在音源中使用弯音的音频采样，并在通道的映射中设置一个特殊的弯音的音频采样。
