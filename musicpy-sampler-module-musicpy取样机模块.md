@@ -493,20 +493,25 @@ pitch(path, note='C5', format=None)
 
 pitch_1 = pitch('voice.wav', note='C5') # load an audio file of someone's voice, pitch is C5
 new_pitch_1 = pitch_1.pitch_shift(1) # shift up the pitch of pitch_1 by 1 semitone, and get an AudioSegment object
-# the default pitch shift method is `librosa`, you can specify the pitch shift method to be 'pydub' using mode parameter
+# the default pitch shift method is `librosa`, you can specify the pitch shift method to be
+# 'pydub' using mode parameter
 new_pitch_1 = pitch_1.pitch_shift(1, mode='pydub') # shift up the pitch of pitch_1 by 1 semitone, using 'pydub' method
 
-# the differences between 'pydub' and 'librosa' methods are that 'pydub' method make pitch changes by changing the sample rates 
-of the audio clips (or you can say frame rates), but this results in speed changes of the audio clips while making the pitch changes.
-# In 'pydub' method, the higher the pitch changes to, the faster the audio clip changes to, in contrast, if the pitch changes to be lower,
-# the audio clip changes to be slower, in other words, the length of the audio clip changes, which is not we want in many situations,
-# although 'pydub' method is much more faster than 'librosa' method in comparison.
-# In 'librosa' method, it performs a FFT to the raw audio data of the audio clips, and get a numpy array of the result of FFT,
-# and using the numpy array to make transformations in order to make pitch changes, this method is slower since it performs some
-# mathematical and statistical computations, but the speed of the audio clips won't change, the length of the audio clips will remain the same
-# before the pitch changes. Note that 'librosa' method might result in a lower audio quality after pitch changes compared to 'pydub' method,
-# especially when make pitch changes to long audio clips (several minutes for example), if it is an audio clip for not more than few seconds,
-# this is not that noticeable. The default method of pitch_shift function of the pitch object is 'librosa' method.
+# the differences between 'pydub' and 'librosa' methods are that 'pydub' method make pitch changes by changing
+# the sample rates of the audio clips (or you can say frame rates), but this results in speed changes of the
+# audio clips while making the pitch changes.
+# In 'pydub' method, the higher the pitch changes to, the faster the audio clip changes to, in contrast, if the
+# pitch changes to be lower, the audio clip changes to be slower, in other words, the length of the audio clip
+# changes, which is not we want in many situations, although 'pydub' method is much more faster than 'librosa'
+# method in comparison.
+# In 'librosa' method, it performs a FFT to the raw audio data of the audio clips, and get a numpy array of
+# the result of FFT, and using the numpy array to make transformations in order to make pitch changes,
+# this method is slower since it performs some mathematical and statistical computations, but the speed of
+# the audio clips won't change, the length of the audio clips will remain the same before the pitch changes.
+# Note that 'librosa' method might result in a lower audio quality after pitch changes compared to 'pydub' method,
+# especially when make pitch changes to long audio clips (several minutes for example), if it is an audio clip
+# for not more than few seconds, this is not that noticeable.
+# The default method of pitch_shift function of the pitch object is 'librosa' method.
 ```
 
 More about ESI sound module format
