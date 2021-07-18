@@ -1,18 +1,18 @@
-我在2021年6月为musicpy写了一个采样机模块，用于加载音源和导出音频文件（包括wav、mp3、ogg等），这将非常有用，因为现在你不再局限于midi文件（其实你也可以把musicpy导出的midi文件放在DAW中加载音源和导出音频文件）。
+我在2021年6月为musicpy写了一个取样机模块，用于加载音源和导出音频文件（包括wav、mp3、ogg等），这将非常有用，因为现在你不再局限于midi文件（其实你也可以把musicpy导出的midi文件放在DAW中加载音源和导出音频文件）。
 
 一些基本的混音和编辑功能已经实现，包括反向、平移、ADSR包络（目前只有音频音量）、淡入/淡出效果。
 
 你还可以建立合成器上出现的基本波形，包括正弦波、锯齿波、方波、三角波和白噪音。
 
-用musicpy采样机的这些基本波形制作新的音色，可能在不久的将来就能实现。
+用musicpy取样机的这些基本波形制作新的音色，可能在不久的将来就能实现。
 
 ## 目录
 - [导入前的准备工作](#导入前的准备工作)
-- [初始化一个采样机对象](#初始化一个采样机对象)
+- [初始化一个取样机对象](#初始化一个取样机对象)
 - [支持的音源](#支持的音源)
 - [加载音源](#加载音源)
 - [播放和导出音频文件](#播放和导出音频文件)
-- [修改采样机的属性](#修改采样机的属性)
+- [修改取样机的属性](#修改取样机的属性)
 - [添加、删除和清除通道](#添加删除和清除通道)
 - [混音和编辑](#混音和编辑)
 - [生成和播放波形](#生成和播放波形)
@@ -29,7 +29,7 @@
 
 注意2：如果你使用的是Linux，由于Linux需要一些额外的依赖来构建和安装simpleaudio，你必须先在Linux的终端运行`sudo apt-get install -y python3-dev libasound2-dev`，然后再做和注意1一样的事情。
 
-注意3: 在主文件夹的`musicpy`文件夹中的`simpleaudio`文件夹是一个经过修改和重新编译的simpleaudio模块，它与你可以用`pip install simpleaudio`下载的版本不同。它是由我修改的，我改变了它的一些C语言的源代码，以便与musicpy采样机的功能有更好的兼容性，然后我用修改后的C源代码重建了.pyd文件。注意，这是在32位的python版本下编译的，所以如果你想开始使用musicpy sampler，你必须使用32位的python版本才能导入这个修改过的simpleaudio模块。如果你使用的是64位的python版本，并且不想切换到32位的python版本，你可以做和注1一样的事情，但是musicpy sampler的一些特殊功能可能无法正常工作。
+注意3: 在主文件夹的`musicpy`文件夹中的`simpleaudio`文件夹是一个经过修改和重新编译的simpleaudio模块，它与你可以用`pip install simpleaudio`下载的版本不同。它是由我修改的，我改变了它的一些C语言的源代码，以便与musicpy取样机的功能有更好的兼容性，然后我用修改后的C源代码重建了.pyd文件。注意，这是在32位的python版本下编译的，所以如果你想开始使用musicpy sampler，你必须使用32位的python版本才能导入这个修改过的simpleaudio模块。如果你使用的是64位的python版本，并且不想切换到32位的python版本，你可以做和注1一样的事情，但是musicpy sampler的一些特殊功能可能无法正常工作。
 
 接下来，请在[Release](https://github.com/Rainbow-Dreamer/musicpy/releases/latest)中下载`ffmpeg.rar`，从文件中提取ffmpeg文件夹，然后把文件夹放到`C:`，如果你是在Windows上，或者在macOS/Linux上的同等根路径。
 
@@ -37,15 +37,15 @@
 
 最后，重新启动计算机。
 
-然后你可以在IDE或cmd/terminal中用这一行导入采样机模块。
+然后你可以在IDE或cmd/terminal中用这一行导入取样机模块。
 ```python
 from musicpy.sampler import *
 ```
 可能会有一些pydub的警告显示出来，但这并没有关系。
 
-初始化一个采样机对象
+初始化一个取样机对象
 =======
-假设我们想做一首新歌，我们将初始化一个名为 'my first song'的采样机。
+假设我们想做一首新歌，我们将初始化一个名为 'my first song'的取样机。
 
 这首歌将包含3种乐器，每种乐器有一个通道，所以总共有3个通道。
 
@@ -57,18 +57,18 @@ Channel 1 | not loaded
 Channel 2 | not loaded
 Channel 3 | not loaded
 ```
-现在你已经初始化了一个有3个通道的采样机对象。`not loaded`意味着目前这个通道还没有加载任何音源。
-接下来我们需要知道musicpy采样机目前支持哪些类型的音源并能成功加载。
+现在你已经初始化了一个有3个通道的取样机对象。`not loaded`意味着目前这个通道还没有加载任何音源。
+接下来我们需要知道musicpy取样机目前支持哪些类型的音源并能成功加载。
 
 支持的音源
 =======
-Musicpy采样机目前可以加载一个文件夹的音频文件作为每个通道的音源，音频文件的格式可以是混合的（例如，文件夹可以包含wav、mp3、ogg等文件的混合物）。强烈建议将每个音频文件命名为一个音高，例如，`C5.wav`，这是一个带有八度数的音符名称。如果音符名中含有平号，建议改成带有尖号的同等音符名（在十二音平均律中），例如，如果是`Ab5.wav`，改成`G#5.wav`。
+Musicpy取样机目前可以加载一个文件夹的音频文件作为每个通道的音源，音频文件的格式可以是混合的（例如，文件夹可以包含wav、mp3、ogg等文件的混合物）。强烈建议将每个音频文件命名为一个音高，例如，`C5.wav`，这是一个带有八度数的音符名称。如果音符名中含有平号，建议改成带有尖号的同等音符名（在十二音平均律中），例如，如果是`Ab5.wav`，改成`G#5.wav`。
 
 如果一些音频文件的名称不是音高，你将需要改变musicpy音符名称到这些音频文件的文件名的默认映射，以便将音高与你想要的相应音频文件正确匹配。我将在后面讲到这一点。
 
-我计划将来在musicpy采样机中增加对VST和sf2文件的支持（这是两种最常用的音源格式）。
+我计划将来在musicpy取样机中增加对VST和sf2文件的支持（这是两种最常用的音源格式）。
 
-除了加载一个音频文件的文件夹作为一个音源外，musicpy sampler目前还支持另一种音源格式。它叫做 `ESI`，是我自己发明的一种音源格式，它可以把一个音频文件的文件夹（也许还有一个设置文件）合并成一个二进制文件，更方便操作和储存。你需要一个额外的`ESS`文件来解压或加载`ESI`文件到musicpy采样机中，它存储了你打包到`ESI`文件中的音频文件的名称和大小信息。
+除了加载一个音频文件的文件夹作为一个音源外，musicpy sampler目前还支持另一种音源格式。它叫做 `ESI`，是我自己发明的一种音源格式，它可以把一个音频文件的文件夹（也许还有一个设置文件）合并成一个二进制文件，更方便操作和储存。你需要一个额外的`ESS`文件来解压或加载`ESI`文件到musicpy取样机中，它存储了你打包到`ESI`文件中的音频文件的名称和大小信息。
 
 你可以使用`make_esi`函数来轻松制作esi文件。
 ```python
@@ -78,7 +78,7 @@ make_esi(path_of_sound_modules_folder, name_of_sound_modules_you_want_to_have)
 
 加载音源
 =======
-你可以为采样机对象中的每个通道加载一个音源。
+你可以为取样机对象中的每个通道加载一个音源。
 ```python
 new_song.load(channel_number, path_of_sound_modules) # channel number is 1-based
 new_song.load(1, 'piano') #加载一个名为'piano'的文件夹，其中有音频文件作为第一个通道的音源。
@@ -87,23 +87,23 @@ new_song.load(1, ess='piano.ess', esi='piano.esi') # 载入一个esi文件和一
 
 播放和导出音频文件
 =======
-你可以使用采样机对象的`export`功能将musicpy数据结构转换为音频文件，或者使用加载的音源播放
-使用采样机对象的`play`功能来播放。 
+你可以使用取样机对象的`export`功能将musicpy数据结构转换为音频文件，或者使用加载的音源播放
+使用取样机对象的`play`功能来播放。 
 支持导出或播放的musicpy数据结构包括音符、和弦、乐曲和轨道。 
 如果输入的不是乐曲类型，你还可以指定使用哪个通道来播放或导出。如果输入的是乐曲类型，你可以用乐曲类型的`channels`属性来指定每个音轨使用哪个通道。
 ```python
 play(self, current_chord, channel_num=1, bpm=None)
 
-# current_chord: 你想由采样机播放的musicpy数据结构
+# current_chord: 你想由取样机播放的musicpy数据结构
 
 # channel_num：用于播放的通道的索引，基于1，当current_chord是音符或和弦类型时使用。
 
-# bpm：用于播放的BPM（速度），如果没有指定，采样机将使用自己的默认bpm
+# bpm：用于播放的BPM（速度），如果没有指定，取样机将使用自己的默认bpm
 
 
 export(self, obj, mode='wav', action='export', filename='Untitled.wav', channel_num=1, bpm=None)
 
-# obj：你想由采样机播放的musicpy数据结构
+# obj：你想由取样机播放的musicpy数据结构
 
 # mode：你想拥有的导出音频文件的音频格式，支持wav、mp3、ogg等。
 
@@ -116,11 +116,11 @@ export(self, obj, mode='wav', action='export', filename='Untitled.wav', channel_
 
 # channel_num：用于导出的通道索引，基于1，当current_chord为音符或和弦类型时使用
 
-# bpm：用于导出的BPM（速度），如果不指定，采样机将使用自己的默认bpm。
+# bpm：用于导出的BPM（速度），如果不指定，取样机将使用自己的默认bpm。
 
 
 # 播放/导出和弦类型的例子
-new_song.play(C('C')) # 用加载了通道1的音源的采样机对象播放一个C大三和弦
+new_song.play(C('C')) # 用加载了通道1的音源的取样机对象播放一个C大三和弦
 new_song.play(C('C'), 2) # 除了使用通道2，做同样的事情
 new_song.play(C('C'), 2, bpm=165) #做同样的事情，除了使用通道2和BPM 165
 
@@ -148,9 +148,9 @@ new_song.export(current_song, action='play') # 这将播放current_song的乐曲
 # 即时播放，这种方法在开始播放时会比较慢，但会有更稳定的播放效果
 ```
 
-修改采样机的属性
+修改取样机的属性
 =======
-你可以通过修改`channel_names`属性来改变采样机对象的通道名称。
+你可以通过修改`channel_names`属性来改变取样机对象的通道名称。
 ```python
 new_song.channel_names = ['Piano', 'Bass', 'Electric Guitar'] 。
 >>> print(new_song)
@@ -165,10 +165,10 @@ new_song.channel_names[0] = 'Piano 2' # 将第一个通道的名字改为'Piano 
 new_song.set_channel_name(1, 'Piano 2') # 将第一个通道的名称改为'Piano 2'。
 ```
 
-你可以通过修改`channel_dict`属性来改变采样机对象的通道映射。 
+你可以通过修改`channel_dict`属性来改变取样机对象的通道映射。 
 如果不是所有加载的音源文件夹中的音频文件都被命名为音高，而你又懒得去重命名，那么改变一些通道的映射字典将是必要的。
 ```python
-# 改变采样机对象的第三通道的一些映射关系
+# 改变取样机对象的第三通道的一些映射关系
 # 注意，这些映射将总是一个音高映射到一个文件名（没有文件扩展名）。
 new_song.channel_dict[2]['C2'] = 'Kick'。
 new_song.channel_dict[2]['E2'] = 'Snare' 。
@@ -181,13 +181,13 @@ new_song.channel_dict[2]['F#2'] = 'CH1' 。
 new_song.load(1, new_path_of_sound_modules)
 
 # 或者修改某些通道的音源的路径
-# 在采样机对象的"channel_sound_modules_name"属性中
+# 在取样机对象的"channel_sound_modules_name"属性中
 # 然后为修改了音源路径的通道重新加载
 new_song.channel_sound_modules_name[0] = new_path_of_sound_modules
 new_song.reload_channel_sounds(1)
 ```
 
-你可以通过修改`name`属性来改变采样机对象的名称。
+你可以通过修改`name`属性来改变取样机对象的名称。
 ```python
 new_song.name = 'another song' （另一首）。
 >>> print(new_song)
@@ -197,15 +197,15 @@ Channel 2 | not loaded
 Channel 3 | not loaded
 ```
 
-每个采样机对象都有一个默认的bpm，当你在没有指定bpm参数的情况下播放或导出时，它将被使用。 
-一个采样机对象的默认bpm值是120。你可以通过修改`bpm`属性来修改采样机对象的默认bpm。
+每个取样机对象都有一个默认的bpm，当你在没有指定bpm参数的情况下播放或导出时，它将被使用。 
+一个取样机对象的默认bpm值是120。你可以通过修改`bpm`属性来修改取样机对象的默认bpm。
 ```python
 new_song.bpm = 150 # 将new_song的默认bpm改为150
 ```
 
 添加、删除和清除通道
 =======
-要给采样机对象添加一个新通道，请使用`add_new_channel`方法。
+要给取样机对象添加一个新通道，请使用`add_new_channel`方法。
 ```python
 # 这个方法需要一个参数"name"，它是新通道的名称。
 # 如果没有指定name参数，它将是"Channel number"，其中number是新通道的编号
@@ -228,22 +228,22 @@ Strings | not loaded
 Channel 5 | not loaded
 ```
 
-要删除采样机对象的一个通道，请使用`delete_channel`方法，索引是基于1的。
+要删除取样机对象的一个通道，请使用`delete_channel`方法，索引是基于1的。
 ```python
 new_song.delete_channel(1) # 删除第一个通道
 # 或者你可以使用del关键字，索引也是基于1的
 del new_song[1] # 删除第一个频道
 ```
 
-要清除采样机对象的一个通道，使用'clear_channel'方法，索引是基于1的。 
+要清除取样机对象的一个通道，使用'clear_channel'方法，索引是基于1的。 
 (清除一个通道意味着重置该通道的名称、音源和其他设置的属性)
 ```python
 new_song.clear_channel(1) # 清除第一个通道
 # 第一个通道的名字将被重置为"Channel 1"，音源也将被重置为'not loaded'，
 # 如果第一个通道已经加载了音源，则加载的音源将被卸载
 ```
-要清除采样机对象的所有通道，使用`clear_all_channels`方法。 
-(注意，这个方法是删除采样机对象的所有通道，所以使用这个方法后，由于采样机对象中没有通道，所以采样机对象的通道数将为0，采样机对象的名称不会被重置)
+要清除取样机对象的所有通道，使用`clear_all_channels`方法。 
+(注意，这个方法是删除取样机对象的所有通道，所以使用这个方法后，由于取样机对象中没有通道，所以取样机对象的通道数将为0，取样机对象的名称不会被重置)
 
 ```python
 new_song.clear_all_channels()
@@ -257,7 +257,7 @@ new_song.clear_all_channels()
 注意，不同的混音效果可以相互结合。
 
 ##反转musicpy代码的一部分
-你可以通过用`reverse`函数包装musicpy代码，给采样机中由musicpy代码生成的音频添加反向效果，注意，你可以给musicpy代码的任何部分添加反向，只要它的结果是音符/和弦/音轨/乐曲类型，然后导出的音频文件将只有那些被反向函数包装的musicpy代码的部分被反向。
+你可以通过用`reverse`函数包装musicpy代码，给取样机中由musicpy代码生成的音频添加反向效果，注意，你可以给musicpy代码的任何部分添加反向，只要它的结果是音符/和弦/音轨/乐曲类型，然后导出的音频文件将只有那些被反向函数包装的musicpy代码的部分被反向。
 ```python
 a = C('Cmaj9') % (1, 1/8)
 new_song.export(reverse(a), 1) #导出一个具有反向效果的Cmaj9和弦
@@ -272,7 +272,7 @@ new_song.export(reverse(current_song2))
 ```
 
 ## 设置musicpy代码的一部分的偏移量
-你可以通过用`offset`函数包装musicpy代码，为采样机的musicpy代码生成的音频添加一个偏移。偏移的单位是小节（在4/4拍子中）。给音频添加偏移量意味着音频将从偏移的位置开始播放。换句话说，偏移位置之前的音频将被切断。和反向一样，这个效果也适用于常见的musicpy数据结构。
+你可以通过用`offset`函数包装musicpy代码，为取样机的musicpy代码生成的音频添加一个偏移。偏移的单位是小节（在4/4拍子中）。给音频添加偏移量意味着音频将从偏移的位置开始播放。换句话说，偏移位置之前的音频将被切断。和反向一样，这个效果也适用于常见的musicpy数据结构。
 ```python
 a = C('Cmaj9') % (1, 1/8)
 new_song.export(offset(a, 1/8), 1)
@@ -283,7 +283,7 @@ new_song.export(offset(current_song, 1)) #导出的乐曲类型为current_song�
 ```
 
 ## 添加淡入/淡出效果到musicpy代码的一部分
-你可以通过用`fade_in'或`fade_out'函数包装musicpy代码，为采样机的musicpy代码生成的音频添加淡入/淡出效果。这两个函数都有一个参数`duration`，用来设置音频淡入/淡出的时间，时间单位是毫秒，注意淡入/淡出意味着音频的音量从0%到100%/从100%到0%逐渐变化。也适用于常见的musicpy数据结构。还有一个`fade`函数，你可以设置淡入时间和淡出时间。
+你可以通过用`fade_in'或`fade_out'函数包装musicpy代码，为取样机的musicpy代码生成的音频添加淡入/淡出效果。这两个函数都有一个参数`duration`，用来设置音频淡入/淡出的时间，时间单位是毫秒，注意淡入/淡出意味着音频的音量从0%到100%/从100%到0%逐渐变化。也适用于常见的musicpy数据结构。还有一个`fade`函数，你可以设置淡入时间和淡出时间。
 ```python
 a = C('Cmaj9') % (1, 1/8)
 new_song.export(fade_in(a, 500), 1)
@@ -298,32 +298,32 @@ new_song.export(fade(a, 500, 2000), 1)
 ```
 
 ##将ADSR包络添加到musicpy代码的某个部分
-你可以通过用`adsr`函数包装musicpy代码，在采样机的musicpy代码生成的音频中添加ADSR包络。注意，目前添加到musicpy代码中的ADSR包络只控制音频的音量，这是ADSR包络工作的最经典方式。`adsr`函数需要4个响应ADSR的参数：`attack`(起音), `decay`(衰减), `sustain`(延持), `release`(释音)。`attack`指定音频从开始淡入的时间，`decay`指定音频减少音量的时间，`sustain`指定音频减少到的延持水平，`release`指定音频淡出到结束的时间。ADSR包络是一个很好的工具，不仅适用于musicpy的数据结构，也适用于musicpy采样机生成的基本波形，因为当ADSR包络与基本波形（正弦波、三角波等）结合时，在音色方面有很多可能性，起音、衰减和释音的时间单位都是毫秒，延持的音量单位是百分比，其中0%是静音，100%是最大声（可以是整数或小数）。
+你可以通过用`adsr`函数包装musicpy代码，在取样机的musicpy代码生成的音频中添加ADSR包络。注意，目前添加到musicpy代码中的ADSR包络只控制音频的音量，这是ADSR包络工作的最经典方式。`adsr`函数需要4个响应ADSR的参数：`attack`(起音), `decay`(衰减), `sustain`(延持), `release`(释音)。`attack`指定音频从开始淡入的时间，`decay`指定音频减少音量的时间，`sustain`指定音频减少到的延持水平，`release`指定音频淡出到结束的时间。ADSR包络是一个很好的工具，不仅适用于musicpy的数据结构，也适用于musicpy取样机生成的基本波形，因为当ADSR包络与基本波形（正弦波、三角波等）结合时，在音色方面有很多可能性，起音、衰减和释音的时间单位都是毫秒，延持的音量单位是百分比，其中0%是静音，100%是最大声（可以是整数或小数）。
 ```python
 a = C('Cmaj9') % (1, 1/8)
 new_song.export(adsr(a, 500, 1000, 20, 2000), 1)
 # 输出一个带有ADSR包络的Cmaj9和弦，其中起音=0.5s，衰减=1s，延持=20%，释音=2s
 ```
 ## 平移和通道的音量
-一个作品类型（或音轨类型）的通道的平移和音量也适用于musicpy采样机。
+一个作品类型（或音轨类型）的通道的平移和音量也适用于musicpy取样机。
 因为它们的作用与输出的midi文件相同。
 
-##从musicpy数据结构中获取采样机生成的音频
-你可以使用`audio`函数从采样机对象中获得一个AudioSegment实例。AudioSegment实例本身可以被导出 
+##从musicpy数据结构中获取取样机生成的音频
+你可以使用`audio`函数从取样机对象中获得一个AudioSegment实例。AudioSegment实例本身可以被导出 
 并做许多其他的音频编辑操作，关于更多的细节，你可以参考pydub的API文档。AudioSegment实例也可以 
-放入musicpy的数据结构中，如和弦类型和乐曲类型，并传递给采样机来播放或导出。
+放入musicpy的数据结构中，如和弦类型和乐曲类型，并传递给取样机来播放或导出。
 ```python
 audio(obj, sampler, channel_num=1, bpm=None)
 
 # obj：要处理的musicpy数据结构，可以是音符/和弦/乐曲/音轨
 
-# sampler：你希望obj传递的采样机对象
+# sampler：你希望obj传递的取样机对象
 
-# channel_num：你想在采样机对象中使用的通道索引，以1为基准
+# channel_num：你想在取样机对象中使用的通道索引，以1为基准
 
-# bpm: 用于生成音频的BPM(速度)，如果没有指定，则使用采样机的默认bpm
+# bpm: 用于生成音频的BPM(速度)，如果没有指定，则使用取样机的默认bpm
 
-audio(C('C'), new_song) # 用new_song采样机对象的第一个通道生成一个C大三和弦的AudioSegment对象
+audio(C('C'), new_song) # 用new_song取样机对象的第一个通道生成一个C大三和弦的AudioSegment对象
 ```
 
 ##将一个音频对象的列表转换成和弦类型
@@ -344,7 +344,7 @@ audio_chord([ audio(C('Cmaj7') + i, new_song) for i in range(10)], 1/8, 1, 50)
 ```
 
 ##将音频文件从路径加载到音频对象中
-将音源加载到采样机对象中，可能方便对整个musicpy数据结构进行播放或导出操作。
+将音源加载到取样机对象中，可能方便对整个musicpy数据结构进行播放或导出操作。
 但有时我们需要对更多的单个音频文件逐一进行操作。你可以使用`sound`类从文件路径加载一个音频文件 
 并可以在和弦类型或乐曲类型中使用它的`sounds`属性（它是一个AudioSegment对象）作为一个音频剪辑。一个AudioSegment对象 
 可以被用作和弦类型中的一个音符，由于乐曲类型是建立在和弦类型之上的，AudioSegment对象也可以在乐曲类型中使用。
@@ -377,9 +377,9 @@ stop() # 停止当前播放的所有声音
 
 生成和播放波形
 =======
-Musicpy采样机可以生成一些合成器上出现的基本波形，包括正弦波、锯齿波、方波、三角波和白噪音。这里我们将通过musicpy采样机模块中可以生成基本波形的功能。 
+Musicpy取样机可以生成一些合成器上出现的基本波形，包括正弦波、锯齿波、方波、三角波和白噪音。这里我们将通过musicpy取样机模块中可以生成基本波形的功能。 
 ## 正弦波
-要生成正弦波，你可以使用`sine`函数，这是一个全局函数（它不是采样机类的方法，而是全局使用的）。
+要生成正弦波，你可以使用`sine`函数，这是一个全局函数（它不是取样机类的方法，而是全局使用的）。
 ```python
 sine(freq=440, duration=1000, volume=0)
 
@@ -409,10 +409,10 @@ white_noise(2000, 20) # 产生一个持续时间为2s、音量为20%的白噪音
 ```
 
 ##生成一个和弦类型的基本波形
-好了，现在你可能会想：是的，我们可以生成这些基本波形，这有点酷，但我们如何在musicpy采样机中使用它们?
+好了，现在你可能会想：是的，我们可以生成这些基本波形，这有点酷，但我们如何在musicpy取样机中使用它们?
 我们怎样才能得到这些基本波形的和弦类型甚至是乐曲类型? 这里有答案。
 
-首先，你需要在采样机对象中至少加载1个音源，以便能够播放基本波形。如果你只想播放 
+首先，你需要在取样机对象中至少加载1个音源，以便能够播放基本波形。如果你只想播放 
 如果你只想播放基本波形，而不需要加载任何音源，你可以修改`channel_sound_modules`属性，并将其中的一个通道 
 为某个非无的值，例如，一个整数，一个非空的字符串也行。然后你就可以用这个通道号作为你修改音源的通道的索引。
 你修改音源的通道（注意，播放或导出功能中的通道号参数是基于1的）来播放基本波形。
@@ -434,8 +434,8 @@ get_wave(sound, mode='sine', bpm=120, volume=None)
 get_wave(C('C') % (1, 1/8), 'sine', volume=20) # 产生一个C大三和弦的正弦波类型，音量为20%。
 ```
 生成的基本波形的和弦类型可以作为常规的musicpy数据结构用于 
-采样机对象的播放/导出功能中作为常规的musicpy数据结构使用，并且可以放在一个乐曲类型（或一个音轨类型）中，由采样机对象播放/导出（只是别忘了你需要 
-至少要加载1个音源到采样机对象中才能播放/导出，或者你可以修改channel_sound_modules属性)
+取样机对象的播放/导出功能中作为常规的musicpy数据结构使用，并且可以放在一个乐曲类型（或一个音轨类型）中，由取样机对象播放/导出（只是别忘了你需要 
+至少要加载1个音源到取样机对象中才能播放/导出，或者你可以修改channel_sound_modules属性)
 
 ##生成更多的一般波形
 你可以使用`pulse`函数来生成更多的通用波形，你可以指定波形的占空比。
@@ -460,7 +460,7 @@ from pydub.generators import SignalGenerator
 
 变调器（只用一个录音音频文件就可以制作一个完整的音源)
 =======
-在musicpy采样机模块中写有一个音高变换器，用于改变音频片段的音高。
+在musicpy取样机模块中写有一个音高变换器，用于改变音频片段的音高。
 
 你可以通过半音或更多的微调单位来改变音频片段的音高或降低。
 
@@ -533,7 +533,7 @@ pitch_1.export_sound_files(path='. ', folder_name="someone's voice", start='A0',
 #导出一个从A0到C8的pitch_1范围的整个音源，命名为'某人的声音'到当前工作目录。
 # 这个音源的音频文件格式是 wav，因为 pitch_1 的初始音高是 C5。
 # 你将会有一个由 pitch_1 中的音频片段组成的、经过音高变换的文件夹，名为 "someone's voice"。
-# 在你指定的路径中，这个文件夹可以作为一个音源加载到采样机对象中。
+# 在你指定的路径中，这个文件夹可以作为一个音源加载到取样机对象中。
 
 # 注意，对于 generate_dict 和 export_sound_files 方法，你可以指定
 # 用模式参数进行音高改变的方法。
@@ -548,16 +548,15 @@ pitch_1.stop()
 
 更多关于ESI音源格式
 =======
-ESI是我自己发明的一种音源格式，把一个文件夹的音频文件（也许还有一个设置文件）打包成一个单一的 
-二进制文件，更便于操作和储存。ESI的名字是Easy Sampler Instrument的缩写。
-Easy sampler是我的其他项目之一，它是一个完整的音乐采样机和跟踪器（或者你可以称它为一个简单的DAW），与musicpy完全兼容。
-与musicpy完全兼容。你可以使用easy sampler加载音源，用musicpy制作音乐，用各种音频文件格式导出音频文件。
-音频文件格式。Easy sampler有GUI，所以你可以用musicpy和一些GUI的帮助来制作音乐。这个项目在github上（点击[这里](https://github.com/Rainbow-Dreamer/easy-sampler)），如果你喜欢它，你可以加个星或分叉。
+ESI是我自己发明的一种音源格式，把一个文件夹的音频文件（也许还有一个设置文件）打包成一个单一的二进制文件，更便于操作和储存。ESI的名字是Easy Sampler Instrument的缩写。
+Easy sampler是我的其他项目之一，它是一个完整的音乐取样机和tracker（或者你可以称它为一个简单的DAW），与musicpy完全兼容。
+你可以使用easy sampler加载音源，用musicpy制作音乐，用各种音频文件格式导出音频文件。
+Easy sampler有GUI，所以你可以用musicpy和一些GUI的帮助来制作音乐。这个项目在github上（点击[这里](https://github.com/Rainbow-Dreamer/easy-sampler)），如果你喜欢它，你可以加个星或fork。
 
-事实上，musicpy采样机模块是musicpy中easy采样机的移植。我首先完成了easy sampler的开发，然后将easy sampler的功能移植到musicpy中。
-将easy sampler的功能移植到musicpy中，这就形成了musicpy中的一个新模块，叫做musicpy sampler。所以musicpy sampler模块 
-本质上是easy sampler的非GUI版本。我几乎把easy sampler的所有功能都移植到musicpy sampler模块中。
-所以easy sampler和musicpy sampler模块共享几乎相同的功能集。正如ESI的名字一样，这个音源的格式来自于easy sampler。
+事实上，musicpy取样机模块是musicpy中easy取样机的移植。我首先完成了easy sampler的开发，然后将easy sampler的功能移植到musicpy中，
+这就形成了musicpy中的一个新模块，叫做musicpy sampler。所以musicpy sampler模块本质上是easy sampler的非GUI版本。
+我几乎把easy sampler的所有功能都移植到musicpy sampler模块中,所以easy sampler和musicpy sampler模块有着几乎相同的功能。
+正如ESI的名字一样，这个音源的格式来自于easy sampler。
 你可以在easy sampler中制作、加载和解压ESI文件。
 
 你可以使用`make_esi`函数从一个音频文件的文件夹中制作ESI音源。每次你从一个音频文件文件夹中制作ESI文件时，你将会在同一文件路径上与ESI文件一起生成一个ESS文件。ESS文件用于加载或解压ESI文件，因为ESS文件存储了音频文件的名称和文件大小的信息，用于分割ESI文件的数据，使其成为与你制作ESI文件之前相同的音频文件。ESS的名字是Easy sampler Split的缩写。ESS文件是加载和解压ESI文件所必需的。
@@ -566,13 +565,13 @@ Easy sampler是我的其他项目之一，它是一个完整的音乐采样机�
 格式很简单，你在每一行写上 `音高,值`来表示一个映射变化，注意空白处会被计入音高和值中，所以建议不要在每行中添加任何空格。
 
 我将举例说明设置文件中信息的格式。 
-如果我们想改变鼓声模块的某个通道的一些映射，例如。
+如果我们想改变鼓声模块的某个通道的一些映射，例如:
 ```python
 new_song.channel_dict[2]['C2'] = 'Kick'
 new_song.channel_dict[2]['E2'] = 'Snare'
 new_song.channel_dict[2]['F#2'] = 'CH1'
 ```
-然后我们可以在鼓声模块文件夹的设置文件中这样写。
+然后我们可以在鼓声模块文件夹的设置文件中这样写:
 ```
 C2,Kick
 E2,Snare
@@ -602,7 +601,7 @@ unzip('drum.esi', 'drum.ess', 'drum from esi')
 
 一些其他的提醒和想法
 =======
-注意，速度变化和弯音在musicpy采样机中不起作用，但有一些方法可以解决。 
+注意，速度变化和弯音在musicpy取样机中不起作用，但有一些方法可以解决。 
 对于速度变化，通过`normalize_tempo`函数，你可以将和弦类型或乐曲类型的速度变化标准化，因为速度变化会直接出现在音符的持续时间和间隔上，这将导致生成的新的和弦类型或乐曲类型与之前的本质上是相同的，但没有速度变化。 
-对于弯音，为什么它在musicpy采样机上不起作用的原因是，目前支持的音源是音频采样（音频文件），其音高主要不能被修改，所以弯音被musicpy sampler忽略了。
+对于弯音，为什么它在musicpy取样机上不起作用的原因是，目前支持的音源是音频采样（音频文件），其音高主要不能被修改，所以弯音被musicpy sampler忽略了。
 如果你想在导出的音频文件中使用弯音，你可以在音源中使用弯音的音频采样，并在通道的映射中设置一个特殊的弯音的音频采样。
