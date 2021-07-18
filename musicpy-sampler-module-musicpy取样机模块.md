@@ -460,9 +460,54 @@ write a new class that inherits SignalGenerator (which is set SignalGenerator as
 
 Pitch shifter (make a whole sound module using only one recording audio file)
 =======
-There is a pitch shifter written in musicpy sampler module to make pitch changes of audio clips. 
-You can change pitch of audio clips to higher or lower by not only semitones, but could be more 
-microtonal.
+There is a pitch shifter written in musicpy sampler module to make pitch changes of audio clips.
+
+You can change the pitch of audio clips to higher or lower by semitones, or more microtonal unit.
+
+You can use `pitch` class to load audio files from file path, and you can do some interesting stuffs using pitch object.
+
+You can use `pitch_shift` function of the pitch object to make pitch changes of audio clips, the unit is semitones, could be 
+integer or float, and there are 2 methods to make pitch changes, 'pydub' or 'librosa' method, you can choose one of them. 
+I will explain the differences between these 2 methods later. The result of pitch changes is an AudioSegment object.
+
+For short, you can use `+` and `-` after a pitch object with the value of semitones to perform pitch changes, 
+like `pitch + 2`, `pitch + 1.5`, `pitch - 1`, note that 'librosa' method will be used when you use this syntax.
+
+You can use `get` function of pitch object to get an AudioSegment object from provided pitch name.
+
+You can use `set_note` function of pitch object to reset the initial note of the pitch object.
+
+You can use `play` and `stop` function of pitch object to play and stop audio clips loaded in the pitch object.
+
+To generate a whole sound module using the audio file loaded in the pitch object, you can use `export_sound_files` function 
+of the pitch object, and `generate_dict` function of the pitch object will generate a dictionary with pitch names and their 
+corresponding audio clips.
+```python
+pitch(path, note='C5', format=None)
+
+# path: the file path of the audio file you want to load
+
+# note: the initial pitch of the audio file, could be a string of pitch or a note type
+
+# format: the audio file format of the audio file
+
+pitch_1 = pitch('voice.wav', note='C5') # load an audio file of someone's voice, pitch is C5
+new_pitch_1 = pitch_1.pitch_shift(1) # shift up the pitch of pitch_1 by 1 semitone, and get an AudioSegment object
+# the default pitch shift method is `librosa`, you can specify the pitch shift method to be 'pydub' using mode parameter
+new_pitch_1 = pitch_1.pitch_shift(1, mode='pydub') # shift up the pitch of pitch_1 by 1 semitone, using 'pydub' method
+
+# the differences between 'pydub' and 'librosa' methods are that 'pydub' method make pitch changes by changing the sample rates 
+of the audio clips (or you can say frame rates), but this results in speed changes of the audio clips while making the pitch changes.
+# In 'pydub' method, the higher the pitch changes to, the faster the audio clip changes to, in contrast, if the pitch changes to be lower,
+# the audio clip changes to be slower, in other words, the length of the audio clip changes, which is not we want in many situations,
+# although 'pydub' method is much more faster than 'librosa' method in comparison.
+# In 'librosa' method, it performs a FFT to the raw audio data of the audio clips, and get a numpy array of the result of FFT,
+# and using the numpy array to make transformations in order to make pitch changes, this method is slower since it performs some
+# mathematical and statistical computations, but the speed of the audio clips won't change, the length of the audio clips will remain the same
+# before the pitch changes. Note that 'librosa' method might result in a lower audio quality after pitch changes compared to 'pydub' method,
+# especially when make pitch changes to long audio clips (several minutes for example), if it is an audio clip for not more than few seconds,
+# this is not that noticeable. The default method of pitch_shift function of the pitch object is 'librosa' method.
+```
 
 More about ESI sound module format
 =======
