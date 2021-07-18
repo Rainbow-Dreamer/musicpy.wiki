@@ -41,7 +41,7 @@
 ```python
 from musicpy.sampler import *
 ```
-可能会有一些pydub的警告显示出来，但这并不重要。
+可能会有一些pydub的警告显示出来，但这并没有关系。
 
 初始化一个采样机对象
 =======
