@@ -437,7 +437,7 @@ get_wave(C('C') % (1, 1/8), 'sine', volume=20) # 产生一个C大三和弦的正
 至少要加载1个音源到取样机对象中才能播放/导出，或者你可以修改channel_sound_modules属性)
 
 ## 生成更加一般形式的波形
-你可以使用`pulse`函数来生成更加一般形式的波形，你可以指定波形的占空比duty_cycle。
+你可以使用`pulse`函数来生成更加一般形式的波形，你可以指定波形的占空比 (duty cycle)。
 实际上这仍然只限于脉冲波（包括方波），但你可以从这个函数中获得更多的新音色。
 ```python
 pulse(freq=440, duty_cycle=0.5, duration=1000, volume=0)
