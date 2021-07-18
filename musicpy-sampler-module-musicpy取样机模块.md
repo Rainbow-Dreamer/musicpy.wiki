@@ -363,6 +363,9 @@ sound_effect_1 = sound('sound effect.wav') # load an audio file 'sound effect.wa
 sound_effect_1.play() # you can use sound object's function play to play the audio
 sound_effect_1.stop() # stop playing the audio
 
+>>> len(sound_effect_1) # you can use len(sound) to get the length of the audio clips in the sound object in milliseconds
+2000
+
 curren_audio = audio_chord([sound_effect_1.sounds, other_audio_objects])
 # used the sound object's sounds attribute as an audio clip
 ```
@@ -491,27 +494,52 @@ pitch(path, note='C5', format=None)
 
 # format: the audio file format of the audio file
 
-pitch_1 = pitch('voice.wav', note='C5') # load an audio file of someone's voice, pitch is C5
+pitch_1 = pitch('voice.wav', note='C5') # load an audio file of someone's voice, initial pitch is C5
 new_pitch_1 = pitch_1.pitch_shift(1) # shift up the pitch of pitch_1 by 1 semitone, and get an AudioSegment object
 # the default pitch shift method is `librosa`, you can specify the pitch shift method to be
 # 'pydub' using mode parameter
 new_pitch_1 = pitch_1.pitch_shift(1, mode='pydub') # shift up the pitch of pitch_1 by 1 semitone, using 'pydub' method
+```
+The differences between 'pydub' and 'librosa' methods are that 'pydub' method make pitch changes by changing 
+the sample rates of the audio clips (or you can say frame rates), but this results in speed changes of the 
+audio clips while making the pitch changes.
 
-# the differences between 'pydub' and 'librosa' methods are that 'pydub' method make pitch changes by changing
-# the sample rates of the audio clips (or you can say frame rates), but this results in speed changes of the
-# audio clips while making the pitch changes.
-# In 'pydub' method, the higher the pitch changes to, the faster the audio clip changes to, in contrast, if the
-# pitch changes to be lower, the audio clip changes to be slower, in other words, the length of the audio clip
-# changes, which is not we want in many situations, although 'pydub' method is much more faster than 'librosa'
-# method in comparison.
-# In 'librosa' method, it performs a FFT to the raw audio data of the audio clips, and get a numpy array of
-# the result of FFT, and using the numpy array to make transformations in order to make pitch changes,
-# this method is slower since it performs some mathematical and statistical computations, but the speed of
-# the audio clips won't change, the length of the audio clips will remain the same before the pitch changes.
-# Note that 'librosa' method might result in a lower audio quality after pitch changes compared to 'pydub' method,
-# especially when make pitch changes to long audio clips (several minutes for example), if it is an audio clip
-# for not more than few seconds, this is not that noticeable.
-# The default method of pitch_shift function of the pitch object is 'librosa' method.
+In 'pydub' method, the higher the pitch changes to, the faster the audio clip changes to, in contrast, if the 
+pitch changes to be lower, the audio clip changes to be slower, in other words, the length of the audio clip 
+changes, which is not we want in many situations, although 'pydub' method is much more faster than 'librosa' 
+method in comparison.
+
+In 'librosa' method, it performs a FFT to the raw audio data of the audio clips, and get a numpy array of 
+the result of FFT, and using the numpy array to make transformations in order to make pitch changes, 
+this method is slower since it performs some mathematical and statistical computations, but the speed of 
+the audio clips won't change, the length of the audio clips will remain the same before the pitch changes.
+
+Note that 'librosa' method might result in a lower audio quality after pitch changes compared to 'pydub' method, 
+especially when make pitch changes to long audio clips (several minutes for example), if it is an audio clip 
+for not more than few seconds, this is not that noticeable.
+
+The default method of pitch_shift function of the pitch object is 'librosa' method.
+```python
+pitch_1.get('D5') # get pitch shifted AudioSegment object of pitch D5 of pitch_1 (initial pitch is C5)
+
+pitch_1.set_note('C6') # reset the initial pitch of pitch_1
+
+pitch_1.pitch_shift(1.5) # pitch shift up by 1.5 semitones
+pitch_1 + 1.5 # pitch shift up by 1.5 semitones
+pitch_1.pitch_shift(-0.5) # pitch shift down by 0.5 semitones
+pitch_1 - 0.5 # pitch shift down by 0.5 semitones
+
+pitch_1_dict = pitch_1.generate_dict(start='A0', end='C8')
+# generate a dictionary of pitch name and pitch shifted AudioSegment objects
+
+pitch_1.export_sound_files(path='.', folder_name="someone's voice", start='A0', end='C8', format='wav')
+# export a whole sound module of pitch_1 ranges from A0 to C8 named 'someone's voice' to current working directory,
+# the audio file format for this sound module is wav, given that the initial pitch of pitch_1 is C5,
+# you will have a folder of pitch shifted audio files of the audio clips in pitch_1 named 'someone's voice'
+# in the path you specified, and this folder could be loaded into the sampler object as a sound module
+
+# note that for both of generate_dict and export_sound_files methods, you can specify
+# the method to make pitch changes with mode parameter.
 ```
 
 More about ESI sound module format
