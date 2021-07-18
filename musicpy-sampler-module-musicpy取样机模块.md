@@ -29,7 +29,7 @@
 
 注意2：如果你使用的是Linux，由于Linux需要一些额外的依赖来构建和安装simpleaudio，你必须先在Linux的终端运行`sudo apt-get install -y python3-dev libasound2-dev`，然后再做和注意1一样的事情。
 
-注意3: 在主文件夹的`musicpy`文件夹中的`simpleaudio`文件夹是一个经过修改和重新编译的simpleaudio模块，它与你可以用`pip install simpleaudio`下载的版本不同。它是由我修改的，我改变了它的一些C源代码，以便与musicpy采样机的功能有更好的兼容性，然后我用修改后的C源代码重建了.pyd文件。注意，这是在32位的python版本下编译的，所以如果你想开始使用musicpy sampler，你必须使用32位的python版本才能导入这个修改过的simpleaudio模块。如果你使用的是64位的python版本，并且不想切换到32位的python版本，你可以做和注1一样的事情，但是musicpy sampler的一些特殊功能可能无法正常工作。
+注意3: 在主文件夹的`musicpy`文件夹中的`simpleaudio`文件夹是一个经过修改和重新编译的simpleaudio模块，它与你可以用`pip install simpleaudio`下载的版本不同。它是由我修改的，我改变了它的一些C语言的源代码，以便与musicpy采样机的功能有更好的兼容性，然后我用修改后的C源代码重建了.pyd文件。注意，这是在32位的python版本下编译的，所以如果你想开始使用musicpy sampler，你必须使用32位的python版本才能导入这个修改过的simpleaudio模块。如果你使用的是64位的python版本，并且不想切换到32位的python版本，你可以做和注1一样的事情，但是musicpy sampler的一些特殊功能可能无法正常工作。
 
 接下来，请在[Release](https://github.com/Rainbow-Dreamer/musicpy/releases/latest)中下载`ffmpeg.rar`，从文件中提取ffmpeg文件夹，然后把文件夹放到`C:`，如果你是在Windows上，或者在macOS/Linux上的同等根路径。
 
