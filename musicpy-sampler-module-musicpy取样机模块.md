@@ -588,8 +588,8 @@ new_song.load(3, esi='drum.esi', ess='drum.ess')
 ```
 to load drum sound modules (if the name of drum's ESI file is called drum.esi and ESS file is called drum.ess).
 
-You can use `unzip_esi` function to unzip ESI files into a folder of audio files (and a settings file if it has) for further uses. 
-You will need the ESS files corresponding to the ESI files to unzip correctly.
+You can use `unzip_esi` function to unzip ESI files into a folder of audio files (and a settings file if it has) for further uses.  
+You will need to provide the ESS files corresponding to the ESI files to unzip correctly.
 ```python
 unzip_esi(file_path, split_file_path, folder_name=None)
 
