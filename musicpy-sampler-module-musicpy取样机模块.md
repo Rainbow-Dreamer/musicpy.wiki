@@ -1,53 +1,53 @@
-I wrote a sampler module for musicpy to load sound modules and export audio files (including wav, mp3, ogg and so on) in June 2021, which will be very useful since now you are no longer limited to only midi files (You can take the midi files exported by musicpy and put in DAW to load sound modules and export audio files anyways).
+我在2021年6月为musicpy写了一个采样机模块，用于加载音源和导出音频文件（包括wav、mp3、ogg等），这将非常有用，因为现在你不再局限于midi文件（其实你也可以把musicpy导出的midi文件放在DAW中加载音源和导出音频文件）。
 
-Some of the basic audio mixing and editing functionalities are already implemented, including reverse, pan, ADSR envelope (currenly only with audio volumes), fade in/out effects.
+一些基本的混音和编辑功能已经实现，包括反向、平移、ADSR包络（目前只有音频音量）、淡入/淡出效果。
 
-You can also build basic waveforms that appeared on synthesizer, including sine waves, sawtooth waves, square waves, triangle waves and white noises.
+你还可以建立合成器上出现的基本波形，包括正弦波、锯齿波、方波、三角波和白噪声。
 
-Making new timbres using these basic waveforms with musicpy sampler will probably be possible in the near future.
+用musicpy采样机的这些基本波形制作新的音色，可能在不久的将来就能实现。
 
-## Contents
-- [Preparation before importing](#Preparation-before-importing)
-- [Initialize a sampler object](#Initialize-a-sampler-object)
-- [Supported sound modules](#Supported-sound-modules)
-- [Load sound modules](#Load-sound-modules)
-- [Play and export audio files](#Play-and-export-audio-files)
-- [Modify sampler's attributes](#Modify-samplers-attributes)
-- [Adding, deleting and clearing channels](#adding-deleting-and-clearing-channels)
-- [Audio mixing and editing](#audio-mixing-and-editing)
-- [Generating and playing with waveforms](#generating-and-playing-with-waveforms)
-- [Pitch shifter (make a whole sound module using only one recording audio file)](#pitch-shifter-make-a-whole-sound-module-using-only-one-recording-audio-file)
-- [More about ESI sound module format](#more-about-esi-sound-module-format)
-- [Some other reminders and thoughts](#Some-other-reminders-and-thoughts)
+## 目录
+- [导入前的准备工作](#导入前的准备工作)
+- [初始化一个采样机对象](#初始化一个采样机对象)
+- [支持的音源](#支持的音源)
+- [加载音源](#加载音源)
+- [播放和导出音频文件](#播放和导出音频文件)
+- [修改采样机的属性](#修改采样机的属性)
+- [添加、删除和清除通道](#添加、删除和清除通道)
+- [混音和编辑](#混音和编辑)
+- [生成和播放波形](#生成和播放波形)
+- [变调器 (只用一个录音音频文件制作整个音源)](#变调器只用一个录音音频文件制作整个音源)
+- [更多关于ESI音源格式](#更多关于ESI音源格式)
+- [一些其他的提醒和想法](#一些其他的提醒和想法)
 
-Preparation before importing
+导入前的准备工作
 =======
-Firstly, navigate to `musicpy/musicpy` folder (if you use pip to install musicpy, this path could be found in `Lib/site-packages` folder in your python installation folder), open cmd/terminal and run `pip install -r "requirements for sampler.txt"` to install all of the required python modules and packages to run musicpy sampler.
+首先，来到`musicpy/musicpy`文件夹（如果你用pip安装musicpy，这个路径可以在你的python安装文件夹的`Lib/site-packages`文件夹中找到），打开cmd/terminal，运行`pip install -r "requirements for sampler.txt"`来安装所有需要的python模块和包来运行musicpy sampler。
 
 
-Note1: If you are using macOS, please delete `simpleaudio` folder first and add a new line `simpleaudio` to the file `requirements for sampler.txt` and save the file before you install the required python modules and packages. Then you can just do the same thing in cmd/terminal.
+注意1：如果你使用的是macOS，请先删除`simpleaudio`文件夹，并在`requirements for sampler.txt`文件中添加`simpleaudio`一行，并在安装所需的python模块和包之前保存该文件。然后你就可以在cmd/terminal中做同样的事情。
 
-Note2: If you are using Linux, since for Linux there are some extra dependencies needed to build and install simpleaudio, you must run `sudo apt-get install -y python3-dev libasound2-dev` in terminal in Linux firstly, and then do the same thing as in Note1.
+注意2：如果你使用的是Linux，由于Linux需要一些额外的依赖来构建和安装simpleaudio，你必须先在Linux的终端运行`sudo apt-get install -y python3-dev libasound2-dev`，然后再做和注意1一样的事情。
 
-Note3: The `simpleaudio` folder contains in `musicpy` folder in the main folder is a modified and recompiled version of simpleaudio module, which is different from the version you can download with `pip install simpleaudio`. It is modified by me where I changed some of the C source codes of it to have better compatibility with musicpy sampler's functionalities, and then I rebuilt the .pyd file with the modified C source codes. Note that this is compiled under a 32 bit python version, so if you want to start using musicpy sampler, you must use a 32 bit python version to be able to import this modified simpleaudio module. If you are using a 64 bit python version and do not want to switch to a 32 bit python version, you can do the same thing as in Note1, but some of the special functionalities of musicpy sampler may not working properly.
+注意3: 在主文件夹的`musicpy`文件夹中的`simpleaudio`文件夹是一个经过修改和重新编译的simpleaudio模块，它与你可以用`pip install simpleaudio`下载的版本不同。它是由我修改的，我改变了它的一些C源代码，以便与musicpy采样机的功能有更好的兼容性，然后我用修改后的C源代码重建了.pyd文件。注意，这是在32位的python版本下编译的，所以如果你想开始使用musicpy sampler，你必须使用32位的python版本才能导入这个修改过的simpleaudio模块。如果你使用的是64位的python版本，并且不想切换到32位的python版本，你可以做和注1一样的事情，但是musicpy sampler的一些特殊功能可能无法正常工作。
 
-Next, please download `ffmpeg.rar` in [Releases](https://github.com/Rainbow-Dreamer/musicpy/releases/latest), extract the ffmpeg folder from the file, and then put the folder to `C:\` if you are on Windows or equivalent root path on macOS/Linux.
+接下来，请在[Release](https://github.com/Rainbow-Dreamer/musicpy/releases/latest)中下载`ffmpeg.rar`，从文件中提取ffmpeg文件夹，然后把文件夹放到`C:`，如果你是在Windows上，或者在macOS/Linux上的同等根路径。
 
-Then add the path `C:\ffmpeg\bin` to environment variables of your system (the path will be different if you are on macOS/Linux depends on the path you put the ffmpeg folder).
+然后将路径`C:\ffmpeg\bin`添加到系统的环境变量中（如果你是在macOS/Linux上，路径会有所不同，这取决于你放置ffmpeg文件夹的路径）。
 
-Finally, restart the computer.
+最后，重新启动计算机。
 
-Then you can import the sampler module in IDE or cmd/terminal using this line:
+然后你可以在IDE或cmd/terminal中用这一行导入采样机模块。
 ```python
 from musicpy.sampler import *
 ```
-There might be some warnings of pydub show up, but it doesn't matter.
+可能会有一些pydub的警告显示出来，但这并不重要。
 
-Initialize a sampler object
+初始化一个采样机对象
 =======
-Let's say we want to make a new song, we'll initialize a sampler called 'my first song'.
+假设我们想做一首新歌，我们将初始化一个名为 "我的第一首歌 "的采样机。
 
-This song will contain 3 instruments, and 1 channel for each instrument, so there will be 3 channels in total.
+这首歌将包含3种乐器，每种乐器有一个通道，所以总共有3个通道。
 
 ```python
 new_song = sampler(3, name='my first song')
@@ -57,139 +57,139 @@ Channel 1 | not loaded
 Channel 2 | not loaded
 Channel 3 | not loaded
 ```
-Now you have initialized a sampler object with 3 channels. The `not loaded` text means that currently this channel has not loaded any sound modules yet.
-Next we need to know what types of sound modules that musicpy sampler currently support and could load successfully.
+现在你已经初始化了一个有3个通道的采样机对象。未加载 "的文字意味着目前这个通道还没有加载任何音源。
+接下来我们需要知道musicpy采样机目前支持哪些类型的音源并能成功加载。
 
-Supported sound modules
+支持的音源
 =======
-Musicpy sampler currently could load a folder of audio files as a sound module for each channel, the formats of the audio files could be mixed (for example, the folder could contains a mixture of wav, mp3, ogg files and so on). It is strongly recommended to name each audio file as a pitch, for example, `C5.wav`, which is a note name with an octave number. If the pitch name contains a flat sign, it is recommended to change it to an equivalent pitch name with a sharp sign (in twelve-tone equal temperament), for example, if it is `Ab5.wav`, change it to `G#5.wav`.
+Musicpy采样机目前可以加载一个文件夹的音频文件作为每个通道的音源，音频文件的格式可以是混合的（例如，文件夹可以包含wav、mp3、ogg等文件的混合物）。强烈建议将每个音频文件命名为一个音高，例如，`C5.wav`，这是一个带有八度数的音符名称。如果音符名中含有平号，建议改成带有尖号的同等音符名（在十二音平均律中），例如，如果是`Ab5.wav`，改成`G#5.wav`。
 
-If the names of some audio files are not pitches, you will need to change the default mappings from musicpy note names to the file names of these audio files in order to match the pitches with the corresponding audio files you want correctly. I will talk about this later.
+如果一些音频文件的名称不是音高，你将需要改变musicpy音符名称到这些音频文件的文件名的默认映射，以便将音高与你想要的相应音频文件正确匹配。我将在后面讲到这一点。
 
-I am planning to add support for VST and sf2 files (which are 2 of the most commonly used sound modules format) in musicpy sampler in the future.
+我计划将来在musicpy采样机中增加对VST和sf2文件的支持（这是两种最常用的音源格式）。
 
-Except loading a folder of audio files as a sound module, there is another sound module format that musicpy sampler currently supports. It is called `ESI`, and is a sound module format invented by myself, which could merge and combine a folder of audio files (and maybe with a settings file) into a single binary file that is more convenient to operate and store. You will need an extra `ESS` file to unzip or load `ESI` file into musicpy sampler, which stores the information of the names and sizes of the audio files you packed into the `ESI` file.
+除了加载一个音频文件的文件夹作为一个音源外，musicpy sampler目前还支持另一种音源格式。它叫做 "ESI"，是我自己发明的一种音源格式，它可以把一个音频文件的文件夹（也许还有一个设置文件）合并成一个二进制文件，更方便操作和储存。你需要一个额外的`ESS`文件来解压或加载`ESI`文件到musicpy采样机中，它存储了你打包到`ESI`文件中的音频文件的名称和大小信息。
 
-You can use `make_esi` function to make an esi file easily:
+你可以使用`make_esi`函数来轻松制作esi文件。
 ```python
 make_esi(path_of_sound_modules_folder, name_of_sound_modules_you_want_to_have)
 ```
-An esi file and ess file will be generated in the current working directory.
+一个esi文件和ess文件将被生成在当前工作目录下。
 
-Load sound modules
+加载音源
 =======
-You can load a sound module for each channel in a sampler object.
+你可以为采样机对象中的每个通道加载一个音源。
 ```python
 new_song.load(channel_number, path_of_sound_modules) # channel number is 1-based
-new_song.load(1, 'piano') # load a folder named 'piano' with audio files as a sound module for the first channel
-new_song.load(1, ess='piano.ess', esi='piano.esi') # load an esi file with an ess file as a sound module for the first channel
+new_song.load(1, 'piano') #加载一个名为'piano'的文件夹，其中有音频文件作为第一个通道的音源。
+new_song.load(1, ess='piano.ess', esi='piano.esi') # 载入一个esi文件和一个es文件作为第一通道的音源。
 ```
 
-Play and export audio files
+播放和导出音频文件
 =======
-You can convert musicpy data structures to an audio file using `export` function of the sampler object, or play using loaded sound modules
-in the sampler object using `play` function of the sampler object.  
-Supported musicpy data structures to export or play include note, chord, piece and track.  
-You can also specify using which channel to play or export if the input is not a piece type. If the input is a piece type, you can specify using which channel for each track using the `channels` attribute of the piece type.
+你可以使用采样机对象的`export`功能将musicpy数据结构转换为音频文件，或者使用加载的音源播放
+使用采样机对象的`play`功能来播放。 
+支持导出或播放的musicpy数据结构包括音符、和弦、乐曲和轨道。 
+如果输入的不是乐曲类型，你还可以指定使用哪个通道来播放或导出。如果输入的是乐曲类型，你可以用乐曲类型的`channels`属性来指定每个音轨使用哪个通道。
 ```python
 play(self, current_chord, channel_num=1, bpm=None)
 
-# current_chord: the musicpy data structures you want to play by the sampler
+# current_chord: 你想由采样机播放的musicpy数据结构
 
-# channel_num: the index of channel used to play, 1-based, used when current_chord is note or chord type
+# channel_num：用于播放的通道的索引，基于1，当current_chord是音符或和弦类型时使用。
 
-# bpm: the BPM (tempo) used to play, if not specified, the sampler will use its own default bpm
+# bpm：用于播放的BPM（速度），如果没有指定，采样机将使用自己的默认bpm
 
 
 export(self, obj, mode='wav', action='export', filename='Untitled.wav', channel_num=1, bpm=None)
 
-# obj: the musicpy data structures you want to play by the sampler
+# obj：你想由采样机播放的musicpy数据结构
 
-# mode: the audio format of the exported audio file you want to have, supports wav, mp3, ogg and so on
+# mode：你想拥有的导出音频文件的音频格式，支持wav、mp3、ogg等。
 
-# action: when set to 'export' which is the default value, export the input musicpy data structures to
-# an audio file; when set to 'play', firstly convert the input musicpy data structures to an AudioSegment
-# instance (an audio type in pydub), then play the AudioSegment instance; when set to 'get', convert the
-# input musicpy data structures to an AudioSegment instance and return the AudioSegment instance for further use
+# 动作：当设置为 "导出"，即默认值时，将输入的musicpy数据结构导出为
+# 一个音频文件；当设置为 "播放 "时，首先将输入的musicpy数据结构转换为一个AudioSegment
+#实例（pydub中的一个音频类型），然后播放AudioSegment实例；当设置为'get'时，将输入的musicpy数据结构转换成
+# 输入musicpy数据结构为AudioSegment实例，并返回AudioSegment实例供进一步使用。
 
-# filename: the file name of the exported audio file you want to have
+# filename：你想要的导出的音频文件的文件名
 
-# channel_num: the index of channel used to export, 1-based, used when current_chord is note or chord type
+# channel_num：用于导出的通道索引，基于1，当current_chord为音符或和弦类型时使用
 
-# bpm: the BPM (tempo) used to export, if not specified, the sampler will use its own default bpm
+# bpm：用于导出的BPM（速度），如果不指定，采样机将使用自己的默认bpm。
 
 
-# play/export chord types examples
-new_song.play(C('C')) # play a C major chord using the sampler object with loaded sound modules of channel 1
-new_song.play(C('C'), 2) # do the same thing except using channel 2
-new_song.play(C('C'), 2, bpm=165) # do the same thing except using channel 2 with BPM 165
+# 播放/导出和弦类型的例子
+new_song.play(C('C')) # 用加载了通道1的音源的采样机对象播放一个C大调和弦
+new_song.play(C('C'), 2) # 除了使用通道2，做同样的事情
+new_song.play(C('C'), 2, bpm=165) #做同样的事情，除了使用通道2和BPM 165
 
-new_song.export(C('C'), mode='wav') # export a C major chord as a wav file, using sound modules of channel 1
-new_song.export(C('C'), mode='mp3') # export a C major chord as a mp3 file, using sound modules of channel 1
-new_song.export(C('C'), channel_num=2, mode='wav', filename='my first song.wav') # export a C major chord as
-# a wav file, using sound modules of channel 2, the name of the exported wav file is "my first song.wav"
+new_song.export(C('C'), mode='wav') # 输出一个C大调和弦为wav文件，使用通道1的音源
+new_song.export(C('C'), mode='mp3') # 将一个C大调和弦导出为mp3文件，使用通道1的音源。
+new_song.export(C('C'), channel_num=2, mode='wav', filename='my first song.wav') # 将一个 C 大调和弦导出为
+# 一个 wav 文件，使用通道 2 的音源，导出的 wav 文件的名字是 "my first song.wav"
 
-# play/export piece types examples
+#播放/导出棋子类型的例子
 rule1 = lambda x: x % (1 / 8, 1 / 8) @ [1, 2, 3, 2]
-part1 = rule1(C('D#', 5)) | rule1(C('F', 5)) | rule1(C('Gm', 5)) % 2
-part1_bass = chord('D#3[.2;.], F3[.2;.], G3[.2;.], G3[.4;.], F3[.4;.]')
+part1 = rule1(C('D#', 5) | rule1(C('F', 5) | rule1(C('Gm', 5) ) % 2
+part1_bass = chord('D#3[.2;.], F3[.2;.], G3[.2;.], G3[.4;.], F3[.4;.')
 part1_harmony = part1_bass + perfect_fifth
-drums = drum('0,1,2,1,0,1,2,1').notes
+drums = drum('0,1,2,1,0,1,2,1').note
 drums.setvolume(80)
-current_song = P([part1 % 2 | (part1 + octave) % 2, part1_bass % 4, part1_harmony % 2, drums % 4],
-                 tempo=120,
+current_song = P([part1 % 2 | (part1 + octave) % 2, part1_bass % 4, part1_harmony % 2, drums % 4]。
+                 tempo=120。
                  start_times=[0, 0, 4, 4.03],
-                 channels=[0, 1, 1, 2])
-new_song.play(current_song) # play the piece type current_song
-new_song.export(current_song, filename='my first song.wav') # export the piece type current_song to
-# a wav file named "my first song.wav"
-new_song.export(current_song, action='play') # this will play the piece type current_song,
-# but firstly compiled it to an audio object, this is different from play function which is
-# playing on the fly, this method will be slower to start playing but will have more stable playing
+                 通道=[0, 1, 1, 2])
+new_song.play(current_song) # 播放当前的乐曲类型 current_song
+new_song.export(current_song, filename='my first song.wav') # 将current_song的乐曲类型导出到
+# 一个名为 "我的第一首歌.wav "的wav文件
+new_song.export(current_song, action='play') # 这将播放current_song的乐曲类型。
+# 但首先要把它编译成一个音频对象，这与play函数不同，后者是
+# 即时播放，这种方法在开始播放时会比较慢，但会有更稳定的播放效果
 ```
 
-Modify sampler's attributes
+修改采样机的属性
 =======
-You can change the channel names of the sampler object by modifying `channel_names` attribute.
+你可以通过修改`channel_names`属性来改变采样机对象的通道名称。
 ```python
-new_song.channel_names = ['Piano', 'Bass', 'Electric Guitar']
+new_song.channel_names = ['Piano', 'Bass', 'Electric Guitar'] 。
 >>> print(new_song)
 [Sampler] my first song
 Piano | not loaded
 Bass | not loaded
 Electric Guitar | not loaded
 
-new_song.channel_names[0] = 'Piano 2' # change the name of the first channel to 'Piano 2'
+new_song.channel_names[0] = 'Piano 2' # 将第一个通道的名字改为'Piano 2' 。
 
-# or you can use "set_channel_name" method to set the name of the channels, the indexing is 1-based
-new_song.set_channel_name(1, 'Piano 2') # change the name of the first channel to 'Piano 2'
+# 或者你可以使用 "set_channel_name "方法来设置通道的名称，索引是基于1的
+new_song.set_channel_name(1, 'Piano 2') # 将第一个通道的名称改为'Piano 2'。
 ```
 
-You can change the channel mappings of the sampler object by modifying `channel_dict` attribute.  
-Change the mapping dictionary of some of the channels will be necessary if not all of the audio files in the sound modules folder loaded for some channels are named as pitches, and you are lazy to rename them.
+你可以通过修改`channel_dict`属性来改变采样机对象的通道映射。 
+如果不是所有加载的音源文件夹中的音频文件都被命名为音高，而你又懒得去重命名，那么改变一些通道的映射字典将是必要的。
 ```python
-# change some of the mappings of the 3rd channel of the sampler object
-# note that the mappings will always be a pitch maps to a file name (without file extensions)
-new_song.channel_dict[2]['C2'] = 'Kick'
-new_song.channel_dict[2]['E2'] = 'Snare'
-new_song.channel_dict[2]['F#2'] = 'CH1'
+# 改变采样机对象的第三通道的一些映射关系
+# 注意，这些映射将总是一个音高映射到一个文件名（没有文件扩展名）。
+new_song.channel_dict[2]['C2'] = 'Kick'。
+new_song.channel_dict[2]['E2'] = 'Snare' 。
+new_song.channel_dict[2]['F#2'] = 'CH1' 。
 ```
 
-You can change the sound modules of each channel by 2 ways:
+你可以通过2种方式改变每个通道的音源。
 ```python
-# simply load new sound modules with new path for some of the channels
+# ``简单地给一些通道加载新的音源，并加上新的路径
 new_song.load(1, new_path_of_sound_modules)
 
-# or modify the path of sound modules for some of the channels
-# in 'channel_sound_modules_name' attribute of the sampler object
-# and then reload for the channels which sound modules path has been modified
+# 或者修改某些通道的音源的路径
+# 在采样机对象的 "channel_sound_modules_name "属性中
+# 然后为修改了音源路径的通道重新加载
 new_song.channel_sound_modules_name[0] = new_path_of_sound_modules
 new_song.reload_channel_sounds(1)
 ```
 
-You can change the name of the sampler object by modifying `name` attribute.
+你可以通过修改`name`属性来改变采样机对象的名称。
 ```python
-new_song.name = 'another song'
+new_song.name = 'another song' （另一首）。
 >>> print(new_song)
 [Sampler] another song
 Channel 1 | not loaded
@@ -197,18 +197,18 @@ Channel 2 | not loaded
 Channel 3 | not loaded
 ```
 
-Each sampler object will have a default bpm, it is used when you play or export without specifying bpm parameter.  
-The default value of the default bpm of a sampler object is 120. You can modify the default bpm of a sampler object by modifying `bpm` attribute.
+每个采样机对象都有一个默认的bpm，当你在没有指定bpm参数的情况下播放或导出时，它将被使用。 
+一个采样机对象的默认bpm值是120。你可以通过修改`bpm`属性来修改采样机对象的默认bpm。
 ```python
-new_song.bpm = 150 # change the default bpm of new_song to 150
+new_song.bpm = 150 # 将new_song的默认bpm改为150
 ```
 
-Adding, deleting and clearing channels
+添加、删除和清除通道
 =======
-To add a new channel to the sampler object, use `add_new_channel` method:
+要给采样机对象添加一个新通道，请使用`add_new_channel`方法。
 ```python
-# this method takes one parameter "name", which is the name of the new channel,
-# if the name parameter is not specified, it will be "Channel number" where number is the new channel's number
+# 这个方法需要一个参数 "name"，它是新通道的名称。
+# 如果没有指定name参数，它将是 "Channel number"，其中number是新通道的编号
 new_song.add_new_channel('Strings') 
 >>> print(new_song)
 [Sampler] my first song
@@ -228,24 +228,23 @@ Strings | not loaded
 Channel 5 | not loaded
 ```
 
-To delete a channel of the sampler object, use `delete_channel` method, the indexing is 1-based:
+要删除采样机对象的一个通道，请使用`delete_channel`方法，索引是基于1的。
 ```python
-new_song.delete_channel(1) # delete the first channel
-# or you can use del keyword, the indexing is also 1-based
-del new_song[1] # delete the first channel
+new_song.delete_channel(1) # 删除第一个通道
+# 或者你可以使用del关键字，索引也是基于1的
+del new_song[1] # 删除第一个频道
 ```
 
-To clear a channel of the sampler object, use 'clear_channel' method, the indexing is 1-based:  
-(clear a channel means to reset the channel's name, sound modules and other set attributes)
+要清除采样机对象的一个通道，使用'clear_channel'方法，索引是基于1的。 
+(清除一个通道意味着重置该通道的名称、音源和其他设置的属性)
 ```python
-new_song.clear_channel(1) # clear the first channel
-# the name of the first channel will be reset to 'Channel 1', and the sound modules will be reset
-# to 'not loaded' and the loaded sound modules will be unloaded if the first channel has loaded
-# sound modules
+new_song.clear_channel(1) # 清除第一个通道
+# 第一个通道的名字将被重置为 "Channel 1"，音源也将被重置
+# 重置为'未加载'，如果第一个通道已经加载了音源，则加载的音源将被卸载
+# 音源
 ```
-
-To clear all of the channels of the sampler object, use `clear_all_channels` method:  
-(note that this method is to delete all of the channels of the sampler object, so that the channel number of the sampler object will be 0 after you use this method because there are no channels in the sampler object, the name of the sampler object will not be reset)
+要清除采样机对象的所有通道，使用`clear_all_channels`方法。 
+(注意，这个方法是删除采样机对象的所有通道，所以使用这个方法后，由于采样机对象中没有通道，所以采样机对象的通道数将为0，采样机对象的名称不会被重置)
 
 ```python
 new_song.clear_all_channels()
@@ -253,361 +252,359 @@ new_song.clear_all_channels()
 [Sampler] my first song
 ```
 
-Audio mixing and editing
+混音和编辑
 =======
-Currently some basic audio mixing and editing functionalities are already implemented in musicpy sampler. Here we will go through all of them one by one.  
-Note that different audio mixing effects can be combined with each other.
+目前一些基本的混音和编辑功能已经在musicpy sampler中实现。这里我们将逐一介绍所有这些功能。 
+注意，不同的混音效果可以相互结合。
 
-## Reverse a part of musicpy code
-You can add a reverse effect to the audio generating by musicpy code from the sampler by wrapping the musicpy code with `reverse` function, note that you can add reverse to any part of musicpy code as long as it results in note/chord/track/piece type, and then the exported audio file will have only those parts of musicpy code which are wrapped by reverse function reversed.
+##反转musicpy代码的一部分
+你可以通过用`reverse`函数包装musicpy代码，给采样机中由musicpy代码生成的音频添加反向效果，注意，你可以给musicpy代码的任何部分添加反向，只要它的结果是音符/和弦/音轨/乐曲类型，然后导出的音频文件将只有那些被反向函数包装的musicpy代码的部分被反向。
 ```python
 a = C('Cmaj9') % (1, 1/8)
-new_song.export(reverse(a), 1) # export a Cmaj9 chord with a reverse effect
+new_song.export(reverse(a), 1) #导出一个具有反向效果的Cmaj9和弦
 
 current_song = P([A1, reverse(B1), C1, D1], channels=[0, 1, 2, 3])
 new_song.export(current_song)
-# export the piece type current_song with the track B1 having a reverse effect
+#导出当前歌曲类型，其中B1轨道有反向效果
 
 current_song2 = P([A1, B1, C1, D1], channels=[0, 1, 2, 3])
 new_song.export(reverse(current_song2))
-# export the piece type current_song2 with the whole piece type having a reverse effect
+#导出current_song2这个乐曲类型，整个乐曲类型有一个反向效果
 ```
 
-## Set offset of a part of musicpy code
-You can add a offset to the audio generating by musicpy code from the sampler by wrapping the musicpy code with `offset` function. The unit of the offset is bar (in 4/4 time signature). Add offset to the audio means the audio will start to play at the offset location. In other words, the audio before the offset location will be cut off. Like reverse, this effect also works for common musicpy data structures.
+## 设置musicpy代码的一部分的偏移量
+你可以通过用 "offset "函数包装musicpy代码，为采样机的musicpy代码生成的音频添加一个偏移。偏移的单位是小节（在4/4拍子中）。给音频添加偏移量意味着音频将从偏移的位置开始播放。换句话说，偏移位置之前的音频将被切断。和反向一样，这个效果也适用于常见的musicpy数据结构。
 ```python
 a = C('Cmaj9') % (1, 1/8)
 new_song.export(offset(a, 1/8), 1)
-# export a Cmaj9 chord with an offset at 1/8 bar, which means the audio will start to play at the place of 1/8 bar
+#导出一个Cmaj9和弦，偏移量为1/8小节，这意味着音频将在1/8小节的地方开始播放
 
 current_song = P([A1, B1, C1, D1], channels=[0, 1, 2, 3])
-new_song.export(offset(current_song, 1)) # export the piece type current_song with an offset at 1 bar
+new_song.export(offset(current_song, 1)) #导出的乐曲类型为current_song，偏移量为1 bar
 ```
 
-## Add fade in/out effects to a part of musicpy code
-You can add fade in/out effects to the audio generating by musicpy code from the sampler by wrapping the musicpy code with `fade_in` or `fade_out` function. Both of these 2 functions take a parameter `duration` which sets how much time the audio fades in/out, the time unit of duration is milliseconds, note that fade in/out means the volume of the audio gradually changes from 0% to 100% / from 100% to 0%. Also works for common musicpy data structures. There is also a `fade` function where you can set both of fade_in duration and fade_out duration.
+## 添加淡入/淡出效果到musicpy代码的一部分
+你可以通过用`fade_in'或`fade_out'函数包装musicpy代码，为采样机的musicpy代码生成的音频添加淡入/淡出效果。这两个函数都有一个参数`duration`，用来设置音频淡入/淡出的时间，时间单位是毫秒，注意淡入/淡出意味着音频的音量从0%到100%/从100%到0%逐渐变化。也适用于常见的musicpy数据结构。还有一个`fade`函数，你可以设置淡入时间和淡出时间。
 ```python
 a = C('Cmaj9') % (1, 1/8)
 new_song.export(fade_in(a, 500), 1)
 # export a Cmaj9 chord with a fade in effect of 0.5s, which means the audio will fade in from the beginning by 0.5s
 
 new_song.export(fade_out(a, 500), 1)
-# export a Cmaj9 chord with a fade out effect of 0.5s, which means the audio will fade out to the end by 0.5s
+# 输出一个Cmaj9和弦，淡出效果为0.5s，这意味着音频将淡出到最后0.5s
 
 new_song.export(fade(a, 500, 2000), 1)
-# export a Cmaj9 chord with a fade in effect of 0.5s and a fade out effect of 2s,
-# which means the audio will fade in from the beginning by 0.5 s and fade out to the end by 2s
+# 输出一个Cmaj9和弦，淡入效果为0.5s，淡出效果为2s。
+# 这意味着音频将从开头淡入0.5s，淡出2s，直到结束
 ```
 
-## Add ADSR envelope to a part of musicpy code
-You can add ADSR envelope to the audio generating by musicpy code from the sampler by wrapping the musicpy code with `adsr` function. Note that currently the ADSR envelope added to the musicpy code only controls volumes of the audio, which is the most classic way that ADSR envelope works. `adsr` function takes 4 parameters which respond to ADSR: `attack`, `decay`, `sustain`, `release`. `attack` specifies how much time the audio fades in from the beginning, `decay` specifies how much time the audio decrease its volume, `sustain` specifies the sustain level that the audio decreases to, `release` specifies how much time the audio fades out to the end. ADSR envelope is a tool that works well not only for musicpy data structures, but also for basic waveforms that could be generating from musicpy sampler, as there are many possibilities in terms of timbres when combining ADSR envelope with basic waveforms (sine waves, triangle waves, etc.), The time unit of attack, decay and release are all milliseconds, the volume level unit of sustain is percentage, where 0% is mute and 100% is the loudest (could be an integer or float).
+##将ADSR包络添加到musicpy代码的某个部分
+你可以通过用`adsr`函数包装musicpy代码，在采样机的musicpy代码生成的音频中添加ADSR包络。注意，目前添加到musicpy代码中的ADSR包络只控制音频的音量，这是ADSR包络工作的最经典方式。`adsr`函数需要4个响应ADSR的参数：`attack`, `decay`, `sustain`, `release`。`attack`指定音频从开始淡入的时间，`decay`指定音频减少音量的时间，`sustain`指定音频减少到的维持水平，`release`指定音频淡出到结束的时间。ADSR包络是一个很好的工具，不仅适用于musicpy的数据结构，也适用于musicpy采样机生成的基本波形，因为当ADSR包络与基本波形（正弦波、三角波等）结合时，在音色方面有很多可能性，攻击、衰减和释放的时间单位都是毫秒，持续的音量单位是百分比，其中0%是静音，100%是最大声（可以是整数或浮点数）。
 ```python
 a = C('Cmaj9') % (1, 1/8)
 new_song.export(adsr(a, 500, 1000, 20, 2000), 1)
-# export a Cmaj9 chord with an ADSR envelope where attack = 0.5s, decay = 1s, sustain = 20%, release = 2s
+# 输出一个带有ADSR包络的Cmaj9和弦，其中攻击=0.5s，衰减=1s，维持=20%，释放=2s
 ```
+## 平移和通道的音量
+一个作品类型（或音轨类型）的通道的平移和音量也适用于musicpy采样机。
+因为它们的作用与输出的midi文件相同。
 
-## Panning and volume of channels
-The pannings and volumes of channels of a piece type (or track type) also works for musicpy sampler, 
-as they will work the same as the output midi files.
-
-## Get the audio generated by sampler from musicpy data structures
-You can use `audio` function to get an AudioSegment instance from the sampler object. The AudioSegment instance itself could be exported 
-and do many other audio editing operations, for more details, you can refer to pydub's API documentations. The AudioSegment instance could also 
-be put in musicpy data structures such as chord types and piece types, and pass to the sampler to play or export.
+##从musicpy数据结构中获取采样机生成的音频
+你可以使用`audio`函数从采样机对象中获得一个AudioSegment实例。AudioSegment实例本身可以被导出 
+并做许多其他的音频编辑操作，关于更多的细节，你可以参考pydub的API文档。AudioSegment实例也可以 
+放入musicpy的数据结构中，如和弦类型和乐曲类型，并传递给采样机来播放或导出。
 ```python
 audio(obj, sampler, channel_num=1, bpm=None)
 
-# obj: the musicpy data structures to process, could be note/chord/piece/track
+# obj：要处理的musicpy数据结构，可以是音符/和弦/乐曲/音轨
 
-# sampler: the sampler object you want obj to pass
+# sampler：你希望obj传递的采样机对象
 
-# channel_num: the index of channel you want to use in the sampler object, 1-based
+# channel_num：你想在采样机对象中使用的通道索引，以1为基准
 
-# bpm: the BPM (tempo) used to generate audio, if not specified, then use the sampler's default bpm
+# bpm: 用于生成音频的BPM（节奏），如果没有指定，则使用采样机的默认bpm
 
-audio(C('C'), new_song) # generate an AudioSegment object with the new_song sampler object's first channel for a C major chord
+audio(C('C'), new_song) # 用new_song采样机对象的第一个通道生成一个C大调和弦的AudioSegment对象
 ```
 
-## Convert a list of audio objects to a chord type
-If you have a list of AudioSegment objects and wanted to convert it to a chord type, you can use `audio_chord` function.
+##将一个音频对象的列表转换成和弦类型
+如果你有一个AudioSegment对象的列表，想把它转换成和弦类型，你可以使用`audio_chord`函数。
 ```python
 audio_chord(audio_list, interval=0, duration=1/4, volume=127)
 
-# audio_list: a list of AudioSegment objects to convert to chord type
+# audio_list: 要转换为和弦类型的AudioSegment对象的列表
 
-# interval: the intervals of the chord type, you can refer to the interval parameter in the constructor function of chord type
+# interval: 和弦类型的间隔，你可以参考和弦类型构造函数中的间隔参数
 
-# duration: the durations of the chord type, you can refer to the duration parameter in the constructor function of chord type
+# duration：和弦类型的持续时间，你可以参考和弦类型构造函数中的持续时间参数。
 
-# volume: the volumes of the chord type, you can refer to the volume parameter in the constructor function of chord type
+# volume: 和弦类型的音量，你可以参考和弦类型构造函数中的音量参数。
 
-audio_chord([audio(C('Cmaj7') + i, new_song) for i in range(10)], 1/8, 1, 50)
-# generate a chord type of AudioSegment objects with interval = 1/8, duration = 1, volume = 50
+audio_chord([ audio(C('Cmaj7') + i, new_song) for i in range(10)], 1/8, 1, 50)
+#生成一个和弦类型的AudioSegment对象，间隔=1/8，持续时间=1，音量=50
 ```
 
-## Load audio files from path into audio objects
-Loading sound modules into the sampler objects might be convenient to do a play or export operation for whole musicpy data strcutures, 
-but sometimes we need to operate on more single audio files one by one. You can use `sound` class to load an audio file from a file path 
-and could use its `sounds` attribute (which is an AudioSegment object) in a chord type or piece type as an audio clip. An AudioSegment object 
-could be used as a note in a chord type, and since piece type is built upon chord types, an AudioSegment object also works in piece types.
+##将音频文件从路径加载到音频对象中
+将音源加载到采样机对象中，可能方便对整个musicpy数据结构进行播放或导出操作。
+但有时我们需要对更多的单个音频文件逐一进行操作。你可以使用`sound`类从文件路径加载一个音频文件 
+并可以在和弦类型或乐曲类型中使用它的`sounds`属性（它是一个AudioSegment对象）作为一个音频剪辑。一个AudioSegment对象 
+可以被用作和弦类型中的一个音符，由于乐曲类型是建立在和弦类型之上的，AudioSegment对象也可以在乐曲类型中使用。
 ```python
 sound(path, format=None)
 
-# path: the file path of the audio file you want to load
+# path: 你想加载的音频文件的文件路径
 
-# format: the audio file format of the audio file you want to load, if not specified,
-# then auto detect the audio file format from its filename extension
+# format: 你想加载的音频文件的格式，如果没有指定。
+# 然后从文件名扩展名中自动检测音频文件的格式
 
-sound_effect_1 = sound('sound effect.wav') # load an audio file 'sound effect.wav' as a sound object
-sound_effect_1.play() # you can use sound object's function play to play the audio
-sound_effect_1.stop() # stop playing the audio
+sound_effect_1 = sound('sound effect.wav') # 把音频文件'sound effect.wav'作为一个声音对象加载。
+sound_effect_1.play() # 你可以使用声音对象的函数play来播放音频
+sound_effect_1.stop() # 停止播放音频
 
->>> len(sound_effect_1) # you can use len(sound) to get the length of the audio clips in the sound object in milliseconds
+>>> len(sound_effect_1) # 你可以使用 len(sound) 来获得声音对象中音频片段的长度，单位为毫秒
 2000
 
 curren_audio = audio_chord([sound_effect_1.sounds, other_audio_objects])
-# used the sound object's sounds attribute as an audio clip
+#用声音对象的sounds属性作为音频片段
 ```
 
-## Globally play and stop audio clips
-You can use `play_audio` function to globally play AudioSegment objects and sound objects 
-(and pitch objects as well, which will be talked about later), and you can use `stop` function to stop all sounds playing currently.
+##全局性地播放和停止音频片段
+你可以使用`play_audio`函数来全局播放AudioSegment对象和声音对象 
+(和音调对象，这将在后面讲到），你可以使用`stop`函数来停止当前播放的所有声音。
 ```python
-play_audio(sound_effect_1) # play the audio clip of sound object sound_effect_1
-stop() # stop all sounds playing currently
+play_audio(sound_effect_1) # 播放声音对象sound_effect_1的音频片段。
+stop() # 停止当前播放的所有声音
 ```
 
-Generating and playing with waveforms
+生成和播放波形
 =======
-Musicpy sampler can generate some types of basic waveforms that appeared on synthesizer, including sine waves, sawtooth waves, square waves, triangle waves and white noises. Here we will go through the functions that could generate basic waveforms in musicpy sampler module.  
-## Sine waves
-To generate sine waves, you can use `sine` function, this is a global function (which is not a method of sampler class and uses globally)
+Musicpy采样机可以生成一些合成器上出现的基本波形，包括正弦波、锯齿波、方波、三角波和白噪声。这里我们将通过musicpy采样机模块中可以生成基本波形的功能。 
+## 正弦波
+要生成正弦波，你可以使用`sine`函数，这是一个全局函数（它不是采样机类的方法，而是全局使用的）。
 ```python
 sine(freq=440, duration=1000, volume=0)
 
-# freq: the frequency of sine wave
+# freq: 正弦波的频率
 
-# duration: the duration of sine wave, the time unit is milliseconds
+# duration: 正弦波的持续时间，时间单位是毫秒
 
-# volume: the volume of sine wave, the unit is percentage, from 0% to 100%, could be integer or float
+# volume: 正弦波的体积，单位是百分比，从0%到100%，可以是整数或浮点数
 
-sine_A4 = sine(440, 2000, 20) # generate a sine wave AudioSegment with frequency 440 hz (A4), duration of 2s and volume of 20%
+sine_A4 = sine(440, 2000, 20) # 产生一个频率为440 hz（A4）、持续时间为2s、音量为20%的正弦波音频段
 ```
 
-## Triangle waves, sawtooth waves, square waves
-To generate these basic waveforms, the parameters are the same as sine waves, you just need to change the name of the function from `sine` to 
-`triangle` / `sawtooth` / `square`.
+##三角波、锯齿波、方波
+要生成这些基本波形，参数与正弦波相同，你只需要把函数的名称从`正弦波`改为 
+`三角形`/`锯齿形`/`方形`。
 
-## White noise
-To generate white noises, you can use `white_noise` function
+## 白噪声
+为了产生白噪声，你可以使用`white_noise`函数
 ```python
 white_noise(duration=1000, volume=0)
 
-# duration: the duration of white noise, the time unit is milliseconds
+# duration: 白噪声的持续时间，时间单位是毫秒
 
-# volume: the volume of white noise, the unit is percentage, from 0% to 100%, could be integer or float
+# volume: 白噪声的体积，单位是百分比，从0%到100%，可以是整数或浮点数
 
-white_noise(2000, 20) # generate a white noise with duration of 2s and volume of 20%
+white_noise(2000, 20) # 产生一个持续时间为2s、音量为20%的白噪声
 ```
 
-## Generate a chord type of basic waveforms
-Well, now you may think: yeah we can generate these basic waveforms, that's kind of cool, but how can we use them in musicpy sampler? 
-And how can we get a chord type or even piece type of these basic waveforms? Here are the answers.
+##生成一个和弦类型的基本波形
+好了，现在你可能会想：是的，我们可以生成这些基本波形，这有点酷，但我们如何在musicpy采样机中使用它们？
+我们怎样才能得到这些基本波形的和弦类型甚至是乐曲类型？这里有答案。
 
-First of all, you need to load at least 1 sound module into the sampler object to be able to play basic waveforms. If you only want to play 
-basic waveforms and don't need to load any sound modules, you can modify the `channel_sound_modules` attribute, and set one of the channels 
-to some value that is not None, for example, an integer, a non-empty string will work fine. Then you can use the channel number as the index of 
-the channel you modify the sound modules (note that the channel number parameter in play or export function is 1-based) to play basic waveforms.
+首先，你需要在采样机对象中至少加载1个音源，以便能够播放基本波形。如果你只想播放 
+如果你只想播放基本波形，而不需要加载任何音源，你可以修改`channel_sound_modules`属性，并将其中的一个通道 
+为某个非无的值，例如，一个整数，一个非空的字符串也行。然后你就可以用这个通道号作为你修改音源的通道的索引。
+你修改音源的通道（注意，播放或导出功能中的通道号参数是基于1的）来播放基本波形。
 
-To generate a chord type of basic waveforms, you can use `get_wave` function (this is a global function), this is a convenient function to generate 
-basic waveforms from musicpy data structures.
+要生成和弦类型的基本波形，你可以使用`get_wave`函数（这是一个全局函数），这是一个方便的函数来生成 
+从musicpy数据结构中生成基本波形。
 ```python
 get_wave(sound, mode='sine', bpm=120, volume=None)
 
-# sound: the musicpy data structures to process, must be chord type
+# sound：要处理的musicpy数据结构，必须是和弦类型的
 
-# mode: the type of basic waveforms you want to generate, must be one of 'sine', 'triangle', 'sawtooth', 'square'
+# mode：你想生成的基本波形的类型，必须是 "正弦"、"三角"、"锯齿"、"方波 "中的一个
 
-# bpm: the BPM (tempo) of the basic waveforms, this will determine the absolute durations of generated basic waveforms
+# bpm：基本波形的BPM（速度），这将决定生成的基本波形的绝对持续时间。
 
-# volume: the volumes of basic waveforms, could be an integer or float, or a list of volumes, the unit is percentage,
-# if set to None, then use the volumes of the musicpy data structures
+# volume：基本波形的体积，可以是一个整数或浮点数，也可以是一个体积列表，单位是百分比。
+# 如果设置为 None，则使用 musicpy 数据结构的体积
 
-get_wave(C('C') % (1, 1/8), 'sine', volume=20) # generate a chord type of sine waves of C major chord with volume of 20%
+get_wave(C('C') % (1, 1/8), 'sine', volume=20) # 产生一个C大调和弦的正弦波类型，音量为20%。
 ```
-The generated chord types of basic waveforms could be used as regular musicpy data structures in the play/export function of the 
-sampler object, and could be put in a piece type (or a track type) to play/export by the sampler object (just don't forget you need to 
-load at least 1 sound module into the sampler object to play/export or you can modify the channel_sound_modules attribute)
+生成的基本波形的和弦类型可以作为常规的musicpy数据结构用于 
+采样机对象的播放/导出功能中作为常规的musicpy数据结构使用，并且可以放在一个乐曲类型（或一个音轨类型）中，由采样机对象播放/导出（只是别忘了你需要 
+至少要加载1个音源到采样机对象中才能播放/导出，或者你可以修改channel_sound_modules属性)
 
-## Generate more general waveforms
-You can use `pulse` function to generate more general waveforms, where you can specify the duty cycle of the waveform. 
-Actually this still limits to only pulse waves (which includes square waves), but you can have a lot more new timbres from this function.
+##生成更多的一般波形
+你可以使用`pulse`函数来生成更多的通用波形，你可以指定波形的占空比。
+实际上这仍然只限于脉冲波（包括方波），但你可以从这个函数中获得更多的新音色。
 ```python
 pulse(freq=440, duty_cycle=0.5, duration=1000, volume=0)
 
-# freq: the frequency of the waveforms
+# freq: 波形的频率
 
-# duty_cycle: the duty cycle of the pulse wave, note that square waves have duty cycle of 50% (duty_cycle = 0.5)
+# duty_cycle：脉冲波的占空比，注意方波的占空比是50%（ duty_cycle = 0.5)
 
 new_waveform = pulse(440, 0.2, 2000, 20)
-# generate a pulse wave of duty cycle of 20% with frequency 440 hz (A4), duration of 2s, volume of 20%
+#产生一个占空比为20%的脉冲波，频率为440赫兹（A4），持续时间为2秒，音量为20%。
 ```
 
-If you want to generate general waveforms from mathematical and statistical functions, you can import SignalGenerator class from pydub, 
+如果你想从数学和统计函数中生成一般的波形，你可以从pydub导入SignalGenerator类。
 ```python
 from pydub.generators import SignalGenerator
 ```
-write a new class that inherits SignalGenerator (which is set SignalGenerator as a parent class), and override `__init__` and `generate` methods, where `__init__` is the constructor function and `generate` is the function that yields sample data as an iterator when called each time. You can refer to [here](https://github.com/jiaaro/pydub/blob/master/pydub/generators.py) to see how to override `generate` function of SignalGenerator to use mathematical and statistical functions to generate more general waveforms.
+写一个新的类，继承SignalGenerator（设置SignalGenerator为父类），并覆盖`__init__`和`generate`方法，其中`__init__`是构造函数，`generate`是每次调用时产生样本数据作为迭代器的函数。你可以参考[这里](https://github.com/jiaaro/pydub/blob/master/pydub/generators.py)，看看如何覆盖SignalGenerator的`generate`函数，使用数学和统计函数来生成更多的通用波形。
 
 
-Pitch shifter (make a whole sound module using only one recording audio file)
+变调器（只用一个录音的音频文件就可以制作一个完整的音源)
 =======
-There is a pitch shifter written in musicpy sampler module to make pitch changes of audio clips.
+在musicpy采样机模块中写有一个音高变换器，用于改变音频片段的音高。
 
-You can change the pitch of audio clips to higher or lower by semitones, or more microtonal unit.
+你可以通过半音或更多的微调单位来改变音频片段的音高或降低。
 
-You can use `pitch` class to load audio files from file path, and you can do some interesting stuffs using pitch object.
+你可以使用`pitch`类从文件路径加载音频文件，你可以使用pitch对象做一些有趣的事情。
 
-You can use `pitch_shift` function of the pitch object to make pitch changes of audio clips, the unit is semitones, could be 
-integer or float, and there are 2 methods to make pitch changes, 'pydub' or 'librosa' method, you can choose one of them. 
-I will explain the differences between these 2 methods later. The result of pitch changes is an AudioSegment object.
+你可以使用pitch对象的`pitch_shift`函数来改变音频片段的音调，单位是半音，可以是 
+单位是半音，可以是整数或浮点数，有两种方法来改变音高，'pydub'或'librosa'方法，你可以选择其中之一。
+我将在后面解释这两种方法的区别。音调变化的结果是一个AudioSegment对象。
 
-For short, you can use `+` and `-` after a pitch object with the value of semitones to perform pitch changes, 
-like `pitch + 2`, `pitch + 1.5`, `pitch - 1`, note that 'librosa' method will be used when you use this syntax.
+简而言之，你可以在一个半音值的pitch对象后面使用`+`和`-`来执行音高变化。
+比如`pitch + 2', `pitch + 1.5', `pitch - 1', 注意当你使用这种语法时将会使用'librosa'方法。
 
-You can use `get` function of pitch object to get an AudioSegment object from provided pitch name.
+你可以使用pitch对象的`get'函数，从提供的音高名称中获得一个AudioSegment对象。
 
-You can use `set_note` function of pitch object to reset the initial note of the pitch object.
+你可以使用音高对象的`set_note`函数来重置音高对象的初始音。
 
-You can use `play` and `stop` function of pitch object to play and stop audio clips loaded in the pitch object.
+你可以使用音高对象的`play`和`stop`函数来播放和停止音高对象中加载的音频片段。
 
-To generate a whole sound module using the audio file loaded in the pitch object, you can use `export_sound_files` function 
-of the pitch object, and `generate_dict` function of the pitch object will generate a dictionary with pitch names and their 
-corresponding audio clips.
+要使用音高对象中加载的音频文件生成整个音源，你可以使用音高对象的`export_sound_files'函数 
+音高对象的`export_sound_files`函数，音高对象的`generate_dict`函数将生成一个包含音高名称和它们的 
+相应的音频片段。
 ```python
 pitch(path, note='C5', format=None)
 
-# path: the file path of the audio file you want to load
+# path: 你想加载的音频文件的文件路径
 
-# note: the initial pitch of the audio file, could be a string of pitch or a note type
+# note: 音频文件的初始音高，可以是一个音高字符串或一个音符类型
 
-# format: the audio file format of the audio file
+# format：音频文件的格式
 
-pitch_1 = pitch('voice.wav', note='C5') # load an audio file of someone's voice, initial pitch is C5
-new_pitch_1 = pitch_1.pitch_shift(1) # shift up the pitch of pitch_1 by 1 semitone, and get an AudioSegment object
-# the default pitch shift method is `librosa`, you can specify the pitch shift method to be
-# 'pydub' using mode parameter
-new_pitch_1 = pitch_1.pitch_shift(1, mode='pydub') # shift up the pitch of pitch_1 by 1 semitone, using 'pydub' method
+pitch_1 = pitch('voice.wav', note='C5') # 加载一个人的声音的音频文件，初始音高为 C5
+new_pitch_1 = pitch_1.pitch_shift(1) # 将pitch_1的音调上移1个半音，并得到一个AudioSegment对象
+# 默认的pitch shift方法是 "librosa"，你可以指定pitch shift方法为
+# 用模式参数指定为 "pydub"。
+new_pitch_1 = pitch_1.pitch_shift(1, mode='pydub') # 使用'pydub'方法，将 pitch_1 的音高上移 1 个半音。
 ```
-The differences between 'pydub' and 'librosa' methods are that 'pydub' method make pitch changes by changing 
-the sample rates of the audio clips (or you can say frame rates), but this results in speed changes of the 
-audio clips while making the pitch changes.
+pydub "和 "librosa "方法的区别是，"pydub "方法是通过改变音频片段的采样率来改变音高。
+pydub'方法通过改变音频片段的采样率（或者你可以说是帧率）来改变音高，但这导致在改变音高的同时，音频片段的速度也会改变。
+但这导致了在进行音高变化时音频片段的速度变化。
 
-In 'pydub' method, the higher the pitch changes to, the faster the audio clip changes to, in contrast, if the 
-pitch changes to be lower, the audio clip changes to be slower, in other words, the length of the audio clip 
-changes, which is not we want in many situations, although 'pydub' method is much more faster than 'librosa' 
-method in comparison.
+在'pydub'方法中，音调越高，音频片段的速度就越快。
+相反，如果音调变低，音频片段就会变慢，换句话说，音频片段的长度就会改变。
+变化，这在很多情况下不是我们想要的，尽管'pydub'方法比'librosa'方法要快得多。
+方法相比要快得多。
 
-In 'librosa' method, it performs a FFT to the raw audio data of the audio clips, and get a numpy array of 
-the result of FFT, and using the numpy array to make transformations in order to make pitch changes, 
-this method is slower since it performs some mathematical and statistical computations, but the speed of 
-the audio clips won't change, the length of the audio clips will remain the same before the pitch changes.
+在'librosa'方法中，它对音频片段的原始音频数据进行FFT处理，并得到一个包含FFT结果的numpy数组。
+FFT的结果，并使用这个数组进行转换，以实现音高变化。
+这种方法比较慢，因为它要进行一些数学和统计计算，但是音频片段的速度不会改变。
+但音频片段的速度不会改变，音频片段的长度在音高改变之前将保持不变。
 
-Note that 'librosa' method might result in a lower audio quality after pitch changes compared to 'pydub' method, 
-especially when make pitch changes to long audio clips (several minutes for example), if it is an audio clip 
-for not more than few seconds, this is not that noticeable.
+注意，与 "pydub "方法相比，"librosa "方法可能会导致音高变化后的音频质量降低。
+特别是当对长的音频片段（例如几分钟）进行音调改变时，如果它是一个音频片段 
+如果是一个不超过几秒钟的音频片段，这就不那么明显了。
 
-The default method of pitch_shift function of the pitch object is 'librosa' method.
+pitch对象的pitch_shift函数的默认方法是'librosa'方法。
 ```python
-pitch_1.get('D5') # get pitch shifted AudioSegment object of pitch D5 of pitch_1 (initial pitch is C5)
+pitch_1.get('D5') # 得到 pitch_1 的 pitch D5 的 pitchSegment 对象(初始音高为 C5)
 
-pitch_1.set_note('C6') # reset the initial pitch of pitch_1
+pitch_1.set_note('C6') # 重置 pitch_1 的初始音高
 
-pitch_1.pitch_shift(1.5) # pitch shift up by 1.5 semitones
+pitch_1.pitch_shift(1.5) # 音调上移1.5个半音
 pitch_1 + 1.5 # pitch shift up by 1.5 semitones
 pitch_1.pitch_shift(-0.5) # pitch shift down by 0.5 semitones
-pitch_1 - 0.5 # pitch shift down by 0.5 semitones
+pitch_1 - 0.5 # 音调下移 0.5 个半音
 
 pitch_1_dict = pitch_1.generate_dict(start='A0', end='C8')
-# generate a dictionary of pitch name and pitch shifted AudioSegment objects
+# 产生一个音高名称和音高偏移的 AudioSegment 对象的字典
 
-pitch_1.export_sound_files(path='.', folder_name="someone's voice", start='A0', end='C8', format='wav')
-# export a whole sound module of pitch_1 ranges from A0 to C8 named 'someone's voice' to current working directory,
-# the audio file format for this sound module is wav, given that the initial pitch of pitch_1 is C5,
-# you will have a folder of pitch shifted audio files of the audio clips in pitch_1 named 'someone's voice'
-# in the path you specified, and this folder could be loaded into the sampler object as a sound module
+pitch_1.export_sound_files(path='. ', folder_name="某人的声音", start='A0', end='C8', format='wav')
+#导出一个从A0到C8的pitch_1范围的整个音源，命名为'某人的声音'到当前工作目录。
+# 这个音源的音频文件格式是 wav，因为 pitch_1 的初始音高是 C5。
+# 你将会有一个由 pitch_1 中的音频片段组成的、经过音高变换的文件夹，名为 "某人的声音"。
+# 在你指定的路径中，这个文件夹可以作为一个音源加载到采样机对象中。
 
-# note that for both of generate_dict and export_sound_files methods, you can specify
-# the method to make pitch changes with mode parameter.
+# 注意，对于 generate_dict 和 export_sound_files 方法，你可以指定
+# 用模式参数进行音高改变的方法。
 
->>> len(pitch_1) # you can use len(pitch) to get the length of the audio clips in the pitch object in milliseconds
+>>> len(pitch_1) # 你可以用 len(pitch) 来获得pitch对象中音频片段的长度，单位是毫秒
 2000
 
-# the play and stop function of the pitch object are similar to the sound object
+# pitch对象的播放和停止功能与声音对象类似
 pitch_1.play()
 pitch_1.stop()
 ```
 
-More about ESI sound module format
+更多关于ESI音源格式
 =======
-ESI is a sound module format invented by myself to pack a folder of audio files (and maybe with a settings file) into a single 
-binary file that is more convenient to operate and store. The name of ESI stands for Easy Sampler Instrument. 
-Easy sampler is one of my other projects, which is a whole music sampler and tracker (or you can call it a simple DAW) that is fully 
-compatible with musicpy. You can use easy sampler to load sound modules and make music with musicpy, export audio files with various of 
-audio file formats. Easy sampler has GUI, so you can make music with musicpy and some helps from GUI. This project is on github (click [here](https://github.com/Rainbow-Dreamer/easy-sampler)), you could add a star or fork if you like it.
+ESI是我自己发明的一种音源格式，把一个文件夹的音频文件（也许还有一个设置文件）打包成一个单一的 
+二进制文件，更便于操作和储存。ESI的名字是Easy Sampler Instrument的缩写。
+Easy sampler是我的其他项目之一，它是一个完整的音乐采样机和跟踪器（或者你可以称它为一个简单的DAW），与musicpy完全兼容。
+与musicpy完全兼容。你可以使用easy sampler加载音源，用musicpy制作音乐，用各种音频文件格式导出音频文件。
+音频文件格式。Easy sampler有GUI，所以你可以用musicpy和一些GUI的帮助来制作音乐。这个项目在github上（点击[这里](https://github.com/Rainbow-Dreamer/easy-sampler)），如果你喜欢它，你可以加个星或分叉。
 
-In fact, the musicpy sampler module is a porting of easy sampler in musicpy. I firstly finished the development of easy sampler, and then 
-port the functionalities of easy sampler to musicpy, which results in a new module in musicpy called musicpy sampler. So musicpy sampler module 
-is essentially a non-GUI version of easy sampler. I almost port all of the functionalities of easy sampler to the musicpy sampler module, 
-so easy sampler and the musicpy sampler module share almost the same set of functionalities. As the name of ESI, this sound module format comes 
-from easy sampler, you can make, load and unzip ESI files in easy sampler.
+事实上，musicpy采样机模块是musicpy中easy采样机的移植。我首先完成了easy sampler的开发，然后将easy sampler的功能移植到musicpy中。
+将easy sampler的功能移植到musicpy中，这就形成了musicpy中的一个新模块，叫做musicpy sampler。所以musicpy sampler模块 
+本质上是easy sampler的非GUI版本。我几乎把easy sampler的所有功能都移植到musicpy sampler模块中。
+所以easy sampler和musicpy sampler模块共享几乎相同的功能集。正如ESI的名字一样，这个音源的格式来自于easy sampler。
+你可以在easy sampler中制作、加载和解压ESI文件。
 
-You can use `make_esi` function to make ESI sound modules from a folder of audio files. Each time you make an ESI file from a folder of audio files, you will have an ESS file generated together with the ESI file at the same file path. The ESS files is used to load or unzip ESI files, because the ESS files stores the informations of the names and file sizes of the audio files, which is used to split the data of the ESI files to become the same audio files as what before you make the ESI files. The name of ESS stands for Easy sampler Split. The ESS files are necessary for loading and unzipping ESI files.
+你可以使用`make_esi`函数从一个音频文件的文件夹中制作ESI音源。每次你从一个音频文件文件夹中制作ESI文件时，你将会在同一文件路径上与ESI文件一起生成一个ESS文件。ESS文件用于加载或解压ESI文件，因为ESS文件存储了音频文件的名称和文件大小的信息，用于分割ESI文件的数据，使其成为与你制作ESI文件之前相同的音频文件。ESS的名字是Easy sampler Split的缩写。ESS文件是加载和解压ESI文件所必需的。
 
-Besides audio files, you can also add a settings file in the folder to make ESI file, which is a text file (.txt) of some informations to set the mappings of the sound module's dictionary of a channel.  
-The format is very simple, you write a change of mappings with `pitch,value` on each line, note that the whitespaces will be counted into pitch and 
-value, so it is recommended to not add any whitespaces in each line.
+除了音频文件，你还可以在制作ESI文件的文件夹中添加一个设置文件，这是一个文本文件（.txt），包含一些信息，用来设置音源的通道字典的映射。 
+格式很简单，你在每一行写上 `音高,值`来表示一个映射变化，注意空白处会被计入音高和值中，所以建议不要在每行中添加任何空格。
 
-I will give an example of the format of the informations in a settings file.  
-If we want to change some of the mappings of a channel with drum sound module, for example,
+我将举例说明设置文件中信息的格式。 
+如果我们想改变鼓声模块的某个通道的一些映射，例如。
 ```python
 new_song.channel_dict[2]['C2'] = 'Kick'
 new_song.channel_dict[2]['E2'] = 'Snare'
 new_song.channel_dict[2]['F#2'] = 'CH1'
 ```
-Then we can write this in the settings file in the drum sound modules folder:
+然后我们可以在鼓声模块文件夹的设置文件中这样写。
 ```
 C2,Kick
 E2,Snare
 F#2,CH1
 ```
-and then use
+然后使用
 ```python
 new_song.load(3, esi='drum.esi', ess='drum.ess')
 ```
-to load drum sound modules (if the name of drum's ESI file is called drum.esi and ESS file is called drum.ess).
+来加载鼓的音源（如果鼓的ESI文件的名称是drum.esi，ESS文件的名称是drum.ess）。
 
-You can use `unzip_esi` function to unzip ESI files into a folder of audio files (and a settings file if it has) for further uses.  
-You will need to provide the ESS files corresponding to the ESI files to unzip correctly.
+你可以使用`unzip_esi`函数将ESI文件解压成一个音频文件的文件夹（如果有的话还有一个设置文件），以便进一步使用。 
+你需要提供与ESI文件相对应的ESS文件才能正确解压。
 ```python
 unzip_esi(file_path, split_file_path, folder_name=None)
 
-# file_path: the file path of the ESI file
+# file_path: ESI文件的文件路径
 
-# split_file_path: the file path of the ESS file
+# split_file_path: ESS文件的文件路径
 
-# folder_name: the name of the folder you unzip to
+# folder_name: 你解压到的文件夹的名称
 
 unzip('drum.esi', 'drum.ess', 'drum from esi')
-# unzip the audio files from drum.esi to a folder named 'drum from esi'
+# 将drum.esi中的音频文件解压到一个名为 "drum from esi"的文件夹中。
 ```
 
 
-Some other reminders and thoughts
+一些其他的提醒和想法
 =======
-Note that the tempo changes and pitch bends will not work for musicpy sampler, but there are some ways to work out.  
-For tempo changes, with `normalize_tempo` function, you can normalize a chord type or a piece type's tempo changes as the tempo changes will straightly appear on the durations and intervals of the notes, which will result in a new chord type or piece type that is essentially the same as before but without tempo changes.  
-For pitch bends, the reason that why it is not working for musicpy sampler is that currently the supported sound modules
-are audio samples (audio files), which pitch cannot be modified primarily, so pitch bends are ignored by musicpy sampler.
-If you want to have pitch bends in the exported audio files, you can have audio samples that is pitch bend itself in the sound modules and set a special pitch with pitch bends audio samples in the mappings of channels.
+注意，节奏变化和音高弯曲对musicpy采样机不起作用，但有一些方法可以解决。 
+对于速度变化，通过`normalize_tempo`函数，你可以将和弦类型或乐曲类型的速度变化正常化，因为速度变化会直接出现在音符的持续时间和间隔上，这将导致一个新的和弦类型或乐曲类型与以前基本相同，但没有速度变化。 
+对于音高弯曲，为什么它在musicpy采样机上不起作用的原因是，目前支持的音源
+是音频样本（音频文件），其音高主要不能被修改，所以音高弯曲被musicpy sampler忽略了。
+如果你想在导出的音频文件中使用音高弯曲，你可以在音源中使用音高弯曲的音频样本，并在通道的映射中设置一个特殊的音高弯曲的音频样本。
