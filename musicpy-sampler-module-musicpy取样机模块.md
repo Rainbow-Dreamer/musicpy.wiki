@@ -13,7 +13,7 @@
 - [加载音源](#加载音源)
 - [播放和导出音频文件](#播放和导出音频文件)
 - [修改采样机的属性](#修改采样机的属性)
-- [添加、删除和清除通道](#添加、删除和清除通道)
+- [添加、删除和清除通道](#添加删除和清除通道)
 - [混音和编辑](#混音和编辑)
 - [生成和播放波形](#生成和播放波形)
 - [变调器 (只用一个录音音频文件就可以制作一个完整的音源)](#变调器只用一个录音音频文件就可以制作一个完整的音源)
@@ -45,7 +45,7 @@ from musicpy.sampler import *
 
 初始化一个采样机对象
 =======
-假设我们想做一首新歌，我们将初始化一个名为 "我的第一首歌 "的采样机。
+假设我们想做一首新歌，我们将初始化一个名为 'my first song'的采样机。
 
 这首歌将包含3种乐器，每种乐器有一个通道，所以总共有3个通道。
 
@@ -57,7 +57,7 @@ Channel 1 | not loaded
 Channel 2 | not loaded
 Channel 3 | not loaded
 ```
-现在你已经初始化了一个有3个通道的采样机对象。未加载 "的文字意味着目前这个通道还没有加载任何音源。
+现在你已经初始化了一个有3个通道的采样机对象。`not loaded`意味着目前这个通道还没有加载任何音源。
 接下来我们需要知道musicpy采样机目前支持哪些类型的音源并能成功加载。
 
 支持的音源
@@ -68,7 +68,7 @@ Musicpy采样机目前可以加载一个文件夹的音频文件作为每个通�
 
 我计划将来在musicpy采样机中增加对VST和sf2文件的支持（这是两种最常用的音源格式）。
 
-除了加载一个音频文件的文件夹作为一个音源外，musicpy sampler目前还支持另一种音源格式。它叫做 "ESI"，是我自己发明的一种音源格式，它可以把一个音频文件的文件夹（也许还有一个设置文件）合并成一个二进制文件，更方便操作和储存。你需要一个额外的`ESS`文件来解压或加载`ESI`文件到musicpy采样机中，它存储了你打包到`ESI`文件中的音频文件的名称和大小信息。
+除了加载一个音频文件的文件夹作为一个音源外，musicpy sampler目前还支持另一种音源格式。它叫做 `ESI`，是我自己发明的一种音源格式，它可以把一个音频文件的文件夹（也许还有一个设置文件）合并成一个二进制文件，更方便操作和储存。你需要一个额外的`ESS`文件来解压或加载`ESI`文件到musicpy采样机中，它存储了你打包到`ESI`文件中的音频文件的名称和大小信息。
 
 你可以使用`make_esi`函数来轻松制作esi文件。
 ```python
@@ -107,10 +107,10 @@ export(self, obj, mode='wav', action='export', filename='Untitled.wav', channel_
 
 # mode：你想拥有的导出音频文件的音频格式，支持wav、mp3、ogg等。
 
-# 动作：当设置为 "导出"，即默认值时，将输入的musicpy数据结构导出为
-# 一个音频文件；当设置为 "播放 "时，首先将输入的musicpy数据结构转换为一个AudioSegment
-#实例（pydub中的一个音频类型），然后播放AudioSegment实例；当设置为'get'时，将输入的musicpy数据结构转换成
-# 输入musicpy数据结构为AudioSegment实例，并返回AudioSegment实例供进一步使用。
+# action：当设置为'export'，即默认值时，将输入的musicpy数据结构导出为一个音频文件;
+# 当设置为'play'时，首先将输入的musicpy数据结构转换为一个AudioSegment实例（pydub中的一个音频类型），
+# 然后播放AudioSegment实例；当设置为'get'时，将输入的musicpy数据结构转换为AudioSegment实例，
+# 并返回AudioSegment实例供进一步使用。
 
 # filename：你想要的导出的音频文件的文件名
 
@@ -142,7 +142,7 @@ current_song = P([part1 % 2 | (part1 + octave) % 2, part1_bass % 4, part1_harmon
                  通道=[0, 1, 1, 2])
 new_song.play(current_song) # 播放当前的乐曲类型 current_song
 new_song.export(current_song, filename='my first song.wav') # 将current_song的乐曲类型导出到
-# 一个名为 "我的第一首歌.wav "的wav文件
+# 一个名为'my first song.wav'的wav文件
 new_song.export(current_song, action='play') # 这将播放current_song的乐曲类型。
 # 但首先要把它编译成一个音频对象，这与play函数不同，后者是
 # 即时播放，这种方法在开始播放时会比较慢，但会有更稳定的播放效果
@@ -161,7 +161,7 @@ Electric Guitar | not loaded
 
 new_song.channel_names[0] = 'Piano 2' # 将第一个通道的名字改为'Piano 2' 。
 
-# 或者你可以使用 "set_channel_name "方法来设置通道的名称，索引是基于1的
+# 或者你可以使用"set_channel_name"方法来设置通道的名称，索引是基于1的
 new_song.set_channel_name(1, 'Piano 2') # 将第一个通道的名称改为'Piano 2'。
 ```
 
@@ -181,7 +181,7 @@ new_song.channel_dict[2]['F#2'] = 'CH1' 。
 new_song.load(1, new_path_of_sound_modules)
 
 # 或者修改某些通道的音源的路径
-# 在采样机对象的 "channel_sound_modules_name "属性中
+# 在采样机对象的"channel_sound_modules_name"属性中
 # 然后为修改了音源路径的通道重新加载
 new_song.channel_sound_modules_name[0] = new_path_of_sound_modules
 new_song.reload_channel_sounds(1)
@@ -207,8 +207,8 @@ new_song.bpm = 150 # 将new_song的默认bpm改为150
 =======
 要给采样机对象添加一个新通道，请使用`add_new_channel`方法。
 ```python
-# 这个方法需要一个参数 "name"，它是新通道的名称。
-# 如果没有指定name参数，它将是 "Channel number"，其中number是新通道的编号
+# 这个方法需要一个参数"name"，它是新通道的名称。
+# 如果没有指定name参数，它将是"Channel number"，其中number是新通道的编号
 new_song.add_new_channel('Strings') 
 >>> print(new_song)
 [Sampler] my first song
@@ -239,9 +239,8 @@ del new_song[1] # 删除第一个频道
 (清除一个通道意味着重置该通道的名称、音源和其他设置的属性)
 ```python
 new_song.clear_channel(1) # 清除第一个通道
-# 第一个通道的名字将被重置为 "Channel 1"，音源也将被重置
-# 重置为'未加载'，如果第一个通道已经加载了音源，则加载的音源将被卸载
-# 音源
+# 第一个通道的名字将被重置为"Channel 1"，音源也将被重置为'not loaded'，
+# 如果第一个通道已经加载了音源，则加载的音源将被卸载
 ```
 要清除采样机对象的所有通道，使用`clear_all_channels`方法。 
 (注意，这个方法是删除采样机对象的所有通道，所以使用这个方法后，由于采样机对象中没有通道，所以采样机对象的通道数将为0，采样机对象的名称不会被重置)
@@ -273,7 +272,7 @@ new_song.export(reverse(current_song2))
 ```
 
 ## 设置musicpy代码的一部分的偏移量
-你可以通过用 "offset "函数包装musicpy代码，为采样机的musicpy代码生成的音频添加一个偏移。偏移的单位是小节（在4/4拍子中）。给音频添加偏移量意味着音频将从偏移的位置开始播放。换句话说，偏移位置之前的音频将被切断。和反向一样，这个效果也适用于常见的musicpy数据结构。
+你可以通过用`offset`函数包装musicpy代码，为采样机的musicpy代码生成的音频添加一个偏移。偏移的单位是小节（在4/4拍子中）。给音频添加偏移量意味着音频将从偏移的位置开始播放。换句话说，偏移位置之前的音频将被切断。和反向一样，这个效果也适用于常见的musicpy数据结构。
 ```python
 a = C('Cmaj9') % (1, 1/8)
 new_song.export(offset(a, 1/8), 1)
@@ -410,8 +409,8 @@ white_noise(2000, 20) # 产生一个持续时间为2s、音量为20%的白噪声
 ```
 
 ##生成一个和弦类型的基本波形
-好了，现在你可能会想：是的，我们可以生成这些基本波形，这有点酷，但我们如何在musicpy采样机中使用它们？
-我们怎样才能得到这些基本波形的和弦类型甚至是乐曲类型？这里有答案。
+好了，现在你可能会想：是的，我们可以生成这些基本波形，这有点酷，但我们如何在musicpy采样机中使用它们?
+我们怎样才能得到这些基本波形的和弦类型甚至是乐曲类型? 这里有答案。
 
 首先，你需要在采样机对象中至少加载1个音源，以便能够播放基本波形。如果你只想播放 
 如果你只想播放基本波形，而不需要加载任何音源，你可以修改`channel_sound_modules`属性，并将其中的一个通道 
@@ -425,7 +424,7 @@ get_wave(sound, mode='sine', bpm=120, volume=None)
 
 # sound：要处理的musicpy数据结构，必须是和弦类型的
 
-# mode：你想生成的基本波形的类型，必须是 "正弦"、"三角"、"锯齿"、"方波 "中的一个
+# mode：你想生成的基本波形的类型，必须是 "square", "triangle", "sawtooth", "square"中的一个
 
 # bpm：基本波形的BPM（速度），这将决定生成的基本波形的绝对持续时间。
 
@@ -498,7 +497,7 @@ new_pitch_1 = pitch_1.pitch_shift(1) # 将pitch_1的音调上移1个半音，并
 # 用模式参数指定为 "pydub"。
 new_pitch_1 = pitch_1.pitch_shift(1, mode='pydub') # 使用'pydub'方法，将 pitch_1 的音高上移 1 个半音。
 ```
-pydub "和 "librosa "方法的区别是，"pydub "方法是通过改变音频片段的采样率来改变音高。
+"pydub"和 "librosa"方法的区别是，"pydub"方法是通过改变音频片段的采样率来改变音高。
 pydub'方法通过改变音频片段的采样率（或者你可以说是帧率）来改变音高，但这导致在改变音高的同时，音频片段的速度也会改变。
 但这导致了在进行音高变化时音频片段的速度变化。
 
@@ -512,7 +511,7 @@ FFT的结果，并使用这个数组进行转换，以实现音高变化。
 这种方法比较慢，因为它要进行一些数学和统计计算，但是音频片段的速度不会改变。
 但音频片段的速度不会改变，音频片段的长度在音高改变之前将保持不变。
 
-注意，与 "pydub "方法相比，"librosa "方法可能会导致音高变化后的音频质量降低。
+注意，与 "pydub"方法相比，"librosa"方法可能会导致音高变化后的音频质量降低。
 特别是当对长的音频片段（例如几分钟）进行音调改变时，如果它是一个音频片段 
 如果是一个不超过几秒钟的音频片段，这就不那么明显了。
 
@@ -530,10 +529,10 @@ pitch_1 - 0.5 # 音调下移 0.5 个半音
 pitch_1_dict = pitch_1.generate_dict(start='A0', end='C8')
 # 产生一个音高名称和音高偏移的 AudioSegment 对象的字典
 
-pitch_1.export_sound_files(path='. ', folder_name="某人的声音", start='A0', end='C8', format='wav')
+pitch_1.export_sound_files(path='. ', folder_name="someone's voice", start='A0', end='C8', format='wav')
 #导出一个从A0到C8的pitch_1范围的整个音源，命名为'某人的声音'到当前工作目录。
 # 这个音源的音频文件格式是 wav，因为 pitch_1 的初始音高是 C5。
-# 你将会有一个由 pitch_1 中的音频片段组成的、经过音高变换的文件夹，名为 "某人的声音"。
+# 你将会有一个由 pitch_1 中的音频片段组成的、经过音高变换的文件夹，名为 "someone's voice"。
 # 在你指定的路径中，这个文件夹可以作为一个音源加载到采样机对象中。
 
 # 注意，对于 generate_dict 和 export_sound_files 方法，你可以指定
@@ -597,7 +596,7 @@ unzip_esi(file_path, split_file_path, folder_name=None)
 # folder_name: 你解压到的文件夹的名称
 
 unzip('drum.esi', 'drum.ess', 'drum from esi')
-# 将drum.esi中的音频文件解压到一个名为 "drum from esi"的文件夹中。
+# 将drum.esi中的音频文件解压到一个名为"drum from esi"的文件夹中。
 ```
 
 
