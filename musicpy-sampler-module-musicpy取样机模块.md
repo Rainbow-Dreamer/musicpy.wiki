@@ -492,11 +492,11 @@ pitch(path, note='C5', format=None)
 
 pitch_1 = pitch('voice.wav', note='C5') # 加载一个人的声音的音频文件，初始音高为 C5
 new_pitch_1 = pitch_1.pitch_shift(1) # 将pitch_1的音调上移1个半音，并得到一个AudioSegment对象
-# 默认的pitch shift方法是 "librosa"，你可以指定pitch shift方法为
-# 用模式参数指定为 "pydub"。
+# 默认的pitch shift方法是 'librosa'，你可以指定pitch shift方法为
+# 用模式参数指定为 'pydub'。
 new_pitch_1 = pitch_1.pitch_shift(1, mode='pydub') # 使用'pydub'方法，将 pitch_1 的音高上移 1 个半音。
 ```
-"pydub"和 "librosa"方法的区别是，"pydub"方法是通过改变音频片段的采样率来改变音高。
+'pydub'和 'librosa'方法的区别是，'pydub'方法是通过改变音频片段的采样率来改变音高。
 pydub'方法通过改变音频片段的采样率（或者你可以说是帧率）来改变音高，但这导致在改变音高的同时，音频片段的速度也会改变。
 但这导致了在进行音高变化时音频片段的速度变化。
 
@@ -510,7 +510,7 @@ FFT的结果，并使用这个数组进行转换，以实现音高变化。
 这种方法比较慢，因为它要进行一些数学和统计计算，但是音频片段的速度不会改变。
 但音频片段的速度不会改变，音频片段的长度在音高改变之前将保持不变。
 
-注意，与 "pydub"方法相比，"librosa"方法可能会导致音高变化后的音频质量降低。
+注意，与 'pydub'方法相比，'librosa'方法可能会导致音高变化后的音频质量降低。
 特别是当对长的音频片段（例如几分钟）进行音调改变时，如果它是一个音频片段 
 如果是一个不超过几秒钟的音频片段，这就不那么明显了。
 
