@@ -459,7 +459,7 @@ from pydub.generators import SignalGenerator
 写一个新的类，继承SignalGenerator（设置SignalGenerator为父类），并覆盖`__init__`和`generate`方法，其中`__init__`是构造函数，`generate`是每次调用时产生样本数据作为迭代器的函数。你可以参考[这里](https://github.com/jiaaro/pydub/blob/master/pydub/generators.py)，看看如何覆盖SignalGenerator的`generate`函数，使用数学和统计函数来生成更多的通用波形。
 
 
-变调器（只用一个录音的音频文件就可以制作一个完整的音源)
+变调器（只用一个录音音频文件就可以制作一个完整的音源)
 =======
 在musicpy采样机模块中写有一个音高变换器，用于改变音频片段的音高。
 
