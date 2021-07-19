@@ -129,12 +129,12 @@ new_song.export(C('C'), mode='mp3') # 将一个C大三和弦导出为mp3文件�
 new_song.export(C('C'), channel_num=2, mode='wav', filename='my first song.wav') # 将一个 C大三和弦导出为
 # 一个 wav 文件，使用通道 2 的音源，导出的 wav 文件的名字是 "my first song.wav"
 
-#播放/导出棋子类型的例子
+#播放/导出乐曲类型的例子
 rule1 = lambda x: x % (1 / 8, 1 / 8) @ [1, 2, 3, 2]
 part1 = rule1(C('D#', 5) | rule1(C('F', 5) | rule1(C('Gm', 5) ) % 2
 part1_bass = chord('D#3[.2;.], F3[.2;.], G3[.2;.], G3[.4;.], F3[.4;.')
 part1_harmony = part1_bass + perfect_fifth
-drums = drum('0,1,2,1,0,1,2,1').note
+drums = drum('0,1,2,1,0,1,2,1').notes
 drums.setvolume(80)
 current_song = P([part1 % 2 | (part1 + octave) % 2, part1_bass % 4, part1_harmony % 2, drums % 4],
                  tempo=120,
