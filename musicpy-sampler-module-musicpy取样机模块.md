@@ -283,7 +283,7 @@ new_song.export(offset(current_song, 1)) #导出的乐曲类型为current_song�
 ```
 
 ## 添加淡入/淡出效果到musicpy代码的一部分
-你可以通过用`fade_in'或`fade_out'函数包装musicpy代码，为取样机的musicpy代码生成的音频添加淡入/淡出效果。这两个函数都有一个参数`duration`，用来设置音频淡入/淡出的时间，时间单位是毫秒，注意淡入/淡出意味着音频的音量从0%到100%/从100%到0%逐渐变化。也适用于常见的musicpy数据结构。还有一个`fade`函数，你可以设置淡入时间和淡出时间。
+你可以通过用`fade_in`或`fade_out`函数包装musicpy代码，为取样机的musicpy代码生成的音频添加淡入/淡出效果。这两个函数都有一个参数`duration`，用来设置音频淡入/淡出的时间，时间单位是毫秒，注意淡入/淡出意味着音频的音量从0%到100%/从100%到0%逐渐变化。也适用于常见的musicpy数据结构。还有一个`fade`函数，你可以设置淡入时间和淡出时间。
 ```python
 a = C('Cmaj9') % (1, 1/8)
 new_song.export(fade_in(a, 500), 1)
