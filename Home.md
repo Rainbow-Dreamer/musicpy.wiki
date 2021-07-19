@@ -5,7 +5,8 @@
 Musicpy is a python domain-specific music programming language designed for writing music based on music theory in very handy syntax for musicians. 
 
 Musicpy can not only compose music, but also has many algorithms in analyzing music notes, including complex chord detection based on music theory, 
-split main melody and chords for any music and so on.  
+split main melody and chords for any music and so on.
+
 In this wiki, I am going to talk about the data structures and basic syntax of musicpy, and how to use it. 
 
 The initial purpose of why I design this language is to write music in codes with handy syntax, and the most important thing is, this language is completely designed for music theory, which means you can do anything you want in music theory when using this language.
