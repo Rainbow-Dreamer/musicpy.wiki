@@ -81,8 +81,8 @@ make_esi(path_of_sound_modules_folder, name_of_sound_modules_you_want_to_have)
 你可以为取样机对象中的每个通道加载一个音源。
 ```python
 new_song.load(channel_number, path_of_sound_modules) # channel number is 1-based
-new_song.load(1, 'piano') #加载一个名为'piano'的文件夹，其中有音频文件作为第一个通道的音源。
-new_song.load(1, ess='piano.ess', esi='piano.esi') # 载入一个esi文件和一个es文件作为第一通道的音源。
+new_song.load(1, 'piano') #加载一个名为'piano'的文件夹，其中有音频文件作为第一个通道的音源
+new_song.load(1, ess='piano.ess', esi='piano.esi') # 载入一个esi文件和一个es文件作为第一通道的音源
 ```
 
 播放和导出音频文件
@@ -96,7 +96,7 @@ play(self, current_chord, channel_num=1, bpm=None)
 
 # current_chord: 你想由取样机播放的musicpy数据结构
 
-# channel_num：用于播放的通道的索引，基于1，当current_chord是音符或和弦类型时使用。
+# channel_num：用于播放的通道的索引，基于1，当current_chord是音符或和弦类型时使用
 
 # bpm：用于播放的BPM（速度），如果没有指定，取样机将使用自己的默认bpm
 
@@ -105,18 +105,18 @@ export(self, obj, mode='wav', action='export', filename='Untitled.wav', channel_
 
 # obj：你想由取样机播放的musicpy数据结构
 
-# mode：你想拥有的导出音频文件的音频格式，支持wav、mp3、ogg等。
+# mode：你想拥有的导出音频文件的音频格式，支持wav、mp3、ogg等
 
 # action：当设置为'export'，即默认值时，将输入的musicpy数据结构导出为一个音频文件;
 # 当设置为'play'时，首先将输入的musicpy数据结构转换为一个AudioSegment实例（pydub中的一个音频类型），
 # 然后播放AudioSegment实例；当设置为'get'时，将输入的musicpy数据结构转换为AudioSegment实例，
-# 并返回AudioSegment实例供进一步使用。
+# 并返回AudioSegment实例供进一步使用
 
 # filename：你想要的导出的音频文件的文件名
 
 # channel_num：用于导出的通道索引，基于1，当current_chord为音符或和弦类型时使用
 
-# bpm：用于导出的BPM（速度），如果不指定，取样机将使用自己的默认bpm。
+# bpm：用于导出的BPM（速度），如果不指定，取样机将使用自己的默认bpm
 
 
 # 播放/导出和弦类型的例子
@@ -125,7 +125,7 @@ new_song.play(C('C'), 2) # 除了使用通道2，做同样的事情
 new_song.play(C('C'), 2, bpm=165) #做同样的事情，除了使用通道2和BPM 165
 
 new_song.export(C('C'), mode='wav') # 输出一个C大三和弦为wav文件，使用通道1的音源
-new_song.export(C('C'), mode='mp3') # 将一个C大三和弦导出为mp3文件，使用通道1的音源。
+new_song.export(C('C'), mode='mp3') # 将一个C大三和弦导出为mp3文件，使用通道1的音源
 new_song.export(C('C'), channel_num=2, mode='wav', filename='my first song.wav') # 将一个 C大三和弦导出为
 # 一个 wav 文件，使用通道 2 的音源，导出的 wav 文件的名字是 "my first song.wav"
 
@@ -136,14 +136,14 @@ part1_bass = chord('D#3[.2;.], F3[.2;.], G3[.2;.], G3[.4;.], F3[.4;.')
 part1_harmony = part1_bass + perfect_fifth
 drums = drum('0,1,2,1,0,1,2,1').note
 drums.setvolume(80)
-current_song = P([part1 % 2 | (part1 + octave) % 2, part1_bass % 4, part1_harmony % 2, drums % 4]。
-                 tempo=120。
+current_song = P([part1 % 2 | (part1 + octave) % 2, part1_bass % 4, part1_harmony % 2, drums % 4],
+                 tempo=120,
                  start_times=[0, 0, 4, 4.03],
                  通道=[0, 1, 1, 2])
 new_song.play(current_song) # 播放当前的乐曲类型 current_song
 new_song.export(current_song, filename='my first song.wav') # 将current_song的乐曲类型导出到
 # 一个名为'my first song.wav'的wav文件
-new_song.export(current_song, action='play') # 这将播放current_song的乐曲类型。
+new_song.export(current_song, action='play') # 这将播放current_song的乐曲类型
 # 但首先要把它编译成一个音频对象，这与play函数不同，后者是
 # 即时播放，这种方法在开始播放时会比较慢，但会有更稳定的播放效果
 ```
@@ -152,27 +152,27 @@ new_song.export(current_song, action='play') # 这将播放current_song的乐曲
 =======
 你可以通过修改`channel_names`属性来改变取样机对象的通道名称。
 ```python
-new_song.channel_names = ['Piano', 'Bass', 'Electric Guitar'] 。
+new_song.channel_names = ['Piano', 'Bass', 'Electric Guitar']
 >>> print(new_song)
 [Sampler] my first song
 Piano | not loaded
 Bass | not loaded
 Electric Guitar | not loaded
 
-new_song.channel_names[0] = 'Piano 2' # 将第一个通道的名字改为'Piano 2' 。
+new_song.channel_names[0] = 'Piano 2' # 将第一个通道的名字改为'Piano 2'
 
 # 或者你可以使用"set_channel_name"方法来设置通道的名称，索引是基于1的
-new_song.set_channel_name(1, 'Piano 2') # 将第一个通道的名称改为'Piano 2'。
+new_song.set_channel_name(1, 'Piano 2') # 将第一个通道的名称改为'Piano 2'
 ```
 
 你可以通过修改`channel_dict`属性来改变取样机对象的通道映射。 
 如果不是所有加载的音源文件夹中的音频文件都被命名为音高，而你又懒得去重命名，那么改变一些通道的映射字典将是必要的。
 ```python
 # 改变取样机对象的第三通道的一些映射关系
-# 注意，这些映射将总是一个音高映射到一个文件名（没有文件扩展名）。
-new_song.channel_dict[2]['C2'] = 'Kick'。
-new_song.channel_dict[2]['E2'] = 'Snare' 。
-new_song.channel_dict[2]['F#2'] = 'CH1' 。
+# 注意，这些映射将总是一个音高映射到一个文件名（没有文件扩展名）
+new_song.channel_dict[2]['C2'] = 'Kick'
+new_song.channel_dict[2]['E2'] = 'Snare'
+new_song.channel_dict[2]['F#2'] = 'CH1'
 ```
 
 你可以通过2种方式改变每个通道的音源。
@@ -335,9 +335,9 @@ audio_chord(audio_list, interval=0, duration=1/4, volume=127)
 
 # interval: 和弦类型的间隔，你可以参考和弦类型构造函数中的间隔参数
 
-# duration：和弦类型的持续时间，你可以参考和弦类型构造函数中的持续时间参数。
+# duration：和弦类型的持续时间，你可以参考和弦类型构造函数中的持续时间参数
 
-# volume: 和弦类型的音量，你可以参考和弦类型构造函数中的音量参数。
+# volume: 和弦类型的音量，你可以参考和弦类型构造函数中的音量参数
 
 audio_chord([ audio(C('Cmaj7') + i, new_song) for i in range(10)], 1/8, 1, 50)
 #生成一个和弦类型的AudioSegment对象，间隔=1/8，持续时间=1，音量=50
@@ -355,7 +355,7 @@ sound(path, format=None)
 
 # format: 你想加载的音频文件的格式，如果没有指定，则从文件名扩展名中自动检测音频文件的格式
 
-sound_effect_1 = sound('sound effect.wav') # 把音频文件'sound effect.wav'作为一个声音对象加载。
+sound_effect_1 = sound('sound effect.wav') # 把音频文件'sound effect.wav'作为一个声音对象加载
 sound_effect_1.play() # 你可以使用声音对象的函数play来播放音频
 sound_effect_1.stop() # 停止播放音频
 
@@ -367,8 +367,7 @@ curren_audio = audio_chord([sound_effect_1.sounds, other_audio_objects])
 ```
 
 ## 全局性地播放和停止音频片段
-你可以使用`play_audio`函数来全局播放AudioSegment对象和声音对象 
-(和音调对象，这将在后面讲到），你可以使用`stop`函数来停止当前播放的所有声音。
+你可以使用`play_audio`函数来全局播放AudioSegment对象和声音对象(和音调对象，这将在后面讲到），你可以使用`stop`函数来停止当前播放的所有声音。
 ```python
 play_audio(sound_effect_1) # 播放声音对象sound_effect_1的音频片段
 stop() # 停止当前播放的所有声音
@@ -392,8 +391,7 @@ sine_A4 = sine(440, 2000, 20) # 产生一个频率为440 hz（A4）、持续时�
 ```
 
 ## 三角波、锯齿波、方波
-要生成这些基本波形，参数与正弦波相同，你只需要把函数的名称从`正弦波`改为 
-`三角波`/`锯齿波`/`方波`。
+要生成这些基本波形，参数与正弦波相同，你只需要把函数的名称从`正弦波`改为`三角波`/`锯齿波`/`方波`。
 
 ## 白噪音
 为了产生白噪音，你可以使用`white_noise`函数
@@ -416,8 +414,7 @@ white_noise(2000, 20) # 产生一个持续时间为2s、音量为20%的白噪音
 为某个非None的值，例如，一个整数，一个非空的字符串也行。然后你就可以用这个通道号作为你修改音源的通道的索引。
 你修改音源的通道（注意，播放或导出功能中的通道号参数是基于1的）来播放基本波形。
 
-要生成和弦类型的基本波形，你可以使用`get_wave`函数（这是一个全局函数），这是一个方便的函数来生成 
-从musicpy数据结构中生成基本波形。
+要生成和弦类型的基本波形，你可以使用`get_wave`函数（这是一个全局函数），这是一个从musicpy的数据结构中生成基本波形的方便的函数。
 ```python
 get_wave(sound, mode='sine', bpm=120, volume=None)
 
@@ -427,9 +424,9 @@ get_wave(sound, mode='sine', bpm=120, volume=None)
 # 或者一个接收3个参数的函数, 参数分别是frequency, duration, volume (必须要是这个顺序) 并且返回一个AudioSegment对象,
 # 你可以参考sampler.py里的`sine`, `triangle`, `sawtooth`, `square`, `pulse`函数
 
-# bpm：基本波形的BPM（速度），这将决定生成的基本波形的绝对持续时间。
+# bpm：基本波形的BPM（速度），这将决定生成的基本波形的绝对持续时间
 
-# volume：基本波形的音量大小，可以是一个整数或小数，也可以是一个音量大小列表，单位是百分比。
+# volume：基本波形的音量大小，可以是一个整数或小数，也可以是一个音量大小列表，单位是百分比
 # 如果设置为 None，则使用 musicpy 数据结构的音量大小
 
 get_wave(C('C') % (1, 1/8), 'sine', volume=20) # 产生一个C大三和弦的正弦波的和弦类型，音量为20%
@@ -450,7 +447,7 @@ pulse(freq=440, duty_cycle=0.5, duration=1000, volume=0)
 # duty_cycle：脉冲波的占空比，注意方波的占空比是50% (duty_cycle = 0.5)
 
 new_waveform = pulse(440, 0.2, 2000, 20)
-# 产生一个占空比为20%的脉冲波，频率为440赫兹（A4），持续时间为2秒，音量为20%。
+# 产生一个占空比为20%的脉冲波，频率为440赫兹（A4），持续时间为2秒，音量为20%
 ```
 
 如果你想从数学和统计函数中生成更加一般形式的波形，你可以从pydub导入SignalGenerator类。
@@ -495,9 +492,8 @@ pitch(path, note='C5', format=None)
 
 pitch_1 = pitch('voice.wav', note='C5') # 加载一个人的声音的音频文件，初始音高为 C5
 new_pitch_1 = pitch_1.pitch_shift(1) # 将pitch_1的音调上移1个半音，并得到一个AudioSegment对象
-# 默认的pitch shift方法是 'librosa'，你可以指定pitch shift方法为
-# 用模式参数指定为 'pydub'。
-new_pitch_1 = pitch_1.pitch_shift(1, mode='pydub') # 使用'pydub'方法，将 pitch_1 的音高上移 1 个半音。
+# 默认的pitch shift方法是 'librosa'，你可以用模式参数指定pitch shift方法为'pydub'
+new_pitch_1 = pitch_1.pitch_shift(1, mode='pydub') # 使用'pydub'方法，将 pitch_1 的音高上移 1 个半音
 ```
 'pydub'和 'librosa'方法的区别是，'pydub'方法是通过改变音频片段的采样率来改变音高。
 pydub'方法通过改变音频片段的采样率（或者你可以说是帧率）来改变音高，但这导致在改变音高的同时，音频片段的速度也会改变。
@@ -506,7 +502,6 @@ pydub'方法通过改变音频片段的采样率（或者你可以说是帧率�
 在'pydub'方法中，音调越高，音频片段的速度就越快。
 相反，如果音调变低，音频片段就会变慢，换句话说，音频片段的长度就会改变。
 变化，这在很多情况下不是我们想要的，尽管'pydub'方法比'librosa'方法要快得多。
-方法相比要快得多。
 
 在'librosa'方法中，它对音频片段的原始音频数据进行FFT处理，并得到一个包含FFT结果的numpy数组。
 FFT的结果，并使用这个数组进行转换，以实现音高变化。
@@ -514,8 +509,7 @@ FFT的结果，并使用这个数组进行转换，以实现音高变化。
 但音频片段的速度不会改变，音频片段的长度在音高改变之前将保持不变。
 
 注意，与 'pydub'方法相比，'librosa'方法可能会导致音高变化后的音频质量降低。
-特别是当对长的音频片段（例如几分钟）进行音调改变时，如果它是一个音频片段 
-如果是一个不超过几秒钟的音频片段，这就不那么明显了。
+特别是当对长的音频片段（例如几分钟）进行音调改变时，如果它是一个不超过几秒钟的音频片段，这就不那么明显了。
 
 pitch对象的pitch_shift函数的默认方法是'librosa'方法。
 ```python
@@ -532,13 +526,12 @@ pitch_1_dict = pitch_1.generate_dict(start='A0', end='C8')
 # 产生一个音高名称和音高偏移的 AudioSegment 对象的字典
 
 pitch_1.export_sound_files(path='. ', folder_name="someone's voice", start='A0', end='C8', format='wav')
-#导出一个从A0到C8的pitch_1范围的整个音源，命名为'某人的声音'到当前工作目录。
+#导出一个从A0到C8的pitch_1范围的整个音源，命名为"someone's voice"到当前工作目录。
 # 这个音源的音频文件格式是 wav，因为 pitch_1 的初始音高是 C5。
 # 你将会有一个由 pitch_1 中的音频片段组成的、经过音高变换的文件夹，名为 "someone's voice"。
 # 在你指定的路径中，这个文件夹可以作为一个音源加载到取样机对象中。
 
-# 注意，对于 generate_dict 和 export_sound_files 方法，你可以指定
-# 用模式参数进行音高改变的方法。
+# 注意，对于 generate_dict 和 export_sound_files 方法，你可以用模式参数指定进行音高改变的方法。
 
 >>> len(pitch_1) # 你可以用 len(pitch) 来获得pitch对象中音频片段的长度，单位是毫秒
 2000
@@ -583,7 +576,7 @@ F#2,CH1
 ```python
 new_song.load(3, esi='drum.esi', ess='drum.ess')
 ```
-来加载鼓的音源（如果鼓的ESI文件的名称是drum.esi，ESS文件的名称是drum.ess）。
+来加载鼓的音源 (如果鼓的ESI文件的名称是drum.esi，ESS文件的名称是drum.ess)
 
 你可以使用`unzip_esi`函数将ESI文件解压成一个音频文件的文件夹（如果有的话还有一个设置文件），以便进一步使用。 
 你需要提供与ESI文件相对应的ESS文件才能正确解压。
