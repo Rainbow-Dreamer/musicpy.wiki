@@ -427,7 +427,9 @@ get_wave(sound, mode='sine', bpm=120, volume=None)
 
 # sound: the musicpy data structures to process, must be chord type
 
-# mode: the type of basic waveforms you want to generate, must be one of 'sine', 'triangle', 'sawtooth', 'square'
+# mode: the type of basic waveforms you want to generate, must be one of 'sine', 'triangle', 'sawtooth', 'square', or a function 
+# that takes exactly 3 parameters: frequency, duration, volume (must be in this order) and return an AudioSegment object,
+# you can refer to `sine`, `triangle`, `sawtooth`, `square`, `pulse` function in sampler.py
 
 # bpm: the BPM (tempo) of the basic waveforms, this will determine the absolute durations of generated basic waveforms
 
@@ -435,6 +437,7 @@ get_wave(sound, mode='sine', bpm=120, volume=None)
 # if set to None, then use the volumes of the musicpy data structures
 
 get_wave(C('C') % (1, 1/8), 'sine', volume=20) # generate a chord type of sine waves of C major chord with volume of 20%
+get_wave(C('C') % (1, 1/8), triangle, volume=20) # generate a chord type of triangle waves of C major chord with volume of 20%
 ```
 The generated chord types of basic waveforms could be used as regular musicpy data structures in the play/export function of the 
 sampler object, and could be put in a piece type (or a track type) to play/export by the sampler object (just don't forget you need to 
