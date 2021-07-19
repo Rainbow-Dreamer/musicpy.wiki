@@ -20,7 +20,7 @@ For how to use musicpy, just see the page ["How to use musicpy"](https://github.
 For musicpy composition codes examples, just see the page ["musicpy composition code examples"](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy-composition-code-examples-part-1)
 
 I added a new module called sampler to musicpy in June 2021, this module can load sound modules and play or export audio files with musicpy, 
-it is very easy and convenien to use.  
+it is very easy and convenient to use.  
 I strongly recommend to read the documentation here ["musicpy sampler module"](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy-sampler-module)
 
 If you want to explore more on the music analysis algorithms side with musicpy, you can start from here ["split the main melody and chords from a piece of music"](https://github.com/Rainbow-Dreamer/musicpy/wiki/My-original-algorithm-for-extracting-the-main-melody-and-all-chords-from-a-complete-piano-piece-based-on-musicpy)
@@ -35,6 +35,7 @@ I will add more pages for explaning more details of musicpy.
 - The analyzing algorithms based on music theory I designed using musicpy
   - [split the main melody and chords from a piece of music](https://github.com/Rainbow-Dreamer/musicpy/wiki/My-original-algorithm-for-extracting-the-main-melody-and-all-chords-from-a-complete-piano-piece-based-on-musicpy)
   - [analyze and detect chord types of any set of notes based on music theory](https://github.com/Rainbow-Dreamer/musicpy/wiki/My-original-algorithm-based-on-musicpy-to-determine-the-chord-type-of-any-group-of-notes-according-to-the-logic-of-music-theory)
+* [musicpy sampler module](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy-sampler-module)
 
 # 欢迎来到musicpy百科！
 
@@ -54,7 +55,20 @@ Musicpy不只可以用来写代码作曲，它还有一些我自己开发的音�
 
 让大家可以在musicpy这个世界里研究任何跟音乐，乐理相关的算法，智能分析，实验性作曲等等。（除此之外，你可以用musicpy来写任何你喜欢的类型的音乐，古典音乐，爵士，摇滚，流行，电音，等等）
 
-musicpy的[数据结构](https://github.com/Rainbow-Dreamer/musicpy/wiki/Data-structures-of-musicpy-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84)，[基础语法](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-1-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%B8%80%EF%BC%89)，以及[如何使用](https://github.com/Rainbow-Dreamer/musicpy/wiki/How-to-use-musicpy-%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8musicpy)，请到对应的pages查看，我之后会加入更多的pages解释musicpy的细节。
+关于musicpy的数据结构，请看 ["musicpy的数据结构"](https://github.com/Rainbow-Dreamer/musicpy/wiki/Data-structures-of-musicpy-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84)
+
+关于musicpy的基本语法，请看 ["musicpy的基本语法"]（https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-1-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%B8%80%EF%BC%89）
+
+关于如何使用musicpy，请看 ["如何使用musicpy"](https://github.com/Rainbow-Dreamer/musicpy/wiki/How-to-use-musicpy-%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8musicpy)
+
+关于musicpy作曲代码的例子，请看 ["musicpy作曲代码例子"](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy%E8%AF%AD%E8%A8%80%E4%BD%9C%E6%9B%B2%E4%BB%A3%E7%A0%81%E7%A4%BA%E4%BE%8B%EF%BC%88%E7%AC%AC%E4%B8%80%E6%9C%9F%EF%BC%89)
+
+我在2021年6月为musicpy添加了一个新的模块sampler (取样机)，这个模块可以加载音源，在musicpy的系统里播放或导出音频文件，使用起来非常简单和方便。
+我强烈推荐你阅读这里的使用文档 ["musicpy sampler module"]https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy-sampler-module-musicpy%E5%8F%96%E6%A0%B7%E6%9C%BA%E6%A8%A1%E5%9D%97)
+
+如果你想在musicpy在音乐分析算法方面进行更多的探索，你可以从这里开始 ["从一首完整的钢琴曲里提取主旋律以及所有和弦"](https://github.com/Rainbow-Dreamer/musicpy/wiki/%E6%88%91%E5%9C%A8musicpy%E7%9A%84%E5%9F%BA%E7%A1%80%E4%B8%8A%E5%BC%80%E5%8F%91%E7%9A%84%E5%8E%9F%E5%88%9B%E7%9A%84%E4%BB%8E%E4%B8%80%E9%A6%96%E5%AE%8C%E6%95%B4%E7%9A%84%E9%92%A2%E7%90%B4%E6%9B%B2%E9%87%8C%E6%8F%90%E5%8F%96%E4%B8%BB%E6%97%8B%E5%BE%8B%E4%BB%A5%E5%8F%8A%E6%89%80%E6%9C%89%E5%92%8C%E5%BC%A6%E7%9A%84%E7%AE%97%E6%B3%95)
+
+我之后会加入更多的pages解释musicpy的细节。
 
 ## 目录
 * [musicpy的数据结构](https://github.com/Rainbow-Dreamer/musicpy/wiki/Data-structures-of-musicpy-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84)
@@ -64,3 +78,4 @@ musicpy的[数据结构](https://github.com/Rainbow-Dreamer/musicpy/wiki/Data-st
 - 我在musicpy的基础上开发的乐理分析算法
   - [我在musicpy的基础上开发的原创的从一首完整的钢琴曲里提取主旋律以及所有和弦的算法](https://github.com/Rainbow-Dreamer/musicpy/wiki/%E6%88%91%E5%9C%A8musicpy%E7%9A%84%E5%9F%BA%E7%A1%80%E4%B8%8A%E5%BC%80%E5%8F%91%E7%9A%84%E5%8E%9F%E5%88%9B%E7%9A%84%E4%BB%8E%E4%B8%80%E9%A6%96%E5%AE%8C%E6%95%B4%E7%9A%84%E9%92%A2%E7%90%B4%E6%9B%B2%E9%87%8C%E6%8F%90%E5%8F%96%E4%B8%BB%E6%97%8B%E5%BE%8B%E4%BB%A5%E5%8F%8A%E6%89%80%E6%9C%89%E5%92%8C%E5%BC%A6%E7%9A%84%E7%AE%97%E6%B3%95)
   - [我在musicpy的基础上开发的原创的按照乐理逻辑判断任意一组音组成的和弦类型的算法](https://github.com/Rainbow-Dreamer/musicpy/wiki/%E6%88%91%E5%9C%A8musicpy%E7%9A%84%E5%9F%BA%E7%A1%80%E4%B8%8A%E5%BC%80%E5%8F%91%E7%9A%84%E5%8E%9F%E5%88%9B%E7%9A%84%E6%8C%89%E7%85%A7%E4%B9%90%E7%90%86%E9%80%BB%E8%BE%91%E5%88%A4%E6%96%AD%E4%BB%BB%E6%84%8F%E4%B8%80%E7%BB%84%E9%9F%B3%E7%BB%84%E6%88%90%E7%9A%84%E5%92%8C%E5%BC%A6%E7%B1%BB%E5%9E%8B%E7%9A%84%E7%AE%97%E6%B3%95)
+* [musicpy取样机模块](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy-sampler-module-musicpy%E5%8F%96%E6%A0%B7%E6%9C%BA%E6%A8%A1%E5%9D%97)
