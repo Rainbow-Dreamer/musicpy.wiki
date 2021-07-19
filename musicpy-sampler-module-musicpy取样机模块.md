@@ -189,7 +189,7 @@ new_song.reload_channel_sounds(1)
 
 你可以通过修改`name`属性来改变取样机对象的名称。
 ```python
-new_song.name = 'another song' （另一首）。
+new_song.name = 'another song'
 >>> print(new_song)
 [Sampler] another song
 Channel 1 | not loaded
