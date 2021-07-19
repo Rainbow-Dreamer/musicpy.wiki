@@ -20,7 +20,8 @@ For how to use musicpy, just see the page ["How to use musicpy"](https://github.
 For musicpy composition codes examples, just see the page ["musicpy composition code examples"](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy-composition-code-examples-part-1)
 
 I added a new module called sampler to musicpy in June 2021, this module can load sound modules and play or export audio files with musicpy, 
-it is very easy and convenien to use, I strongly recommend to read the documentation here ["musicpy sampler module"](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy-sampler-module)
+it is very easy and convenien to use.  
+I strongly recommend to read the documentation here ["musicpy sampler module"](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy-sampler-module)
 
 If you want to explore more on the music analysis algorithms side with musicpy, you can start from here ["split the main melody and chords from a piece of music"](https://github.com/Rainbow-Dreamer/musicpy/wiki/My-original-algorithm-for-extracting-the-main-melody-and-all-chords-from-a-complete-piano-piece-based-on-musicpy)
 
