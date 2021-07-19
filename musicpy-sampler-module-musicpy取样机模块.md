@@ -139,7 +139,7 @@ drums.setvolume(80)
 current_song = P([part1 % 2 | (part1 + octave) % 2, part1_bass % 4, part1_harmony % 2, drums % 4],
                  tempo=120,
                  start_times=[0, 0, 4, 4.03],
-                 通道=[0, 1, 1, 2])
+                 channels=[0, 1, 1, 2])
 new_song.play(current_song) # 播放当前的乐曲类型 current_song
 new_song.export(current_song, filename='my first song.wav') # 将current_song的乐曲类型导出到
 # 一个名为'my first song.wav'的wav文件
