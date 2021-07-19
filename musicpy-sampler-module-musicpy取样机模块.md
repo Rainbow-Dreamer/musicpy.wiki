@@ -608,5 +608,5 @@ unzip('drum.esi', 'drum.ess', 'drum from esi')
 piano.notes = [fade(i, 20, 20) for i in piano.notes]
 
 # 为乐曲类型中的所有音轨的所有音符添加微小的淡入和淡出的效果
-for each in current_song.tracks: each.notes = [fade(i, 20, 20) for i in each.note]
+for each in current_song.tracks: each.notes = [fade(i, 20, 20) for i in each.notes]
 ```
