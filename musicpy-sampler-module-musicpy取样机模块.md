@@ -612,7 +612,7 @@ unzip('drum.esi', 'drum.ess', 'drum from esi')
 通常20毫秒就可以完全消除噼啪声，而且非常有效，因为淡入和淡出的时间很短，你不会注意到，而噼啪声可以完全去除。你可以用list comprehensions或for循环，为和弦类型或乐曲类型中的每个音符添加微小的淡入和淡出的效果。比如说
 ```python
 # 为和弦类型中的所有音符添加微小的淡入和淡出的效果
-piano.notes = [fade(i, 20, 20) for i in piano.notes].
+piano.notes = [fade(i, 20, 20) for i in piano.notes]
 
 # 为乐曲类型中的所有音轨的所有音符添加微小的淡入和淡出的效果
 for each in current_song.tracks: each.notes = [fade(i, 20, 20) for i in each.note]
