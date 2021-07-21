@@ -40,7 +40,7 @@ b = b.normalize_tempo(bpm=100, start_time=0) # The bpm parameter is the tempo yo
 Sometimes we need to merge all the notes of a piece type, i.e. a music theory type with many 
 different tracks and many different instruments, into one chord type, to facilitate the 
 manipulation of some editing and music theory functions (since many music theory functions are unique to chord types), 
-then we can use the built-in function merge of the piece type.
+then we can use the built-in function `merge` of the piece type.
 ```python
 a = read('example.mid', mode='all', to_piece=True) # a is the piece type to convert to after reading
 # the midi file example.mid
@@ -55,7 +55,8 @@ a.merge(add_labels=True, clear_pitch_bend=True)
 # clear_pitch_bend: When set to True, all pitch bends with value 0 in every track will be removed
 
 bpm, b, start_time = a.merge()
-# Use the built-in function merge of the music type to get the meta ancestor of (bpm, merged chord type, start_time), with the start_time in bars
+# Use the built-in function merge of the music type to get the tuple of
+# (bpm, merged chord type, start_time), with the start_time in bars
 ```
 
 ## When reading a midi file with all the notes of different instruments in one midi channel, how to convert it to a song type
