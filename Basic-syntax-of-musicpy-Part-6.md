@@ -26,7 +26,7 @@ a = a.standard_notation()
 ## Re-quantize the chord type with note length and note interval according to the velocity change inside
 For example, now we have a chord type that holds a piece with some tempo types (velocity change types), i.e. different parts of a piece will have different velocities. If we want to unify the velocity of the whole piece, but still want to keep the different velocities of the previous parts, then we need to re-quantize the different velocities of each part in proportion to the velocity we want to unify If we want to unify the tempo of the whole song, but still want to keep the different tempo of the previous parts, then we need to recalculate the note length and note spacing of each part in proportion to the different tempo of each part relative to the desired unified tempo. In some classical music midi files, there are many complex, frequent, fast and subtle tempo changes, and unifying the tempo of the whole piece can facilitate the music theory processing afterwards, because unifying the tempo is equivalent to recalculating the note lengths and note intervals of each part to the actual equivalent of the relatively unified tempo. The note lengths and note intervals of each tempo are recalculated to their actual equivalents, which facilitates algorithmic processing during the analysis of the music theory (since there is no need to consider the actual playing time changes due to tempo changes in each part)
 ```python
-# Use the built-in function normalize_tempo to re-quantize notes according to the type of tempo change stored in a chord type.
+# Use the built-in function normalize_tempo to re-quantize notes according to the tempo change type stored in a chord type.
 # The normalize_tempo function supports both chord types (chord types) and piece types (piece types)
 a = read('example.mid', mode='all', to_piece=True) # a is the music type converted to after reading the midi file example.mid
 a = a.normalize_tempo() # parameter bpm, default value is None, if bpm is None, use the tempo parameter that comes with the music type
@@ -40,10 +40,17 @@ b = b.normalize_tempo(bpm=100, start_time=0) # The bpm parameter is the tempo yo
 Sometimes we need to merge all the notes of a piece type, i.e. a music theory type with many different tracks and many different instruments, into one chord type.
 To facilitate the manipulation of some editing and music theory functions (since many music theory functions are unique to chord types), then we can use the built-in function merge of the piece type.
 ```python
-a = read('example.mid', mode='all', to_piece=True) # a is the music type converted to after reading the midi file example.mid
-bpm, b, start_time = a.merge() # Use the built-in merge function of the music type to get the (bpm, merged chord type, start_time) meta ancestor, with the start time in bars
-a.merge(add_labels=True) # The merge function has a parameter add_labels, which when True adds a new attribute track_num to each note of each track of the track type with the value of index of the current channel.
-# index is the current number of channels starting with 0 for the first channel, and track_num for each note in each channel can be called later to record which track the note came from before merging, add_labels defaults to True
+a = read('example.mid', mode='all', to_piece=True) # a is the piece type to convert to after reading the midi file example.mid
+
+a.merge(add_labels=True, clear_pitch_bend=True)
+
+# add_labels: when set to True, adds a new attribute track_num to each note of each track of the piece type with the value of index of the current channel, index is the current number of channels starting with 0 for the first channel, and track_num can be called later for each note in each channel.
+# you can record which channel the notes came from before the merging
+
+# clear_pitch_bend: When set to True, all pitch bends with value 0 in every track will be removed
+
+bpm, b, start_time = a.merge()
+# Use the built-in function merge of the music type to get the meta ancestor of (bpm, merged chord type, start_time), with the start_time in bars
 ```
 
 ## When reading a midi file with all the notes of different instruments in one midi channel, how to convert it to a song type
@@ -166,7 +173,7 @@ c = build(track(A1, 1, 0),
           track(C1, 47, 2),
           track(D1, 35, 8),
           bpm=150,
-          name='demo') # Use the build function to build the type of music, you can pass any number of track types as parameters
+          name='demo') # Use the build function to build the piece type, you can pass any number of track types as parameters
 
 b = track(C('D'), 5, 12)
 a.append(b) # Track types can be added to a track type using the track type's built-in function append. this line adds track type b to track type a
@@ -212,7 +219,7 @@ Using the built-in function `split` of a chord type, you can extract any music t
 This function makes it easy to extract note types, realtime velocity change types, bend types, and other musical types from a chord type by passing in the type name.
 ```python
 split(return_type, get_time=False, sort=False)
-# return_type is the type of music theory you want to extract, and the return value is the chord type consisting of this music theory type contained in the list of notes in the specified chord type.
+# return_type is the musicpy data structure you want to extract, and the return value is the chord type consisting of this music theory type contained in the list of notes in the specified chord type.
 # get_time is True to calculate the start time for a realtime velocity change type or a bent note type that does not have a specified start time, and to specify the start time.
 # sort is True to sort the real time velocity change types or bend types in order of their start times.
 a = chord(['A5', 'B5', 'C5', tempo(150), 'D5', pitch_bend(50), 'E5', 'F5', tempo(170)])
