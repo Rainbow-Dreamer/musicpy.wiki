@@ -41,9 +41,16 @@ b = b.normalize_tempo(bpm=100, start_time=0) # bpm参数是想要统一的速度
 以便于一些剪辑和乐理功能的操作（因为有很多乐理功能是和弦类型独有的），那么我们可以使用乐曲类型的内置函数merge。
 ```python
 a = read('example.mid', mode='all', to_piece=True) # a是读取example.mid这个midi文件之后转换为的乐曲类型
+
+a.merge(add_labels=True, clear_pitch_bend=True)
+
+# add_labels: 为True的时候会往乐曲类型的每个轨道的每个音符加入值为当前通道的index的新属性track_num，
+# index是以第一个通道为0作为开始的当前的通道数，每个通道里的音符的track_num在之后可以被调用，可以记录音符在合并前来自于哪一个轨道
+
+# clear_pitch_bend: 设置为True时，会将所有音轨里的value为0的弯音信息去除
+
 bpm, b, start_time = a.merge() # 使用乐曲类型的内置函数merge可以得到(bpm, 合并后的和弦类型, 开始时间)的元祖，开始时间的单位为小节
-a.merge(add_labels=True) # merge函数有一个参数add_labels, 为True的时候会往乐曲类型的每个轨道的每个音符加入值为当前通道的index的新属性track_num，
-# index是以第一个通道为0作为开始的当前的通道数，每个通道里的音符的track_num在之后可以被调用，可以记录音符在合并前来自于哪一个轨道, add_labels的默认值为True
+
 ```
 
 ## 当读取的midi文件是把所有不同的乐器的音符全部放在一个midi通道里如何转换为乐曲类型
