@@ -37,14 +37,19 @@ b = b.normalize_tempo(bpm=100, start_time=0) # The bpm parameter is the tempo yo
 # Here we unify the speed of the chord type b to 100 BPM
 ```
 ## Combining a piece type into a chord type
-Sometimes we need to merge all the notes of a piece type, i.e. a music theory type with many different tracks and many different instruments, into one chord type.
-To facilitate the manipulation of some editing and music theory functions (since many music theory functions are unique to chord types), then we can use the built-in function merge of the piece type.
+Sometimes we need to merge all the notes of a piece type, i.e. a music theory type with many 
+different tracks and many different instruments, into one chord type, to facilitate the 
+manipulation of some editing and music theory functions (since many music theory functions are unique to chord types), 
+then we can use the built-in function merge of the piece type.
 ```python
-a = read('example.mid', mode='all', to_piece=True) # a is the piece type to convert to after reading the midi file example.mid
+a = read('example.mid', mode='all', to_piece=True) # a is the piece type to convert to after reading
+# the midi file example.mid
 
 a.merge(add_labels=True, clear_pitch_bend=True)
 
-# add_labels: when set to True, adds a new attribute track_num to each note of each track of the piece type with the value of index of the current channel, index is the current number of channels starting with 0 for the first channel, and track_num can be called later for each note in each channel.
+# add_labels: when set to True, adds a new attribute track_num to each note of each track of the
+# piece type with the value of index of the current channel, index is the current number of channels
+# starting with 0 for the first channel, and track_num can be called later for each note in each channel,
 # you can record which channel the notes came from before the merging
 
 # clear_pitch_bend: When set to True, all pitch bends with value 0 in every track will be removed
