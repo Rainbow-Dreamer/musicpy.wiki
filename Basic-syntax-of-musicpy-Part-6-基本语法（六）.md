@@ -45,12 +45,13 @@ a = read('example.mid', mode='all', to_piece=True) # a是读取example.mid这个
 a.merge(add_labels=True, clear_pitch_bend=True)
 
 # add_labels: 为True的时候会往乐曲类型的每个轨道的每个音符加入值为当前通道的index的新属性track_num，
-# index是以第一个通道为0作为开始的当前的通道数，每个通道里的音符的track_num在之后可以被调用，可以记录音符在合并前来自于哪一个轨道
+# index是以第一个通道为0作为开始的当前的通道数，每个通道里的音符的track_num在之后可以被调用，
+# 可以记录音符在合并前来自于哪一个轨道
 
 # clear_pitch_bend: 设置为True时，会将所有音轨里的value为0的弯音信息去除
 
-bpm, b, start_time = a.merge() # 使用乐曲类型的内置函数merge可以得到(bpm, 合并后的和弦类型, 开始时间)的元祖，开始时间的单位为小节
-
+bpm, b, start_time = a.merge()
+# 使用乐曲类型的内置函数merge可以得到(bpm, 合并后的和弦类型, 开始时间)的元祖，开始时间的单位为小节
 ```
 
 ## 当读取的midi文件是把所有不同的乐器的音符全部放在一个midi通道里如何转换为乐曲类型
