@@ -1,7 +1,7 @@
 ## Contents
 - [Uniformly raise and lower all notes of a chord type](#Uniformly-raise-and-lower-all-notes-of-a-chord-type)
 - [Re-quantize the chord type with note length and note interval according to the velocity change inside](#Re-quantize-the-chord-type-with-note-length-and-note-interval-according-to-the-velocity-change-inside)
-- [Merging a piece type into a chord type](#Merging-a-piece-type-into-a-chord-type)
+- [Merge a piece type into a chord type](#Merge-a-piece-type-into-a-chord-type)
 - [When reading a midi file with all the notes of different instruments in one midi channel, how to convert it to a song type](#When-reading-a-midi-file-with-all-the-notes-of-different-instruments-in-one-midi-channel-how-to-convert-it-to-a-song-type)
 - [New attribute of song name and BPM display for music type](#New-attribute-of-song-name-and-BPM-display-for-music-type)
 - [Added support for lowercase note names](#Added-support-for-lowercase-note-names)
@@ -36,7 +36,7 @@ bpm, b, start_time = read('example.mid', mode='all', merge=True) # b is the chor
 b = b.normalize_tempo(bpm=100, start_time=0) # The bpm parameter is the tempo you want to harmonize, and the start_time parameter is the time in bars when the chord type starts playing, the default is 0
 # Here we unify the speed of the chord type b to 100 BPM
 ```
-## Merging a piece type into a chord type
+## Merge a piece type into a chord type
 Sometimes we need to merge all the notes of a piece type, i.e. a music theory type with many 
 different tracks and many different instruments, into one chord type, to facilitate the 
 manipulation of some editing and music theory functions (since many music theory functions are unique to chord types), 
