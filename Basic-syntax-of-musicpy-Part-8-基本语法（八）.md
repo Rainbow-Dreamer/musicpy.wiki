@@ -78,7 +78,8 @@ a.unmute(i=None) # 取消静音，参数的用法和mute函数一样
 其他的midi信息的类型以General MIDI为标准。
 大部分的midi信息类型都有`track` (音轨编号，从0开始), `channel` (频道编号，从0开始), `time` (开始时间，从1开始，单位为小节)这3个参数，
 用法都是一样的，以下不作介绍。
-1. 控制器事件
+
+1. 控制器事件  
 controller_event(track=0,
                  channel=0,
                  time=1,
@@ -87,11 +88,11 @@ controller_event(track=0,
 * controller_number: 控制器事件的数字
 * parameter: 控制器事件的参数
 
-2. 版权事件
+2. 版权事件  
 copyright_event(track=0, time=1, notice=None)
 * notice: 版权声明的内容，字符串
 
-3. 调号
+3. 调号  
 key_signature(track=0,
               time=1,
               accidentals=None,
@@ -101,16 +102,16 @@ key_signature(track=0,
 * accidental_type: 调号使用的升降号的类型，可以指定升号(SHARPS)或者降号(FLATS)
 * mode: 调式，可以指定大调(MAJOR)或者小调(MINOR)
 
-4. 系统专用数据
+4. 系统专用数据  
 sysex(track=0, time=1, manID=None, payload=None)
 * manID: 制造商的ID
 * payload: 实际数据(负载)，必须是以二进制打包的值
 
-5. 文本事件
+5. 文本事件  
 text_event(track=0, time=1, text='')
 * text: 写入的文本，字符串
 
-6. 拍号
+6. 拍号  
 time_signature(track=0,
                time=1,
                numerator=None,
