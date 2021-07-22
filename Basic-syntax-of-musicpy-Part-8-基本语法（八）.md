@@ -118,3 +118,45 @@ time_signature(track=0,
                denominator=None,
                clocks_per_tick=None,
                notes_per_quarter=8)
+* numerator: 拍号的分子
+* denominator: 拍号的分母
+* clocks_per_tick: 每一次节拍器点击的ticks
+* notes_per_quarter: 一个4分音符里的32分音符的数量
+
+7. 普遍系统专用数据
+universal_sysex(track=0,
+                time=1,
+                code=None,
+                subcode=None,
+                payload=None,
+                sysExChannel=127,
+                realTime=False)
+* code: 事件的代码
+* subcode: 事件的副代码
+* payload: 实际数据(负载)，必须是以二进制打包的值
+* sysExChannel: SysEx频道
+* realTime: 设置实时的flag
+
+8. 注册参数编号
+rpn(track=0,
+    channel=0,
+    time=1,
+    controller_msb=None,
+    controller_lsb=None,
+    data_msb=None,
+    data_lsb=None,
+    time_order=False,
+    registered=True)
+*
+
+### 可以使用event函数生成任意一种其他的midi信息
+
+
+## 改变和弦类型和乐理类型的律制
+
+## 统一和弦类型的音符的升降号
+
+## 乐曲类型的清除速度变化信息和弯音信息的函数的改进
+
+## 清除乐曲类型的pan和volume信息
+
