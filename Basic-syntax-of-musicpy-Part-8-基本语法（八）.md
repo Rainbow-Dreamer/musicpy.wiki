@@ -53,3 +53,23 @@ a.unmute(i=None) # 取消静音，参数的用法和mute函数一样
 ## 音轨类型新增的一些语法
 和弦类型中的`a + i`, `a - i`, `a | i`, `a & i`, `a % i`的语法现在也已经添加到音轨类型中，用法可以参考和弦类型中的用法。
 
+## 新增读取其他种类的midi信息的功能
+现在除了musicpy中已经定义的midi信息的类型(包括`tempo`, `pitch_bend`, `pan`, `volume`)，在读取midi文件时，musicpy可以读取更多其他类型的midi信息， 
+统一存放在`other_messages`这个属性里，`other_messages`是一个列表。`other_messages`一般来说只会读取到和弦类型与乐曲类型中。
+
+在构建弦类型与乐曲类型的时候，也可以设定`other_messages`，在使用`play`或者`write`函数时会默认写入其中存储的midi信息。
+
+在使用`read`函数的时候，如果选择返回和弦类型，那么`other_messages`会添加到和弦类型的属性中,如果你不想要其他的midi信息，那么可以在读取之后把返回结果 
+的和弦类型的`other_messages`使用列表的`clear`方法清空，比如`a.other_messages.clear()`。
+
+如果选择返回乐曲类型，那么`other_messages`会添加到每一个音轨的和弦类型中，也会合并所有的音轨的其他的midi信息作为一个整体的`other_messages`添加到乐曲类型的属性中。在对于读取过后的乐曲类型提取某条音轨时，提取出来的音轨类型中的`content`(是一个和弦类型)也会有之前读取时添加的`other_messages`。
+
+由于目前musicpy中已定义的其他的midi信息包括`program_change`，也就是改变乐器的信息，此时如果修改乐曲类型或者音轨类型的乐器，就很有可能因为`other_messages`中有着`program_change`的信息而导致在写入midi文件后乐器并没有发生变化，此时你可以把`play`函数和`write`函数中的`ignore_other_messages`参数设置为True，可以忽略`other_messages`(也就是不进行写入)，这样就可以让乐器发生变化。或者你也可以把`other_messages`的列表清空。如果你还想保留`other_messages`中的其他的midi信息，你可以把`other_messages`中的为'program_change'类型的midi信息去除，比如`a.other_messages = [i for i in a if type(i) != program_change]`
+
+在使用`play`函数或者`write`函数的时候，当写入的和弦类型或者乐曲类型（或者其他的乐理类型）没有`other_messages`属性或者`other_messages`的列表为空/None的时候，
+你可以指定`other_messages`参数，会写入`other_messages`参数的列表中的midi信息。如果写入的乐理类型有`other_messages`的属性并且不为空/None时，则会写入乐理类型自带的 
+`other_messages`，此时`play`函数或者`write`函数的`other_messages`参数会被忽略。
+
+如果你不想写入任何`other_messages`，那么可以设置`ignore_other_messages`参数为True (默认值为False)，会忽略传入的乐理类型的`other_messages`以及指定的
+`other_messages`参数。
+
