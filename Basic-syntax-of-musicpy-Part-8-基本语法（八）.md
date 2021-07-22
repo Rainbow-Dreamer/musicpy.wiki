@@ -92,7 +92,7 @@ controller_event(track=0,
 copyright_event(track=0, time=1, notice=None)
 * notice: 版权声明的内容，字符串
 
-3. 调号  
+3. 调号事件  
 key_signature(track=0,
               time=1,
               accidentals=None,
@@ -102,7 +102,7 @@ key_signature(track=0,
 * accidental_type: 调号使用的升降号的类型，可以指定升号(SHARPS)或者降号(FLATS)
 * mode: 调式，可以指定大调(MAJOR)或者小调(MINOR)
 
-4. 系统专用数据  
+4. 系统专用数据事件  
 sysex(track=0, time=1, manID=None, payload=None)
 * manID: 制造商的ID
 * payload: 实际数据(负载)，必须是以二进制打包的值
@@ -111,7 +111,7 @@ sysex(track=0, time=1, manID=None, payload=None)
 text_event(track=0, time=1, text='')
 * text: 写入的文本，字符串
 
-6. 拍号  
+6. 拍号事件  
 time_signature(track=0,
                time=1,
                numerator=None,
@@ -123,7 +123,7 @@ time_signature(track=0,
 * clocks_per_tick: 每一次节拍器点击的ticks
 * notes_per_quarter: 一个4分音符里的32分音符的数量
 
-7. 普遍系统专用数据
+7. 普遍系统专用数据事件  
 universal_sysex(track=0,
                 time=1,
                 code=None,
@@ -137,7 +137,7 @@ universal_sysex(track=0,
 * sysExChannel: SysEx频道
 * realTime: 设置实时的flag
 
-8. 注册参数编号
+8. 注册参数编号事件  
 rpn(track=0,
     channel=0,
     time=1,
@@ -147,7 +147,42 @@ rpn(track=0,
     data_lsb=None,
     time_order=False,
     registered=True)
-*
+* controller_msb: 控制器的最高有效字节
+* controller_lsb: 控制器的最低有效字节
+* data_msb: 控制器的参数的最高有效字节
+* data_lsb: 控制器的参数的最低有效字节
+* time_order: 是否按照时间顺序排序控制事件
+* registered: 如果为True，返回RPN (注册参数编号)，如果为False，返回NRPN (非注册参数编号)
+
+9. 调节群组事件  
+tuning_bank(track=0,
+            channel=0,
+            time=1,
+            bank=None,
+            time_order=False)
+* bank: 调节群组编号 (0 - 127)
+* time_order: 是否按照时间顺序排序组件事件
+
+10. 调节音色事件  
+tuning_program(track=0,
+               channel=0,
+               time=1,
+               program=None,
+               time_order=False)
+* program: 调节音色编号 (0 - 127)
+* time_order: 是否按照时间顺序排序组件事件
+
+11. 通道压力事件  
+channel_pressure(track=0, channel=0, time=1, pressure_value=None)
+* pressure_value: 通道压力 (0 - 127)
+
+12. 音色转换事件  
+program_change(track=0, channel=0, time=1, program=0)
+* program: 音色编号 (0 - 127)
+
+13. 音轨名称事件  
+track_name(track=0, time=1, name='')
+* name: 分配给音轨的名称，字符串
 
 ### 可以使用event函数生成任意一种其他的midi信息
 
