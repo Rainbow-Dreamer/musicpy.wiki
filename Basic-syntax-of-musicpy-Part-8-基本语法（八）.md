@@ -57,7 +57,8 @@ a.unmute(i=None) # 取消静音，参数的用法和mute函数一样
 现在除了musicpy中已经定义的midi信息的类型(包括`tempo`, `pitch_bend`, `pan`, `volume`)，在读取midi文件时，musicpy可以读取更多其他类型的midi信息， 
 统一存放在`other_messages`这个属性里，`other_messages`是一个列表。`other_messages`一般来说只会读取到和弦类型与乐曲类型中。
 
-在构建弦类型与乐曲类型的时候，也可以设定`other_messages`，在使用`play`或者`write`函数时会默认写入其中存储的midi信息。
+在构建弦类型与乐曲类型的时候，也可以设定`other_messages`，把想要写入的其他的midi信息放在`other_messages`这个列表里，
+在使用`play`或者`write`函数时会默认写入其中存储的midi信息。
 
 在使用`read`函数的时候，如果选择返回和弦类型，那么`other_messages`会添加到和弦类型的属性中,如果你不想要其他的midi信息，那么可以在读取之后把返回结果 
 的和弦类型的`other_messages`使用列表的`clear`方法清空，比如`a.other_messages.clear()`。
@@ -73,3 +74,46 @@ a.unmute(i=None) # 取消静音，参数的用法和mute函数一样
 如果你不想写入任何`other_messages`，那么可以设置`ignore_other_messages`参数为True (默认值为False)，会忽略传入的乐理类型的`other_messages`以及指定的
 `other_messages`参数。
 
+### 目前musicpy已经定义的其他midi信息的类型
+其他的midi信息的类型以General MIDI为标准。
+大部分的midi信息类型都有`track` (音轨编号，从0开始), `channel` (频道编号，从0开始), `time` (开始时间，从1开始，单位为小节)这3个参数，
+用法都是一样的，以下不作介绍。
+1. 控制器事件
+controller_event(track=0,
+                 channel=0,
+                 time=1,
+                 controller_number=None,
+                 parameter=None)
+* controller_number: 控制器事件的数字
+* parameter: 控制器事件的参数
+
+2. 版权事件
+copyright_event(track=0, time=1, notice=None)
+* notice: 版权声明的内容，字符串
+
+3. 调号
+key_signature(track=0,
+              time=1,
+              accidentals=None,
+              accidental_type=None,
+              mode=None)
+* accidentals: 调号中的升降号的个数，整数
+* accidental_type: 调号使用的升降号的类型，可以指定升号(SHARPS)或者降号(FLATS)
+* mode: 调式，可以指定大调(MAJOR)或者小调(MINOR)
+
+4. 系统专用数据
+sysex(track=0, time=1, manID=None, payload=None)
+* manID: 制造商的ID
+* payload: 实际数据(负载)，必须是以二进制打包的值
+
+5. 文本事件
+text_event(track=0, time=1, text='')
+* text: 写入的文本，字符串
+
+6. 拍号
+time_signature(track=0,
+               time=1,
+               numerator=None,
+               denominator=None,
+               clocks_per_tick=None,
+               notes_per_quarter=8)
