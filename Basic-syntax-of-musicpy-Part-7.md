@@ -274,4 +274,6 @@ print(C('Am7') in S('C major'))
 print(C('Em9') in S('C major'))
 >>> False
 ```
+## Next chapter [Basic syntax of musicpy Part 8](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-8)
+
 
