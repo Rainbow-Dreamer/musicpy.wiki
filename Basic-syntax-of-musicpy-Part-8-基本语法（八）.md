@@ -134,7 +134,7 @@ universal_sysex(track=0,
 * code: 事件的代码
 * subcode: 事件的副代码
 * payload: 实际数据(负载)，必须是以二进制打包的值
-* sysExChannel: SysEx频道
+* sysExChannel: SysEx频道 (0 - 127)
 * realTime: 设置实时的flag
 
 8. 注册参数编号事件  
@@ -185,11 +185,53 @@ track_name(track=0, time=1, name='')
 * name: 分配给音轨的名称，字符串
 
 ### 可以使用event函数生成任意一种其他的midi信息
+你可以使用`event`函数来得到任何一种其他的midi信息
+```python
+event(mode='controller', *args, **kwargs)
+# mode: 表示你想要产生的MIDI事件的类型,可以是'controller', 'copyright', 'key signature', 'sysex',
+# 'text', 'time signature', 'universal sysex', 'nrpn', 'rpn', 'tuning bank', 'tuning program',
+# 'channel pressure', 'program change', 'track name'其中之一
 
+# *args, **kwargs: 你选择的MIDI事件的参数
 
-## 改变和弦类型和乐理类型的律制
+new_event = event('controller', track=1, channel=2, controller_number=12, parameter=30)
+```
+
+## 改变和弦类型和乐曲类型的律制
+你可以使用`tuning`类型来作为一个音符插入到和弦类型和乐曲类型的音轨中改变律制(自定义每个音符对应的频率)， 
+在写入和弦类型和乐曲类型到midi文件时，改变律制的midi信息也会一起写入到midi文件中。
+```python
+tuning(tuning_dict,
+       track=0,
+       sysExChannel=127,
+       realTime=True,
+       tuningProgam=0)
+
+* tuning_dict: 表示律制的字典，表现形式为音符:频率，音符可以是字符串或者音符类型，比如: {'C5': 530, 'D5': 590}
+
+* track: 轨道数
+
+* sysExChannel: SysEx频道 (0 - 127)
+
+* realTime: 设置实时的flag
+
+* tuningProgram: 调节音色编号
+
+part1 = C('C')
+part1.append(tuning({'C5': 530, 'D5': 590}))
+>>> part1
+[C4, E4, G4, tuning: {'C5': 530, 'D5': 590}] with interval [0, 0, 0, 0]
+```
 
 ## 统一和弦类型的音符的升降号
+你可以使用和弦类型的`same_accidentals`函数来统一和弦类型的音符的升降号,
+```python
+a = chord('C5, D#5, F5, Ab5, E5, D5, C#5')
+>>> a.same_accidentals('#')
+[C5, D#5, F5, G#5, E5, D5, C#5] with interval [0, 0, 0, 0, 0, 0, 0]
+>>> a.same_accidentals('b')
+[C5, Eb5, F5, Ab5, E5, D5, Db5] with interval [0, 0, 0, 0, 0, 0, 0]
+```
 
 ## 乐曲类型的清除速度变化信息和弯音信息的函数的改进
 
