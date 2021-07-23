@@ -5,7 +5,7 @@
 - [Some new syntax for piece type](#Some-new-syntax-for-piece-type)
 - [Some new syntax for track type](#Some-new-syntax-for-track-type)
 - [Added the ability to read other types of midi information](#Added-the-ability-to-read-other-types-of-midi-information)
-- [Change the meter of chord type and piece type](#Change-the-meter-of-chord-type-and-piece-type)
+- [Change the temperament of chord type and piece type](#Change-the-temperament-of-chord-type-and-piece-type)
 - [Unify accidentals of chord type](#Unify-accidentals-of-chord-type)
 - [Improvement of the function to clear tempo changes and pitch bends for chord type and piece type](#Improvement-of-the-function-to-clear-tempo-changes-and-pitch-bends-for-chord-type-and-piece-type)
 - [Clear pan and volume of piece type](#Clear-pan-and-volume-of-piece-type)
@@ -209,9 +209,9 @@ event(mode='controller', *args, **kwargs)
 new_event = event('controller', track=1, channel=2, controller_number=12, parameter=30)
 ```
 
-## Change the meter of chord type and piece type
-You can use the `tuning` type to change the meter (customize the frequency of each note) by inserting it as a note into the track of the chord type and the tune type. 
-When you write the chord type and piece type to the midi file, the midi information of the changed meter will be written to the midi file as well.
+## Change the temperament of chord type and piece type
+You can use the `tuning` type to change the temperament (customize the frequency of each note) by inserting it as a note into the track of the chord type and the tune type. 
+When you write the chord type and piece type to the midi file, the midi information of the changed temperament will be written to the midi file as well.
 ```python
 tuning(tuning_dict,
        track=0,
