@@ -233,7 +233,18 @@ a = chord('C5, D#5, F5, Ab5, E5, D5, C#5')
 [C5, Eb5, F5, Ab5, E5, D5, Db5] with interval [0, 0, 0, 0, 0, 0, 0]
 ```
 
-## 乐曲类型的清除速度变化信息和弯音信息的函数的改进
+## 和弦类型和乐曲类型的清除速度变化信息和弯音信息的函数的改进
+现在和弦类型和乐曲类型的`clear_tempo`函数和`clear_pitch_bend`函数增加了`cond`参数，你可以指定一个条件函数(推荐使用lambda函数) 
+作为想要清除掉的速度变化信息和弯音信息的筛选器，条件函数里面描述的是你想要清除的信息需要满足的条件，如果让条件函数返回True,则会被清除。
+```python
+# 清除和弦类型的速度变化和弯音信息，使用cond参数，乐曲类型的可以类比
+a.clear_tempo(cond=lambda s: s.start_time == 1 and s.bpm == 120)
+a.clear_pitch_bend(cond=lambda s: s.start_time == 1 and s.value == 0)
+```
 
 ## 清除乐曲类型的pan和volume信息
-
+你可以使用乐曲类型的`clear_pan`函数来清除乐曲类型的pan信息(左右声道混音位置)，使用乐曲类型的`clear_volume`函数来清除乐曲类型的volume信息(音轨总体音量大小)。
+```python
+a.clear_pan()
+a.clear_volume()
+```
