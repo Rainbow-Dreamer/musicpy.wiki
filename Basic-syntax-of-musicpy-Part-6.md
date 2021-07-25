@@ -29,11 +29,11 @@ For example, now we have a chord type that holds a piece with some tempo types (
 # Use the built-in function normalize_tempo to re-quantize notes according to the tempo change type stored in a chord type.
 # The normalize_tempo function supports both chord types (chord types) and piece types (piece types)
 a = read('example.mid', mode='all', to_piece=True) # a is the music type converted to after reading the midi file example.mid
-a = a.normalize_tempo() # parameter bpm, default value is None, if bpm is None, use the tempo parameter that comes with the music type
-a = a.normalize_tempo(100) # set bpm to 100, unify bpm to 100 for the whole song, re-quantize each part of the notes
+a.normalize_tempo() # parameter bpm, default value is None, if bpm is None, use the tempo parameter that comes with the music type
+a.normalize_tempo(100) # set bpm to 100, unify bpm to 100 for the whole song, re-quantize each part of the notes
 
 bpm, b, start_time = read('example.mid', mode='all', merge=True) # b is the chord type after reading the midi file example.mid and merging all the tracks
-b = b.normalize_tempo(bpm=100, start_time=0) # The bpm parameter is the tempo you want to harmonize, and the start_time parameter is the time in bars when the chord type starts playing, the default is 0
+b.normalize_tempo(bpm=100, start_time=0) # The bpm parameter is the tempo you want to normalize, and the start_time parameter is the time in bars when the chord type starts playing, the default is 0
 # Here we unify the speed of the chord type b to 100 BPM
 ```
 ## Merge a piece type into a chord type
