@@ -29,11 +29,11 @@ a = a.standard_notation()
 # 使用内置函数normalize_tempo可以根据一个和弦类型里面存着的速度变化类型重新量化音符，
 # normalize_tempo函数同时支持和弦类型(chord类型)和乐曲类型(piece类型)
 a = read('example.mid', mode='all', to_piece=True) # a是读取example.mid这个midi文件之后转换为的乐曲类型
-a = a.normalize_tempo() # 参数bpm, 默认值为None, 如果bpm为None，使用乐曲类型自带的速度参数
-a = a.normalize_tempo(100) # 设定bpm为100，统一整首曲子的bpm为100，重新量化每一部分的音符
+a.normalize_tempo() # 参数bpm, 默认值为None, 如果bpm为None，使用乐曲类型自带的速度参数
+a.normalize_tempo(100) # 设定bpm为100，统一整首曲子的bpm为100，重新量化每一部分的音符
 
 bpm, b, start_time = read('example.mid', mode='all', merge=True) # b是读取example.mid这个midi文件之后合并所有音轨之后的和弦类型
-b = b.normalize_tempo(bpm=100, start_time=0) # bpm参数是想要统一的速度，start_time参数是和弦类型开始演奏的时间，单位为小节，默认值为0
+b.normalize_tempo(bpm=100, start_time=0) # bpm参数是想要统一的速度，start_time参数是和弦类型开始演奏的时间，单位为小节，默认值为0
 # 在这里我们把b这个和弦类型的速度统一为100BPM
 ```
 ## 将一个乐曲类型合并为一个和弦类型
