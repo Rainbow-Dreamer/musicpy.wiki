@@ -25,7 +25,7 @@ Preparation before importing
 Firstly, navigate to `musicpy/musicpy` folder (if you use pip to install musicpy, this path could be found in `Lib/site-packages` folder in your python installation folder), open cmd/terminal and run `pip install -r "requirements for sampler.txt"` to install all of the required python modules and packages to run musicpy sampler.
 
 
-Note1: If you are using macOS, please delete `simpleaudio` folder first and add a new line `simpleaudio` to the file `requirements for sampler.txt` and save the file before you install the required python modules and packages. Then you can just do the same thing in cmd/terminal.
+Note1: If you are using macOS, please delete `simpleaudio` folder first and add a new line `simpleaudio` to the file `requirements for sampler.txt` and save the file before you install the required python modules and packages. Or you can run `pip install simpleaudio` in cmd. Then you can just do the same thing in cmd/terminal.
 
 Note2: If you are using Linux, since for Linux there are some extra dependencies needed to build and install simpleaudio, you must run `sudo apt-get install -y python3-dev libasound2-dev` in terminal in Linux firstly, and then do the same thing as in Note1.
 
