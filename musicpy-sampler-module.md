@@ -43,6 +43,12 @@ from musicpy.sampler import *
 ```
 There might be some warnings of pydub show up, but it doesn't matter.
 
+You can also use musicpy sampler moudle in the musicpy editor written by me, but note that the codes for importing should be changed to:
+```python
+os.chdir('../..')
+from musicpy.sampler import *
+```
+
 Initialize a sampler object
 =======
 Let's say we want to make a new song, we'll initialize a sampler called 'my first song'.
