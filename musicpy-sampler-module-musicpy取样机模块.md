@@ -43,6 +43,12 @@ from musicpy.sampler import *
 ```
 可能会有一些pydub的警告显示出来，但这并没有关系。
 
+你也可以在我写的musicpy编辑器里面使用取样机模块，但是请注意导入取样机模块的代码需要变成:
+```python
+os.chdir('../..')
+from musicpy.sampler import *
+```
+
 初始化一个取样机对象
 =======
 假设我们想做一首新歌，我们将初始化一个名为 'my first song'的取样机。
