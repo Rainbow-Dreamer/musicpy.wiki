@@ -260,3 +260,33 @@ a.clear_pitch_bend(cond=lambda s: s.start_time == 1 and s.value == 0)
 a.clear_pan()
 a.clear_volume()
 ```
+
+## 过滤掉和弦类型中不满足指定条件的音符
+你可以使用和弦类型的`filter`函数，通过指定条件过滤掉和弦类型中不满足条件的音符,比如筛选出音量在20到80之间的音符，音符长度在1/16小节到1小节之间的音符,
+音高在A0到C8之间的音符等等。你也可以指定一个函数对于筛选出来的音符进行操作。  
+```python
+filter(self, cond, action=None, mode=0, action_mode=0)
+
+# cond: 筛选的条件函数，必须为一个参数为音符，返回值为布尔值的函数，推荐使用lambda函数
+
+# action: 操作函数，如果不为None，则对于筛选出来的音符进行这个函数的操作，但是并不单独提取出筛选出来的音符，
+# 返回的是经过修改的和弦类型，如果为None，则返回筛选出来的音符组成的和弦类型和第一个筛选出来的音符的开始时间
+
+# mode: 如果为1，则返回筛选出来的音符的index列表
+
+# action_mode: 如果为0，action函数作用音符的返回值会替换掉它作用的音符，如果为1，action函数会直接作用到音符上
+
+a = chord('C, E, G, B') # 初始化一个和弦
+a.setvolume([10, 20, 50, 90]) # 设置音符的音量
+>>> a.filter(lambda s: 20 <= s.volume < 80) # 筛选出和弦类型里音量在20到80之间的音符
+([E4, G4] with interval [0, 0], 0) # 返回筛选出来的音符组成的和弦类型以及第一个筛选出来的音符的开始时间
+
+# 对于音量在20到80之间的音符，音量都设置为50
+b = a.filter(lambda s: 20 <= s.volume < 80, action=lambda s: s.setvolume(50), action_mode=1)
+>>> b
+[C4, E4, G4, B4] with interval [0, 0, 0, 0] # 返回经过action函数修改音量的和弦类型
+>>> b.get_volume() # 获得新的和弦类型的音量
+[10, 50, 50, 90] # 之间音量在20到80之间的音符的音量现在都变成了50
+```
+
+## 筛选出和弦类型中指定音高范围内的音符
