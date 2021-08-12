@@ -10,14 +10,14 @@
 - [Improvement of the function to clear tempo changes and pitch bends for chord type and piece type](#Improvement-of-the-function-to-clear-tempo-changes-and-pitch-bends-for-chord-type-and-piece-type)
 - [Clear pan and volume of piece type](#Clear-pan-and-volume-of-piece-type)
 - [Filter the notes that meet the specified conditions in the chord type](#Filter-the-notes-that-meet-the-specified-conditions-in-the-chord-type)
-- [Filter the notes within the specified pitch range in the chord type](#Filter-the-notes-within-the-specified-pitch-range-in-the-chord-type)
+- [Filter the notes within the specified pitch range of the chord type](#Filter-the-notes-within-the-specified-pitch-range-of-the-chord-type)
 - [Note type adds the function of generating chords according to the interval relationship](#Note-type-adds-the-function-of-generating-chords-according-to-the-interval-relationship)
-- [Generate chord type according to interval relationship](#Generate-chord-type-according-to-interval-relationship)
-- [Use of interval name](#Use-of-interval-name)
+- [Generate chord types according to the interval relationship](#Generate-chord-types-according-to-the-interval-relationship)
+- [Use of interval names](#Use-of-interval-names)
 - [Find a certain degree of a chord type](#Find-a-certain-degree-of-a-chord-type)
 - [Confirm that a note is what degree of a chord](#Confirm-that-a-note-is-what-degree-of-a-chord)
 - [Obtain the chord voicing according to the degree of the chord](#Obtain-the-chord-voicing-according-to-the-degree-of-the-chord)
-- [Adjust the note of the current chord type to a place closer to the sound of another chord](#Adjust-the-note-of-the-current-chord-type-to-a-place-closer-to-the-sound-of-another-chord)
+- [Adjust the notes of the current chord type to a place closer to the notes of another chord type](#Adjust-the-notes-of-the-current-chord-type-to-a-place-closer-to-the-notes-of-another-chord-type)
 
 ## eval_time function has been added to return time value
 When the parameter mode of `eval_time` is set to `number`, the value of seconds is returned, and the value type is decimal.  
@@ -298,7 +298,7 @@ b = a.filter(lambda s: 20 <= s.volume <80, action=lambda s: s.setvolume(50), act
 [10, 50, 50, 90] # The volume of the notes between 20 and 80 are now 50
 ```
 
-## Filter the notes in the specified pitch range of the chord type
+## Filter the notes within the specified pitch range of the chord type
 You can use the `pitch_filter` function of the chord type to filter the notes within the specified pitch range of the chord type. This function is very important in many occasions, such as when you read a midi file,
 It is necessary to map the notes of the midi file to a piano in the software for display. Generally speaking, the piano has 88 keys and the pitch range is A0 ~ C8, but the midi file can store notes that exceed this pitch range.
 It may be lower than A0 or higher than C8, so we need to limit the pitch of the notes of the read midi file to between A0 and C8, and the notes that do not belong to this range need to be removed. This function can do this,
@@ -321,7 +321,7 @@ b = chord('Ab0, C5, E5, G5, A5, C7, G10')
 # Return the chord type composed of the filtered notes within the specified pitch range, and the start time of the first filtered note
 ```
 
-## The note type adds the function of generating chords according to the interval relationship
+## Note type adds the function of generating chords according to the interval relationship
 You can use the `with_interval` function of the note type to specify an interval to form a chord type with two notes. The two notes are the current note type and the note type that forms the specified interval relationship with this note type.
 ```python
 a = N('C5')
@@ -464,7 +464,7 @@ get_voicing(self, voicing)
 play(C('Cm11').get_voicing([1,5,9,3,11,7])% (1, 1/8), 150) # Play with fast arpeggios
 ```
 
-## Adjust the note of the current chord type to a place closer to the note of another chord
+## Adjust the notes of the current chord type to a place closer to the notes of another chord type
 When considering the arrangement of chord parts, if you want a smoother connection between the next chord and the previous chord, then one of the ways is to place the sound of the next chord closer to the sound of the previous chord.
 In this way, the connection of different parts in a chord progression will be smoother, because the movement of the parts is relatively small. For example, the original position of the Am chord is connected to the original position of the F chord, that is, A C E is connected to F A C. If you want to connect these two chords more smoothly,
 You can adjust the order of the notes of the F chord so that each note of the F chord is as close as possible to the original position of the Am chord. For example, adjust it to ACF so that the first two notes of the F chord are in the original position of the Am chord. The first two notes of are the same,
@@ -486,7 +486,7 @@ near_voicing(self, other, keep_root=True, root_lower=False)
 >>> C('F').near_voicing(C('Am'), keep_root=False) # Get the voicing of the closest distance to the original position of the F chord with respect to the original position of the Am chord, without keeping the lowest pitch
 [A4, C5, F5] with interval [0, 0, 0]
 
-# Write a smooth part connection of the 2516 chord progression in C major
+# Write a smooth voice type connection of the 2516 chord progression in C major
 chord1 = C('Dm7', 3).get_voicing([1, 7, 3])% (1,[1/4,1/4,1/2])
 chord2 = C('G7, omit5', 4).near_voicing(chord1, keep_root=True, root_lower=True)% (1,[1/4,1/4,1/2])
 chord3 = C('Cmaj7, omit5', 4).near_voicing(chord1, keep_root=True)% (1,[1/4,1/4,1/2])
