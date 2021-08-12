@@ -303,5 +303,11 @@ pitch_filter(self, x='A0', y='C8')
 
 a = chord('Ab0, C5, E5, G5, B5, G10') # this is a chord with 2 notes that the pitches do not belongs to A0 ~ C8
 >>> a.pitch_filter() # 使用默认音高范围A0到C8对和弦类型进行音符的筛选
-([C5, E5, G5, B5] with interval [0, 0, 0, 0], 0) # 返回筛选出来的在指定音高范围内的音符组成的和弦类型，和第一个筛选出来的音符的开始时间
+([C5, E5, G5, B5] with interval [0, 0, 0, 0], 0)
+# 返回筛选出来的在指定音高范围内的音符组成的和弦类型，和第一个筛选出来的音符的开始时间
+
+b = chord('Ab0, C5, E5, G5, A5, C7, G10')
+>>> b.pitch_filter('C5', 'C6') # 筛选出音高在C5到C6之间的音符
+([C5, E5, G5, A5] with interval [0, 0, 0, 0], 0)
+# 返回筛选出来的在指定音高范围内的音符组成的和弦类型，和第一个筛选出来的音符的开始时间
 ```
