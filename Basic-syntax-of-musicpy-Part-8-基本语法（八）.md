@@ -311,3 +311,76 @@ b = chord('Ab0, C5, E5, G5, A5, C7, G10')
 ([C5, E5, G5, A5] with interval [0, 0, 0, 0], 0)
 # 返回筛选出来的在指定音高范围内的音符组成的和弦类型，和第一个筛选出来的音符的开始时间
 ```
+
+## 音符类型新增按照音程关系生成和弦的功能
+你可以使用音符类型的`with_interval`函数，指定一个音程来形成一个含有两个音的和弦类型，两个音分别是当前的音符类型和与这个音符类型形成指定的音程关系的音符类型。
+```python
+a = N('C5')
+>>> a.with_interval(major_seventh) # 形成一个表示C5的大七度的音程的和弦
+[C5, B5] with interval [0, 0]
+```
+
+## 按照音程关系生成和弦类型
+你可以使用`getchord_by_interval`函数通过音程关系的列表生成和弦类型，可以选择与根音的音程关系或者相每两个相邻的音之间的音程关系。 
+音符类型也可以使用这个函数，使用的时候音符类型本身会作为起始音。
+```python
+getchord_by_interval(start,
+                     interval1,
+                     duration=0.25,
+                     interval=0,
+                     cummulative=True)
+
+# start: 和弦类型的起始音，可以是表示音符的字符串或者音符类型
+# interval1: 表示音程关系的列表，元素为整数
+# duration: 生成的和弦类型的音符长度
+# interval: 生成的和弦类型的音符间隔
+# cummulative: 如果为True，音程关系为与起始音的音程关系，如果为False，音程关系为每两个相邻的音之间的音程关系，默认值为True
+
+>>> getchord_by_interval('C5', [major_third, perfect_fifth, major_seventh])
+# 获得起始音为C5，与C5依次形成大三度，完全五度和大七度的音组成的和弦类型
+[C5, E5, G5, B5] with interval [0, 0, 0, 0] # 获得C大七和弦
+
+>>> getchord_by_interval('C5', [major_third, minor_third, major_third], cummulative=False)
+# 获得起始音为C5，相邻音程依次为大三度，小三度，大三度的音组成的和弦类型
+[C5, E5, G5, B5] with interval [0, 0, 0, 0] # 获得C大七和弦
+
+a = N('C5')
+a.getchord_by_interval([major_third, perfect_fifth, major_seventh]) #音符类型调用这个函数
+[C5, E5, G5, B5] with interval [0, 0, 0, 0]
+```
+
+## 音程名称的使用
+在musicpy里有着完整的音程名称的全局定义，可以直接使用，比如`major_third`(大三度)的值为4 (半音数), `perfect_eleventh`(完全十一度)的值为17 (半音数)。 
+此外，最近也加入了音程名称的简写的全局定义，比如你可以使用`M3`来代替`major_third`(大三度), `m3`来代替`minor_third`(小三度),
+`M7`来代替`major_seventh`(大七度)等等。在这里我会展示出musicpy里完整的音程名称的全局定义，在这里的所有的音程名称都可以作为全局的常量使用。
+```python
+perfect_unison = diminished_second = P1 = d2 = 0
+minor_second = augmented_unison = m2 = A1 = 1
+major_second = diminished_third = M2 = d3 = 2
+minor_third = augmented_second = m3 = A2 = 3
+major_third = diminished_fourth = M3 = d4 = 4
+perfect_fourth = augmented_third = P4 = A3 = 5
+diminished_fifth = augmented_fourth = tritone = d5 = A4 = 6
+perfect_fifth = diminished_sixth = P5 = d6 = 7
+minor_sixth = augmented_fifth = m6 = A5 = 8
+major_sixth = diminished_seventh = M6 = d7 = 9
+minor_seventh = augmented_sixth = m7 = A6 = 10
+major_seventh = diminished_octave = M7 = d8 = 11
+perfect_octave = octave = augmented_seventh = diminished_ninth = P8 = A7 = d9 = 12
+minor_ninth = augmented_octave = m9 = A8 = 13
+major_ninth = diminished_tenth = M9 = d10 = 14
+minor_tenth = augmented_ninth = m10 = A9 = 15
+major_tenth = diminished_eleventh = M10 = d11 = 16
+perfect_eleventh = augmented_tenth = P11 = A10 = 17
+diminished_twelfth = augmented_eleventh = d12 = A11 = 18
+perfect_twelfth = tritave = diminished_thirteenth = P12 = d13 = 19
+minor_thirteenth = augmented_twelfth = m13 = A12 = 20
+major_thirteenth = diminished_fourteenth = M13 = d14 = 21
+minor_fourteenth = augmented_thirteenth = m14 = A13 = 22
+major_fourteenth = diminished_fifteenth = M14 = d15 = 23
+perfect_fifteenth = double_octave = augmented_fourteenth = P15 = A14 = 24
+minor_sixteenth = augmented_fifteenth = m16 = A15 = 25
+major_sixteenth = diminished_seventeenth = M16 = d17 = 26
+minor_seventeenth = augmented_sixteenth = m17 = A16 = 27
+major_seventeenth = M17 = 28
+```
