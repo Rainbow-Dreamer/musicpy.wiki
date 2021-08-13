@@ -184,22 +184,22 @@ tuning_bank(track=0,
 * bank: tuning group number (0 - 127)
 * time_order: Whether to order component events in chronological order
 
-10. tuning tone events  
+10. tuning program events  
 tuning_program(track=0,
                channel=0,
                time=1,
                program=None,
                time_order=False)
-* program: the tuning tone number (0 - 127)
+* program: the tuning program number (0 - 127)
 * time_order: Whether to order component events in chronological order
 
 11. channel_pressure event  
 channel_pressure(track=0, channel=0, time=1, pressure_value=None)
 * pressure_value: channel pressure (0 - 127)
 
-12. tone change event  
+12. program change event  
 program_change(track=0, channel=0, time=1, program=0)
-* program: tone number (0 - 127)
+* program: program number (0 - 127)
 
 13. track_name event  
 track_name(track=0, time=1, name='')
@@ -236,7 +236,7 @@ tuning(tuning_dict,
 
 * realTime: Set the real time flags
 
-* tuningProgram: adjusts the tone number
+* tuningProgram: adjusts the program number
 
 part1 = C('C')
 part1.append(tuning({'C5': 530, 'D5': 590}))
@@ -302,7 +302,7 @@ b = a.filter(lambda s: 20 <= s.volume <80, action=lambda s: s.setvolume(50), act
 You can use the `pitch_filter` function of the chord type to filter the notes within the specified pitch range of the chord type. This function is very important in many occasions, such as when you read a midi file,
 It is necessary to map the notes of the midi file to a piano in the software for display. Generally speaking, the piano has 88 keys and the pitch range is A0 ~ C8, but the midi file can store notes that exceed this pitch range.
 It may be lower than A0 or higher than C8, so we need to limit the pitch of the notes of the read midi file to between A0 and C8, and the notes that do not belong to this range need to be removed. This function can do this,
-And it will recalculate the interval of all the notes after filtering, so it will not affect the position of the notes when outputting to midi files again. The more general purpose `filter` function also recalculates the interval of all notes.
+And it will recalculate the interval of all the notes after filtering, so it will not affect the position of the notes when outputting to midi files again. The more generalized `filter` function also recalculates the interval of all notes.
 ```python
 pitch_filter(self, x='A0', y='C8')
 
@@ -339,7 +339,7 @@ getchord_by_interval(start,
                      interval=0,
                      cummulative=True)
 
-# start: The starting note of the chord type, which can be a character string representing a note or a note type
+# start: The starting note of the chord type, which can be a string representing a note or a note type
 # interval1: Represents a list of interval relations, the elements are integers
 # duration: the note length of the generated chord type
 # interval: The note interval of the generated chord type
@@ -424,7 +424,7 @@ If the specified note is not in the chord type, the relationship between the ini
 ```python
 note_interval(self, current_note, mode=0)
 
-# current_note: The note whose degree you want to confirm, it can be a character string or a note type
+# current_note: The note whose degree you want to confirm, it can be a string or a note type
 
 # mode: When it is 0, it will return the degree expressed by the rise and fall signs and numbers, when it is 1, it will return to the pure English interval representation
 
@@ -446,9 +446,8 @@ note_interval(self, current_note, mode=0)
 
 ## Obtain the chord voicing according to the degree of the chord
 There are many ways to arrange and combine the notes of a chord. Each unique combination is a kind of voicing. By placing the notes of the chord in different orders and octaves, a chord can have various voicings. ,
-Each kind of voicing has a unique sense of hearing, whether it is columnar chords, split chords or arpeggios, you can hear different tastes. For example, a Cm11 chord can be played in the order of 1, 3, 5, 7, 9, and 11 degrees in the original position.
-You can also follow the order of 1, 5, 9, 3, 7, and 11 degrees to create a more dreamy and beautiful sense of hearing. Therefore, we need a convenient function to obtain a chord's voicing by the degree of the chord's tone, including the chord's tone.
-The order of the sound, the omission of the sound, and the repetition of the sound in a higher octave all need to be considered. The chord type `get_voicing` function I designed recently can do this.
+Each kind of voicing has a unique sense of hearing, whether it is columnar chords, split chords or arpeggios, you can hear different tastes. For example, a Cm11 chord can be played in the order of 1, 3, 5, 7, 9, and 11th degree in the original position.
+You can also follow the order of 1, 5, 9, 3, 7, and 11th degree to create a more dreamy and beautiful sense of hearing. Therefore, we need a convenient function to obtain a chord's voicing by the degree of the chord, including the order of the sound, the omission of the sound, and the repetition of the sound in a higher octave all need to be considered. The chord type's `get_voicing` function I designed recently can do this.
 ```python
 get_voicing(self, voicing)
 
@@ -456,8 +455,8 @@ get_voicing(self, voicing)
 
 # It should be noted that the chord vocal position list must all have the degrees of the current chord type
 
->>> C('Cm11').get_voicing([1,5,9,3,11,7]) # C minor eleventh chord according to root, 5th, 9th, 3rd, 11th Tones, the order of 7ths,
-# And redistribute the octaves of all notes according to the rule that the following notes are higher than the preceding notes
+>>> C('Cm11').get_voicing([1,5,9,3,11,7]) # C minor eleventh chord according to root, 5th, 9th, 3rd, 11th, 7th degree,
+# and redistribute the octaves of all notes according to the rule that the following notes are higher than the preceding notes
 [C4, G4, D5, D#5, F5, A#5] with interval [0, 0, 0, 0, 0, 0]
 # Return to the voicing chord type of the C minor eleven chord arranged according to the specified chord vocal position list
 
@@ -471,12 +470,12 @@ You can adjust the order of the notes of the F chord so that each note of the F 
 The third note F is only one semitone higher than the original third pitch of the Am chord, so the two chords connected will sound smoother and smoother.
 
 You can use the `near_voicing` function of a chord type to adjust the sound of the current chord type to the order of the pitch of another chord type. If the pitch difference between the two chords is relatively large,
-Then it will also move the tone of the current chord type to the pitch range of another chord type. You can also fix the lowest note of the current chord type without adjusting the closest pitch distance, because sometimes the lowest note changes
+Then it will also move the pitch of the current chord type to the pitch range of another chord type. You can also fix the lowest note of the current chord type without adjusting the closest pitch distance, because sometimes the lowest note changes
 The chord inversion obtained is not what we want.
 ```python
 near_voicing(self, other, keep_root=True, root_lower=False)
 
-# other: The chord type used as a standard for adjusting the tone of the current chord type
+# other: The chord type used as a standard for adjusting the pitch of the current chord type
 
 # keep_root: When it is True, keep the lowest note of the current chord type after the adjustment is still the lowest note
 
