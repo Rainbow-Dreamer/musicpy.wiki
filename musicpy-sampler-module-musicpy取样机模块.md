@@ -185,7 +185,7 @@ new_song.channel_dict[2]['F#2'] = 'CH1'
 
 你可以通过2种方式改变每个通道的音源。
 ```python
-# ``简单地给一些通道加载新的音源，并加上新的路径
+# 简单地给一些通道加载新的音源，并加上新的路径
 new_song.load(1, new_path_of_sound_modules)
 
 # 或者修改某些通道的音源的路径
