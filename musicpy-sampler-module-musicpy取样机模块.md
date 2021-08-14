@@ -90,7 +90,7 @@ make_esi(path_of_sound_modules_folder, name_of_sound_modules_you_want_to_have)
 ```python
 new_song.load(channel_number, path_of_sound_modules) # channel number is 1-based
 new_song.load(1, 'piano') #加载一个名为'piano'的文件夹，其中有音频文件作为第一个通道的音源
-new_song.load(1, ess='piano.ess', esi='piano.esi') # 载入一个esi文件和一个es文件作为第一通道的音源
+new_song.load(1, ess='piano.ess', esi='piano.esi') # 载入一个esi文件和一个ess文件作为第一通道的音源
 ```
 
 播放和导出音频文件
