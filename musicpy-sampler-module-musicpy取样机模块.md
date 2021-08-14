@@ -111,7 +111,7 @@ play(self, current_chord, channel_num=1, bpm=None)
 
 export(self, obj, mode='wav', action='export', filename='Untitled.wav', channel_num=1, bpm=None)
 
-# obj：你想由取样机播放的musicpy数据结构
+# obj：你想由取样机导出的musicpy数据结构
 
 # mode：你想拥有的导出音频文件的音频格式，支持wav、mp3、ogg等
 
