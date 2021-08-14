@@ -111,7 +111,7 @@ play(self, current_chord, channel_num=1, bpm=None)
 
 export(self, obj, mode='wav', action='export', filename='Untitled.wav', channel_num=1, bpm=None)
 
-# obj: the musicpy data structures you want to play by the sampler
+# obj: the musicpy data structures you want to export by the sampler
 
 # mode: the audio format of the exported audio file you want to have, supports wav, mp3, ogg and so on
 
