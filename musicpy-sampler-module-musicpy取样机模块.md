@@ -243,7 +243,7 @@ new_song.delete_channel(1) # 删除第一个通道
 del new_song[1] # 删除第一个频道
 ```
 
-要清除取样机对象的一个通道，使用'clear_channel'方法，索引是基于1的。 
+要清除取样机对象的一个通道，使用`clear_channel`方法，索引是基于1的。 
 (清除一个通道意味着重置该通道的名称、音源和其他设置的属性)
 ```python
 new_song.clear_channel(1) # 清除第一个通道
