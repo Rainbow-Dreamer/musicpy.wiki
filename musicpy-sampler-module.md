@@ -243,7 +243,7 @@ new_song.delete_channel(1) # delete the first channel
 del new_song[1] # delete the first channel
 ```
 
-To clear a channel of the sampler object, use 'clear_channel' method, the indexing is 1-based:  
+To clear a channel of the sampler object, use `clear_channel` method, the indexing is 1-based:  
 (clear a channel means to reset the channel's name, sound modules and other set attributes)
 ```python
 new_song.clear_channel(1) # clear the first channel
