@@ -35,7 +35,7 @@ Next, please download `ffmpeg.rar` in [Releases](https://github.com/Rainbow-Drea
 
 Then add the path `C:\ffmpeg\bin` to environment variables of your system (the path will be different if you are on macOS/Linux depends on the path you put the ffmpeg folder).
 
-Finally, restart the computer.
+(this step is not required in some systems) Finally, restart the computer.
 
 Then you can import the sampler module in IDE or cmd/terminal using this line:
 ```python
