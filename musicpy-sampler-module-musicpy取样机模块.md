@@ -70,7 +70,7 @@ Channel 3 | not loaded
 
 支持的音源
 =======
-Musicpy取样机目前可以加载的音源格式有: soundfonts音源文件(.sf2, .sf3, .dls)，音频文件(比如.wav, .mp3, .ogg)，还有一个我自己发明的音源文件格式`ESI`。
+Musicpy取样机目前可以加载的音源格式有: SoundFont音源文件(.sf2, .sf3, .dls)，音频文件(比如.wav, .mp3, .ogg)，还有一个我自己发明的音源文件格式`ESI`。
 
 ### Soundfont音源文件
 SoundFont是一种非常流行的音源文件格式，你可以加载任何的SoundFont音源文件到musicpy的取样机中，支持.sf2, .sf3, .dls。
