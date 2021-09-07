@@ -70,27 +70,38 @@ Channel 3 | not loaded
 
 支持的音源
 =======
-Musicpy取样机目前可以加载一个文件夹的音频文件作为每个通道的音源，音频文件的格式可以是混合的（例如，文件夹可以包含wav、mp3、ogg等文件的混合物）。强烈建议将每个音频文件命名为一个音高，例如，`C5.wav`，这是一个带有八度数的音符名称。如果音符名中含有平号，建议改成带有尖号的同等音符名（在十二音平均律中），例如，如果是`Ab5.wav`，改成`G#5.wav`。
+Musicpy取样机目前可以加载的音源格式有: soundfonts音源文件(.sf2, .sf3, .dls)，音频文件(比如.wav, .mp3, .ogg)，还有一个我自己发明的音源文件格式`ESI`。
+
+### Soundfont音源文件
+SoundFont是一种非常流行的音源文件格式，你可以加载任何的SoundFont音源文件到musicpy的取样机中，支持.sf2, .sf3, .dls。
+
+### 音频文件
+Musicpy取样机可以加载一个文件夹的音频文件作为每个通道的音源，音频文件的格式可以是混合的（例如，文件夹可以包含wav、mp3、ogg等文件的混合物）。强烈建议将每个音频文件命名为一个音高，例如，`C5.wav`，这是一个带有八度数的音符名称。如果音符名中含有平号，建议改成带有尖号的同等音符名（在十二音平均律中），例如，如果是`Ab5.wav`，改成`G#5.wav`。
 
 如果一些音频文件的名称不是音高，你将需要改变musicpy音符名称到这些音频文件的文件名的默认映射，以便将音高与你想要的相应音频文件正确匹配。我将在后面讲到这一点。
 
-我计划将来在musicpy取样机中增加对VST和sf2文件的支持（这是两种最常用的音源格式）。
-
-除了加载一个音频文件的文件夹作为一个音源外，musicpy sampler目前还支持另一种音源格式。它叫做 `ESI`，是我自己发明的一种音源格式，它可以把一个音频文件的文件夹（也许还有一个设置文件）合并成一个二进制文件，更方便操作和储存。你需要一个额外的`ESS`文件来解压或加载`ESI`文件到musicpy取样机中，它存储了你打包到`ESI`文件中的音频文件的名称和大小信息。
+### ESI音源文件
+除了加载一个音频文件的文件夹作为一个音源外，musicpy sampler目前还支持另一种音源格式。它叫做 `ESI`，是我自己发明的一种音源格式，它可以把一个音频文件的文件夹（也许还有一个设置文件）合并成一个二进制文件，更方便操作和储存。
 
 你可以使用`make_esi`函数来轻松制作esi文件。
 ```python
 make_esi(path_of_sound_modules_folder, name_of_sound_modules_you_want_to_have)
 ```
-一个esi文件和ess文件将被生成在当前工作目录下。
+一个esi文件将被生成在当前工作目录下。
+
+我计划将来在musicpy取样机中增加对VST的支持（这是一种很常用的音频插件格式）。
 
 加载音源
 =======
 你可以为取样机对象中的每个通道加载一个音源。
 ```python
 new_song.load(channel_number, path_of_sound_modules) # channel number is 1-based
-new_song.load(1, 'piano') #加载一个名为'piano'的文件夹，其中有音频文件作为第一个通道的音源
-new_song.load(1, ess='piano.ess', esi='piano.esi') # 载入一个esi文件和一个ess文件作为第一通道的音源
+
+new_song.load(1, 'piano') #加载一个名为'piano'的其中有音频文件的文件夹作为第一个通道的音源
+
+new_song.load(1, 'test.sf2') # 加载一个名为'test.sf2'的sondfont音源文件作为第一个通道的音源
+
+new_song.load(1, esi='piano.esi') # 载入一个esi文件作为第一个通道的音源
 ```
 
 播放和导出音频文件
@@ -562,7 +573,7 @@ Easy sampler有GUI，所以你可以用musicpy和一些GUI的帮助来制作音�
 正如ESI的名字一样，这个音源的格式来自于easy sampler。
 你可以在easy sampler中制作、加载和解压ESI文件。
 
-你可以使用`make_esi`函数从一个音频文件的文件夹中制作ESI音源。每次你从一个音频文件文件夹中制作ESI文件时，你将会在同一文件路径上与ESI文件一起生成一个ESS文件。ESS文件用于加载或解压ESI文件，因为ESS文件存储了音频文件的名称和文件大小的信息，用于分割ESI文件的数据，使其成为与你制作ESI文件之前相同的音频文件。ESS的名字是Easy sampler Split的缩写。ESS文件是加载和解压ESI文件所必需的。
+你可以使用`make_esi`函数从一个音频文件的文件夹中制作ESI音源。每次你从一个音频文件文件夹中制作ESI文件时，你将会在同一文件路径上生成一个ESI文件。ESI文件自带用来解压音源文件的信息，因此它可以独立使用。
 
 除了音频文件，你还可以在制作ESI文件的文件夹中添加一个设置文件，这是一个文本文件（.txt），包含一些信息，用来设置音源的通道字典的映射。 
 格式很简单，你在每一行写上 `音高,值`来表示一个映射变化，注意空白处会被计入音高和值中，所以建议不要在每行中添加任何空格。
@@ -582,22 +593,20 @@ F#2,CH1
 ```
 然后使用
 ```python
-new_song.load(3, esi='drum.esi', ess='drum.ess')
+new_song.load(3, esi='drum.esi')
 ```
-来加载鼓的音源 (如果鼓的ESI文件的名称是drum.esi，ESS文件的名称是drum.ess)
+来加载鼓的音源 (如果鼓的ESI文件的名称是drum.esi)
 
 你可以使用`unzip_esi`函数将ESI文件解压成一个音频文件的文件夹（如果有的话还有一个设置文件），以便进一步使用。 
-你需要提供与ESI文件相对应的ESS文件才能正确解压。
+
 ```python
-unzip_esi(file_path, split_file_path, folder_name=None)
+unzip_esi(file_path, folder_name=None)
 
 # file_path: ESI文件的文件路径
 
-# split_file_path: ESS文件的文件路径
-
 # folder_name: 你解压到的文件夹的名称
 
-unzip('drum.esi', 'drum.ess', 'drum from esi')
+unzip('drum.esi', 'drum from esi')
 # 将drum.esi中的音频文件解压到一个名为"drum from esi"的文件夹中。
 ```
 
