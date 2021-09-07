@@ -338,7 +338,7 @@ custom(sound, func, *args, **kwargs)
 sound = custom(sound, lambda s: s.reverse().fade_in(5000))
 # 添加一个自定义的混音算法函数到sound中，混音算法为进行倒放的基础上以5秒的时间渐入
 ```
-混音函数的第一个参数必须为pydub的AudioSegment实例对象，你可以通过读取其中的音频数据，结合numpy, scipy等python库进行音频信号处理，实现自己想要的混音效果。
+混音函数的第一个参数必须为pydub的AudioSegment实例对象，你可以通过读取其中的音频数据，使用numpy, scipy等python库进行音频信号处理，实现自己想要的混音效果。
 
 ## 左右声道混音位置和通道的音量
 一个作品类型（或音轨类型）的通道的左右声道混音位置和音量也适用于musicpy取样机。
