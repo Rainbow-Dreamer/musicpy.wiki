@@ -606,7 +606,7 @@ unzip_esi(file_path, folder_name=None)
 
 # folder_name: 你解压到的文件夹的名称
 
-unzip('drum.esi', 'drum from esi')
+unzip_esi('drum.esi', 'drum from esi')
 # 将drum.esi中的音频文件解压到一个名为"drum from esi"的文件夹中。
 ```
 
