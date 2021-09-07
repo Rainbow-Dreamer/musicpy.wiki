@@ -75,6 +75,8 @@ The file formats that musicpy sampler currently could load: SoundFont files (.sf
 ### SoundFont files
 SoundFont is a very popular virtual instruments file format, you can load any SoundFont files into musicpy sampler, supports .sf2, .sf3, .dls.
 
+This sampler module has built-in [sf2_loader](https://github.com/Rainbow-Dreamer/sf2_loader), which is my another project, you can refer to readme for documentation, you can use the syntax of sf2_loader to change the current instrument of loaded SoundFont files, play a piece of musicpy code by itself and so on.
+
 ### Audio files
 Musicpy sampler currently could load a folder of audio files as a sound module for each channel, the formats of the audio files could be mixed (for example, the folder could contains a mixture of wav, mp3, ogg files and so on). It is strongly recommended to name each audio file as a pitch, for example, `C5.wav`, which is a note name with an octave number. If the pitch name contains a flat sign, it is recommended to change it to an equivalent pitch name with a sharp sign (in twelve-tone equal temperament), for example, if it is `Ab5.wav`, change it to `G#5.wav`.
 
