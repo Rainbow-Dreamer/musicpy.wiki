@@ -332,8 +332,8 @@ new_song.export(adsr(a, 500, 1000, 20, 2000), 1)
 custom(sound, func, *args, **kwargs)
 
 # sound: musicpy数据结构
-# func: 第一个参数为pydub的AudioSegment实例对象的音频处理函数，可以有任意多个参数
-# *args, **kwargs: 音频处理函数的参数
+# func: 第一个参数为pydub的AudioSegment实例对象的函数，可以有任意多个参数，必须返回一个pydub的AudioSegment实例对象
+# *args, **kwargs: 函数的参数
 
 sound = custom(sound, lambda s: s.reverse().fade_in(5000))
 # 添加一个自定义的混音算法函数到sound中，混音算法为进行倒放的基础上以5秒的时间渐入
