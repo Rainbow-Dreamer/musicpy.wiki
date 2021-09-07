@@ -95,7 +95,7 @@ make_esi(path_of_sound_modules_folder, name_of_sound_modules_you_want_to_have)
 =======
 你可以为取样机对象中的每个通道加载一个音源。
 ```python
-new_song.load(channel_number, path_of_sound_modules) # channel number is 1-based
+new_song.load(channel_number, path_of_sound_modules) # channel number从1开始
 
 new_song.load(1, 'piano') #加载一个名为'piano'的其中有音频文件的文件夹作为第一个通道的音源
 
