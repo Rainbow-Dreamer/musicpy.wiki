@@ -88,8 +88,9 @@ q2 = b + b[4:-1].reverse()
 /(q.set(1/8,1/8) + q2.set(1/8,1/8))*2, 100, instrument=50
 ```
 ### (恐怖氛围音乐，管弦乐音色)
+
 ## 后续会有更多作曲示例，敬请期待
-### （打开musicpy文件夹里musicpy editor.pyw这个我专门为musicpy这门语言编写的代码编辑器，复制粘贴代码进去输入框就可以马上听到音乐了。musicpy editor.pyw这个程序需要的额外的库有pillow, pygame,如果电脑里还没有安装这两个库请先安装，以正常使用此编辑器。或者你也可以打开你用的python的IDE，先写
+（打开musicpy文件夹里musicpy editor.pyw这个我专门为musicpy这门语言编写的代码编辑器，复制粘贴代码进去输入框就可以马上听到音乐了。musicpy editor.pyw这个程序需要的额外的库有pillow, pygame,如果电脑里还没有安装这两个库请先安装，以正常使用此编辑器。或者你也可以打开你用的python的IDE，先写
 ```python
 from musicpy import *
 ```
