@@ -89,7 +89,7 @@ make_esi(path_of_sound_modules_folder, name_of_sound_modules_you_want_to_have)
 ```
 An esi file will be generated in the current working directory.
 
-I am planning to add support for VST and sf2 files (which are 2 of the most commonly used sound modules format) in musicpy sampler in the future.
+I am planning to add support for VST (this is a very commonly used audio plugin format) in musicpy sampler in the future.
 
 Load sound modules
 =======
