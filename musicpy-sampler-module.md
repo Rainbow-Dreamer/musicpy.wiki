@@ -610,7 +610,7 @@ unzip_esi(file_path, split_file_path, folder_name=None)
 
 # folder_name: the name of the folder you unzip to
 
-unzip('drum.esi', 'drum.ess', 'drum from esi')
+unzip_esi('drum.esi', 'drum.ess', 'drum from esi')
 # unzip the audio files from drum.esi to a folder named 'drum from esi'
 ```
 
