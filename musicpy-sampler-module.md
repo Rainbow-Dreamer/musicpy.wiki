@@ -81,7 +81,7 @@ Musicpy sampler currently could load a folder of audio files as a sound module f
 If the names of some audio files are not pitches, you will need to change the default mappings from musicpy note names to the file names of these audio files in order to match the pitches with the corresponding audio files you want correctly. I will talk about this later.
 
 ### ESI files
-Except loading a folder of audio files as a sound module, there is another sound module format that musicpy sampler currently supports. It is called `ESI`, and is a sound module format invented by myself, which could merge and combine a folder of audio files (and maybe with a settings file) into a single binary file that is more convenient to operate and store.
+`ESI` is a sound module format invented by myself, which could merge and combine a folder of audio files (and maybe with a settings file) into a single binary file that is more convenient to operate and store.
 
 You can use `make_esi` function to make an esi file easily:
 ```python
