@@ -72,8 +72,10 @@ Channel 3 | not loaded
 =======
 Musicpy取样机目前可以加载的音源格式有: SoundFont音源文件(.sf2, .sf3, .dls)，音频文件(比如.wav, .mp3, .ogg)，还有一个我自己发明的音源文件格式`ESI`。
 
-### Soundfont音源文件
+### SoundFont音源文件
 SoundFont是一种非常流行的音源文件格式，你可以加载任何的SoundFont音源文件到musicpy的取样机中，支持.sf2, .sf3, .dls。
+
+这个取样机模块自带[sf2_loader](https://github.com/Rainbow-Dreamer/sf2_loader)，这是我的另一个项目，使用教程可以看这个项目的readme，你可以使用sf2_loader的语法来切换加载的SoundFont的乐器，单独播放一段musicpy代码等等。
 
 ### 音频文件
 Musicpy取样机可以加载一个文件夹的音频文件作为每个通道的音源，音频文件的格式可以是混合的（例如，文件夹可以包含wav、mp3、ogg等文件的混合物）。强烈建议将每个音频文件命名为一个音高，例如，`C5.wav`，这是一个带有八度数的音符名称。如果音符名中含有降号，建议改成带有升号的同等音名（在十二音平均律中），例如，如果是`Ab5.wav`，改成`G#5.wav`。
