@@ -73,7 +73,7 @@ Supported sound modules
 The file formats that musicpy sampler currently could load: SoundFont files (.sf2, .sf3, .dls), audio files (such as .wav, .mp3, .ogg), and `ESI`, which is a sound module format invented by myself.
 
 ### SoundFont files
-SoundFont is a very popular virtual instruments file format，you can load any SoundFont files into musicpy sampler, supports .sf2, .sf3, .dls.
+SoundFont is a very popular virtual instruments file format, you can load any SoundFont files into musicpy sampler, supports .sf2, .sf3, .dls.
 
 ### Audio files
 Musicpy sampler currently could load a folder of audio files as a sound module for each channel, the formats of the audio files could be mixed (for example, the folder could contains a mixture of wav, mp3, ogg files and so on). It is strongly recommended to name each audio file as a pitch, for example, `C5.wav`, which is a note name with an octave number. If the pitch name contains a flat sign, it is recommended to change it to an equivalent pitch name with a sharp sign (in twelve-tone equal temperament), for example, if it is `Ab5.wav`, change it to `G#5.wav`.
