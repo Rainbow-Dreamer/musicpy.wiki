@@ -97,8 +97,7 @@ If you don't want to write any `other_messages`, then you can set the `ignore_ot
 
 ### Other types of midi messages currently defined by musicpy
 The types of other midi messages are standardized on General MIDI.
-Most of the midi message types have three parameters `track` (track number, starting from 0), `channel` (channel number, starting from 0), `time` (start time, starting from 1, in bars).
-They are all used in the same way, so they are not described below.
+Most of the midi message types have three parameters `track` (track number, starting from 0), `channel` (channel number, starting from 0), `time` (start time, starting from 1, in bars). They are all used in the same way, so they are not described below.
 
 1. controller event  
 controller_event(track=0,
