@@ -2,7 +2,7 @@
 
 [English [中文](#欢迎来到musicpy百科)]
 
-Musicpy is a music programming language in Python designed to write music in very handy syntax through music theory and algorithms for musicians. 
+Musicpy is a music programming language in Python designed to write music in very handy syntax through music theory and algorithms for musicians.
 
 Musicpy can not only compose music, but also has many algorithms in analyzing music notes, including complex chord detection based on music theory, 
 split main melody and chords for any music and so on.
