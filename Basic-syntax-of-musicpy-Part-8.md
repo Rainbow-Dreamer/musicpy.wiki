@@ -253,8 +253,7 @@ a = chord('C5, D#5, F5, Ab5, E5, D5, C#5')
 ```
 
 ## Improvement of the function to clear tempo changes and pitch bends for chord type and piece type
-The `clear_tempo` function and the `clear_pitch_bend` function for chord type and piece type now have a `cond` parameter, and you can specify a conditional function (the lambda function is recommended) 
-As a filter for the velocity change and pitch bend information you want to clear, the conditional function describes the conditions that need to be met for the information you want to clear to be cleared, and will be cleared if the conditional function returns True.
+The `clear_tempo` function and the `clear_pitch_bend` function for chord type and piece type now have a `cond` parameter, and you can specify a conditional function (the lambda function is recommended) as a filter for the velocity change and pitch bend information you want to clear, the conditional function describes the conditions that the messages you want to clear needed to satisfy, and will be cleared if the conditional function returns True.
 ```python
 # Clear the velocity change and bend information for chord type, using the cond argument, analogous to the piece type
 a.clear_tempo(cond=lambda s: s.start_time == 1 and s.bpm == 120)
