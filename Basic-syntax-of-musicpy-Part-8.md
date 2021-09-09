@@ -75,8 +75,7 @@ a.unmute(i=None) # unmute, the use of parameters and mute function is the same
 The syntax for `a + i`, `a - i`, `a | i`, `a & i`, `a % i` in the chord type has now been added to the track type as well, see the usage in the chord type.
 
 ## Added the ability to read other types of midi information
-Now, in addition to the types of midi information already defined in musicpy (including `tempo`, `pitch_bend`, `pan`, `volume`), musicpy can now read more other types of midi information when reading midi files 
-are stored in the property `other_messages`, which is a list of `other_messages`. `other_messages` will generally only be read for chord type and piece type.
+Now, in addition to the types of midi information already defined in musicpy (including `tempo`, `pitch_bend`, `pan`, `volume`), musicpy can now read more other types of midi information when reading midi files are stored in the property `other_messages`, which is a list of `other_messages`. `other_messages` will generally only be read for chord type and piece type.
 
 You can also set `other_messages` to put other midi messages you want to write into the `other_messages` list when building chord type and piece type.
 When using the `play` or `write` functions, the midi information stored there will be written by default.
@@ -97,7 +96,7 @@ If you don't want to write any `other_messages`, then you can set the `ignore_ot
 
 ### Other types of midi messages currently defined by musicpy
 The types of other midi messages are standardized on General MIDI.
-Most of the midi message types have three parameters `track` (track number, starting from 0), `channel` (channel number, starting from 0), `time` (start time, starting from 1, in bars). They are all used in the same way, so they are not described below.
+Most of the midi message types have three parameters `track` (track number, starting from 0), `channel` (channel number, starting from 0), `time` (start time, starting from 1, in bars), they are all used in the same way, so they are not described below.
 
 1. controller event  
 controller_event(track=0,
