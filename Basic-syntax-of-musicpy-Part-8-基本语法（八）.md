@@ -97,8 +97,7 @@ a.unmute(i=None) # 取消静音，参数的用法和mute函数一样
 
 ### 目前musicpy已经定义的其他midi信息的类型
 其他的midi信息的类型以General MIDI为标准。
-大部分的midi信息类型都有`track` (音轨编号，从0开始), `channel` (频道编号，从0开始), `time` (开始时间，从1开始，单位为小节)这3个参数，
-用法都是一样的，以下不作介绍。
+大部分的midi信息类型都有`track` (音轨编号，从0开始), `channel` (频道编号，从0开始), `time` (开始时间，从1开始，单位为小节)这3个参数，用法都是一样的，以下不作介绍。
 
 1. 控制器事件  
 controller_event(track=0,
