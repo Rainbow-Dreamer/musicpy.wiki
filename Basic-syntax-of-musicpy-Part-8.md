@@ -107,11 +107,11 @@ controller_event(track=0,
 * controller_number: the number of the controller event
 * parameter: the parameter of the controller event
 
-2. copyright_event  
+2. copyright event  
 copyright_event(track=0, time=1, notice=None)
 * notice: the content of the copyright declaration, string
 
-3. call number event  
+3. key signature event  
 key_signature(track=0,
               time=1,
               accidentals=None,
@@ -121,16 +121,16 @@ key_signature(track=0,
 * accidental_type: The type of the ascending (SHARPS) or descending (FLATS) horn used in the tune.
 * mode: modulation, you can specify MAJOR or MINOR
 
-4. system-specific data events  
+4. sysex event  
 sysex(track=0, time=1, manID=None, payload=None)
 * manID: manufacturer's ID
 * payload: actual data (load), must be packed in binary value
 
-5. text_event  
+5. text event  
 text_event(track=0, time=1, text='')
 * text: text written, string
 
-6. beat number event  
+6. time signature event  
 time_signature(track=0,
                time=1,
                numerator=None,
@@ -142,7 +142,7 @@ time_signature(track=0,
 * clocks_per_tick: ticks for each metronome click
 * notes_per_quarter: the number of 32nd notes in a quarter
 
-7. Universal system-specific data events  
+7. universal sysex event  
 universal_sysex(track=0,
                 time=1,
                 code=None,
@@ -156,7 +156,7 @@ universal_sysex(track=0,
 * sysExChannel: SysEx channel (0 - 127)
 * realTime: Set the real time flags
 
-8. Register the parameter number event  
+8. registered parameter number event  
 rpn(track=0,
     channel=0,
     time=1,
@@ -173,7 +173,7 @@ rpn(track=0,
 * time_order: whether to order the control events chronologically
 * registered: if True, returns RPN (Registered Parameter Number), if False, returns NRPN (Non-Registered Parameter Number)
 
-9. tuning_bank_events  
+9. tuning bank event  
 tuning_bank(track=0,
             channel=0,
             time=1,
@@ -182,7 +182,7 @@ tuning_bank(track=0,
 * bank: tuning group number (0 - 127)
 * time_order: Whether to order component events in chronological order
 
-10. tuning program events  
+10. tuning program event  
 tuning_program(track=0,
                channel=0,
                time=1,
@@ -191,7 +191,7 @@ tuning_program(track=0,
 * program: the tuning program number (0 - 127)
 * time_order: Whether to order component events in chronological order
 
-11. channel_pressure event  
+11. channel pressure event  
 channel_pressure(track=0, channel=0, time=1, pressure_value=None)
 * pressure_value: channel pressure (0 - 127)
 
@@ -199,7 +199,7 @@ channel_pressure(track=0, channel=0, time=1, pressure_value=None)
 program_change(track=0, channel=0, time=1, program=0)
 * program: program number (0 - 127)
 
-13. track_name event  
+13. track name event  
 track_name(track=0, time=1, name='')
 * name: name assigned to the track, string
 
