@@ -26,7 +26,7 @@ arpeggio(chord_type,
 
 # second_half: 生成下行的和弦琶音
 
-Cmaj7_arpeggio = arp('Cmaj7')
+Cmaj7_arpeggio = arpeggio('Cmaj7')
 
 Cmaj7_arpeggio = arp('Cmaj7', 3, 6)
 
