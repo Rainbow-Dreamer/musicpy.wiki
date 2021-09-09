@@ -28,6 +28,9 @@ arpeggio(chord_type,
 
 Cmaj7_arpeggio = arpeggio('Cmaj7')
 
+>>> Cmaj7_arpeggio
+[C3, E3, G3, B3, C4, E4, G4, B4, C5, E5, G5, B5, C6, E6, G6, B6] with interval [0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125]
+
 Cmaj7_arpeggio = arp('Cmaj7', 3, 6)
 
 >>> Cmaj7_arpeggio
