@@ -113,7 +113,13 @@ new_song.load(1, esi='piano.esi') # 载入一个esi文件作为第一个通道�
 支持导出或播放的musicpy数据结构包括音符、和弦、乐曲和轨道。 
 如果输入的不是乐曲类型，你还可以指定使用哪个通道来播放或导出。如果输入的是乐曲类型，你可以用乐曲类型的`channels`属性来指定每个音轨使用哪个通道。
 ```python
-play(self, current_chord, channel_num=1, bpm=None)
+play(current_chord,
+     channel_num=1,
+     bpm=None,
+     length=None,
+     extra_length=None,
+     track_lengths=None,
+     track_extra_lengths=None)
 
 # current_chord: 你想由取样机播放的musicpy数据结构
 
@@ -121,8 +127,25 @@ play(self, current_chord, channel_num=1, bpm=None)
 
 # bpm：用于播放的BPM（速度），如果没有指定，取样机将使用自己的默认bpm
 
+# length: 你可以指定渲染出来的音频的总长度，单位为秒 (用在有音效的情况下)
 
-export(self, obj, mode='wav', action='export', filename='Untitled.wav', channel_num=1, bpm=None)
+# extra_length: 你可以指定渲染出来的音频的额外长度，单位为秒 (用在有音效的情况下)
+
+# track_lengths: 当current_chord是piece类型的实例时，每一个音轨的length的设置，可以是一个list或者tuple
+
+# track_extra_lengths: 当current_chord是piece类型的实例时，每一个音轨的extra_length的设置，可以是一个list或者tuple
+
+
+export(obj,
+       mode='wav',
+       action='export',
+       filename='Untitled.wav',
+       channel_num=1,
+       bpm=None,
+       length=None,
+       extra_length=None,
+       track_lengths=None,
+       track_extra_lengths=None)
 
 # obj：你想由取样机导出的musicpy数据结构
 
@@ -138,6 +161,8 @@ export(self, obj, mode='wav', action='export', filename='Untitled.wav', channel_
 # channel_num：用于导出的通道索引，基于1，当current_chord为音符或和弦类型时使用
 
 # bpm：用于导出的BPM（速度），如果不指定，取样机将使用自己的默认bpm
+
+# length - track_extra_lengths: 和play函数相同
 
 
 # 播放/导出和弦类型的例子
