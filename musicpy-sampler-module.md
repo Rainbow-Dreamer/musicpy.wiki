@@ -113,7 +113,13 @@ in the sampler object using `play` function of the sampler object.
 Supported musicpy data structures to export or play include note, chord, piece and track.  
 You can also specify using which channel to play or export if the input is not a piece type. If the input is a piece type, you can specify using which channel for each track using the `channels` attribute of the piece type.
 ```python
-play(self, current_chord, channel_num=1, bpm=None)
+play(current_chord,
+     channel_num=1,
+     bpm=None,
+     length=None,
+     extra_length=None,
+     track_lengths=None,
+     track_extra_lengths=None)
 
 # current_chord: the musicpy data structures you want to play by the sampler
 
@@ -121,8 +127,25 @@ play(self, current_chord, channel_num=1, bpm=None)
 
 # bpm: the BPM (tempo) used to play, if not specified, the sampler will use its own default bpm
 
+# length: you can specify the whole length of the rendered audio in seconds (used in case of audio effects)
 
-export(self, obj, mode='wav', action='export', filename='Untitled.wav', channel_num=1, bpm=None)
+# extra_length: you can specify the extra length of the rendered audio in seconds (used in case of audio effects)
+
+# track_lengths: the length settings of each track, could be a list or a tuple, used when current_chord is a piece instance
+
+# track_extra_lengths: the extra length settings of each track, could be a list or a tuple, used when current_chord is a piece instance
+
+
+export(obj,
+       mode='wav',
+       action='export',
+       filename='Untitled.wav',
+       channel_num=1,
+       bpm=None,
+       length=None,
+       extra_length=None,
+       track_lengths=None,
+       track_extra_lengths=None)
 
 # obj: the musicpy data structures you want to export by the sampler
 
@@ -138,6 +161,8 @@ export(self, obj, mode='wav', action='export', filename='Untitled.wav', channel_
 # channel_num: the index of channel used to export, 1-based, used when current_chord is note or chord type
 
 # bpm: the BPM (tempo) used to export, if not specified, the sampler will use its own default bpm
+
+# length - track_extra_lengths: same as play function
 
 
 # play/export chord types examples
