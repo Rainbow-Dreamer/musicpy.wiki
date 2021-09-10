@@ -328,15 +328,15 @@ effect(func, name=None, *args, unknown_args=None, **kwargs)
 # unknow_args: the keyword arguments that the function to process the audio effect could receive,
 # but cannot be known when packaged (for example, the bpm in real time)
 ```
-Note that the unknown_args must be a dictionary, since it represents keyword arguments, for example, unknown_args could be something like `{'bpm': None}`
+Note that the `unknown_args` must be a dictionary, since it represents keyword arguments, for example, `unknown_args` could be something like `{'bpm': None}`
 
 ## Examples of making an effect instance
 
-Let say you have already written a function called 'delay' which takes a pydub AudioSegment instance (must be the first parameter) and adding delay effects by an user-defined time interval of adjacent delay sounds and number of delay sounds, and then return the modified pydub AudioSegment instance.
+Let say you have already written a function called `delay` which takes a pydub AudioSegment instance (must be the first parameter) and adding delay effects by an user-defined time interval of adjacent delay sounds and number of delay sounds, and then return the modified pydub AudioSegment instance.
 
-The parameters of the 'delay' function are 'interval', 'unit', with default values of 0.5 (in seconds) and 6.
+The parameters of the `delay` function are `interval`, `unit`, with default values of 0.5 (in seconds) and 6.
 
-So now you if you want to make an effect instance called 'delay_effect' with the effect name 'delay', you can write:
+So now you if you want to make an effect instance called `delay_effect` with the effect name `delay`, you can write:
 ```python
 delay_effect = effect(delay, 'delay')
 ```
