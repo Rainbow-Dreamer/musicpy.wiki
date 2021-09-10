@@ -372,9 +372,9 @@ name: delay
 parameters: [(0.2, 10), {}] unknown arguments: {}
 ```
 
-## how to use effect instances on musicpy data structures
+## How to use effect instances on musicpy data structures
 
-you can use `set_effect` function to add a list of effects to common musicpy data structures.  
+you can use `set_effect` function to add a list of effects to common musicpy data structures (note, chord, track, piece).  
 The return value of `set_effect` function is the same musicpy data structures wrapped by it, but with an attribute `effects` which will be read when it is passed in play and export functions of the sampler. The added attribute `effects` is a list of the effect instances passed in by the `set_effect` function.
 ```python
 set_effect(sound, *effects)
@@ -435,7 +435,7 @@ When you use play and export functions of the sampler, if the musicpy data struc
 Now we will talk about the predefined effect instances.
 
 ## Reverse
-You can add a reverse effect to the audio generating by musicpy code from the sampler by using `reverse`, note that you can add reverse to any part of musicpy code as long as it results in note/chord/track/piece type, and then the exported audio file will have only those parts of musicpy code which are wrapped by reverse function reversed.
+You can add a reverse effect to common musicpy data structures by using `reverse`.
 ```python
 a = C('Cmaj9') % (1, 1/8)
 new_song.export(set_effect(a, reverse), 1) # export a Cmaj9 chord with a reverse effect
@@ -449,63 +449,49 @@ new_song.export(set_effect(current_song2, reverse))
 # export the piece type current_song2 with the whole piece type having a reverse effect
 ```
 
-## Set offset of a part of musicpy code
-You can add a offset to the audio generating by musicpy code from the sampler by wrapping the musicpy code with `offset` function. The unit of the offset is bar (in 4/4 time signature). Add offset to the audio means the audio will start to play at the offset location. In other words, the audio before the offset location will be cut off. Like reverse, this effect also works for common musicpy data structures.
+## Offset
+You can add a offset to common musicpy data structures by using `offset`. The unit of the offset is bar (in 4/4 time signature). Add offset to the audio means the audio will start to play at the offset location. In other words, the audio before the offset location will be cut off. The offset effect requires an unknown argument `bpm`, you can set it by usual keyword arguments or `unknown_args` when initialized if you know the bpm beforehand, or you can just leave it because the current bpm will be passed to the offset instance by default in the play and export function of the sampler.
 ```python
 a = C('Cmaj9') % (1, 1/8)
-new_song.export(offset(a, 1/8), 1)
+new_song.export(set_effect(a, offset(1/8)), 1)
 # export a Cmaj9 chord with an offset at 1/8 bar, which means the audio will start to play at the place of 1/8 bar
 
 current_song = P([A1, B1, C1, D1], channels=[0, 1, 2, 3])
-new_song.export(offset(current_song, 1)) # export the piece type current_song with an offset at 1 bar
+new_song.export(set_effect(current_song, offset(1))) # export the piece type current_song with an offset at 1 bar
 ```
 
-## Add fade in/out effects to a part of musicpy code
-You can add fade in/out effects to the audio generating by musicpy code from the sampler by wrapping the musicpy code with `fade_in` or `fade_out` function. Both of these 2 functions take a parameter `duration` which sets how much time the audio fades in/out, the time unit of duration is milliseconds, note that fade in/out means the volume of the audio gradually changes from 0% to 100% / from 100% to 0%. Also works for common musicpy data structures. There is also a `fade` function where you can set both of fade_in duration and fade_out duration.
+## Fade in/out effects
+You can add fade in/out effects to common musicpy data structures by using `fade_in` and `fade_out`. Both of these 2 functions take a parameter `duration` which sets how much time the audio fades in/out, the time unit of duration is milliseconds, note that fade in/out means the volume of the audio gradually changes from 0% to 100% / from 100% to 0%. There is also a `fade` effect where you can set both of fade_in duration and fade_out duration.
 ```python
 a = C('Cmaj9') % (1, 1/8)
-new_song.export(fade_in(a, 500), 1)
+new_song.export(set_effect(a, fade_in(500)), 1)
 # export a Cmaj9 chord with a fade in effect of 0.5s, which means the audio will fade in from the beginning by 0.5s
 
-new_song.export(fade_out(a, 500), 1)
+new_song.export(set_effect(a, fade_out(500)), 1)
 # export a Cmaj9 chord with a fade out effect of 0.5s, which means the audio will fade out to the end by 0.5s
 
-new_song.export(fade(a, 500, 2000), 1)
+new_song.export(set_effect(a, fade(500, 2000)), 1)
 # export a Cmaj9 chord with a fade in effect of 0.5s and a fade out effect of 2s,
 # which means the audio will fade in from the beginning by 0.5 s and fade out to the end by 2s
 ```
 
 ## Add ADSR envelope to a part of musicpy code
-You can add ADSR envelope to the audio generating by musicpy code from the sampler by wrapping the musicpy code with `adsr` function. Note that currently the ADSR envelope added to the musicpy code only controls volumes of the audio, which is the most classic way that ADSR envelope works. `adsr` function takes 4 parameters which respond to ADSR: `attack`, `decay`, `sustain`, `release`. `attack` specifies how much time the audio fades in from the beginning, `decay` specifies how much time the audio decrease its volume, `sustain` specifies the sustain level that the audio decreases to, `release` specifies how much time the audio fades out to the end. ADSR envelope is a tool that works well not only for musicpy data structures, but also for basic waveforms that could be generating from musicpy sampler, as there are many possibilities in terms of timbres when combining ADSR envelope with basic waveforms (sine waves, triangle waves, etc.), The time unit of attack, decay and release are all milliseconds, the volume level unit of sustain is percentage, where 0% is mute and 100% is the loudest (could be an integer or float).
+You can add ADSR envelope to common musicpy data structures by using `adsr`. Note that currently the ADSR envelope added to the musicpy code only controls volumes of the audio, which is the most classic way that ADSR envelope works. `adsr` function takes 4 parameters which respond to ADSR: `attack`, `decay`, `sustain`, `release`. `attack` specifies how much time the audio fades in from the beginning, `decay` specifies how much time the audio decrease its volume, `sustain` specifies the sustain level that the audio decreases to, `release` specifies how much time the audio fades out to the end. ADSR envelope is a tool that works well not only for musicpy data structures, but also for basic waveforms that could be generating from musicpy sampler, as there are many possibilities in terms of timbres when combining ADSR envelope with basic waveforms (sine waves, triangle waves, etc.), The time unit of attack, decay and release are all milliseconds, the volume level unit of sustain is percentage, where 0% is mute and 100% is the loudest (could be an integer or float).
 ```python
 a = C('Cmaj9') % (1, 1/8)
-new_song.export(adsr(a, 500, 1000, 20, 2000), 1)
+new_song.export(set_effect(a, adsr(500, 1000, 20, 2000)), 1)
 # export a Cmaj9 chord with an ADSR envelope where attack = 0.5s, decay = 1s, sustain = 20%, release = 2s
 ```
 
-## Custom mixing algorithm function
-You can customize mixing algorithms, which could be applied to any common musicpy data structures, the basic syntax is:
-```python
-custom(sound, func, *args, **kwargs)
+## Make your own audio effects
+The first parameter of the audio effect function for the effect instance must be a pydub AudioSegment instance, you can read the raw audio data from it, and then write algorithms to perform audio signal processing using python packages like numpy, scipy and so on in order to achieve the desired mixing effect. The return value of the audio effect function for the effect instance must also be a pydub AudioSegment instance.
 
-# sound: musicpy data structures
-
-# func: a function which takes the first parameter as a pydub AudioSegment instance,
-# could take any number of parameters, must return a pydub AudioSegment instance
-
-# *args, **kwargs: the parameters of the function
-
-sound = custom(sound, lambda s: s.reverse().fade_in(5000))
-# Add a custom mixing algorithm function to sound, the mixing algorithm is fade in for 5s on the basis of reverse effect.
-```
-The first parameter of the mixing function must be a pydub AudioSegment instance, you can read the raw audio data from it, and then perform audio signal processing using python packages like numpy, scipy and so on in order to achieve the desired mixing effect.
+## TODO
+Planning to add some more predefined effect instances like EQ, reverb, compression, delay and so on in the future.
 
 ## Panning and volume of channels
 The pannings and volumes of channels of a piece type (or track type) also works for musicpy sampler, 
 as they will work the same as the output midi files.
-
-## TODO
-Planning to add some more mixing functionalities like EQ, reverb, compression and so on in the future.
 
 ## Get the audio generated by sampler from musicpy data structures
 You can use `audio` function to get an AudioSegment instance from the sampler object. The AudioSegment instance itself could be exported 
