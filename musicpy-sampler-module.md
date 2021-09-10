@@ -304,18 +304,148 @@ Audio mixing and editing
 Currently some basic audio mixing and editing functionalities are already implemented in musicpy sampler. Here we will go through all of them one by one.  
 Note that different audio mixing effects can be combined with each other.
 
-## Reverse a part of musicpy code
-You can add a reverse effect to the audio generating by musicpy code from the sampler by wrapping the musicpy code with `reverse` function, note that you can add reverse to any part of musicpy code as long as it results in note/chord/track/piece type, and then the exported audio file will have only those parts of musicpy code which are wrapped by reverse function reversed.
+## General usage of audio effects on musicpy codes
+There is a class called `effect` implemented in the musicpy sampler module, which could store a type of audio effect, such as reverse, offset, fade in, fade out, ADSR envelope, and you can customize your own audio effect functions.
+
+You can use `effect` class to package an audio effect function and put it as an element in a list, the list could be used as the value of `effects` in the play and export functions.
+
+There are already some predefined effect instances such as `reverse`, `fade`, `adsr`. I will describe these predefined effects one by one below.
+
+Before that, here is the usage of `effect` class, which tells you how to make an effect instance, how to pass in parameters to make a more specific effect instance, how to use effects for musicpy data structures.
+
+## The definition of effect class
+```python
+effect(func, name=None, *args, unknown_args=None, **kwargs)
+
+# func: the function to process the audio effect, the first parameter must be a pydub AudioSegment instance,
+# the other parameters could be customized as you like, the return value must be a pydub AudioSegment instance
+
+# name: the name of the audio effect
+
+# *args, **kwargs: the positional arguments and keyword arguments that
+# the function to process the audio effect could receive
+
+# unknow_args: the keyword arguments that the function to process the audio effect could receive,
+# but cannot be known when packaged (for example, the bpm in real time)
+```
+Note that the unknown_args must be a dictionary, since it represents keyword arguments, for example, unknown_args could be something like `{'bpm': None}`
+
+## Examples of making an effect instance
+
+Let say you have already written a function called 'delay' which takes a pydub AudioSegment instance (must be the first parameter) and adding delay effects by an user-defined time interval of adjacent delay sounds and number of delay sounds, and then return the modified pydub AudioSegment instance.
+
+The parameters of the 'delay' function are 'interval', 'unit', with default values of 0.5 (in seconds) and 6.
+
+So now you if you want to make an effect instance called 'delay_effect' with the effect name 'delay', you can write:
+```python
+delay_effect = effect(delay, 'delay')
+```
+Note that no parameters are specified for `delay_effect`, this is acceptable, because you can pass parameters later (which I will talk about in a minute) or the audio effect function could simply takes no parameters other than the AudioSegment instance, such as reverse.
+
+## The representation of an effect instance
+```python
+>>> delay_effect
+[effect]
+name: delay
+parameters: [(), {}] unknown arguments: {}
+```
+
+## Pass in parameters to set the values of parameters of the audio effect funcion
+
+Besides of setting up parameters for the audio effect function when you initialize an effect instance, you can also pass in parameters in an already defined effect instance to set up the parameters for the audio effect function it takes, which returns a new effect instance, the parameters you pass in could be positional arguments and keyword arguments. For example:
+```python
+delay_effect1 = delay_effect(interval=0.2, unit=10) # using keyword arguments
+# set up the parameters of the audio effect function 'delay' with interval = 0.2, unit = 10,
+# delay_effect1 is a new effect instance with the same audio effect function and effect name,
+# except the parameters of the audio effect function changed to what you pass in
+
+>>> delay_effect1
+[effect]
+name: delay
+parameters: [(), {'interval': 0.2, 'unit': 10}] unknown arguments: {}
+
+delay_effect2 = delay_effect(0.2, 10) # or using positional arguments
+
+>>> delay_effect2
+[effect]
+name: delay
+parameters: [(0.2, 10), {}] unknown arguments: {}
+```
+
+## how to use effect instances on musicpy data structures
+
+you can use `set_effect` function to add a list of effects to common musicpy data structures.  
+The return value of `set_effect` function is the same musicpy data structures wrapped by it, but with an attribute `effects` which will be read when it is passed in play and export functions of the sampler. The added attribute `effects` is a list of the effect instances passed in by the `set_effect` function.
+```python
+set_effect(sound, *effects)
+
+# sound: the common musicpy data structures
+
+# *effects: you can pass in effect instances as positional arguments as much as possible,
+# or pass in a list of effect instances
+
+# examples
+
+Cmaj7_chord = C('Cmaj7')
+
+Cmaj7_chord = set_effect(Cmaj7_chord, [reverse, delay_effect(interval=0.2, unit=6)])
+
+# or you could just use effect instances as arguments
+Cmaj7_chord = set_effect(Cmaj7_chord, reverse, delay_effect(interval=0.2, unit=6))
+```
+
+## Introducing effect_chain class
+While an effect instance holds an effect on its own, there is also a called `effect_chain` which collects a couple of effect instances and could straightly receive musicpy data strcutures to add effects it contains. This sometimes makes the processing of a combination of audio effects simpler.
+
+With `effect_chain` class, you can build up something like a mixer in a DAW, with a list of audio effects applied.
+
+Here are the examples of how to build up an `effect_chain` instance and how to use it.
+```python
+mixer1 = effect_chain(delay_effect(interval=0.2, unit=6), fade_in(duration=2000), fade_out(duration=3000))
+# you pass in effect instances as positional arguments when initialize an effect_chain instance
+
+# the representation of an effect_chain instance
+>>> mixer1
+[effect chain]
+effects:
+[effect]
+name: delay
+parameters: [(), {'interval': 0.2, 'unit': 6}] unknown arguments: {}
+
+[effect]
+name: fade in
+parameters: [(), {'duration': 2000}] unknown arguments: {}
+
+[effect]
+name: fade out
+parameters: [(), {'duration': 3000}] unknown arguments: {}
+
+# how to use an effect_chain instance on musicpy data structures
+
+Cmaj7_chord = C('Cmaj7')
+
+Cmaj7_chord = mixer1(Cmaj7_chord)
+# you can just simply apply the effect_chain instance on musicpy data structures by wrapping it up,
+# the return value is the same musicpy data structures with the effects stored
+```
+
+## How audio effects are processed in the musicpy sampler module
+When you use play and export functions of the sampler, if the musicpy data structures passed in has an attribute `effects`, and is a non-empty list, then the rendered audio of the musicpy data structures will be processed by the audio effect functions of the effect instances one by one.
+
+Now we will talk about the predefined effect instances.
+
+## Reverse
+You can add a reverse effect to the audio generating by musicpy code from the sampler by using `reverse`, note that you can add reverse to any part of musicpy code as long as it results in note/chord/track/piece type, and then the exported audio file will have only those parts of musicpy code which are wrapped by reverse function reversed.
 ```python
 a = C('Cmaj9') % (1, 1/8)
-new_song.export(reverse(a), 1) # export a Cmaj9 chord with a reverse effect
+new_song.export(set_effect(a, reverse), 1) # export a Cmaj9 chord with a reverse effect
 
-current_song = P([A1, reverse(B1), C1, D1], channels=[0, 1, 2, 3])
+current_song = P([A1, set_effect(B1, reverse), C1, D1], channels=[0, 1, 2, 3])
 new_song.export(current_song)
 # export the piece type current_song with the track B1 having a reverse effect
 
 current_song2 = P([A1, B1, C1, D1], channels=[0, 1, 2, 3])
-new_song.export(reverse(current_song2))
+new_song.export(set_effect(current_song2, reverse))
 # export the piece type current_song2 with the whole piece type having a reverse effect
 ```
 
