@@ -793,7 +793,7 @@ Some other reminders and thoughts
    For tempo changes, with `normalize_tempo` function, you can normalize a chord type or a piece type's tempo changes as the tempo changes will 
    straightly appear on the durations and intervals of the notes, which will result in a new chord type or piece type that is essentially the same as 
    before but without tempo changes.  
-   For pitch bends, it will works for SoundFont files, but not for the audio samples. The reason that why it is not working for musicpy sampler is that 
+   For pitch bends, it works for SoundFont files, but not for the audio samples. The reason that why it is not working for musicpy sampler is that 
    currently the pitch of audio samples (audio files) cannot be modified primarily, so pitch bends are ignored by musicpy sampler when using audio 
    samples, but I write codes to make this works with the loaded SounFont files, so if you are using SoundFont files as sound modules on the channels, 
    then it will work perfectly.
