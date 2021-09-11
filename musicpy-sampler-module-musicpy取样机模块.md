@@ -330,9 +330,9 @@ effect(func, name=None, *args, unknown_args=None, **kwargs)
 
 ## 制作一个effect实例的例子
 
-假设你已经写了一个名为 "delay "的函数，它接收一个pydub AudioSegment实例（必须是第一个参数），并通过用户定义的相邻延迟声音的时间间隔和延迟声音的数量添加延迟效果，然后返回修改后的pydub AudioSegment实例。
+假设你已经写了一个名为 `delay` 的函数，它接收一个pydub AudioSegment实例（必须是第一个参数），并通过用户定义的相邻延迟声音的时间间隔和延迟声音的数量添加延迟效果，然后返回修改后的pydub AudioSegment实例。
 
-延迟 "函数的参数是 "interval", "unit"，默认值是0.5（秒）和6。
+`delay`函数的参数是 `interval`, `unit`, 默认值是0.5 (s) 和6。
 
 所以现在你如果想制作一个名为`delay_effect`的effect实例，效果名称为`delay`，你可以写。
 ```python
@@ -393,9 +393,9 @@ Cmaj7_chord = set_effect(Cmaj7_chord, reverse, delay_effect(interval=0.2, unit=6
 ```
 
 ## 介绍 effect_chain 类
-虽然一个effect实例单独持有一个效果，但也有一个叫做 "effect_chain "的，它收集了几个effect实例，可以直接接收musicpy的数据结构来添加它所包含的效果。这有时会使音频效果组合的处理更简单。
+虽然一个effect实例单独持有一个效果，但也有一个叫做`effect_chain`的类型，它可以收集多个effect实例，可以直接接收musicpy的数据结构来添加它所包含的效果。这有时会使音频效果组合的处理更简单。
 
-通过`effect_chain'类，你可以建立类似DAW中的混音器的东西，并应用一系列的音频效果。
+通过`effect_chain`类，你可以建立类似DAW中的混音器的东西，并应用一系列的音频效果。
 
 下面是如何建立一个`effect_chain`实例和如何使用它的例子。
 ```python
@@ -448,7 +448,7 @@ new_song.export(set_effect(current_song2, reverse))
 ```
 
 ## 偏移量
-你可以通过使用 "offset "为常见的musicpy数据结构添加一个偏移。偏移的单位是小节（在4/4拍子中）。给音频添加偏移量意味着音频将从偏移的位置开始播放。换句话说，偏移位置之前的音频将被切断。偏移效果需要一个未知的参数`bpm`，如果你事先知道bpm，可以通过通常的关键字参数或初始化时的`unknown_args`来设置，或者你可以不设置，因为在取样机的播放和导出功能中，当前bpm将默认传递给偏移实例。
+你可以通过使用`offset`为常见的musicpy数据结构添加一个偏移。偏移的单位是小节（在4/4拍子中）。给音频添加偏移量意味着音频将从偏移的位置开始播放。换句话说，偏移位置之前的音频将被切断。偏移效果需要一个未知的参数`bpm`，如果你事先知道bpm，可以通过通常的关键字参数或初始化时的`unknown_args`来设置，或者你可以不设置，因为在取样机的播放和导出功能中，当前bpm将默认传递给偏移实例。
 ```python
 a = C('Cmaj9') % (1, 1/8)
 new_song.export(set_effect(a, offset(1/8)), 1)
@@ -459,7 +459,7 @@ new_song.export(set_effect(current_song, offset(1)) #导出的乐曲类型curren
 ```
 
 ## 淡入/淡出效果
-你可以通过使用`fade_in`和`fade_out`为常见的musicpy数据结构添加淡入/淡出效果。这两个函数都接受一个参数`duration`，用来设置音频淡入/淡出的时间，持续时间的单位是毫秒，注意淡入/淡出意味着音频的音量从0%到100%/从100%到0%逐渐变化。还有一种 "淡入 "效果，你可以同时设置淡入时间和淡出时间。
+你可以通过使用`fade_in`和`fade_out`为常见的musicpy数据结构添加淡入/淡出效果。这两个函数都接受一个参数`duration`，用来设置音频淡入/淡出的时间，持续时间的单位是毫秒，注意淡入/淡出意味着音频的音量从0%到100%/从100%到0%逐渐变化。还有一种`fade`效果，你可以同时设置淡入时间和淡出时间。
 ```python
 a = C('Cmaj9') % (1, 1/8)
 new_song.export(set_effect(a, fade_in(500)), 1)
