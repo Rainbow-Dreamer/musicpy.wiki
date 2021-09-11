@@ -93,7 +93,7 @@ bpm, A, start_time = read('Clair de Lune.mid')
 ```python
 write(name_of_midi, current_chord, tempo=80, track_ind=0, channel=0,
       start_time=0, track_num=1, instrument=None, save_as_file=True, midi_io=None,
-      **other_args, other_messages=None, ignore_other_messages=False)
+      **other_args, msg=None, nomsg=False)
 ```
 
 * name_of_midi是想要的midi文件名，形成的midi文件的名字。
@@ -126,9 +126,9 @@ file_format=1,
 adjust_origin=False,  
 eventtime_is_ticks=False  
 
-* other_messages是你想要写入midi文件的其他的midi信息，可支持的类型请看基础语法(八)
+* msg是你想要写入midi文件的其他的midi信息，可支持的类型请看基础语法(八)
 
-* ignore_other_messages可以设置是否写入其他的midi信息,为True的时候将不会写入
+* nomsg可以设置是否写入其他的midi信息,为True的时候将不会写入
 
 ## 判断任意一组音组成的和弦类型的乐理逻辑算法
 
