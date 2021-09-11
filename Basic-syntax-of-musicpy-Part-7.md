@@ -126,7 +126,7 @@ The numbered statement can be used as a general drumbeat when called after it is
 ```
 
 ## Caution
-1. Note that when the parameters are lists, `|` must be used as the interval when setting multiple drums that are played simultaneously (or when setting all drums in a batch), and `. ` as the interval, in both cases the interval between the three parameters can be `;`  
+1. Note that when the parameters are lists, `|` must be used as the interval when setting multiple drums that are played simultaneously (or when setting all drums in a batch), and `` ` `` as the interval, in both cases the interval between the three parameters can be `;`  
 2. Please note that in syntax where multiple drums are played at the same time, it is ungrammatical to use a set block for each drum,  
 e.g. `'1[1/4;1/4];2[1/8;1/8]'` is ungrammatical  
 3. If you want to set the length of each drum beat for multiple drums playing at the same time, put the setting block after the last drum beat, you can use a list as a parameter, in which case you must omit the brackets (`[]`). If you are batch processing in a truncated statement or if you are batch setting all drums using a list as a parameter, you can use `[]`
