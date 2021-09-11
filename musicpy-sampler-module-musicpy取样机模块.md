@@ -392,7 +392,7 @@ Cmaj7_chord = set_effect(Cmaj7_chord, [reverse, delay_effect(interval=0.2, unit=
 Cmaj7_chord = set_effect(Cmaj7_chord, reverse, delay_effect(interval=0.2, unit=6))
 ```
 
-## 介绍 effect_chain 类
+## 介绍effect_chain类型
 虽然一个effect实例单独持有一个效果，但也有一个叫做`effect_chain`的类型，它可以收集多个effect实例，可以直接接收musicpy的数据结构来添加它所包含的效果。这有时会使音频效果组合的处理更简单。
 
 通过`effect_chain`类，你可以建立类似DAW中的混音器的东西，并应用一系列的音频效果。
