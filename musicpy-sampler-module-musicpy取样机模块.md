@@ -433,7 +433,7 @@ Cmaj7_chord = mixer1(Cmaj7_chord)
 现在我们来谈谈预定义的effect实例。
 
 ## 反向
-你可以通过使用`reverse`给普通的musicpy数据结构添加一个反向效果。
+你可以通过使用`reverse`为常见的musicpy数据结构添加一个反向效果。
 ```python
 a = C('Cmaj9') % (1, 1/8)
 new_song.export(set_effect(a, reverse), 1) #导出一个带有反向效果的Cmaj9和弦
