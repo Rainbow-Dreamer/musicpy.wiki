@@ -129,7 +129,9 @@ The numbered statement can be used as a general drumbeat when called after it is
 1. Note that when the parameters are lists, `|` must be used as the interval when setting multiple drums that are played simultaneously (or when setting all drums in a batch), and `` ` `` as the interval, in both cases the interval between the three parameters can be `;`  
 2. Please note that in syntax where multiple drums are played at the same time, it is ungrammatical to use a set block for each drum,  
 e.g. `'1[1/4;1/4];2[1/8;1/8]'` is ungrammatical  
-3. If you want to set the length of each drum beat for multiple drums playing at the same time, put the setting block after the last drum beat, you can use a list as a parameter, in which case you must omit the brackets (`[]`). If you are batch processing in a truncated statement or if you are batch setting all drums using a list as a parameter, you can use `[]`
+3. If you want to set the length of each drum beat for multiple drums playing at the same time, put the setting block after the last drum beat, you can use a list as a parameter, in which case you must omit the brackets (`[]`). If you are batch processing in a truncated statement or if you are batch setting all drums using a list as a parameter, you can use `[]`  
+4. You can place any numbers of spaces and newline characters, they do not affect the contents that the interpreter function converts to, so you can write the drum codes prettier and more organized.  
+5. The durations and intervals of notes could also use the syntactic sugar, use `.n` to represent `1/n`, which is the nth note.
 
 ## Introduction to the construction and usage of drum types
 Drum types are similar to chord types in that they have a list of notes, can be repeated n times, merged, set overall note parameters, etc., and can also be played directly. Note that when you play a drum type using the play function (either using the built-in drum type function or the global function), the drum type is automatically coded into a track type and the midi channel number is set to 9 (starting from 0 as the first, i.e. the 10th midi channel, specifically for drum tracks).  
