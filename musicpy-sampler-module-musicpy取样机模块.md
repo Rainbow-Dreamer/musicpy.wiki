@@ -792,7 +792,7 @@ unzip_esi('drum.esi', 'drum from esi')
    为和弦类型或乐曲类型中的每个音符添加微小的淡出效果。比如说
    ```python
    # 为和弦类型中的所有音符添加微小的淡化效果
-   piano.notes = [set_effect(i, fade(20, 20)) for i in piano.notes] 。
+   piano.notes = [set_effect(i, fade(20, 20)) for i in piano.notes]
    
    # 为所有乐曲类型中的所有音符添加小的渐变效果
    for each in current_song.tracks: each.notes = [set_effect(i, fade(20, 20)) for i in each.note]
