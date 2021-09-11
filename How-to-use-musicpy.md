@@ -91,7 +91,7 @@ In fact, the write function is used in the play function, which then calls the c
 ```python
 write(name_of_midi, current_chord, tempo=80, track_ind=0, channel=0,
       start_time=0, track_num=1, instrument=None, save_as_file=True, midi_io=None,
-      **other_args, other_messages=None, ignore_other_messages=False)
+      **other_args, msg=None, nomsg=False)
 ```
 
 * name_of_midi is the name of the midi file you want to form.
@@ -122,9 +122,9 @@ file_format=1,
 adjust_origin=False,  
 eventtime_is_ticks=False  
 
-* other_messages is other midi messages you want to write to the midi file, you can see supported types of midi messages at Basic Syntax 8
+* msg is other midi messages you want to write to the midi file, you can see supported types of midi messages at Basic Syntax 8
 
-* ignore_other_messages can set whether write other midi messages to midi file or not, if set to True, then not written
+* nomsg can set whether write other midi messages to midi file or not, if set to True, then not written
 
 ## Music logic algorithm to determine the type of chord formed by any set of notes
 
