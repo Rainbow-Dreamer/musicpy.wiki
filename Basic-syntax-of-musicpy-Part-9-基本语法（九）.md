@@ -3,6 +3,8 @@
 - [重新设定和弦类型的整体八度数](#重新设定和弦类型的整体八度数)
 - [与其他midi信息一起构建和弦类型](#与其他midi信息一起构建和弦类型)
 - [清除音色改变的midi信息](#清除音色改变的midi信息)
+- [清除其他的midi信息](#清除其他的midi信息)
+- [快速改变乐曲类型的音轨的乐器](#快速改变乐曲类型的音轨的乐器)
 
 ## 快速制作和弦琶音
 2021年8月新增了快速制作和弦琶音的函数`arpeggio`, 你可以指定和弦类型，和弦琶音的八度范围，音符长度和音符间隔，也可以选择播放上行琶音或者下行琶音，或者两者都生成。你也可以使用`arp`作为简写。
@@ -81,4 +83,58 @@ a.clear_program_change(apply_tracks=False)
 
 b = a.tracks[0] # 提取乐曲类型a的第一个音轨，是一个和弦类型
 b.clear_program_change() # 清除和弦类型的program_change信息
+```
+
+## 清除其他的midi信息
+你可以使用`clear_other_messages`函数清除一个和弦类型或者乐曲类型的所有的其他的midi信息，或者按照midi信息类型来进行筛选清除。  
+如果你只是想要完全清除一个和弦类型或者乐曲类型的其他的midi信息，你只需要把它们的`other_messages`属性的列表清空即可，或者重新赋值为一个空列表。
+```python
+# 这两个方法都可以完全清空一个和弦类型或者乐曲类型的其他的midi信息
+a.other_messages.clear()
+a.other_messages = []
+
+a.clear_other_messages() # 清除所有的其他的midi信息
+a.clear_other_messages(program_change) # 清除其他的midi信息中的program_change类型的信息
+
+# 当a是一个乐曲类型时，与clear_program_change函数类似，也有一个apply_tracks的参数，
+# 用法也类似，默认值为True
+```
+
+## 快速改变乐曲类型的音轨的乐器
+你可以使用乐曲类型的`change_instruments`函数来快速改变乐曲类型整体的每个音轨的乐器或者单个音轨的乐器，而不需要通过修改`instruments_list`和`instruments_numbers`属性来进行音轨的乐器的修改。你可以传入乐器名或者乐器的midi编号，可以进行整体的所有音轨的乐器的替换，或者指定某条音轨的乐器的替换。注意：如果你想通过修改属性来进行乐曲类型的音轨的乐器的修改，必须要修改`instruments_numbers`里的midi编号，因为它们才是在写入midi文件时真正有效的信息，`instruments_list`的修改只会影响乐曲类型显示时的乐器名。
+```python
+change_instruments(instruments_list, ind=None)
+
+# instruments_list: 乐器的列表(所有音轨的乐器替换)或者单个乐器，可以为乐器名或者midi编号。
+# General MIDI的乐器名和midi编号的对应关系可以打印变量'instruments'或者'reverse_instruments'来查看
+
+# ind: 如果为None，则进行乐曲类型的音轨的乐器的整体替换，此时instruments_list必须为一个list或者tuple，
+# 如果为一个整数，则把对应的index的音轨的乐器进行替换，index从1开始
+
+piece1 = P([C('C'), C('D')], [1, 49])
+>>> piece1
+[piece] 
+BPM: 120
+track 1 | instrument: Acoustic Grand Piano | start time: 0 | [C4, E4, G4] with interval [0, 0, 0]
+track 2 | instrument: String Ensemble 1 | start time: 0 | [D4, F#4, A4] with interval [0, 0, 0]
+
+piece1.change_instruments([2, 47]) # 改变整体的音轨的乐器
+>>> piece1
+[piece] 
+BPM: 120
+track 1 | instrument: Bright Acoustic Piano | start time: 0 | [C4, E4, G4] with interval [0, 0, 0]
+track 2 | instrument: Orchestral Harp | start time: 0 | [D4, F#4, A4] with interval [0, 0, 0]
+
+# 或者也可以写
+piece1.change_instruments(['Bright Acoustic Piano', 'Orchestral Harp'])
+
+piece1.change_instruments(5, 1) # 把第1条音轨的乐器改变为midi编号为5的乐器
+>>> piece1
+[piece] 
+BPM: 120
+track 1 | instrument: Electric Piano 1 | start time: 0 | [C4, E4, G4] with interval [0, 0, 0]
+track 2 | instrument: Orchestral Harp | start time: 0 | [D4, F#4, A4] with interval [0, 0, 0]
+
+# 或者也可以写
+piece1.change_instruments('Electric Piano 1', 1)
 ```
