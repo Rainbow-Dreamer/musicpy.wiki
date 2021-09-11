@@ -374,9 +374,9 @@ B[-3:0]
 
 ## 播放一个和弦，一个音符，或者任意一段musicpy语言代码
 
-musicpy里面有一个函数叫做“play”, play函数可以播放任何符合musicpy正确语法的语句，并且同时生成midi文件。
-play函数的第一个参数是音乐语句，之后几个比较重要的关键字参数是tempo（速度），name（midi文件的名字），
-mode（可以选择重新写入一个midi文件或者往一个midi文件追加等等）。
+musicpy里面有一个函数叫做`play`, `play`函数可以播放任何符合musicpy正确语法的语句，并且同时生成midi文件。
+`play`函数的第一个参数是结果为musicpy数据结构的语句，之后几个比较重要的关键字参数是bpm (速度), name (midi文件的名字), instrument (乐器类型)。
+其他的参数可以参考`write`函数的参数，我在后面的文档中会讲到。
 * ### 播放音符
 ```python
 a = note('A', 5)
