@@ -142,13 +142,26 @@ The composition of the piece class (in order of precedence) is
 
 For our current requirements, we can build a piece class like this.
 ```python
-new_piece = piece([A, B, C, D],
-                  ['Acoustic Grand Piano', 'Electric Bass (finger)', 'Orchestral Harp', 'Synth Drum'],
-                  150,
-                  [0, 2, 2, 4],
-                  ['piano', 'bass', 'harp', 'drum'])
+A = chord('G4, D5, B5, F#5') % (1, 1/8) % 4
+B = (chord('C2, C2, G1, G1') % (1,1)) % 2
+C = (chord('F#6, G6') % (1/8, 1/8) % 8 | chord('A5, B5') % (1/8, 1/8) % 8) % 2
+D = chord('G3, G3, G3, G3') % ([3/8,1/8,1/4,1/4], [3/8,1/8,1/4,1/4]) % 4
+
+new_piece = piece(tracks=[A, B, C, D],
+                  instruments_list=['Acoustic Grand Piano', 'Electric Bass (finger)', 'Orchestral Harp', 'Synth Drum'],
+                  tempo=120,
+                  start_times=[0, 2, 2, 6],
+                  track_names=['piano', 'bass', 'harp', 'drum'])
+
+>>> new_piece
+[piece] 
+BPM: 120
+track 1 piano | instrument: Acoustic Grand Piano | start time: 0 | [G4, D5, B5, F#5, G4, D5, B5, F#5, G4, D5, B5, F#5, G4, D5, B5, F#5] with interval [0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125]
+track 2 bass | instrument: Electric Bass (finger) | start time: 2 | [C2, C2, G1, G1, C2, C2, G1, G1] with interval [1, 1, 1, 1, 1, 1, 1, 1]
+track 3 harp | instrument: Orchestral Harp | start time: 2 | [F#6, G6, F#6, G6, F#6, G6, F#6, G6, F#6, G6, F#6, G6, F#6, G6, F#6, G6, A5, B5, A5, B5, A5, B5, A5, B5, A5, B5, A5, B5, A5, B5, A5, B5, F#6, G6, F#6, G6, F#6, G6, F#6, G6, F#6, G6, F#6, G6, F#6, G6, F#6, G6, A5, B5, A5, B5, A5, B5, A5, B5, A5, B5, A5, B5, A5, B5, A5, B5] with interval [0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125]
+track 4 drum | instrument: Synth Drum | start time: 6 | [G3, G3, G3, G3, G3, G3, G3, G3, G3, G3, G3, G3, G3, G3, G3, G3] with interval [0.375, 0.125, 0.25, 0.25, 0.375, 0.125, 0.25, 0.25, 0.375, 0.125, 0.25, 0.25, 0.375, 0.125, 0.25, 0.25]
 ```
-where the drum track can also be made to correspond to channel 9, so that the instrument can choose the type of drums specialized in General Midi, such as Standard, Room, Electronic, etc.
+If there are drum tracks, you can set its corresponding channel to 9, so that the instrument can choose the type of drums specialized in General Midi, such as Standard, Room, Electronic, etc.
 
 When the number of the instrument is 1, it is the Standard drum set (when the corresponding channel is 9).
 
@@ -165,7 +178,7 @@ new_piece.play()
 That is, the play function is written to the midi file and then played directly, you can hear the music immediately, if you just write the midi file without playing, then write
 
 ```python
-write(the name of the midi file you want, new_piece)
+write(the_name_of_the_midi_file_you_want, new_piece)
 ```
 
 The play and write functions will check if what you pass in is a piece class, and if it is, then they will write the full information about the piece class to the midi file.
