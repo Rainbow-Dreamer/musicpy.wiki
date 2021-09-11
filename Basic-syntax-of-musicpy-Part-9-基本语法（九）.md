@@ -138,3 +138,37 @@ track 2 | instrument: Orchestral Harp | start time: 0 | [D4, F#4, A4] with inter
 # 或者也可以写
 piece1.change_instruments('Electric Piano 1', 1)
 ```
+
+## 按照多声部来写和弦类型
+你可以使用`multi_voice`函数来将多个和弦类型作为多个声部进行合并，返回的是多个声部合并后的新的和弦类型。这个方法在写同一种乐器的多声部旋律与和声的时候很有用，比如写A cappella和复杂的鼓点的时候。
+
+## 把一个列表中的和弦类型进行合并
+你可以使用`concat`函数，通过指定一种合并方式把一个列表中的所有的和弦类型进行合并，得到的是一个新的合并过后的和弦类型，可以指定的合并方式有`tail`, `head`, 'after', 分别以`+`, `&`, `|`来指定。
+```python
+concat(chordlist, mode='+', extra=None)
+
+# chordlist: 要进行合并的和弦类型的列表
+
+# mode: 合并方式，可以接收的值有'+', '&', '|'，分别对应'tail', 'head', 'after'，默认值为'+'
+
+# extra: 每两个相邻的和弦类型进行合并时需要额外添加的间隔，单位为小节
+
+chord_list = [C('C'), C('D'), C('E')]
+>>> chord_list
+[[C4, E4, G4] with interval [0, 0, 0], [D4, F#4, A4] with interval [0, 0, 0], [E4, G#4, B4] with interval [0, 0, 0]]
+
+combined_chord = concat(chord_list, '|')
+
+>>> combined_chord
+[C4, E4, G4, D4, F#4, A4, E4, G#4, B4] with interval [0, 0, 0.25, 0, 0, 0.25, 0, 0, 0]
+```
+
+## 把多个音符按照长度比例平均分配到指定的小节长度内
+
+## 附点音符的使用
+
+## 音阶类型按照使用罗马数字表示的和弦级数提取和弦
+
+## 使用音阶类型产生和弦进行
+
+## 使用translate函数来按照鼓点语法写和弦类型
