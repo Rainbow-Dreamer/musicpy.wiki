@@ -91,34 +91,36 @@ bpm, A, start_time = read('Clair de Lune.mid')
 实际上play函数里面就有使用到write函数，然后调用电脑的播放器播放midi文件进行演奏。
 
 ```python
-write(name_of_midi, current_chord, tempo=80, track_ind=0, channel=0,
-      start_time=0, track_num=1, instrument=None, save_as_file=True, midi_io=None,
+write(name_of_midi, current_chord, bpm=80, track_ind=0, channel=0,
+      start_time=0, track_num=1, instrument=None, i=None, save_as_file=True, midi_io=None,
       **other_args, msg=None, nomsg=False)
 ```
 
-* name_of_midi是想要的midi文件名，形成的midi文件的名字。
+* name_of_midi: 想要的midi文件名，形成的midi文件的名字。
 
-* current_chord是想要写入的和弦类型，或者任意的musicpy的代码（只要最后得到的结果是和弦类型或者音符类型即可）。
+* current_chord: 想要写入的和弦类型，或者任意的musicpy的代码（只要最后得到的结果是和弦类型或者音符类型即可）。
 
-* tempo是想要写入的曲子的BPM（曲速）。
+* bpm: 想要写入的曲子的BPM（曲速）。
 
-* track_ind是想要写入的轨道编号。
+* track_ind: 想要写入的轨道编号。
 
-* channel是想要写入的频道编号，需要注意的是9对应的是鼓的轨道。
+* channel: 想要写入的频道编号，需要注意的是9对应的是鼓的轨道。
 
-* start_time是想要写入的曲子的起始时间（单位为小节）。
+* start_time: 想要写入的曲子的起始时间（单位为小节）。
 
-* track_num是想要写入的midi文件的轨道数量。
+* track_num: 想要写入的midi文件的轨道数量。
 
-* instrument参数是想要写入的轨道的乐器类型，对应的是General Midi的乐器，编号从0~127,可以输入乐器名（General Midi的乐器列表里的乐器名），
+* instrument: 想要写入的轨道的乐器类型，对应的是General Midi的乐器，编号从0~127,可以输入乐器名（General Midi的乐器列表里的乐器名），
 
 也可以直接输入数字（0~127之间的任何一个整数）。
 
-* save_as_file参数设置为True的时候，在本地写入或者生成midi文件，不返回任何值。save_as_file设置为False的时候，返回一个midi文件流。默认值为True。
+* i: 与instrument参数一样
 
-* midi_io是在save_as_file设置为False的时候，在函数调用中起到传参作用的参数，用来在函数之间传递midi文件流。
+* save_as_file: 设置为True的时候，在本地写入或者生成midi文件，不返回任何值。save_as_file设置为False的时候，返回一个midi文件流。默认值为True。
 
-* other_args是其他的midi文件写入的一些配置参数，包括：  
+* midi_io: 在save_as_file设置为False的时候，在函数调用中起到传参作用的参数，用来在函数之间传递midi文件流。
+
+* other_args: 其他的midi文件写入的一些配置参数，包括：  
 deinterleave=False,  
 ticks_per_quarternote=960,  
 remove_duplicates=False,  
@@ -126,9 +128,9 @@ file_format=1,
 adjust_origin=False,  
 eventtime_is_ticks=False  
 
-* msg是你想要写入midi文件的其他的midi信息，可支持的类型请看基础语法(八)
+* msg: 你想要写入midi文件的其他的midi信息，可支持的类型请看基础语法(八)
 
-* nomsg可以设置是否写入其他的midi信息,为True的时候将不会写入
+* nomsg: 可以设置是否写入其他的midi信息,为True的时候将不会写入
 
 ## 判断任意一组音组成的和弦类型的乐理逻辑算法
 
