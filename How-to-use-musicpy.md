@@ -110,6 +110,8 @@ write(name_of_midi, current_chord, bpm=80, track_ind=0, channel=0,
 
 * instrument: the instrument type of the track you want to write, corresponding to the instrument of General Midi, numbered from 0 to 127, you can enter the instrument name (the instrument name in the instrument list of General Midi), or you can enter the number (0 to 127) directly.
 
+* i: same as instrument
+
 * save_as_file: When save_as_file is set to True, the midi file is written or generated locally and no value is returned. save_as_file is set to False, a midi file stream is returned. The default value is True.
 
 * midi_io: a parameter that acts as a pass-through parameter in function calls when save_as_file is set to False, and is used to pass a midi file stream between functions.
