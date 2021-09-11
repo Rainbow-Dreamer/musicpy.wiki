@@ -311,7 +311,7 @@ new_song.clear_all_channels()
 
 在此之前，这里是`effect`类的用法，它告诉你如何制作一个effect实例，如何传入参数来制作一个更具体的effect实例，如何将效果用于musicpy数据结构。
 
-##effect类型的定义
+## effect类型的定义
 ```python
 effect(func, name=None, *args, unknown_args=None, **kwargs)
 
@@ -481,7 +481,7 @@ new_song.export(set_effect(a, adsr(500, 1000, 20, 2000)), 1)
 #导出一个带有ADSR包络的Cmaj9和弦，其中attack=0.5s，decay=1s，sustain=20%，release=2s
 ```
 
-##制作你自己的音频效果
+## 制作你自己的音频效果
 音频效果函数的effect实例的第一个参数必须是一个pydub AudioSegment实例，你可以从中读取原始音频数据，然后使用numpy, scipy等python包编写算法来进行音频信号处理，以达到理想的混音效果。effect实例的音频效果函数的返回值也必须是一个pydub AudioSegment实例。
 
 ## 待办事项
