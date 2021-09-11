@@ -302,75 +302,196 @@ new_song.clear_all_channels()
 目前一些基本的混音和编辑功能已经在musicpy sampler中实现。这里我们将逐一介绍所有这些功能。 
 注意，不同的混音效果可以相互结合。
 
-## 反转musicpy代码的一部分
-你可以通过用`reverse`函数包装musicpy代码，给取样机中由musicpy代码生成的音频添加反向效果，注意，你可以给musicpy代码的任何部分添加反向，只要它的结果是音符/和弦/音轨/乐曲类型，然后导出的音频文件将只有那些被反向函数包装的musicpy代码的部分被反向。
+## musicpy代码上的音频效果的一般用法
+在musicpy取样机模块中实现了一个名为`effect`的类，它可以存储一种音频效果，比如反向, 偏移, 淡入, 淡出, ADSR包络，你可以定制自己的音频效果函数。
+
+你可以使用`effect`类来打包一个音频效果函数，并把它作为一个元素放在一个列表中，这个列表可以作为`effects`的值在播放和导出函数中使用。
+
+已经有一些预定义的effect实例，如`reverse`, `fade`, `adsr`。下面我将逐一描述这些预定义的效果。
+
+在此之前，这里是`effect`类的用法，它告诉你如何制作一个effect实例，如何传入参数来制作一个更具体的effect实例，如何将效果用于musicpy数据结构。
+
+##effect类型的定义
+```python
+effect(func, name=None, *args, unknown_args=None, **kwargs)
+
+# func：处理音频效果的函数，第一个参数必须是一个pydub AudioSegment实例。
+# 其他参数可以随意定制，返回值必须是一个pydub AudioSegment实例。
+
+# name: 音频效果的名称
+
+#args, **kwargs：位置参数和关键字参数，用于处理音频效果。
+# 处理音频效果的函数可能会收到
+
+# unknow_args: 处理音频效果的函数可能收到的关键字参数。
+# 但在打包时不能知道（例如，实时的bpm）。
+```
+注意，`unknown_args`必须是一个字典，因为它代表关键字参数，例如，`unknown_args`可以是`{'bpm': None}`。
+
+## 制作一个effect实例的例子
+
+假设你已经写了一个名为 "delay "的函数，它接收一个pydub AudioSegment实例（必须是第一个参数），并通过用户定义的相邻延迟声音的时间间隔和延迟声音的数量添加延迟效果，然后返回修改后的pydub AudioSegment实例。
+
+延迟 "函数的参数是 "interval", "unit"，默认值是0.5（秒）和6。
+
+所以现在你如果想制作一个名为`delay_effect`的effect实例，效果名称为`delay`，你可以写。
+```python
+delay_effect = effect(delay, 'delay')
+```
+注意，没有为`delay_effect`指定参数，这是可以接受的，因为你可以在后面传递参数（我将在一分钟内讲到），或者音频效果函数可以简单地不接受AudioSegment实例以外的参数，如反向。
+
+## 一个effect实例的表示
+```python
+>>> delay_effect
+[effect]
+name: delay
+parameters: [(), {}] unknown arguments: {}
+```
+
+## 传入参数来设置音频效果函数的参数值
+
+除了在初始化一个effect实例时为音频效果函数设置参数外，你也可以在一个已经定义的effect实例中传入参数，为其采取的音频效果函数设置参数，从而返回一个新的effect实例，你传入的参数可以是位置参数和关键字参数。比如说
+```python
+delay_effect1 = delay_effect(interval=0.2, unit=10) # 使用关键字参数
+# 设置音频效果函数'delay'的参数，间隔=0.2，单位=10。
+# delay_effect1是一个新的effect实例，具有相同的音频效果函数和效果名称。
+# 除了音频效果函数的参数改变为你传入的参数之外
+
+>>> delay_effect1
+[effect]
+name: delay
+parameters: [(), {'interval': 0.2, 'unit': 10}] unknown arguments: {}
+
+delay_effect2 = delay_effect(0.2, 10) # 或者使用位置参数
+
+>>> delay_effect2
+[effect]
+name: delay
+parameters: [(0.2, 10), {}] unknown arguments: {}
+```
+
+## 如何在musicpy数据结构上使用effect实例
+
+你可以使用`set_effect`函数来给常见的musicpy数据结构 (note, chord, track, piece) 添加一个效果列表。 
+`set_effect`函数的返回值是被它包裹的相同的musicpy数据结构，但有一个属性`effects`，当它被传递到取样机的播放和导出函数时，将被读取。增加的属性`effects`是一个由`set_effect`函数传入的effect实例的列表。
+```python
+set_effect(sound, *effects)
+
+# sound：常见的musicpy数据结构
+
+# *effects：你可以尽可能地把effect实例作为位置参数传入。
+# 或者传入一个effect实例的列表
+
+# 例子
+
+Cmaj7_chord = C('Cmaj7')
+
+Cmaj7_chord = set_effect(Cmaj7_chord, [reverse, delay_effect(interval=0.2, unit=6)])
+
+# 或者你可以直接使用effect实例作为参数
+Cmaj7_chord = set_effect(Cmaj7_chord, reverse, delay_effect(interval=0.2, unit=6))
+```
+
+## 介绍 effect_chain 类
+虽然一个effect实例单独持有一个效果，但也有一个叫做 "effect_chain "的，它收集了几个effect实例，可以直接接收musicpy的数据结构来添加它所包含的效果。这有时会使音频效果组合的处理更简单。
+
+通过`effect_chain'类，你可以建立类似DAW中的混音器的东西，并应用一系列的音频效果。
+
+下面是如何建立一个`effect_chain`实例和如何使用它的例子。
+```python
+mixer1 = effect_chain(delay_effect(interval=0.2, unit=6), fade_in(duration=2000), fade_out(duration=3000))
+# 在初始化一个effect_chain实例时，你将effect实例作为位置参数传入。
+
+# 一个效果链实例的表示方法
+>>> mixer1
+[effect chain]
+effects:
+[effect]
+name: delay
+parameters: [(), {'interval': 0.2, 'unit': 6}] unknown arguments: {}
+
+[effect]
+name: fade in
+parameters: [(), {'duration': 2000}] unknown arguments: {}
+
+[effect]
+name: fade out
+parameters: [(), {'duration': 3000}] unknown arguments: {}
+
+# 如何在musicpy数据结构上使用一个effect_chain实例
+
+Cmaj7_chord = C('Cmaj7')
+
+Cmaj7_chord = mixer1(Cmaj7_chord)
+# 你可以简单地在musicpy数据结构上应用effect_chain实例，把它包装起来。
+# 返回值是相同的musicpy数据结构，并存储了效果
+```
+
+## 音频效果如何在musicpy取样机模块中被处理
+当你使用取样机的播放和导出函数时，如果传入的musicpy数据结构有一个属性`effects`，并且是一个非空的列表，那么musicpy数据结构的渲染音频将被effect实例的音频效果函数逐一处理。
+
+现在我们来谈谈预定义的effect实例。
+
+## 反向
+你可以通过使用`reverse`给普通的musicpy数据结构添加一个反向效果。
 ```python
 a = C('Cmaj9') % (1, 1/8)
-new_song.export(reverse(a), 1) #导出一个具有反向效果的Cmaj9和弦
+new_song.export(set_effect(a, reverse), 1) #导出一个带有反向效果的Cmaj9和弦
 
-current_song = P([A1, reverse(B1), C1, D1], channels=[0, 1, 2, 3])
+current_song = P([A1, set_effect(B1, reverse), C1, D1], channels=[0, 1, 2, 3])
 new_song.export(current_song)
-#导出当前歌曲类型，其中B1轨道有反向效果
+#导出当前歌曲类型，其中B1轨道具有反向效果
 
 current_song2 = P([A1, B1, C1, D1], channels=[0, 1, 2, 3])
-new_song.export(reverse(current_song2))
+new_song.export(set_effect(current_song2, reverse))
 #导出current_song2这个乐曲类型，整个乐曲类型有一个反向效果
 ```
 
-## 设置musicpy代码的一部分的偏移量
-你可以通过用`offset`函数包装musicpy代码，为取样机的musicpy代码生成的音频添加一个偏移。偏移的单位是小节（在4/4拍子中）。给音频添加偏移量意味着音频将从偏移的位置开始播放。换句话说，偏移位置之前的音频将被切断。和反向一样，这个效果也适用于常见的musicpy数据结构。
+## 偏移量
+你可以通过使用 "offset "为常见的musicpy数据结构添加一个偏移。偏移的单位是小节（在4/4拍子中）。给音频添加偏移量意味着音频将从偏移的位置开始播放。换句话说，偏移位置之前的音频将被切断。偏移效果需要一个未知的参数`bpm`，如果你事先知道bpm，可以通过通常的关键字参数或初始化时的`unknown_args`来设置，或者你可以不设置，因为在取样机的播放和导出功能中，当前bpm将默认传递给偏移实例。
 ```python
 a = C('Cmaj9') % (1, 1/8)
-new_song.export(offset(a, 1/8), 1)
-#导出一个Cmaj9和弦，偏移量为1/8小节，这意味着音频将在1/8小节的地方开始播放
+new_song.export(set_effect(a, offset(1/8)), 1)
+# 输出一个Cmaj9和弦，偏移量为1/8小节，这意味着音频将在1/8小节的地方开始播放
 
 current_song = P([A1, B1, C1, D1], channels=[0, 1, 2, 3])
-new_song.export(offset(current_song, 1)) #导出的乐曲类型为current_song，偏移量为1 bar
+new_song.export(set_effect(current_song, offset(1)) #导出的乐曲类型current_song，偏移量为1 bar
 ```
 
-## 添加淡入/淡出效果到musicpy代码的一部分
-你可以通过用`fade_in`或`fade_out`函数包装musicpy代码，为取样机的musicpy代码生成的音频添加淡入/淡出效果。这两个函数都有一个参数`duration`，用来设置音频淡入/淡出的时间，时间单位是毫秒，注意淡入/淡出意味着音频的音量从0%到100%/从100%到0%逐渐变化。也适用于常见的musicpy数据结构。还有一个`fade`函数，你可以设置淡入时间和淡出时间。
+## 淡入/淡出效果
+你可以通过使用`fade_in`和`fade_out`为常见的musicpy数据结构添加淡入/淡出效果。这两个函数都接受一个参数`duration`，用来设置音频淡入/淡出的时间，持续时间的单位是毫秒，注意淡入/淡出意味着音频的音量从0%到100%/从100%到0%逐渐变化。还有一种 "淡入 "效果，你可以同时设置淡入时间和淡出时间。
 ```python
 a = C('Cmaj9') % (1, 1/8)
-new_song.export(fade_in(a, 500), 1)
-# export a Cmaj9 chord with a fade in effect of 0.5s, which means the audio will fade in from the beginning by 0.5s
+new_song.export(set_effect(a, fade_in(500)), 1)
+# 输出一个Cmaj9和弦，淡入效果为0.5s，这意味着音频将从开始淡入0.5s
 
-new_song.export(fade_out(a, 500), 1)
-# 输出一个Cmaj9和弦，淡出效果为0.5s，这意味着音频将淡出到最后0.5s
+new_song.export(set_effect(a, fade_out(500)), 1)
+#导出一个Cmaj9和弦，淡出效果为0.5s，这意味着音频将淡出到最后0.5s
 
-new_song.export(fade(a, 500, 2000), 1)
+new_song.export(set_effect(a, fade(500, 2000)), 1)
 # 输出一个Cmaj9和弦，淡入效果为0.5s，淡出效果为2s。
 # 这意味着音频将从开头淡入0.5s，淡出2s，直到结束
 ```
 
-## 将ADSR包络添加到musicpy代码的某个部分
-你可以通过用`adsr`函数包装musicpy代码，在取样机的musicpy代码生成的音频中添加ADSR包络。注意，目前添加到musicpy代码中的ADSR包络只控制音频的音量，这是ADSR包络工作的最经典方式。`adsr`函数需要4个响应ADSR的参数：`attack`(起音), `decay`(衰减), `sustain`(延持), `release`(释音)。`attack`指定音频从开始淡入的时间，`decay`指定音频减少音量的时间，`sustain`指定音频减少到的延持水平，`release`指定音频淡出到结束的时间。ADSR包络是一个很好的工具，不仅适用于musicpy的数据结构，也适用于musicpy取样机生成的基本波形，因为当ADSR包络与基本波形（正弦波、三角波等）结合时，在音色方面有很多可能性，起音、衰减和释音的时间单位都是毫秒，延持的音量单位是百分比，其中0%是静音，100%是最大声（可以是整数或小数）。
+## 添加ADSR包络
+你可以通过使用`adsr`将ADSR包络添加到常见的musicpy数据结构中。注意，目前添加到musicpy代码中的ADSR包络只控制音频的音量，这是ADSR包络工作的最经典方式。`adsr`函数需要4个响应ADSR的参数：`attack`, `decay`, `sustain`, `release`。`attack`指定音频从开始淡入的时间，`decay`指定音频减少音量的时间，`sustain`指定音频减少到的sustain水平，`release`指定音频淡出到结束的时间。ADSR包络是一个很好的工具，不仅适用于musicpy的数据结构，也适用于musicpy取样机生成的基本波形，因为当ADSR包络与基本波形（正弦波, 三角波等）结合时，在音色方面有很多可能性，attack, decay和release的时间单位都是毫秒，持续的音量单位是百分比，其中0%是静音，100%是最大声（可以是整数或浮点数）。
 ```python
 a = C('Cmaj9') % (1, 1/8)
-new_song.export(adsr(a, 500, 1000, 20, 2000), 1)
-# 输出一个带有ADSR包络的Cmaj9和弦，其中起音=0.5s，衰减=1s，延持=20%，释音=2s
+new_song.export(set_effect(a, adsr(500, 1000, 20, 2000)), 1)
+#导出一个带有ADSR包络的Cmaj9和弦，其中attack=0.5s，decay=1s，sustain=20%，release=2s
 ```
 
-## 自定义混音算法函数
-你可以自定义混音算法，可以作用于任何常见的musicpy数据结构，基本语法为：
-```python
-custom(sound, func, *args, **kwargs)
+##制作你自己的音频效果
+音频效果函数的effect实例的第一个参数必须是一个pydub AudioSegment实例，你可以从中读取原始音频数据，然后使用numpy, scipy等python包编写算法来进行音频信号处理，以达到理想的混音效果。effect实例的音频效果函数的返回值也必须是一个pydub AudioSegment实例。
 
-# sound: musicpy数据结构
-# func: 第一个参数为pydub的AudioSegment实例对象的函数，可以有任意多个参数，必须返回一个pydub的AudioSegment实例对象
-# *args, **kwargs: 函数的参数
-
-sound = custom(sound, lambda s: s.reverse().fade_in(5000))
-# 添加一个自定义的混音算法函数到sound中，混音算法为进行倒放的基础上以5秒的时间渐入
-```
-混音函数的第一个参数必须为pydub的AudioSegment实例对象，你可以通过读取其中的音频数据，使用numpy, scipy等python库进行音频信号处理，实现自己想要的混音效果。
+## 待办事项
+计划在以后加入EQ, reverb, compression, delay等一些预先定义好的effect实例。
 
 ## 左右声道混音位置和通道的音量
 一个作品类型（或音轨类型）的通道的左右声道混音位置和音量也适用于musicpy取样机。
 因为它们的作用与输出的midi文件相同。
 
-## 待办事项
-计划在以后加入EQ, reverb和compression等一些混音功能。
+
 
 ## 从musicpy数据结构中获取取样机生成的音频
 你可以使用`audio`函数从取样机对象中获得一个AudioSegment实例。AudioSegment实例本身可以被导出 
