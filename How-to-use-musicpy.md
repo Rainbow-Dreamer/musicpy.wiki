@@ -89,32 +89,32 @@ Use the write function to write any note type, chord type or any line of musicpy
 In fact, the write function is used in the play function, which then calls the computer's player to play the midi file and play it.
 
 ```python
-write(name_of_midi, current_chord, tempo=80, track_ind=0, channel=0,
-      start_time=0, track_num=1, instrument=None, save_as_file=True, midi_io=None,
+write(name_of_midi, current_chord, bpm=80, track_ind=0, channel=0,
+      start_time=0, track_num=1, instrument=None, i=None, save_as_file=True, midi_io=None,
       **other_args, msg=None, nomsg=False)
 ```
 
-* name_of_midi is the name of the midi file you want to form.
+* name_of_midi: the name of the midi file you want to form.
 
-* current_chord is the type of chord you want to write, or any musicpy code (as long as the final result is a chord type or note type).
+* current_chord: the type of chord you want to write, or any musicpy code (as long as the final result is a chord type or note type).
 
-* tempo is the BPM of the piece you want to write.
+* bpm: the BPM of the piece you want to write.
 
-* track_ind is the track number you want to write.
+* track_ind: the track number you want to write.
 
-* channel is the channel number you want to write to, note that 9 corresponds to the drum track.
+* channel: the channel number you want to write to, note that 9 corresponds to the drum track.
 
-* start_time is the start time of the track to be written (in bars).
+* start_time: the start time of the track to be written (in bars).
 
-* track_num is the number of tracks in the midi file you want to write.
+* track_num: the number of tracks in the midi file you want to write.
 
-* instrument is the instrument type of the track you want to write, corresponding to the instrument of General Midi, numbered from 0 to 127, you can enter the instrument name (the instrument name in the instrument list of General Midi), or you can enter the number (0 to 127) directly.
+* instrument: the instrument type of the track you want to write, corresponding to the instrument of General Midi, numbered from 0 to 127, you can enter the instrument name (the instrument name in the instrument list of General Midi), or you can enter the number (0 to 127) directly.
 
-* When save_as_file is set to True, the midi file is written or generated locally and no value is returned. save_as_file is set to False, a midi file stream is returned. The default value is True.
+* save_as_file: When save_as_file is set to True, the midi file is written or generated locally and no value is returned. save_as_file is set to False, a midi file stream is returned. The default value is True.
 
-* midi_io is a parameter that acts as a pass-through parameter in function calls when save_as_file is set to False, and is used to pass a midi file stream between functions.
+* midi_io: a parameter that acts as a pass-through parameter in function calls when save_as_file is set to False, and is used to pass a midi file stream between functions.
 
-* other_args are some other config parameters when midi file is written, including:  
+* other_args: some other config parameters when midi file is written, including:  
 deinterleave=False,  
 ticks_per_quarternote=960,  
 remove_duplicates=False,  
@@ -122,9 +122,9 @@ file_format=1,
 adjust_origin=False,  
 eventtime_is_ticks=False  
 
-* msg is other midi messages you want to write to the midi file, you can see supported types of midi messages at Basic Syntax 8
+* msg: other midi messages you want to write to the midi file, you can see supported types of midi messages at Basic Syntax 8
 
-* nomsg can set whether write other midi messages to midi file or not, if set to True, then not written
+* nomsg: set whether write other midi messages to midi file or not, if set to True, then not written
 
 ## Music logic algorithm to determine the type of chord formed by any set of notes
 
