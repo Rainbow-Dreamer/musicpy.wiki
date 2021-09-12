@@ -12,8 +12,9 @@
 
 ## Uniformly raise and lower all notes of a chord type
 ```python
-## Let's say a chord type has notes C5, Eb5, G5, A#5, D#6, Bb6, F5 (a random melody).
-# If we want to unify the notes with a rising and falling sign, convert all the notes with a falling sign to the equivalent of the notes with a rising sign in pitch
+# Let's say a chord type has notes C5, Eb5, G5, A#5, D#6, Bb6, F5 (a random melody).
+# If we want to unify the notes with a rising and falling sign,
+# convert all the notes with a falling sign to the equivalent of the notes with a rising sign in pitch
 # that is, C5, D#5, G5, A#5, D#6, A#6, F5, then we can write
 a = chord('C5, Eb5, G5, A#5, D#6, Bb6, F5')
 >> print(a)
