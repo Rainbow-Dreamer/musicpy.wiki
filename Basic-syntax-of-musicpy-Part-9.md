@@ -1,22 +1,22 @@
 ## Contents
-- [Quick Chord Arpeggiator](# Quick Chord Arpeggiator)
-- [Reset overall octave of chord type](#Reset overall octave of chord type)
+- [Make arpeggios quickly](#Make-arpeggios-quickly)
+- [Reset the overall octave of chord type](#Reset-the-overall-octave-of-chord-type)
 - [Build Chord Type with other midi information](#Build Chord Type with other midi information)
 - [Clear Tone Change midi info](#Clear Tone Change midi info)
 - [Clear other midi messages](#Clear other midi messages)
-- [Quickly change the instrument of the track of the music type](# Quickly change the instrument of the track of the music type)
-- [Write chord types by polyphony](# Write chord types by polyphony)
-- [Combine chord types from a list](# Combine chord types from a list)
-- [Divide multiple notes evenly into specified bar lengths in proportion to their length](# Divide multiple notes evenly into specified bar lengths in proportion to their length)
+- [Quickly change the instrument of the track of the music type](#Quickly change the instrument of the track of the music type)
+- [Write chord types by polyphony](#Write chord types by polyphony)
+- [Combine chord types from a list](#Combine chord types from a list)
+- [Divide multiple notes evenly into specified bar lengths in proportion to their length](#Divide multiple notes evenly into specified bar lengths in proportion to their length)
 - [Use of dotted notes](#Use of dotted notes)
-- [Scale type extracts chords according to the number of chord steps using Roman numerals](# Scale type extracts chords according to the number of chord steps using Roman numerals)
-- [Use scale type to generate chord progressions](# Use scale type to generate chord progressions)
-- [use translate function to write chord types according to drum syntax](# use translate function to write chord types according to drum syntax)
-- [Stop all currently playing sounds](# Stop all currently playing sounds)
-- [Move position of track by bar length](# Move position of track by bar length)
+- [Scale type extracts chords according to the number of chord steps using Roman numerals](#Scale type extracts chords according to the number of chord steps using Roman numerals)
+- [Use scale type to generate chord progressions](#Use scale type to generate chord progressions)
+- [use translate function to write chord types according to drum syntax](#use translate function to write chord types according to drum syntax)
+- [Stop all currently playing sounds](#Stop all currently playing sounds)
+- [Move position of track by bar length](#Move position of track by bar length)
 - [Reset overall pitch of chord types](#Reset overall pitch of chord types)
 
-## Quick chord arpeggio creation
+## Make arpeggios quickly
 New in August 2021 is the function `arpeggio` to quickly create chord arpeggios. You can specify the chord type, the octave range of the chord arpeggio, the note length and the note interval, and you can choose to play either the top line arpeggio or the bottom line arpeggio, or both. You can also use `arp` as shorthand.
 ```python
 arpeggio(chord_type,
@@ -43,26 +43,26 @@ arpeggio(chord_type,
 
 Cmaj7_arpeggio = arpeggio('Cmaj7')
 
->> Cmaj7_arpeggio
+>>> Cmaj7_arpeggio
 [C3, E3, G3, B3, C4, E4, G4, B4, C5, E5, G5, B5, C6, E6, G6, B6] with interval [0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125]
 
 Cmaj7_arpeggio = arp('Cmaj7', 3, 6)
 
->> Cmaj7_arpeggio
+>>> Cmaj7_arpeggio
 [C3, E3, G3, B3, C4, E4, G4, B4, C5, E5, G5, B5] with interval [0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125, 0.03125]
 ```
 
-## Reset the overall number of octaves of the chord type
+## Reset the overall octave of chord type
 You can use the `reset_octave` function to set the overall octave of a chord type to the octave of the 1st note of the chord type and move the chord type to the octave you set, returning a new chord type. This method is useful in cases where you don't know the overall octave of the original chord.
 ```python
 a = C('Cmaj7', 5)
 
->> a
+>>> a
 [C5, E5, G5, B5] with interval [0, 0, 0, 0]
 
 b = a.reset_octave(3)
 
->> b
+>>> b
 [C3, E3, G3, B3] with interval [0, 0, 0, 0]
 ```
 
@@ -129,7 +129,7 @@ track 1 | instrument: Acoustic Grand Piano | start time: 0 | [C4, E4, G4] with i
 track 2 | instrument: String Ensemble 1 | start time: 0 | [D4, F#4, A4] with interval [0, 0, 0]
 
 piece1.change_instruments([2, 47]) # Change the instrument of the overall track
->> piece1
+>>> piece1
 [piece] 
 BPM: 120
 track 1 | instrument: Bright Acoustic Piano | start time: 0 | [C4, E4, G4] with interval [0, 0, 0]
@@ -164,7 +164,7 @@ multi_voice(*current_chord, method=chord, start_times=None)
 a = multi_voice(chord('C2') % (1, 1) % 2,
                 C('G') % (1/8, 1/8) % 4)
 
->> a
+>>> a
 [C2, G4, B4, D5, G4, B4, D5, G4, B4, C2, D5, G4, B4, D5] with interval [0, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.0, 0.125, 0.125, 0.125, 0.125, 0.125]
 ```
 
@@ -180,12 +180,12 @@ concat(chordlist, mode='+', extra=None)
 # extra: extra interval to be added when merging two adjacent chord types, in bars
 
 chord_list = [C('C'), C('D'), C('E')]
->> chord_list
+>>> chord_list
 [[C4, E4, G4] with interval [0, 0, 0], [D4, F#4, A4] with interval [0, 0, 0], [E4, G#4, B4] with interval [0, 0, 0]]
 
 combined_chord = concat(chord_list, '|')
 
->> combined_chord
+>>> combined_chord
 [C4, E4, G4, D4, F#4, A4, E4, G#4, B4] with interval [0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0, 0]
 ```
 
@@ -215,7 +215,7 @@ distribute(current_chord,
 # Distribute the 5 notes of the Cmaj9 chord evenly over 1/2 bar length, with the same note length and interval for the 5 notes before distribution
 a = distribute(C('Cmaj9') % (1/8, 1/8), 1/2)
 
->> a
+>>> a
 [C4, E4, G4, B4, D5] with interval [0.1, 0.1, 0.1, 0.1, 0.1]
 
 >>> a.get_duration()
@@ -224,7 +224,7 @@ a = distribute(C('Cmaj9') % (1/8, 1/8), 1/2)
 # Distribute the note lengths of 2 notes in 2 cents, 2 notes in 4 cents respectively (repeated 2 times) evenly over 1/2 bar length
 b = distribute('C[.2;.] , D[.4;.] , {2}', 1/2)
 
->> b
+>>> b
 [C4, D4, C4, D4] with interval [0.1666666666666666666666666, 0.083333333333333333333, 0.166666666666666666666666666, 0.08333333333333333]
 
 >>> b.get_duration()
@@ -351,7 +351,7 @@ As mentioned in the previous section on drumming syntax, you can use the `transl
 ```python
 a = translate('A2[1](2),[1],D3[1](2)')
 
->> a
+>>> a
 [A2, A2, D3, D3] with interval [1, 1, 1, 0]
 
 b = translate('C5[.8;.] (3), D5[.16;.] (2), E5[.8;.] , {2}')
@@ -392,7 +392,7 @@ b = a.move(2) # The music type a moves the entire length of 2 bars to the right
 
 c = a.move(2, 1) # the length of the 1st track of the music type a moved 2 bars to the right
 
->> c.start_times
+>>> c.start_times
 [2, 2, 3]
 ```
 
@@ -401,7 +401,7 @@ You can use the `reset_pitch` function of a chord type to move the overall pitch
 ```python
 a = C('Cmaj7')
 
->> a
+>>> a
 [C4, E4, G4, B4] with interval [0, 0, 0, 0]
 
 >>> a.reset_pitch('E')
