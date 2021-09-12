@@ -346,7 +346,7 @@ Cmajor_scale = S('C major')
 [C4, E4, G4, B4, G4, C5, D5, A4, C5, E5, G5, F4, A4, C5, E5] with interval [0, 0, 0, 0, 0.25, 0, 0, 0, 0, 0, 0, 0, 0, 0.25, 0, 0, 0, 0, 0, 0, 0]
 ```
 
-## Using the translate function to write chord types according to drum syntax
+## Use translate function to write chord types according to drum syntax
 As mentioned in the previous section on drumming syntax, you can use the `translate` function to apply drumming syntax to notes, enabling you to write chord types in drumming syntax. Here's a more detailed explanation. One of the differences between the `translate` function and the drum type construction is that the default note spacing for the `translate` function is 0, while the default note spacing for the drum type is 1/8, and the default note length for both the `translate` function and the drum type is 1/8. Here I will give a few examples of using the `translate` function to write chord types .
 ```python
 a = translate('A2[1](2),[1],D3[1](2)')
