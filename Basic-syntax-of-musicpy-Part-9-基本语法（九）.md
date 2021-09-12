@@ -340,6 +340,9 @@ Cmajor_scale = S('C major')
 
 >>> Cmajor_scale.chord_progression([('I', 'M7'), ('V', 'sus'), ('vi', '7'), 'IV'], intervals=[1/8, [1/8,1/8,1/4], 1/8, 1/8])
 [C4, E4, G4, B4, G4, C5, D5, A4, C5, E5, G5, F4, A4, C5] with interval [0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.25, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125]
+
+>>> Cmajor_scale.chord_progression(['1M7', '5sus', '6m7', '4M7'])
+[C4, E4, G4, B4, G4, C5, D5, A4, C5, E5, G5, F4, A4, C5, E5] with interval [0, 0, 0, 0.25, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0, 0]
 ```
 
 ## 使用translate函数来按照鼓点语法写和弦类型
@@ -390,4 +393,19 @@ c = a.move(2, 1) # 乐曲类型a的第1个音轨向右移动2个小节的长度
 
 >>> c.start_times
 [2, 2, 3]
+```
+
+## 重新设定和弦类型的整体音高
+你可以使用和弦类型的`reset_pitch`函数，以和弦类型的第1个音为标准，将和弦类型整体的音高移动到另一个音高，返回的是一个新的和弦类型。参数可以是一个表示音符的字符串或者音符类型。比如一个Cmaj7和弦，你想移动到Emaj7和弦，但是你又不想使用`up`或者`+`来进行移调，因为这需要计算C到E的半音数，那么你可以使用这个方法。
+```python
+a = C('Cmaj7')
+
+>>> a
+[C4, E4, G4, B4] with interval [0, 0, 0, 0]
+
+>>> a.reset_pitch('E')
+[E4, G#4, B4, D#5] with interval [0, 0, 0, 0]
+
+>>> a.reset_pitch('E3')
+[E3, G#3, B3, D#4] with interval [0, 0, 0, 0]
 ```
