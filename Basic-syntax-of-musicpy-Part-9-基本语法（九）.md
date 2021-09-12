@@ -286,8 +286,61 @@ a = drum('0[.8.;.], 1, 2[.8.;.], 1') # 和上面的一样，鼓点类型
 ```
 
 ## 音阶类型按照使用罗马数字表示的和弦级数提取和弦
+你可以使用音阶类型的`get_chord`函数按照使用罗马数字表示的和弦级数提取和弦。
+```python
+get_chord(degree, chord_type=None, natural=False)
+
+# degree: 使用罗马数字表示的和弦级数的字符串，比如: 'IM7', 'ii7', 'IIm7', 'V7'，
+# 可以是被调用的音阶类型里非自然出现的和弦。也可以是用数字与和弦名称的组合，比如: '1M7', '2m7'
+
+# chord_type: 你可以分开写级数与和弦类型，此时degree为表示级数的字符串，可以是罗马数字，比如: 'I', 'II',
+# 也可以是数字，比如: '1', '2'，chord_type为和弦类型，比如: 'M7', 'm7'
+
+# natural: 是否按照音阶类型内自然出现的和弦为准，如果为True，
+# 则会在得到的和弦不是音阶类型可以自然出现的和弦的情况下，
+# 按照和弦的音符个数和级数在音阶类型内重新提取自然和弦，比如C大调音阶的'Im7'经过natural的转换之后会变成'IM7'，
+# 默认值为False
+
+Cmajor_scale = S('C major')
+
+>>> Cmajor_scale.get_chord('IM7')
+[C4, E4, G4, B4] with interval [0, 0, 0, 0]
+
+>>> Cmajor_scale.get_chord('ii', '7')
+[D4, F4, A4, C5] with interval [0, 0, 0, 0]
+```
 
 ## 使用音阶类型产生和弦进行
+
+```python
+chord_progression(chords,
+                  durations=1 / 4,
+                  intervals=0,
+                  volumes=None,
+                  chords_interval=None,
+                  merge=True)
+
+# chords: 表示和弦级数的字符串的列表，可以是罗马数字或者数字与和弦名称的组合，
+# 或者一个list或者tuple，里面有2个值，分别为罗马数字/数字, 和弦名称。
+
+# durations: 每个和弦类型的音符长度
+
+# intervals: 每个和弦类型的音符间隔
+
+# volumes: 每个和弦类型的音符的音量大小
+
+# chords_interval: 相邻的和弦类型之间的间隔，单位为小节
+
+# merge: 是否合并为一个新的和弦类型，为True的时候返回合并过后的和弦类型，为False的时候，返回一个和弦类型的列表，默认值为True
+
+Cmajor_scale = S('C major')
+
+>>> Cmajor_scale.chord_progression(['IM7', 'Vsus', 'vi7', 'IVM7'])
+[C4, E4, G4, B4, G4, C5, D5, A4, C5, E5, G5, F4, A4, C5, E5] with interval [0, 0, 0, 0.25, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0, 0]
+
+>>> Cmajor_scale.chord_progression([('I', 'M7'), ('V', 'sus'), ('vi', '7'), 'IV'], intervals=[1/8, [1/8,1/8,1/4], 1/8, 1/8])
+[C4, E4, G4, B4, G4, C5, D5, A4, C5, E5, G5, F4, A4, C5] with interval [0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.25, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125]
+```
 
 ## 使用translate函数来按照鼓点语法写和弦类型
 在之前的鼓点语法的章节有提到过，你可以使用`translate`函数，来将鼓点的语法应用到音符中，实现用鼓点的语法写和弦类型。这里有更加详细的说明。`translate`函数和鼓点类型构建时的一个区别是，`translate`函数默认的音符间隔是0，而鼓点类型默认的音符间隔是1/8, `translate`函数和鼓点类型默认的音符长度都是1/8。这里我会给几个使用`translate`函数来写和弦类型的例子。
