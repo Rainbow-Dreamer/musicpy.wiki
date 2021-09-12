@@ -1,5 +1,5 @@
 ## Contents
-- [Uniformly raise and lower all notes of a chord type](#Uniformly-raise-and-lower-all-notes-of-a-chord-type)
+- [Unify all sharp and flat signs of notes of a chord type](#Unify-all-sharp-and-flat-signs-of-notes-of-a-chord-type)
 - [Re-quantize the chord type with note length and note interval according to the velocity change inside](#Re-quantize-the-chord-type-with-note-length-and-note-interval-according-to-the-velocity-change-inside)
 - [Merge a piece type into a chord type](#Merge-a-piece-type-into-a-chord-type)
 - [When reading a midi file with all the notes of different instruments in one midi channel, how to convert it to a song type](#When-reading-a-midi-file-with-all-the-notes-of-different-instruments-in-one-midi-channel-how-to-convert-it-to-a-song-type)
@@ -10,7 +10,7 @@
 - [Calculating the range of bars between two indices in a chord type](#Calculating-the-range-of-bars-between-two-indices-in-a-chord-type)
 - [Extracting real-time velocity changes or bends in a chord type](#Extracting-real-time-velocity-changes-or-bends-in-a-chord-type)
 
-## Uniformly raise and lower all notes of a chord type
+## Unify all sharp and flat signs of notes of a chord type
 ```python
 # Let's say a chord type has notes C5, Eb5, G5, A#5, D#6, Bb6, F5 (a random melody).
 # If we want to unify the notes with a rising and falling sign,
