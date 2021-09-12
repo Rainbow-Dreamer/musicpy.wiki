@@ -1,20 +1,20 @@
 ## Contents
 - [Make arpeggios quickly](#Make-arpeggios-quickly)
 - [Reset the overall octave of chord type](#Reset-the-overall-octave-of-chord-type)
-- [Build Chord Type with other midi information](#Build Chord Type with other midi information)
-- [Clear Tone Change midi info](#Clear Tone Change midi info)
-- [Clear other midi messages](#Clear other midi messages)
-- [Quickly change the instrument of the track of the music type](#Quickly change the instrument of the track of the music type)
-- [Write chord types by polyphony](#Write chord types by polyphony)
-- [Combine chord types from a list](#Combine chord types from a list)
-- [Divide multiple notes evenly into specified bar lengths in proportion to their length](#Divide multiple notes evenly into specified bar lengths in proportion to their length)
-- [Use of dotted notes](#Use of dotted notes)
-- [Scale type extracts chords according to the number of chord steps using Roman numerals](#Scale type extracts chords according to the number of chord steps using Roman numerals)
-- [Use scale type to generate chord progressions](#Use scale type to generate chord progressions)
-- [use translate function to write chord types according to drum syntax](#use translate function to write chord types according to drum syntax)
-- [Stop all currently playing sounds](#Stop all currently playing sounds)
-- [Move position of track by bar length](#Move position of track by bar length)
-- [Reset overall pitch of chord types](#Reset overall pitch of chord types)
+- [Construct chord types with other midi messages](#Construct-chord-types-with-other-midi-messages)
+- [Clear midi messages of program changes](#Clear-midi-messages-of-program-changes)
+- [Clear other midi messages](#Clear-other-midi-messages)
+- [Quickly change the instruments of tracks of the piece type](#Quickly-change-the-instruments-of-tracks-of-the-piece-type)
+- [Write chord types by polyphony](#Write-chord-types-by-polyphony)
+- [Concatenate chord types in a list](#Concatenate-chord-types-in-a-list)
+- [Distribute multiple notes evenly in proportion to their length to the specified bar length](#Distribute-multiple-notes-evenly-in-proportion-to-their-length-to-the-specified-bar-length)
+- [Usage of dotted notes](#Usage-of-dotted-notes)
+- [Scale type extracts chords according to scale degrees expressed using Roman numerals](#Scale-type-extracts-chords-according-to-scale-degrees-expressed-using-Roman-numerals)
+- [Generate chord progressions from scale types](#Generate-chord-progressions-from-scale-types)
+- [Use translate function to write chord types according to drum syntax](#Use-translate-function-to-write-chord-types-according-to-drum-syntax)
+- [Stop all currently playing sounds](#Stop-all-currently-playing-sounds)
+- [Move the position of tracks of the piece type by bar length](#Move-the-position-of-tracks-of-the-piece-type-by-bar-length)
+- [Reset the overall pitch of chord types](#Reset-the-overall-pitch-of-chord-types)
 
 ## Make arpeggios quickly
 New in August 2021 is the function `arpeggio` to quickly create chord arpeggios. You can specify the chord type, the octave range of the chord arpeggio, the note length and the note interval, and you can choose to play either the top line arpeggio or the bottom line arpeggio, or both. You can also use `arp` as shorthand.
@@ -66,8 +66,8 @@ b = a.reset_octave(3)
 [C3, E3, G3, B3] with interval [0, 0, 0, 0]
 ```
 
-## Constructing chord types with other midi information
-Generally, you can pass in the `other_messages` attribute to add other midi messages when building a chord type, but if you want to add other midi messages after the chord type is built, you can either set the `other_messages` attribute of the chord type directly, or you can use the chord type's `with_other _messages` function to get a new chord type with additional midi information. Note that `other_messages` is a list of other midi messages.
+## Construct chord types with other midi messages
+Generally, you can pass in the `other_messages` attribute to add other midi messages when building a chord type, but if you want to add other midi messages after the chord type is built, you can either set the `other_messages` attribute of the chord type directly, or you can use the chord type's `with_other _messages` function to get a new chord type with additional midi messages. Note that `other_messages` is a list of other midi messages.
 ```python
 a = C('Cmaj7')
 
@@ -78,24 +78,24 @@ b = a.with_other_messages([controller_event(controller_number=1, parameter=50)])
 [<musicpy.structures.controller_event object at 0x000001AA05730188>]
 ```
 
-## Clear midi information for tone changes
-When you read a midi file, often other midi information is read into `other_messages` as attributes of the musicpy data structure it was converted to. If there is `program_change` information in it, it will be written to the midi file the same way when it is written again, forcing the instrument of the track to change, which will be done before This can cause problems when you reset the instruments written to the midi file. You can set the value of `nomsg` to `True` in the `write` function that writes to the midi file, so that no other midi information will be written, but sometimes you want to keep the midi information of other instruments that are not changed, so what can you do? To solve this problem, you can use the `clear_program_change` function to clear the `program_change` information of a chord type or a song type individually, so that when you write the midi file again, each track of the midi file will be played according to the instrument you set.
+## Clear midi messages of program changes
+When you read a midi file, often other midi messages is read into `other_messages` as attributes of the musicpy data structure it was converted to. If there is `program_change` messages in it, it will be written to the midi file the same way when it is written again, forcing the instrument of the track to change, which will be done before This can cause problems when you reset the instruments written to the midi file. You can set the value of `nomsg` to `True` in the `write` function that writes to the midi file, so that no other midi messages will be written, but sometimes you want to keep the midi messages of other instruments that are not changed, so what can you do? To solve this problem, you can use the `clear_program_change` function to clear the `program_change` messages of a chord type or a song type individually, so that when you write the midi file again, each track of the midi file will be played according to the instrument you set.
 ```python
 a = read('test.mid', mode='all', to_piece=True) # Read a midi file and convert it to an instrument type
 
-a.clear_program_change() # Clear the program_change information for the piece type
+a.clear_program_change() # Clear the program_change messages for the piece type
 
 # The clear_program_change function for a track type has one parameter apply_tracks, if True,
-# Clears the program_change information for the track type itself as well as the program_change information for each track,
-# If False, only the program_change information of the track type itself will be cleared, the default value is True
+# Clears the program_change messages for the track type itself as well as the program_change messages for each track,
+# If False, only the program_change messages of the track type itself will be cleared, the default value is True
 
 a.clear_program_change(apply_tracks=False)
 
 b = a.tracks[0] # extracts the first track of track type a, which is a chord type
-b.clear_program_change() # clear program_change information for chord types
+b.clear_program_change() # clear program_change messages for chord types
 ```
 
-## Clear other midi information
+## Clear other midi messages
 You can use the `clear_other_messages` function to clear all other midi messages for a chord type or a track type, or to filter the clearing by midi message type.  
 If you just want to clear all other midi messages for a chord type or a song type, you can just clear the list of their `other_messages` attributes, or reassign them to an empty list.
 ```python
@@ -110,8 +110,8 @@ a.clear_other_messages(program_change) # clear other midi messages of type progr
 # The usage is similar, and the default value is True
 ```
 
-## Quickly change the instrument of a track of a track type
-You can use the `change_instruments` function of a track type to quickly change the instruments of each track of the track type as a whole or the instruments of a single track without having to modify the `instruments_list` and `instruments_numbers` properties to make changes to the instruments of the track. You can pass in the instrument name or the midi number of the instrument, and you can do the replacement of instruments for all tracks as a whole, or specify the replacement of instruments for a particular track. Note: If you want to change the instrument of a track by modifying the attributes, you have to change the midi numbers in `instruments_numbers`, because they are the real valid information when writing to the midi file, and changes to `instruments_list` only affect the instrument names when the track type is displayed.
+## Quickly change the instruments of tracks of the piece type
+You can use the `change_instruments` function of a track type to quickly change the instruments of each track of the track type as a whole or the instruments of a single track without having to modify the `instruments_list` and `instruments_numbers` properties to make changes to the instruments of the track. You can pass in the instrument name or the midi number of the instrument, and you can do the replacement of instruments for all tracks as a whole, or specify the replacement of instruments for a particular track. Note: If you want to change the instrument of a track by modifying the attributes, you have to change the midi numbers in `instruments_numbers`, because they are the real valid messages when writing to the midi file, and changes to `instruments_list` only affect the instrument names when the track type is displayed.
 ```python
 change_instruments(instruments_list, ind=None)
 
@@ -168,7 +168,7 @@ a = multi_voice(chord('C2') % (1, 1) % 2,
 [C2, G4, B4, D5, G4, B4, D5, G4, B4, C2, D5, G4, B4, D5] with interval [0, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.0, 0.125, 0.125, 0.125, 0.125, 0.125]
 ```
 
-## Combining chord types in a list
+## Concatenate chord types in a list
 You can use the `concat` function to merge all the chord types in a list by specifying a merge method, resulting in a new merged chord type, which can be specified as `tail`, `head`, `after`, with `+`, `&`, `|` respectively.
 ```python
 concat(chordlist, mode='+', extra=None)
@@ -231,7 +231,7 @@ b = distribute('C[.2;.] , D[.4;.] , {2}', 1/2)
 [0.16666666666666666666666, 0.08333333333333333, 0.16666666666666666666666, 0.0833333333333333333]
 ````
 
-## Use of dotted notes
+## Usage of dotted notes
 There are several ways you can use dotted notes. First, note types can use the `dotted` function to change the length of a note to the length of a dotted note, allowing you to customize the number of dots attached. Chord types can also use the `dotted` function to change a note, some notes or all notes in a chord type to dotted notes, and you can also customize the number of dots.
 
 In addition, when using the advanced syntax and translate functions to construct chord types and drum types, you can also use dotted notes, with the syntax of adding `. `, you can add as many dots as you want, and the length and spacing of the notes will be calculated based on the number of dots you add.
@@ -286,8 +286,8 @@ a = translate('C5[.8.;.] , D5[.8;.] , E5[.8.;.] , F5[.8;.]') # Same as above, us
 a = drum('0[.8.;.] , 1, 2[.8.;.] , 1') # Same as above, drum type
 ```
 
-## The scale type extracts chords according to the number of chord steps expressed using Roman numerals
-You can use the `get_chord` function of the scale type to extract chords according to the number of chord steps using Roman numerals.
+## Scale type extracts chords according to scale degrees expressed using Roman numerals
+You can use the `get_chord` function of the scale type to extract chords according to scale degrees expressed using Roman numerals.
 ```python
 get_chord(degree, chord_type=None, natural=False)
 
@@ -311,7 +311,7 @@ Cmajor_scale = S('C major')
 [D4, F4, A4, C5] with interval [0, 0, 0, 0]
 ```
 
-## Generate chord progressions using scale types
+## Generate chord progressions from scale types
 
 ```python
 chord_progression(chords,
@@ -373,7 +373,7 @@ play(C('C') % 8)
 stopall() # Stop the currently playing sound
 ```
 
-# # Move the position of the track by bar length for the song type
+## Move the position of tracks of the piece type by bar length
 You can use the `move` function of a track type to move the entire track of the track type or a specified track to the right or left by a specified measure length. The return value is a new song type.
 ```python
 move(time=0, ind='all')
@@ -396,7 +396,7 @@ c = a.move(2, 1) # the length of the 1st track of the music type a moved 2 bars 
 [2, 2, 3]
 ```
 
-## Resetting the overall pitch of the chord type
+## Reset the overall pitch of chord types
 You can use the `reset_pitch` function of a chord type to move the overall pitch of the chord type to another pitch, using the 1st note of the chord type as the standard, and the return is a new chord type. The argument can be a string representing a note or a note type. For example a Cmaj7 chord that you want to move to an Emaj7 chord, but you don't want to use `up` or `+` to do the shifting because it requires counting the number of semitones from C to E, then you can use this method.
 ```python
 a = C('Cmaj7')
