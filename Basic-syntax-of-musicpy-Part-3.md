@@ -110,8 +110,7 @@ Let's say you now want to write a piece which is divided into four voices, the m
 
 This way you have four instruments, each responsible for four different tracks, making up a complete piece of music. And each of these four tracks has its own start time (in bars).
 
-Now let's say you have written melodies for each of the four voices, stored in their respective chord types, called A, B, C, and D. You want the B part of the piece to have a chord.
-
+Now let's say you have written melodies for each of the four voices, stored in their respective chord types, called C1, C2, C3, and C4.  
 You want the piece to have a BPM of 150 and the four voices to start at 0, 2, 2, 4 (in bars), with 0 meaning from the very beginning of the piece.
 
 The instrument section of the piece class corresponds to instruments 0 to 127 of the General Midi, you can directly enter the numbers 0 to 127 to select the corresponding instrument, or you can enter the name of the instrument.
@@ -142,12 +141,12 @@ The composition of the piece class (in order of precedence) is
 
 For our current requirements, we can build a piece class like this.
 ```python
-A = chord('G4, D5, B5, F#5') % (1, 1/8) % 4
-B = (chord('C2, C2, G1, G1') % (1,1)) % 2
-C = (chord('F#6, G6') % (1/8, 1/8) % 8 | chord('A5, B5') % (1/8, 1/8) % 8) % 2
-D = chord('G3, G3, G3, G3') % ([3/8,1/8,1/4,1/4], [3/8,1/8,1/4,1/4]) % 4
+C1 = chord('G4, D5, B5, F#5') % (1, 1/8) % 4
+C2 = (chord('C2, C2, G1, G1') % (1,1)) % 2
+C3 = (chord('F#6, G6') % (1/8, 1/8) % 8 | chord('A5, B5') % (1/8, 1/8) % 8) % 2
+C4 = chord('G3, G3, G3, G3') % ([3/8,1/8,1/4,1/4], [3/8,1/8,1/4,1/4]) % 4
 
-new_piece = piece(tracks=[A, B, C, D],
+new_piece = piece(tracks=[C1, C2, C3, C4],
                   instruments_list=['Acoustic Grand Piano', 'Electric Bass (finger)', 'Orchestral Harp', 'Synth Drum'],
                   tempo=120,
                   start_times=[0, 2, 2, 6],
