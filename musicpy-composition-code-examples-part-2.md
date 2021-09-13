@@ -211,3 +211,5 @@ F5[.2;.],E5[.2;.],C5[1;.],D5[.4;.],E5[.4;.],F5[.4;.],\
 E5[.4;.],D5[.2;.],G5[.2;.],E5[1;.]')
 /piece([guitar%3, bass, string1], [28, 34, 49], 135, [0, 4-3/8, 12])
 ```
+
+## Next chapter [musicpy composition code examples part 3](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy-composition-code-examples-part-3)
