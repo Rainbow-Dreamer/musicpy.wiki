@@ -22,6 +22,7 @@
 ## musicpy composition code examples musicpy语言作曲代码示例
 * [musicpy composition code examples Part 1 musicpy语言作曲代码示例（第一期）](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy%E8%AF%AD%E8%A8%80%E4%BD%9C%E6%9B%B2%E4%BB%A3%E7%A0%81%E7%A4%BA%E4%BE%8B%EF%BC%88%E7%AC%AC%E4%B8%80%E6%9C%9F%EF%BC%89)  [[English version]](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy-composition-code-examples-part-1)
 * [musicpy composition code examples Part 2 musicpy语言作曲代码示例（第二期）](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy%E8%AF%AD%E8%A8%80%E4%BD%9C%E6%9B%B2%E4%BB%A3%E7%A0%81%E7%A4%BA%E4%BE%8B%EF%BC%88%E7%AC%AC%E4%BA%8C%E6%9C%9F%EF%BC%89)  [[English version]](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy-composition-code-examples-part-2)
+* [[musicpy composition code examples Part 2 musicpy语言作曲代码示例（第三期）](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy%E8%AF%AD%E8%A8%80%E4%BD%9C%E6%9B%B2%E4%BB%A3%E7%A0%81%E7%A4%BA%E4%BE%8B%EF%BC%88%E7%AC%AC%E4%B8%89%E6%9C%9F%EF%BC%89)
 
 ## musicpy sampler module musicpy取样机模块
 * [musicpy sampler module musicpy取样机模块](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy-sampler-module-musicpy%E5%8F%96%E6%A0%B7%E6%9C%BA%E6%A8%A1%E5%9D%97) [[English version]](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy-sampler-module)
