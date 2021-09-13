@@ -137,7 +137,7 @@ play(result)
 ```
 
 ### 9.
-### 使用musicpy还原Iron Maiden的trooper
+### 使用musicpy还原Iron Maiden的The Trooper
 ```python
 a11 = translate('D,G,D,{!1/8;.},E[1/4;.],G[1/8;.],{},F#,G,F#,G,{!1/16;.|$1},\
 B[1/8;.],G[1/8;.],$1,G[1/8;.],E[1/8;.],E[1/4;.]') % 2
