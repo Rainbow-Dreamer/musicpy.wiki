@@ -123,3 +123,60 @@ result = piece([guitar%2 | guitar2, bass, string1, rhythm_guitar,drum%4+2],
                channels=[0,1,2,3,9])
 play(result-2)
 ```
+
+### 8.
+### 放松的轻音乐，氛围音乐
+```python
+result = P([arp('C', second_half=True, intervals=1/8).cut(1, 3)|
+            arp('D/F#', second_half=True, intervals=1/8).cut(1, 3),
+            translate('A2[1](2),[1],D3[1](2)')],
+            [6, 4],
+            channels=[1,1],
+            tempo=100)
+play(result)
+```
+
+### 9.
+### 使用musicpy还原Iron Maiden的trooper
+```python
+a11 = translate('D,G,D,{!1/8;.},E[1/4;.],G[1/8;.],{},F#,G,F#,G,{!1/16;.|$1},\
+B[1/8;.],G[1/8;.],$1,G[1/8;.],E[1/8;.],E[1/4;.]') % 2
+
+a12 = translate('D,G,D,{!1/8;.},E[1/4;.]')
+
+a1 = a11 * 2 + a12
+
+a20 = translate('D2,G2,D2,{!1/8;.}')
+
+a21 = translate('E2[.4;.],{},E2(2)[.16;.],E2[.8;.],{$1},$1(4),E2(2)[.16;.],D2(3)[.8;.]')
+
+a22 = translate('C2[.4;.],{},C2(2)[.16;.],C2[.8;.],{$1},$1(4),C2(2)[.16;.],D2(3)[.8;.]')
+
+a23 = translate('D2,G2,D2,{!1/8;.},E2[.4;.]')
+
+a2 = a20 + a21 * 2 + a22 + a21[:-3] + a23
+
+drum_mapping['8'] = N('A3').degree
+
+a3 = drum('8;2;0[1/4;.],1,2,1,0,1,2,1,0,1,2,1,2(3),{4},8;2;0[1/4;.]').notes
+
+a41 = translate('F#,G,F#,{!1/8;.},G[1/4;.],B4[1/8;.],{},A,B,A,B,{!1/16;.|$1},\
+D5[1/8;.],B4[1/8;.],$1,B[1/8;.],G[1/8;.],G[1/4;.]') % 2
+
+a42 = translate('F#,G,F#,{!1/8;.},G[1/4;.]')
+
+a4 = a41 * 2 + a42
+
+a4.setvolume(80)
+
+result = P([a1, a2, a3, a4], [31, 34, 1, 31], channels=[0, 1, 9, 2], tempo=165, start_times=[0, 0, 3/8, 0])
+
+play_(result)
+```
+
+### 10.
+### 带附点节奏的一套鼓点
+```python
+result = drum('0[.8.;.], 1, 2[.8.;.], 1, 0(3)[.16.;.], 2[.8.;.], 1, {2}')
+play(result, 165)
+```
