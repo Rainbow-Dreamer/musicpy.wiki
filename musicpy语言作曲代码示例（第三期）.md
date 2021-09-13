@@ -27,4 +27,3 @@ result = P([bass1, guitar1, drum1, synth1],
 
 play(result)
 ```
-![](https://github.com/Rainbow-Dreamer/musicpy/blob/master/examples/example1.mp4)
