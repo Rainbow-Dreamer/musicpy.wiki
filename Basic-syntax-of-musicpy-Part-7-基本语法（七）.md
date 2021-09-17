@@ -19,14 +19,16 @@
 这个是目前的默认的鼓点映射字典。
 ```python
 drum_mapping = {
-    '0': 36,
-    '1': 42,
-    '2': 40,
-    '3': 38,
-    '4': 46,
-    '5': 44,
-    '6': 39,
-    '7': 35
+    '0': 36, # Electric Bass Drum
+    '1': 42, # Closed Hi-hat
+    '2': 40, # Electric Snare
+    '3': 38, # Acoustic Snare
+    '4': 46, # Open Hi-hat
+    '5': 44, # Pedal Hi-hat
+    '6': 39, # Hand Clap
+    '7': 35, # Acoustic Bass Drum
+    '8': 57, # Crash Cymbal 2,
+    '9': 49  # Crash Cymbal 1
 }
 ```
 这里不同的数字的字符串映射到的值是midi的鼓点音符的值，不同的值代表不同的音高，在鼓点的情况下就表示不同种类的鼓点。比如0映射到的36就对应着midi的Electric Bass Drum，1映射到Closed Hi-hat，2映射到Electric Snare，我在database里  
