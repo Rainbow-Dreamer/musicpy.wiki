@@ -131,7 +131,6 @@ result = P([arp('C', second_half=True, intervals=1/8).cut(1, 3)|
             arp('D/F#', second_half=True, intervals=1/8).cut(1, 3),
             translate('A2[1](2),[1],D3[1](2)')],
             [6, 4],
-            channels=[1,1],
             tempo=100)
 play(result)
 ```
