@@ -18,14 +18,16 @@ Here the length of numbers, letters and special characters can be greater than 1
 This is the current default drum mapping dictionary.
 ```python
 drum_mapping = {
-    '0': 36,
-    '1': 42,
-    '2': 40,
-    '3': 38,
-    '4': 46,
-    '5': 44,
-    '6': 39,
-    '7': 35
+    '0': 36, # Electric Bass Drum
+    '1': 42, # Closed Hi-hat
+    '2': 40, # Electric Snare
+    '3': 38, # Acoustic Snare
+    '4': 46, # Open Hi-hat
+    '5': 44, # Pedal Hi-hat
+    '6': 39, # Hand Clap
+    '7': 35, # Acoustic Bass Drum
+    '8': 57, # Crash Cymbal 2
+    '9': 49  # Crash Cymbal 1
 }
 ```
 Here different strings of numbers map to values that are midi's drum note values, different values represent different pitches, and in the case of drums it means different kinds of drums.  
