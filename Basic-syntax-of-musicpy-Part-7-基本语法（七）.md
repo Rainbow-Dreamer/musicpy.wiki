@@ -27,7 +27,7 @@ drum_mapping = {
     '5': 44, # Pedal Hi-hat
     '6': 39, # Hand Clap
     '7': 35, # Acoustic Bass Drum
-    '8': 57, # Crash Cymbal 2,
+    '8': 57, # Crash Cymbal 2
     '9': 49  # Crash Cymbal 1
 }
 ```
