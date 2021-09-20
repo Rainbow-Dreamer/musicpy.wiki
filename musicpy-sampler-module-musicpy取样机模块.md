@@ -547,7 +547,7 @@ sound_effect_1.stop() # 停止播放音频
 2000
 
 curren_audio = audio_chord([sound_effect_1.sounds, other_audio_objects])
-#用声音对象的sounds属性作为音频片段
+# 用声音对象的sounds属性作为音频片段
 ```
 
 ## 全局性地播放和停止音频片段
