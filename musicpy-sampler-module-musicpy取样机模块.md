@@ -523,8 +523,8 @@ audio_chord(audio_list, interval=0, duration=1/4, volume=127)
 
 # volume: 和弦类型的音量，你可以参考和弦类型构造函数中的音量参数
 
-audio_chord([ audio(C('Cmaj7') + i, new_song) for i in range(10)], 1/8, 1, 50)
-#生成一个和弦类型的AudioSegment对象，间隔=1/8，持续时间=1，音量=50
+audio_chord([audio(C('Cmaj7') + i, new_song) for i in range(10)], 1/8, 1, 50)
+# 生成一个和弦类型的AudioSegment对象, interval = 1/8, duration = 1, volume = 50
 ```
 
 ## 将音频文件从路径加载到音频对象中
