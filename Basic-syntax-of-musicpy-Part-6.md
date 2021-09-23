@@ -1,14 +1,14 @@
 ## Contents
 - [Unify all sharp and flat signs of notes of a chord type](#Unify-all-sharp-and-flat-signs-of-notes-of-a-chord-type)
-- [Re-quantize the chord type with note length and note interval according to the velocity change inside](#Re-quantize-the-chord-type-with-note-length-and-note-interval-according-to-the-velocity-change-inside)
+- [Re-quantize the chord type with note length and note interval according to the tempo change inside](#Re-quantize-the-chord-type-with-note-length-and-note-interval-according-to-the-tempo-change-inside)
 - [Merge a piece type into a chord type](#Merge-a-piece-type-into-a-chord-type)
-- [When reading a midi file with all the notes of different instruments in one midi channel, how to convert it to a song type](#When-reading-a-midi-file-with-all-the-notes-of-different-instruments-in-one-midi-channel-how-to-convert-it-to-a-song-type)
+- [When reading a midi file with all the notes of different instruments in one midi channel, how to convert it to a piece type](#When-reading-a-midi-file-with-all-the-notes-of-different-instruments-in-one-midi-channel-how-to-convert-it-to-a-piece-type)
 - [New attribute of song name and BPM display for piece type](#New-attribute-of-song-name-and-BPM-display-for-piece-type)
 - [Added support for lowercase note names](#Added-support-for-lowercase-note-names)
 - [Added support for adjusting the left and right mix position of a track and the overall volume of a track](#Added-support-for-adjusting-the-left-and-right-mix-position-of-a-track-and-the-overall-volume-of-a-track)
 - [Added track type](#Added-track-type)
 - [Calculating the range of bars between two indices in a chord type](#Calculating-the-range-of-bars-between-two-indices-in-a-chord-type)
-- [Extracting real-time velocity changes or bends in a chord type](#Extracting-real-time-velocity-changes-or-bends-in-a-chord-type)
+- [Extracting real-time tempo changes or bends in a chord type](#Extracting-real-time-tempo-changes-or-bends-in-a-chord-type)
 
 ## Unify all sharp and flat signs of notes of a chord type
 ```python
@@ -24,8 +24,8 @@ a = a.standard_notation()
 [C5, D#5, G5, A#5, D#6, A#6, F5] with interval [0, 0, 0, 0, 0, 0, 0, 0, 0]
 ```
 
-## Re-quantize the chord type with note length and note interval according to the velocity change inside
-For example, now we have a chord type that holds a piece with some tempo types (velocity change types), i.e. different parts of a piece will have different velocities. If we want to unify the velocity of the whole piece, but still want to keep the different velocities of the previous parts, then we need to re-quantize the different velocities of each part in proportion to the velocity we want to unify If we want to unify the tempo of the whole song, but still want to keep the different tempo of the previous parts, then we need to recalculate the note length and note spacing of each part in proportion to the different tempo of each part relative to the desired unified tempo. In some classical music midi files, there are many complex, frequent, fast and subtle tempo changes, and unifying the tempo of the whole piece can facilitate the music theory processing afterwards, because unifying the tempo is equivalent to recalculating the note lengths and note intervals of each part to the actual equivalent of the relatively unified tempo. The note lengths and note intervals of each tempo are recalculated to their actual equivalents, which facilitates algorithmic processing during the analysis of the music theory (since there is no need to consider the actual playing time changes due to tempo changes in each part)
+## Re-quantize the chord type with note length and note interval according to the tempo change inside
+For example, now we have a chord type that holds a piece with some tempo types (tempo change types), i.e. different parts of a piece will have different tempos. If we want to unify the tempo of the whole piece, but still want to keep the different tempos of the previous parts, then we need to re-quantize the different tempos of each part in proportion to the tempo we want to unify If we want to unify the tempo of the whole song, but still want to keep the different tempo of the previous parts, then we need to recalculate the note length and note spacing of each part in proportion to the different tempo of each part relative to the desired unified tempo. In some classical music midi files, there are many complex, frequent, fast and subtle tempo changes, and unifying the tempo of the whole piece can facilitate the music theory processing afterwards, because unifying the tempo is equivalent to recalculating the note lengths and note intervals of each part to the actual equivalent of the relatively unified tempo. The note lengths and note intervals of each tempo are recalculated to their actual equivalents, which facilitates algorithmic processing during the analysis of the music theory (since there is no need to consider the actual playing time changes due to tempo changes in each part)
 ```python
 # Use the built-in function normalize_tempo to re-quantize notes according to the tempo change type stored in a chord type.
 # The normalize_tempo function supports both chord types (chord types) and piece types (piece types)
@@ -60,7 +60,7 @@ bpm, b, start_time = a.merge()
 # (bpm, merged chord type, start_time), with the start_time in bars
 ```
 
-## When reading a midi file with all the notes of different instruments in one midi channel, how to convert it to a song type
+## When reading a midi file with all the notes of different instruments in one midi channel, how to convert it to a piece type
 I was recently reading some official midi files from the East and found that ZUN seems to basically put all the notes of all the different instruments in one midi channel. Each midi channel can have its own instrument settings, its own notes, and each midi channel can also have its own name and midi channel number. However, when I tried to read some of ZUN's official midi files (downloaded from THBWiki), I found that ZUN's midi files put all the notes of all the midi channels of different instruments in one midi channel, and each note has a midi channel number attribute to distinguish which midi channel each note belongs to. I had to design some algorithm to assign these notes to the midi channel they belong to, and set the instruments for each midi channel, and then it was easy to convert the midi file to the piece type. And since ZUN puts all the notes of all the different midi channels (corresponding to different instruments) in one midi channel, the interval between notes is not the interval between the notes in each midi channel after separation, I need to recalculate the correct interval of notes for each midi channel, as well as the length of the notes, and the start time of each midi channel start time. If you encounter this situation when reading a midi file, set split_channels to True when using the read function to do the above, and generally speaking, in this case the drum tracks are also put together, so get_off_drums should remember to set to False, otherwise it will directly exclude This midi channel is excluded.
 
 (That said, so far, I have used musicpy to read all kinds of midi files, only God's midi file is like this, 23333333, but also let me enrich the special case handling function of the read function, is not a bad thing)
@@ -84,7 +84,7 @@ track 10 channel 12 | instrument: Acoustic Grand Piano | start time: 1.479166666
 ```
 
 ## New attribute of song name and BPM display for piece type
-When building a song type, you can use the name parameter to set the name of the song type, that is, the song name.
+When building a piece type, you can use the name parameter to set the name of the piece type, that is, the song name.
 In the second line, the BPM of the song will be displayed.
 
 ## Added support for lowercase note names
@@ -221,14 +221,14 @@ print(bar_length)
 >>> 6
 # The values here are for example only
 ```
-## Extracting real-time velocity changes or bends in a chord type
+## Extracting real-time tempo changes or bends in a chord type
 Using the built-in function `split` of a chord type, you can extract any music theory type contained in a chord type, i.e. from the list of notes of the chord type.  
-This function makes it easy to extract note types, realtime velocity change types, bend types, and other musical types from a chord type by passing in the type name.
+This function makes it easy to extract note types, tempo types, pitch_bend types, and other musical types from a chord type by passing in the type name.
 ```python
 split(return_type, get_time=False, sort=False)
 # return_type is the musicpy data structure you want to extract, and the return value is the chord type consisting of this music theory type contained in the list of notes in the specified chord type.
-# get_time is True to calculate the start time for a realtime velocity change type or a bent note type that does not have a specified start time, and to specify the start time.
-# sort is True to sort the real time velocity change types or bend types in order of their start times.
+# get_time is True to calculate the start time for a tempo type or a pitch_bend type that does not have a specified start time, and to specify the start time.
+# sort is True to sort the tempo types or pitch_bend types in order of their start times.
 a = chord(['A5', 'B5', 'C5', tempo(150), 'D5', pitch_bend(50), 'E5', 'F5', tempo(170)])
 print(a.split(tempo))
 >>> [tempo change to 150, tempo change to 170] with interval [0, 0]
