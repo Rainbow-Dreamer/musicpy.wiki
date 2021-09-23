@@ -1,14 +1,23 @@
 musicpy is a language that allows you to express the notes, rhythms, etc. of a piece of music in a very simple syntax, and can be easily exported to a midi file format. There is a lot of music theory involved in this library, so I recommend that you understand at least some of it before using it. If you have a good understanding of music theory, you should be able to use it quickly after reading the tutorials I have written.
 
-#### Special reminder: In musicpy, the indexing of the music theory types starts from 1 (1-based), such as chord type, scale type, piece type, etc. If the index is 0, the return value is the same as if the index was 1. The index of the nth element from the bottom is the same as list which is -n. If it is a property of a music theory type that is a list, the index starts from 0 (since python list is 0-based), such as the interval and duration properties of a chord type. If you are not comfortable with this indexing method, you can use the equivalent indexing method by calling the property of the music theory types to standardize the indexing method to start from 0. For example, the chord type `chord[1]` is equivalent to `chord.notes[0]`.
+**Special reminder: In musicpy, the indexing of the music theory types starts from 1 (1-based), such as chord type, scale type, piece type, etc. If the index is 0, the return value is the same as if the index was 1. The index of the nth element from the bottom is the same as list which is -n. If it is a property of a music theory type that is a list, the index starts from 0 (since python list is 0-based), such as the interval and duration properties of a chord type. If you are not comfortable with this indexing method, you can use the equivalent indexing method by calling the property of the music theory types to standardize the indexing method to start from 0. For example, the chord type `chord[1]` is equivalent to `chord.notes[0]`.**
+
+In musicpy, the most basic data structures are note, chord and scale. These classes are the basis of music code. musicpy has a lot of music theory functions, so let's start with the most basic ones.  
+First of all, we need to declare that all note lengths and note intervals in musicpy are in 4/4 beat measures, which can be integers, decimals or fractions. The tempo is in BPM, which is the number of beats you can play in 1 minute. In 4/4 time, 1 bar is 4 beats, 1 beat is 1/4 bar, that is, the number of bars played per minute is BPM/4. all bars in musicpy are treated as 4/4 time.
+
+In this chapter, we will introduce some of the most important and most commonly used data structures of musicpy.
 
 ## Contents
   - [note](#note)
   - [chord](#chord)
   - [scale](#scale)
-
-In musicpy, the basic classes are note, chord and scale. These classes are the basis of music code. musicpy has a lot of music theory functions, so let's start with the most basic ones.  
-First of all, we need to declare that all note lengths and note intervals in musicpy are in 4/4 beat measures, which can be integers, decimals or fractions. The tempo is in BPM, which is the number of beats you can play in 1 minute. In 4/4 time, 1 bar is 4 beats, 1 beat is 1/4 bar, that is, the number of bars played per minute is BPM/4. all bars in musicpy are treated as 4/4 time.
+  - [piece](#piece)
+  - [track](#track)
+  - [drum](#drum)
+  - [tempo (tempo change)](#tempo-tempo-change)
+  - [pitch_bend](#pitch_bend)
+  - [pan](#pan)
+  - [volume](#volume)
 
 ## note
 Initializing an instance of note just gives you a note name (one of CDEFGAB) and a pitch (a positive integer), and now you can use that note to do anything in the music. You can also set the duration and volume of the note. The note length defaults to 0.25 (1/4 bar) and the volume defaults to 100.
@@ -128,3 +137,57 @@ The composition of scale (scale class):
 The built-in methods of the scale class are rich in musical logic functions, such as harmonic functions, tonic chord, dominant chord, subdominant chord, secondary dominant chord of a degree, and so on.
 Extraction of natural triads and natural seventh chords from the scale in a certain number of steps, modulation in a circle of fifths in a certain number of steps in clockwise or counterclockwise direction, relative key, parallel key, negative harmony (mirror harmony), chord progression extraction by step, modulation to a specified key, derivation of the key from a degree of the note and get the standardized note name notation (the sharp and flat notation of the note names in each key), etc. I will explain the details in the section on basic syntax and how to use it.
 
+## piece
+When we need to write a piece with multiple tracks and each track with its own instrument, we could use the piece type. An instance of the piece type can store any number of tracks, and each track can have its own instrument, and the instrument can be changed at any time via midi messages.
+
+There are detailed introductions of piece type in the basic syntax chapters, here are the links I sort out:
+
+[piece type introduction 1](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-3#piece-class-for-dealing-with-multiple-tracks-and-each-track-with-its-own-instrument)
+
+[piece type introduction 2](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-5#list-of-piece-type-editing-operations)
+
+[piece type introduction 3](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-4#constructing-a-piece-type-can-be-done-using-an-alternative-syntax-that-is-a-bit-more-intuitive)
+
+## track
+The track type is a data structure used to store information about a single track in a piece type. Although the piece type itself does not consist of track types, the track type can be extracted from or added to the piece type, and the track type itself can be played and written to MIDI files directly.
+
+There are detailed introductions of track type in the basic syntax chapters, here are the links I sort out:
+
+[track type introduction 1](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-6#added-track-type)
+
+## drum
+The drum type is a special data structure dedicated to representing drum beats, also known as percussion rhythms. The drum type is essentially very similar to the chord type, which also internally stores note types that can correspond to different types of drum beats on the drum track when written to a MIDI file. The most important feature of the drum type is that it can be built using a unique syntax for writing drums. This syntax is relatively simple, does not require consideration of which note corresponds to which type of drum beat in the MIDI file, and supports a certain degree of batch processing.
+
+There are detailed introductions of drum type in the basic syntax chapters, here are the links I sort out:
+
+[drum type introduction 1](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-7#added-support-for-drum-types-and-a-new-set-of-syntax-for-writing-drums)
+
+[drum type introduction 2](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-7#introduction-to-the-construction-and-usage-of-drum-types)
+
+## tempo (tempo change)
+The tempo type can be used to change the tempo of the current piece in real time (BPM). Instances of the tempo type can be inserted as note types into chord types, and the tempo of the current piece can be changed between any two note types, or you can set your own start time in bars, so that you can set a more precise start time for the tempo change. The tempo types can be applied to chord types, piece types and track types, and are also stored as MIDI events in the MIDI file after being written to it.
+
+There are detailed introductions of tempo type in the basic syntax chapters, here are the links I sort out:
+
+[tempo type introduction 1](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-5#inserting-real-time-tempo-changes-into-a-piece)
+
+## pitch_bend
+The pitch bend type can be used to change the pitch of notes of a fragment in real time, allowing very subtle pitch changes. Like the tempo type, the pitch bend type can be inserted into a chord type as a note type, or you can set your own time, in bars, when the pitch change begins. The pitch bend types can be applied to chord types, music types and track types, and are also stored as MIDI events in the MIDI file after being written to it.
+
+There are detailed introductions of pitch bend type in the basic syntax chapters, here are the links I sort out:
+
+[pitch bend type introduction 1](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-5#inserting-real-time-bends-glissandos-and-vibrato-changes-into-a-piece)
+
+## pan
+The pan type is a type specifically used to store the position of the left and right channel mixing. Using the pan types in the piece type allows you to set the pan of each track.
+
+There are detailed introductions of pan type in the basic syntax chapters, here are the links I sort out:
+
+[pan type introduction 1](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-6#added-support-for-adjusting-the-left-and-right-mix-position-of-a-track-and-the-overall-volume-of-a-track)
+
+## volume
+Volume type is a type dedicated to storing the overall volume level of a track. Using the volume type in the piece type allows you to set the overall volume level of each track.
+
+There are detailed introductions of volume type in the basic syntax chapters, here are the links I sort out:
+
+[volume type introduction 1](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-6#added-support-for-adjusting-the-left-and-right-mix-position-of-a-track-and-the-overall-volume-of-a-track)
