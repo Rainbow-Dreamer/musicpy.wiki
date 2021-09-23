@@ -8,7 +8,7 @@
 - [Added support for adjusting the left and right mix position of a track and the overall volume of a track](#Added-support-for-adjusting-the-left-and-right-mix-position-of-a-track-and-the-overall-volume-of-a-track)
 - [Added track type](#Added-track-type)
 - [Calculating the range of bars between two indices in a chord type](#Calculating-the-range-of-bars-between-two-indices-in-a-chord-type)
-- [Extracting real-time tempo changes or bends in a chord type](#Extracting-real-time-tempo-changes-or-bends-in-a-chord-type)
+- [Extracting real-time tempo changes or pitch bends in a chord type](#Extracting-real-time-tempo-changes-or-pitch-bends-in-a-chord-type)
 
 ## Unify all sharp and flat signs of notes of a chord type
 ```python
@@ -221,7 +221,7 @@ print(bar_length)
 >>> 6
 # The values here are for example only
 ```
-## Extracting real-time tempo changes or bends in a chord type
+## Extracting real-time tempo changes or pitch bends in a chord type
 Using the built-in function `split` of a chord type, you can extract any music theory type contained in a chord type, i.e. from the list of notes of the chord type.  
 This function makes it easy to extract note types, tempo types, pitch_bend types, and other musical types from a chord type by passing in the type name.
 ```python
