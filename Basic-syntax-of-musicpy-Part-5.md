@@ -144,8 +144,8 @@ The piece type (piece type) can store information about a whole song with severa
 In addition to editing the chord type of any midi channel in a piece type, you can also edit the chord type of the whole piece type.  
 You can also do a lot of editing on the whole genre level.
 ```python
-# First build a piece type, A,B,C,D are all chord types already written
-a = piece(tracks=[A, B, C, D],
+# First build a piece type, A1, B1, C1, D1 are all chord types already written
+a = piece(tracks=[A1, B1, C1, D1],
           instruments_list=[1, 35, 1, 49],
           tempo=150,
           start_times=[0, 8, 8, 16],
@@ -160,15 +160,17 @@ b = a * n
 b = a % n
 # The chord types are written in different add modes, see the symbolic logic of the chord types
 
-# You can use the index value to see the information of a midi channel of a music type, with 1 as the first midi channel
-# Using the syntax of a[n] you can get a string with the midi channel number, midi channel name, instrument type, start time and chord type of the nth midi channel
+# You can use the index value to see the information of a channel of a piece type, 1 as the first channel
+# Using the syntax of a[n] you can get the nth track type
 >>> a[1]
 [track] 
 BPM: 150
 channel 0 piano | instrument: Acoustic Grand Piano | start time: 0 | [C4, E4, G4, B4] with interval [0, 0, 0, 0]
-# Use the syntax of a(n) to get a list with the chord type, instrument type, BPM, and start time of the nth midi channel, in that order
+
+# Use the syntax of a(n) to get a list with the chord type, instrument, BPM, start time,
+# channel number, track name, channel pan, channel volume of the nth midi channel
 >>> a(1)
-[[C4, E4, G4, B4] with interval [0, 0, 0, 0], 'Acoustic Grand Piano', 150, 0, [], []]
+[[C4, E4, G4, B4] with interval [0, 0, 0, 0], 'Acoustic Grand Piano', 150, 0, 0, 'piano', [], []]
 
 # Raise/lower the whole piece by n semitones, again with the same syntax as the note type, chord type, either using the up/down function or the +/- progression syntax
 b = a.up()
@@ -200,15 +202,18 @@ a.add_pitch_bend(value, time=1, channel='all', track=0, mode='cents', ind=None)
 4
 
 # Add a new midi channel
-a.append(new_track, new_instrument, new_start_time)
-# new_track: the chord type of the newly added midi channel
-# new_instrument: the instrument type of the newly added midi channel
-# new_start_time: the start time of the newly added midi channel
-# Since the channels and track_names of the music type can be None, when adding a new midi channel
-# Select only the most important information to receive, if you want to add the midi channel number and name of the new midi channel, you can write
-a.channels.append(3)
-a.track_names.append('Harp')
-# Of course before writing this you need to make sure that channels and track_names are not set to None when you build the current track type
+a.append(new_track)
+# new_track: the newly added track, must be a track type
+
+# you can use build function to construct a piece type with multiple track types
+new_piece = build(track(A1, instrument=1, start_time=0, channel=0, track_name='piano'),
+                  track(B1, instrument=35, start_time=1, channel=1, track_name='electric bass'),
+                  track(C1, instrument=1, start_time=8, channel=9, track_name='drums'),
+                  track(D1, instrument=49, start_time=16, channel=2, track_name='strings'),
+                  bpm=150)
+# please note, when you pass in track types to the build function to construct a piece type,
+# the BPM of the piece type you get only depends on the bpm parameter of the build function,
+# which has nothing to do with the BPM of the track types you pass in
 ```
 
 ## Calculate the actual playing time of a chord type according to the specified BPM
