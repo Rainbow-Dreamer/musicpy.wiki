@@ -169,7 +169,7 @@ play(a, instrument=乐器)
 ## 构建乐曲类型可以使用另一种语法，相对更直观一点
 比如现在我们用piece函数构建一个乐曲类型
 ```python
-new_piece = piece([A, B, C, D],
+new_piece = piece([A1, B1, C1, D1],
                   ['Acoustic Grand Piano', 'Electric Bass (finger)', 'Orchestral Harp', 'Synth Drum'],
                   150,
                   [0, 2, 2, 4],
@@ -179,10 +179,10 @@ new_piece = piece([A, B, C, D],
 以此类推，每个音轨的信息的参数的顺序为[乐器, 和弦类型, 开始时间(单位为小节), 轨道的数字(可不写), 轨道的名字(可不写), 轨道的声相(可不写), 轨道的音量(可不写)]  
 build函数可以接收任意多个音轨的列表，曲速(BPM)默认值为80，指定曲速必须用关键字参数bpm=曲速，比如可以写成：
 ```python
-new_piece = build(['Acoustic Grand Piano', A, 0, 1, 'piano'],
-                  ['Electric Bass (finger)', B, 2, 2, 'bass'],
-                  ['Orchestral Harp', B, 2, 3, 'harp'],
-                  ['Synth Drum', D, 4, 4, 'drum'],
+new_piece = build(['Acoustic Grand Piano', A1, 0, 1, 'piano'],
+                  ['Electric Bass (finger)', B1, 2, 2, 'bass'],
+                  ['Orchestral Harp', C1, 2, 3, 'harp'],
+                  ['Synth Drum', D1, 4, 4, 'drum'],
                   bpm=150)
 ```
 除此之外，build函数也可以接收音轨类型作为参数构建乐曲类型。
