@@ -3,7 +3,7 @@
 - [Re-quantize the chord type with note length and note interval according to the velocity change inside](#Re-quantize-the-chord-type-with-note-length-and-note-interval-according-to-the-velocity-change-inside)
 - [Merge a piece type into a chord type](#Merge-a-piece-type-into-a-chord-type)
 - [When reading a midi file with all the notes of different instruments in one midi channel, how to convert it to a song type](#When-reading-a-midi-file-with-all-the-notes-of-different-instruments-in-one-midi-channel-how-to-convert-it-to-a-song-type)
-- [New attribute of song name and BPM display for music type](#New-attribute-of-song-name-and-BPM-display-for-music-type)
+- [New attribute of song name and BPM display for piece type](#New-attribute-of-song-name-and-BPM-display-for-piece-type)
 - [Added support for lowercase note names](#Added-support-for-lowercase-note-names)
 - [Added support for adjusting the left and right mix position of a track and the overall volume of a track](#Added-support-for-adjusting-the-left-and-right-mix-position-of-a-track-and-the-overall-volume-of-a-track)
 - [Added track type](#Added-track-type)
@@ -29,8 +29,8 @@ For example, now we have a chord type that holds a piece with some tempo types (
 ```python
 # Use the built-in function normalize_tempo to re-quantize notes according to the tempo change type stored in a chord type.
 # The normalize_tempo function supports both chord types (chord types) and piece types (piece types)
-a = read('example.mid', mode='all', to_piece=True) # a is the music type converted to after reading the midi file example.mid
-a.normalize_tempo() # parameter bpm, default value is None, if bpm is None, use the tempo parameter that comes with the music type
+a = read('example.mid', mode='all', to_piece=True) # a is the piece type converted to after reading the midi file example.mid
+a.normalize_tempo() # parameter bpm, default value is None, if bpm is None, use the tempo parameter that comes with the piece type
 a.normalize_tempo(100) # set bpm to 100, unify bpm to 100 for the whole song, re-quantize each part of the notes
 
 bpm, b, start_time = read('example.mid', mode='all', merge=True) # b is the chord type after reading the midi file example.mid and merging all the tracks
@@ -56,12 +56,12 @@ a.merge(add_labels=True, clear_pitch_bend=True)
 # clear_pitch_bend: When set to True, all pitch bends with value 0 in every track will be removed
 
 bpm, b, start_time = a.merge()
-# Use the built-in function merge of the music type to get the tuple of
+# Use the built-in function merge of the piece type to get the tuple of
 # (bpm, merged chord type, start_time), with the start_time in bars
 ```
 
 ## When reading a midi file with all the notes of different instruments in one midi channel, how to convert it to a song type
-I was recently reading some official midi files from the East and found that ZUN seems to basically put all the notes of all the different instruments in one midi channel. Each midi channel can have its own instrument settings, its own notes, and each midi channel can also have its own name and midi channel number. However, when I tried to read some of ZUN's official midi files (downloaded from THBWiki), I found that ZUN's midi files put all the notes of all the midi channels of different instruments in one midi channel, and each note has a midi channel number attribute to distinguish which midi channel each note belongs to. I had to design some algorithm to assign these notes to the midi channel they belong to, and set the instruments for each midi channel, and then it was easy to convert the midi file to the music type. And since ZUN puts all the notes of all the different midi channels (corresponding to different instruments) in one midi channel, the interval between notes is not the interval between the notes in each midi channel after separation, I need to recalculate the correct interval of notes for each midi channel, as well as the length of the notes, and the start time of each midi channel start time. If you encounter this situation when reading a midi file, set split_channels to True when using the read function to do the above, and generally speaking, in this case the drum tracks are also put together, so get_off_drums should remember to set to False, otherwise it will directly exclude This midi channel is excluded.
+I was recently reading some official midi files from the East and found that ZUN seems to basically put all the notes of all the different instruments in one midi channel. Each midi channel can have its own instrument settings, its own notes, and each midi channel can also have its own name and midi channel number. However, when I tried to read some of ZUN's official midi files (downloaded from THBWiki), I found that ZUN's midi files put all the notes of all the midi channels of different instruments in one midi channel, and each note has a midi channel number attribute to distinguish which midi channel each note belongs to. I had to design some algorithm to assign these notes to the midi channel they belong to, and set the instruments for each midi channel, and then it was easy to convert the midi file to the piece type. And since ZUN puts all the notes of all the different midi channels (corresponding to different instruments) in one midi channel, the interval between notes is not the interval between the notes in each midi channel after separation, I need to recalculate the correct interval of notes for each midi channel, as well as the length of the notes, and the start time of each midi channel start time. If you encounter this situation when reading a midi file, set split_channels to True when using the read function to do the above, and generally speaking, in this case the drum tracks are also put together, so get_off_drums should remember to set to False, otherwise it will directly exclude This midi channel is excluded.
 
 (That said, so far, I have used musicpy to read all kinds of midi files, only God's midi file is like this, 23333333, but also let me enrich the special case handling function of the read function, is not a bad thing)
 ```python
@@ -83,7 +83,7 @@ track 9 channel 9 | instrument: Celesta | start time: 13.479166666666664 | [D#3,
 track 10 channel 12 | instrument: Acoustic Grand Piano | start time: 1.4791666666666667 | [F4, A#4, C5, D#5, C5, A#4, F4, A#4, C5, D#5, C5, A#4, F4, A#4, C5, D#5, C5, A#4, F4, A#4, C5, D#5, C5, A#4, F4, A#4, C5, D#5, C5, A#4, F4, A#4, C5, D#5, C5, A#4, F4, A#4, C5, D#5, C5, A#4, F4, A#4, C5, D#5, C5, A#4, F4, A#4, C5, D#5, C5, A#4, F4, A#4, C5, D#5, C5, A#4, F4, A#4, C5, D#5, C5, A#4, F4, A#4, C5, D#5, C5, A#4, F4, A#4, C5, D#5, C5, A#4, F4, A#4, C5, D#5, C5, A#4, F4, A#4, C5, D#5, C5, A#4, F4, A#4, C5, D#5, C5, A#4, F4, A#4, C5, D#5, C5, A#4, F4, A#4, C5, D#5, C5, A#4, F4, A#4, C5, D#5, C5, A#4, F4, A#4, C5, D#5, C5, A#4, F4, G4, G#4, G#4, C5, G#4, C5, G4, C5, G4, C5, F4, C5, F4, C5, D#4, C5, D#4, C5, D4, A#4, D4, A#4, D4, A#4, D4, F4, G#4, A#4, C#4, G#4, C#4, G#4, D#4, G4, A#4, D#5, F4, G4, A#4, D#4, G4, G#4, C5, G#4, C5, G4, C5, G4, C5, F4, C5, F4, C5, D#4, C5, D#4, C5, D4, A#4, D4, A#4, D4, A#4, D4, F4, G#4, A#4, C#4, G#4, C#4, G#4, D#4, G4, A#4, D#5, F4, G4, A#4, D#4, G4, G#4, C5, G#4, C5, G4, C5, G4, C5, F4, C5, F4, C5, D#4, C5, D#4, C5, D4, A#4, D4, A#4, D4, A#4, D4, F4, G#4, A#4, C#4, G#4, C#4, G#4, D#4, G4, A#4, D#5, F4, G4, A#4, D#4, G4, G#4, C5, G#4, C5, G4, C5, G4, C5, F4, C5, F4, C5, D#4, C5, D#4, C5, D4, A#4, D4, A#4, D4, A#4, D4, F4, G#4, A#4, C#4, G#4, C#4, G#4, D#4, G4, A#4, D#5, F4, G4, A#4, D#4, G4] with interval [0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.75, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.0625, 0.0625, 0.0625, 0.0625, 0.0625, 0.1875, 0.125, 0.125, 0.0625, 0.0625, 0.0625, 0.0625, 0, 0.0625, 0.0625, 0, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.0625, 0.0625, 0.0625, 0.0625, 0.0625, 0.1875, 0.125, 0.125, 0.0625, 0.0625, 0.0625, 0.0625, 0, 0.0625, 0.0625, 0, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.0625, 0.0625, 0.0625, 0.0625, 0.0625, 0.1875, 0.125, 0.125, 0.0625, 0.0625, 0.0625, 0.0625, 0, 0.0625, 0.0625, 0, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.0625, 0.0625, 0.0625, 0.0625, 0.0625, 0.1875, 0.125, 0.125, 0.0625, 0.0625, 0.0625, 0.0625, 0, 0.0625, 0.0625, 0, 0.06302083333333333]
 ```
 
-## New attribute of song name and BPM display for music type
+## New attribute of song name and BPM display for piece type
 When building a song type, you can use the name parameter to set the name of the song type, that is, the song name.
 In the second line, the BPM of the song will be displayed.
 
@@ -113,7 +113,7 @@ g = chord('c5, eb5, g5, a#5, d#6, bb6, f5')
 ```
 
 ## Added support for adjusting the left and right mix position of a track and the overall volume of a track
-When you build a piece type (music type), each track has its own individual instrument and you want to adjust the left and right channel placement of each track.  
+When you build a piece type, each track has its own individual instrument and you want to adjust the left and right channel placement of each track.  
 For example, for track 1 I want to move the channel to the very left side, for track 2 I want to stay in the middle, and for track 3 I want to move to the slightly right side.  
 At this point you can use the built-in function `add_pan` of type piece to set the left and right channel mix position for the specified track.  
 The pan type is a special type used to store the left and right channel mix positions, and is constructed with the syntax
@@ -124,7 +124,7 @@ pan_1 = pan(value, start_time=1, mode='percentage')
 # When mode == 'value', value refers to the 10th message of the control change message in the midi file, which is the value of the pan position message,
 # from 0 to 127, the value is a positive integer, also from the leftmost channel to the rightmost channel.
 # start_time is the time, in bars, when the left and right channel mixes start to adjust.
-a = piece([A, B, C, D], [1, 47, 35, 2], 150, [0, 2, 2, 8]) # a is a piece type (music type)
+a = piece([A, B, C, D], [1, 47, 35, 2], 150, [0, 2, 2, 8]) # a is a piece type
 a.add_pan(value, ind, start_time=1, mode='percentage') # value, start_time, mode are all construction parameters for the corresponding pan type,
 # ind is the index of the track you want to add to the left/right mix, with 0 as the first track
 ```
@@ -139,7 +139,7 @@ volume_1 = volume(value, start_time=1, mode='percentage')
 # When mode == 'value', value refers to the 7th message of the control change message in the midi file, which is the value of the volume message,
 # from 0 to 127, value is a positive integer, also from the smallest overall volume (mute) to the largest overall volume.
 # start_time is the time, in bars, when the left and right channel mixes start to adjust.
-a = piece([A, B, C, D], [1, 47, 35, 2], 150, [0, 2, 2, 8]) # a is a piece type (music type)
+a = piece([A, B, C, D], [1, 47, 35, 2], 150, [0, 2, 2, 8]) # a is a piece type
 a.add_volume(value, ind, start_time=1, mode='percentage') # value, start_time, mode are all construction parameters for the volume type,
 # ind is the index of the track you want to add to the overall volume adjustment, with 0 as the first track
 ```
@@ -173,7 +173,7 @@ print(a[1]) # Print out the first track
 
 # Syntax for building track types
 b = track(content, instrument, start_time, tempo=None, track_name=None, channel=None, name=None, pan=None, volume=None)
-# content is the chord type, after that other parameters can be referred to the parameters of the music type
+# content is the chord type, after that other parameters can be referred to the parameters of the piece type
 
 c = build(track(A1, 1, 0),
           track(B1, 1, 2),
@@ -198,7 +198,7 @@ print(a)
 play(b)
 b.play()
 ```
-A track type (track type) is a type that can store information about a track individually, and can be added to a piece type (music type), and a music type is composed of several different tracks, although the data structure is not implemented as a collection of track types, but as a summary of the same kind of information for each of the multiple tracks, but I have implemented a track type that can be added to a music function, and a way to extract any track from a track type and rebuild it into a track type, and the track types themselves can be played separately. The build function allows you to pass any number of track types to be built into a track type.
+A track type (track type) is a type that can store information about a track individually, and can be added to a piece type, and a piece type is composed of several different tracks, although the data structure is not implemented as a collection of track types, but as a summary of the same kind of information for each of the multiple tracks, but I have implemented a track type that can be added to a music function, and a way to extract any track from a track type and rebuild it into a track type, and the track types themselves can be played separately. The build function allows you to pass any number of track types to be built into a track type.
 
 The track types represent the information contained in each track, including chord type, instrument type, start time, tempo (bpm), pan and volume, etc.
 
