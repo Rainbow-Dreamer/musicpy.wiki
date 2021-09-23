@@ -210,7 +210,7 @@ new_piece = build(track(A1, instrument=1, start_time=0, channel=0, track_name='p
                   track(C1, instrument=1, start_time=8, channel=9, track_name='drums'),
                   track(D1, instrument=49, start_time=16, channel=2, track_name='strings'),
                   bpm=150)
-# 请注意，用build函数传入音轨类型来构建乐曲类型时，得到的乐曲类型的BPM只取决于build函数的`bpm`这个参数，
+# 请注意，用build函数传入音轨类型来构建乐曲类型时，得到的乐曲类型的BPM只取决于build函数的bpm这个参数，
 # 与传入的音轨类型自带的bpm无关
 ```
 
