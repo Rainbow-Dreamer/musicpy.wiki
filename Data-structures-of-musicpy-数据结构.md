@@ -2,6 +2,11 @@ musicpy这门语言可以让你用非常简洁的语法，来表达一段音乐�
 
 #### 特别提醒：在musicpy中，只要是乐理类型本身的索引，都是从1开始的，比如和弦类型，音阶类型，乐曲类型等等。如果索引为0，返回的值与索引为1时返回的值相同。索引倒数第n个元素和列表一样都是-n。如果是乐理类型的某个为列表的属性，就是从0开始的(因为python的列表是从0开始的)，比如和弦类型的interval和duration属性。如果你不习惯这种index方式，你可以使用等价的索引方式，通过调用乐理类型的属性来统一为从0开始的索引方式。比如和弦类型`chord[1]`等价于`chord.notes[0]`。
 
+在musicpy里面，几个基本的类是note (音符), chord (和弦)和scale (音阶)。这几个类是构成音乐代码的基础。musicpy里面的乐理功能非常多，先从几个最基本的开始介绍吧。  
+首先在这里需要先声明，musicpy里所有的音符长度，音符间隔的单位都是4/4拍的小节，可以是整数，小数或者分数。速度的单位是BPM，也就是1分钟可以演奏多少拍。在4/4拍里，1个小节就是4拍，1拍就是1/4个小节，也就是每分钟播放的小节数是BPM/4。musicpy里所有的小节都当做4/4拍来处理。
+
+在这个章节，我们介绍几个musicpy最重要以及最常用的数据结构。
+
 ## 目录
   - [note (音符类型)](#note-音符类型)
   - [chord (和弦类型)](#chord-和弦类型)
@@ -13,9 +18,6 @@ musicpy这门语言可以让你用非常简洁的语法，来表达一段音乐�
   - [pitch_bend (弯音类型)](#pitch_bend-弯音类型)
   - [pan (声相类型)](#pan-声相类型)
   - [volume (音量类型)](#volume-音量类型)
-
-在musicpy里面，几个基本的类是note (音符), chord (和弦)和scale (音阶)。这几个类是构成音乐代码的基础。musicpy里面的乐理功能非常多，先从几个最基本的开始介绍吧。  
-首先在这里需要先声明，musicpy里所有的音符长度，音符间隔的单位都是4/4拍的小节，可以是整数，小数或者分数。速度的单位是BPM，也就是1分钟可以演奏多少拍。在4/4拍里，1个小节就是4拍，1拍就是1/4个小节，也就是每分钟播放的小节数是BPM/4。musicpy里所有的小节都当做4/4拍来处理。
 
 ## note (音符类型)
 初始化一个note的实例只需要给一个音名（CDEFGAB其中一个）和一个音高（一个正整数），现在你就可以使用这个音符去做音乐里的任何事情了。你还可以设定音符的duration（音符长度）和volume（音符的音量大小）。音符长度默认为0.25（1/4个小节），音量默认为100。
@@ -164,3 +166,31 @@ scale(音阶类)的构成:
 [鼓点类型介绍1](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-7-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%B8%83%EF%BC%89#%E6%96%B0%E5%A2%9E%E9%BC%93%E7%82%B9%E7%B1%BB%E5%9E%8B%E7%9A%84%E6%94%AF%E6%8C%81%E4%BB%A5%E5%8F%8A%E4%B8%80%E5%A5%97%E5%85%A8%E6%96%B0%E7%9A%84%E5%86%99%E9%BC%93%E7%82%B9%E7%9A%84%E8%AF%AD%E6%B3%95)
 
 [鼓点类型介绍2](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-7-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%B8%83%EF%BC%89#%E9%BC%93%E7%82%B9%E7%B1%BB%E5%9E%8B%E7%9A%84%E6%9E%84%E5%BB%BA%E4%B8%8E%E7%94%A8%E6%B3%95%E4%BB%8B%E7%BB%8D)
+
+## tempo (速度变化类型)
+速度变化类型可以用来实时地改变当前乐曲的速度(BPM)，速度变化类型的实例可以当做音符类型插入到和弦类型中，可以在任意的两个音符类型之间改变当前乐曲的速度，也可以自己设定开始改变的时间，单位为小节，这样可以设定更加精确的速度变化的开始时间。速度变化类型可以作用于和弦类型，乐曲类型和音轨类型，并且在写入MIDI文件后也会作为MIDI事件存储在MIDI文件中。
+
+在基础语法的章节有关于速度变化类型的详细介绍，这里是我整理的网址:
+
+[速度变化类型介绍1](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-5-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%BA%94%EF%BC%89#%E5%BE%80%E4%B8%80%E9%A6%96%E6%9B%B2%E5%AD%90%E6%8F%92%E5%85%A5%E5%AE%9E%E6%97%B6%E9%80%9F%E5%BA%A6%E5%8F%98%E5%8C%96)
+
+## pitch_bend (弯音类型)
+弯音类型可以用来实时地改变某一个片段的音符的音高，可以很细微地变化音高。与速度变化类型一样，弯音类型也可以当做音符类型插入到和弦类型中，或者自己设定开始变化音高的时间，单位为小节。速度变化类型可以作用于和弦类型，乐曲类型和音轨类型，并且在写入MIDI文件后也会作为MIDI事件存储在MIDI文件中。
+
+在基础语法的章节有关于弯音类型的详细介绍，这里是我整理的网址:
+
+[弯音类型介绍1](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-5-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%BA%94%EF%BC%89#%E5%BE%80%E4%B8%80%E9%A6%96%E6%9B%B2%E5%AD%90%E6%8F%92%E5%85%A5%E5%AE%9E%E6%97%B6%E7%9A%84%E5%BC%AF%E9%9F%B3%E6%BB%91%E9%9F%B3%E9%A2%A4%E9%9F%B3%E5%8F%98%E5%8C%96)
+
+## pan (声相类型)
+声相类型是专门用来存储左右声道混音位置的类型，在乐曲类型中使用声相类型可以设置每一个音轨的声相。
+
+在基础语法的章节有关于声相类型的详细介绍，这里是我整理的网址:
+
+[声相类型介绍1](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-6-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E5%85%AD%EF%BC%89#%E6%96%B0%E5%A2%9E%E5%AF%B9%E4%BA%8E%E9%9F%B3%E8%BD%A8%E7%9A%84%E5%B7%A6%E5%8F%B3%E5%A3%B0%E9%81%93%E6%B7%B7%E9%9F%B3%E4%BD%8D%E7%BD%AEpan-position%E5%92%8C%E9%9F%B3%E8%BD%A8%E6%95%B4%E4%BD%93%E9%9F%B3%E9%87%8F%E5%A4%A7%E5%B0%8Fvolume%E8%B0%83%E8%8A%82%E7%9A%84%E6%94%AF%E6%8C%81)
+
+## volume (音量类型)
+音量类型是专门用来存储音轨的整体音量大小的类型，在乐曲类型中使用音量类型可以设置每一个音轨的整体音量大小。
+
+在基础语法的章节有关于声相类型的详细介绍，这里是我整理的网址:
+
+[音量类型介绍1](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-6-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E5%85%AD%EF%BC%89#%E6%96%B0%E5%A2%9E%E5%AF%B9%E4%BA%8E%E9%9F%B3%E8%BD%A8%E7%9A%84%E5%B7%A6%E5%8F%B3%E5%A3%B0%E9%81%93%E6%B7%B7%E9%9F%B3%E4%BD%8D%E7%BD%AEpan-position%E5%92%8C%E9%9F%B3%E8%BD%A8%E6%95%B4%E4%BD%93%E9%9F%B3%E9%87%8F%E5%A4%A7%E5%B0%8Fvolume%E8%B0%83%E8%8A%82%E7%9A%84%E6%94%AF%E6%8C%81)
