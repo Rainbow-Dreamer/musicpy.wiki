@@ -167,7 +167,7 @@ BPM: 150
 channel 0 piano | instrument: Acoustic Grand Piano | start time: 0 | [C4, E4, G4, B4] with interval [0, 0, 0, 0]
 
 # 使用a(n)的语法可以得到一个列表，元素依次为第n个midi通道的和弦类型，乐器类型，BPM，开始时间，
-# 通道编号，通道名称，通道声相，通道音量
+# 通道编号，音轨名称，通道声相，通道音量
 >>> a(1)
 [[C4, E4, G4, B4] with interval [0, 0, 0, 0], 'Acoustic Grand Piano', 150, 0, 0, 'piano', [], []]
 
