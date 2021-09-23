@@ -79,7 +79,7 @@ b = a.with_other_messages([controller_event(controller_number=1, parameter=50)])
 ```
 
 ## Clear midi messages of program changes
-When you read a midi file, often other midi messages is read into `other_messages` as attributes of the musicpy data structure it was converted to. If there is `program_change` messages in it, it will be written to the midi file the same way when it is written again, forcing the instrument of the track to change, which will be done before This can cause problems when you reset the instruments written to the midi file. You can set the value of `nomsg` to `True` in the `write` function that writes to the midi file, so that no other midi messages will be written, but sometimes you want to keep the midi messages of other instruments that are not changed, so what can you do? To solve this problem, you can use the `clear_program_change` function to clear the `program_change` messages of a chord type or a song type individually, so that when you write the midi file again, each track of the midi file will be played according to the instrument you set.
+When you read a midi file, often other midi messages is read into `other_messages` as attributes of the musicpy data structure it was converted to. If there is `program_change` messages in it, it will be written to the midi file the same way when it is written again, forcing the instrument of the track to change, which will be done before This can cause problems when you reset the instruments written to the midi file. You can set the value of `nomsg` to `True` in the `write` function that writes to the midi file, so that no other midi messages will be written, but sometimes you want to keep the midi messages of other instruments that are not changed, so what can you do? To solve this problem, you can use the `clear_program_change` function to clear the `program_change` messages of a chord type or a piece type individually, so that when you write the midi file again, each track of the midi file will be played according to the instrument you set.
 ```python
 a = read('test.mid', mode='all', to_piece=True) # Read a midi file and convert it to an instrument type
 
@@ -97,7 +97,7 @@ b.clear_program_change() # clear program_change messages for chord types
 
 ## Clear other midi messages
 You can use the `clear_other_messages` function to clear all other midi messages for a chord type or a track type, or to filter the clearing by midi message type.  
-If you just want to clear all other midi messages for a chord type or a song type, you can just clear the list of their `other_messages` attributes, or reassign them to an empty list.
+If you just want to clear all other midi messages for a chord type or a piece type, you can just clear the list of their `other_messages` attributes, or reassign them to an empty list.
 ```python
 # Both of these methods can completely empty other midi messages for a chord type or a piece type
 a.other_messages.clear()
@@ -374,7 +374,7 @@ stopall() # Stop the currently playing sound
 ```
 
 ## Move the position of tracks of the piece type by bar length
-You can use the `move` function of a track type to move the entire track of the track type or a specified track to the right or left by a specified measure length. The return value is a new song type.
+You can use the `move` function of a track type to move the entire track of the track type or a specified track to the right or left by a specified measure length. The return value is a new piece type.
 ```python
 move(time=0, ind='all')
 
