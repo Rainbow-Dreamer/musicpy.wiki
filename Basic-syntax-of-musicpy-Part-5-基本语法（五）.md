@@ -159,15 +159,15 @@ b = a * n
 b = a % n
 # 分别对应不同的add模式，可以参考和弦类型的对应的符号化写法的运作逻辑
 
-# 可以使用index值查看一个乐曲类型的某一个midi通道的信息，以1作为第1个midi通道
-# 使用a[n]的语法可以得到第n个midi通道的midi通道编号，midi通道名称，乐器类型，开始时间与和弦类型组成的信息的字符串
+# 可以使用index值查看一个乐曲类型的某一个音轨的信息，以1作为第1个音轨
+# 使用a[n]的语法可以得到第n个音轨类型
 >>> a[1]
 [track] 
 BPM: 150
 channel 0 piano | instrument: Acoustic Grand Piano | start time: 0 | [C4, E4, G4, B4] with interval [0, 0, 0, 0]
-# 使用a(n)的语法可以得到一个列表，元素依次为第n个midi通道的和弦类型，乐器类型，BPM，开始时间
+# 使用a(n)的语法可以得到一个列表，元素依次为第n个midi通道的和弦类型，乐器类型，BPM，开始时间，通道编号，通道名称，通道声相，通道音量
 >>> a(1)
-[[C4, E4, G4, B4] with interval [0, 0, 0, 0], 'Acoustic Grand Piano', 150, 0, [], []]
+[[C4, E4, G4, B4] with interval [0, 0, 0, 0], 'Acoustic Grand Piano', 150, 0, 0, 'piano', [], []]
 
 # 升高/降低整首曲子n个半音，同样也是与音符类型，和弦类型相同的语法，可以使用up/down函数或者+/-的进阶语法
 b = a.up()
@@ -198,16 +198,9 @@ a.add_pitch_bend(value, start_time=1, channel='all', track=0, mode='cents', ind=
 >>> len(a)
 4
 
-# 添加新的midi通道
-a.append(new_track, new_instrument, new_start_time)
-# new_track: 新添加的midi通道的和弦类型
-# new_instrument: 新添加的midi通道的乐器类型
-# new_start_time: 新添加的midi通道的开始时间
-# 由于乐曲类型的channels和track_names可以为None，因此在添加新的midi通道时
-# 只选择接收最重要的信息，如果想要添加新的midi通道的midi通道编号和名称，可以写
-a.channels.append(3)
-a.track_names.append('Harp')
-# 当然在写这些之前你需要确认你在构建当前的乐曲类型时channels和track_names没有设置为None
+# 添加新的音轨
+a.append(new_track)
+# new_track: 新添加的音轨，必须为音轨类型
 ```
 
 ## 按照指定的BPM计算一个和弦类型的实际演奏时间
