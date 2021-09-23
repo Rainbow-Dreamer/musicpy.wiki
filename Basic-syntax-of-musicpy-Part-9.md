@@ -106,7 +106,7 @@ a.other_messages = []
 a.clear_other_messages() # Clear all other midi messages
 a.clear_other_messages(program_change) # clear other midi messages of type program_change
 
-# When a is a music type, similar to the clear_program_change function, there is an apply_tracks argument
+# When a is a piece type, similar to the clear_program_change function, there is an apply_tracks argument
 # The usage is similar, and the default value is True
 ```
 
@@ -385,12 +385,12 @@ ind: index of the track to move, if 'all', then move all tracks, if integer, the
 >>> a.start_times
 [0, 2, 3]
 
-b = a.move(2) # The music type a moves the entire length of 2 bars to the right
+b = a.move(2) # The piece type a moves the entire length of 2 bars to the right
 
 >>> b.start_times
 [2, 4, 5]
 
-c = a.move(2, 1) # the length of the 1st track of the music type a moved 2 bars to the right
+c = a.move(2, 1) # the length of the 1st track of the piece type a moved 2 bars to the right
 
 >>> c.start_times
 [2, 2, 3]
