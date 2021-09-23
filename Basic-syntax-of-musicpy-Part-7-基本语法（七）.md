@@ -157,6 +157,11 @@ print(drum_example)
 >>> [drum] 
     [C2, F#2, E2, F#2, C2, F#2, C2, F#2, E2, F#2, C2, F#2, E2, F#2, C2, F#2, C2, F#2, E2, F#2] with interval [0.125, 0.125, 0.125, 0.125, 0, 0.125, 0, 
     0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0, 0.125, 0, 0.125, 0.125, 0.125]
+
+# 如果在乐曲类型把鼓点类型作为音轨，必须要提取鼓点类型的notes属性作为和弦类型，并且把对应的channel设置为9
+piano1 = C('Cmaj7') % (1, 1/8)
+piece_example = P([piano1, drum_example.notes], [1, 1], channels=[0, 9])
+play(piece_example)
 ```
 
 ## 构建一个和弦进行
