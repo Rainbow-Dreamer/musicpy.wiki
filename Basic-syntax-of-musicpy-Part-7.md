@@ -153,6 +153,12 @@ play(drum_example, 150) # Play the drums at 150bpm
 print(drum_example)
 >> [drum] 
    [C2, F#2, E2, F#2, C2, F#2, C2, F#2, E2, F#2, C2, F#2, E2, F#2, C2, F#2, C2, F#2, C2, F#2, C2, F#2, E2, F#2] with interval [0.125, 0.125, 0.125, 0.125, 0, 0.125, 0, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0, 0.125, 0, 0.125, 0.125, 0.125, 0.125]
+
+# If you use drum type as track in a piece type, you must use the notes attribute of the drum type as chord type,
+# and set the corresponding channel number to 9
+piano1 = C('Cmaj7') % (1, 1/8)
+piece_example = P([piano1, drum_example.notes], [1, 1], channels=[0, 9])
+play(piece_example)
 ```
 
 ## Building a chord progression
