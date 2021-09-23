@@ -117,7 +117,7 @@ The instrument section of the piece class corresponds to instruments 0 to 127 of
 
 The dictionary of the 128 instruments of General Midi can be viewed in the file database.py.
 
-The composition of the piece class (in order of precedence) is
+The parameters of the piece class (in positional order) are:
 
 * tracks: a list of chord types for each track
 
