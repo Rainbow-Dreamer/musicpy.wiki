@@ -184,9 +184,8 @@ new_piece = build(['Acoustic Grand Piano', A, 0, 1, 'piano'],
                   ['Orchestral Harp', B, 2, 3, 'harp'],
                   ['Synth Drum', D, 4, 4, 'drum'],
                   bpm=150)
-
-In addition, the build function can also take the track types as arguments to build the piece type.
 ```
+In addition, the build function can also take the track types as arguments to build the piece type.
 
 ## Get a list of all the notes of a scale according to the standard notation
 When we represent a scale, most commonly the major and minor scales, we usually prefer to use the standard notation to represent each note of the scale, which is a seven-note scale in which  
