@@ -208,20 +208,20 @@ note names have one and only one, making the arithmetic logic more concise. Howe
 S('Gb major').standard()
 >>> ['Gb', 'Ab', 'Bb', 'Cb', 'Db', 'Eb', 'F']
 S('D# major').standard()
->> ['D#', 'E#', 'Fx', 'G#', 'A#', 'B#', 'Cx']
+>>> ['D#', 'E#', 'Fx', 'G#', 'A#', 'B#', 'Cx']
 S('Eb major').standard()
->> ['Eb', 'F', 'G', 'Ab', 'Bb', 'C', 'D']
+>>> ['Eb', 'F', 'G', 'Ab', 'Bb', 'C', 'D']
 S('C# minor').standard()
->> ['C#', 'D#', 'E', 'F#', 'G#', 'A', 'B']
+>>> ['C#', 'D#', 'E', 'F#', 'G#', 'A', 'B']
 S('Ab minor').standard()
->> ['Ab', 'Bb', 'Cb', 'Db', 'Eb', 'Fb', 'Gb']
+>>> ['Ab', 'Bb', 'Cb', 'Db', 'Eb', 'Fb', 'Gb']
 S('C minor').standard()
 >>> ['C', 'D', 'Eb', 'F', 'G', 'Ab', 'Bb']
 ```
 There is also the relative_note function, which takes two arguments, both of which are strings that represent the sound name, and can return the name of the subsequent sound using the standard sound name notation for the preceding sound name. For example
 ```python
 relative_note('C', 'D')
->> Dbb
+>>> Dbb
 relative_note('A', 'A#')
 >>> A♮
 relative_note('F', 'E')
