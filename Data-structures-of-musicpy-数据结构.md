@@ -191,6 +191,6 @@ scale(音阶类)的构成:
 ## volume (音量类型)
 音量类型是专门用来存储音轨的整体音量大小的类型，在乐曲类型中使用音量类型可以设置每一个音轨的整体音量大小。
 
-在基础语法的章节有关于声相类型的详细介绍，这里是我整理的网址:
+在基础语法的章节有关于音量类型的详细介绍，这里是我整理的网址:
 
 [音量类型介绍1](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-6-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E5%85%AD%EF%BC%89#%E6%96%B0%E5%A2%9E%E5%AF%B9%E4%BA%8E%E9%9F%B3%E8%BD%A8%E7%9A%84%E5%B7%A6%E5%8F%B3%E5%A3%B0%E9%81%93%E6%B7%B7%E9%9F%B3%E4%BD%8D%E7%BD%AEpan-position%E5%92%8C%E9%9F%B3%E8%BD%A8%E6%95%B4%E4%BD%93%E9%9F%B3%E9%87%8F%E5%A4%A7%E5%B0%8Fvolume%E8%B0%83%E8%8A%82%E7%9A%84%E6%94%AF%E6%8C%81)
