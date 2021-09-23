@@ -176,7 +176,8 @@ new_piece = piece([A1, B1, C1, D1],
                   ['piano', 'bass', 'harp', 'drum'])
 ```
 Using the build function, it is possible to construct piece types with an alternative syntax, one that puts all the information for one track in a list as track 1, all the information for the next track in the next list as track 2
-and so on, with the order of the parameters for each track's information being [chord type, instrument (optional), start time (in bars) (optional), track number (optional), track name (optional), pan (optional), volume (optional)].  
+and so on, with the order of the parameters for each track's information being:  
+`[chord type, instrument (optional), start time (in bars) (optional), track number (optional), track name (optional), pan (optional), volume (optional)]`  
 The build function can receive a list of any number of tracks. The default value for the speed of the track (BPM) is 80. To specify the speed of the track, you must use the keyword argument bpm=speed, which can be written, for example, as
 ```python
 new_piece = build([A1, 'Acoustic Grand Piano', 0, 1, 'piano'],
