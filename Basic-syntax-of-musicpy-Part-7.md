@@ -151,7 +151,7 @@ drum_example = drum('0,1,2,1,0;1,0;1,2,1,{2}')
 # where 0,1,2 means bass drum, pedal and snare respectively, so 0;1 means bass drum and pedal playing at the same time
 play(drum_example, 150) # Play the drums at 150bpm
 print(drum_example)
->> [drum] 
+>>> [drum] 
    [C2, F#2, E2, F#2, C2, F#2, C2, F#2, E2, F#2, C2, F#2, E2, F#2, C2, F#2, C2, F#2, C2, F#2, C2, F#2, E2, F#2] with interval [0.125, 0.125, 0.125, 0.125, 0, 0.125, 0, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0, 0.125, 0, 0.125, 0.125, 0.125, 0.125]
 
 # If you use drum type as track in a piece type, you must use the notes attribute of the drum type as chord type,
@@ -270,10 +270,10 @@ print('E4' in S('C major', 5))
 # you can use 'E4' in S('C major', 5).getScale()
 
 print('A#' in S('Bb major')) # If it's a homophonic allophone (under the standard of the twelve averages), it will be judged as contained and return True
->> True
+>>> True
 
 print(N('A#') in S('Bb major'))
->> True
+>>> True
 
 print(N('C5') in S('Bb major', 5))
 >>> True
