@@ -197,7 +197,7 @@ a.add_pitch_bend(value, time=1, channel='all', track=0, mode='cents', ind=None)
 # mode: the unit of the bend information, as explained in detail before
 # ind: the position where the bend information is inserted, if start_time is set, then the position of start_time is used
 
-# View the number of midi channels of the music type
+# View the number of midi channels of the piece type
 >> len(a)
 4
 
