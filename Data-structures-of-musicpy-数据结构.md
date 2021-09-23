@@ -138,3 +138,11 @@ scale(音阶类)的构成:
 平行调，负面和声（镜像和声），按照级数提取和弦走向，按照指定调式进行转调，从某一级的音得到衍生调式, 
 得到标准化的音名标记（每个调里的音名的升降记号）等等。关于具体的细节，我在基础语法和如何使用的部分会详细讲解。
 
+## piece (乐曲类型)
+当我们需要写有多个音轨以及每个音轨有自己的乐器的曲子时，可以使用乐曲类型，一个乐曲类型的实例可以存储任意多个音轨，每个音轨可以有自己的乐器，也可以通过midi信息随时改变乐器。在基础语法的章节有关于乐曲类型的详细介绍，这里是我整理的网址:
+
+[乐曲类型介绍1](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-3-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%B8%89%EF%BC%89#piece%E7%B1%BB%E4%B9%90%E6%9B%B2%E7%B1%BB%E5%9E%8B%E7%94%A8%E6%9D%A5%E5%A4%84%E7%90%86%E5%A4%9A%E4%B8%AA%E9%9F%B3%E8%BD%A8%E4%BB%A5%E5%8F%8A%E6%AF%8F%E4%B8%AA%E9%9F%B3%E8%BD%A8%E6%9C%89%E8%87%AA%E5%B7%B1%E7%9A%84%E4%B9%90%E5%99%A8%E7%9A%84%E6%9B%B2%E5%AD%90)
+
+[乐曲类型介绍2](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-5-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%BA%94%EF%BC%89#piece%E7%B1%BB%E5%9E%8B%E7%9A%84%E7%BC%96%E8%BE%91%E6%93%8D%E4%BD%9C%E4%B8%80%E8%A7%88)
+
+[乐曲类型介绍3](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-4-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E5%9B%9B%EF%BC%89#%E6%9E%84%E5%BB%BA%E4%B9%90%E6%9B%B2%E7%B1%BB%E5%9E%8B%E5%8F%AF%E4%BB%A5%E4%BD%BF%E7%94%A8%E5%8F%A6%E4%B8%80%E7%A7%8D%E8%AF%AD%E6%B3%95%E7%9B%B8%E5%AF%B9%E6%9B%B4%E7%9B%B4%E8%A7%82%E4%B8%80%E7%82%B9)
