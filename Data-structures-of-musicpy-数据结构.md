@@ -139,10 +139,28 @@ scale(音阶类)的构成:
 得到标准化的音名标记（每个调里的音名的升降记号）等等。关于具体的细节，我在基础语法和如何使用的部分会详细讲解。
 
 ## piece (乐曲类型)
-当我们需要写有多个音轨以及每个音轨有自己的乐器的曲子时，可以使用乐曲类型，一个乐曲类型的实例可以存储任意多个音轨，每个音轨可以有自己的乐器，也可以通过midi信息随时改变乐器。在基础语法的章节有关于乐曲类型的详细介绍，这里是我整理的网址:
+当我们需要写有多个音轨以及每个音轨有自己的乐器的曲子时，可以使用乐曲类型，一个乐曲类型的实例可以存储任意多个音轨，每个音轨可以有自己的乐器，也可以通过midi信息随时改变乐器。
+
+在基础语法的章节有关于乐曲类型的详细介绍，这里是我整理的网址:
 
 [乐曲类型介绍1](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-3-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%B8%89%EF%BC%89#piece%E7%B1%BB%E4%B9%90%E6%9B%B2%E7%B1%BB%E5%9E%8B%E7%94%A8%E6%9D%A5%E5%A4%84%E7%90%86%E5%A4%9A%E4%B8%AA%E9%9F%B3%E8%BD%A8%E4%BB%A5%E5%8F%8A%E6%AF%8F%E4%B8%AA%E9%9F%B3%E8%BD%A8%E6%9C%89%E8%87%AA%E5%B7%B1%E7%9A%84%E4%B9%90%E5%99%A8%E7%9A%84%E6%9B%B2%E5%AD%90)
 
 [乐曲类型介绍2](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-5-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%BA%94%EF%BC%89#piece%E7%B1%BB%E5%9E%8B%E7%9A%84%E7%BC%96%E8%BE%91%E6%93%8D%E4%BD%9C%E4%B8%80%E8%A7%88)
 
 [乐曲类型介绍3](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-4-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E5%9B%9B%EF%BC%89#%E6%9E%84%E5%BB%BA%E4%B9%90%E6%9B%B2%E7%B1%BB%E5%9E%8B%E5%8F%AF%E4%BB%A5%E4%BD%BF%E7%94%A8%E5%8F%A6%E4%B8%80%E7%A7%8D%E8%AF%AD%E6%B3%95%E7%9B%B8%E5%AF%B9%E6%9B%B4%E7%9B%B4%E8%A7%82%E4%B8%80%E7%82%B9)
+
+## track (音轨类型)
+音轨类型是用来存储乐曲类型中单个音轨的信息的数据结构，虽然乐曲类型本身并不是由音轨类型构成的，但是音轨类型可以从乐曲类型中提取出来，也可以添加到乐曲类型中，音轨类型本身也可以直接播放和写入MIDI文件。
+
+在基础语法的章节有关于音轨类型的详细介绍，这里是我整理的网址:
+
+[音轨类型介绍1](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-6-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E5%85%AD%EF%BC%89#%E6%96%B0%E5%A2%9E%E9%9F%B3%E8%BD%A8track%E7%B1%BB%E5%9E%8B)
+
+## drum (鼓点类型)
+鼓点类型是一种特殊的数据结构，专门用来表示鼓点，也就是打击乐节奏，鼓点类型本质上与和弦类型很相似，其内部也是存储音符类型，在写入MIDI文件时可以对应到鼓的轨道的不同类型的鼓点上。鼓点类型最大的特点是在构建时可以使用一种独特的语法来写鼓点。这种语法比较简洁，不用考虑不同音高的音符对应到的是MIDI文件中的哪个类型的鼓点，而且支持一定程度上的批处理的操作。
+
+在基础语法的章节有关于鼓点类型的详细介绍，这里是我整理的网址:
+
+[鼓点类型介绍1](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-7-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%B8%83%EF%BC%89#%E6%96%B0%E5%A2%9E%E9%BC%93%E7%82%B9%E7%B1%BB%E5%9E%8B%E7%9A%84%E6%94%AF%E6%8C%81%E4%BB%A5%E5%8F%8A%E4%B8%80%E5%A5%97%E5%85%A8%E6%96%B0%E7%9A%84%E5%86%99%E9%BC%93%E7%82%B9%E7%9A%84%E8%AF%AD%E6%B3%95)
+
+[鼓点类型介绍2](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-7-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%B8%83%EF%BC%89#%E9%BC%93%E7%82%B9%E7%B1%BB%E5%9E%8B%E7%9A%84%E6%9E%84%E5%BB%BA%E4%B8%8E%E7%94%A8%E6%B3%95%E4%BB%8B%E7%BB%8D)
