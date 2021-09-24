@@ -195,7 +195,7 @@ or
 ```python
 A | n
 ```
-
+Regarding the current definition of rest in musicpy, rest itself is a data structure that can be constructed with `rest(duration)` and can be added to chord types, but it is only reflected in the note interval and does not exist in the note list of the chord type itself; rests are only meaningful when constructing chord types.
 
 ## Chord name parsing structure
 
