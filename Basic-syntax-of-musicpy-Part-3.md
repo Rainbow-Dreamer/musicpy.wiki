@@ -123,7 +123,7 @@ The parameters of the piece class (in positional order) are:
 
 * instruments_list: a list of instruments for each track
 
-* tempo: the tempo of the track (BPM)
+* bpm: the tempo of the track (BPM)
 
 * start_times: a list of the start times of each track (in bars)
 
@@ -148,7 +148,7 @@ C4 = chord('G3, G3, G3, G3') % ([3/8,1/8,1/4,1/4], [3/8,1/8,1/4,1/4]) % 4
 
 new_piece = piece(tracks=[C1, C2, C3, C4],
                   instruments_list=['Acoustic Grand Piano', 'Electric Bass (finger)', 'Orchestral Harp', 'Synth Drum'],
-                  tempo=120,
+                  bpm=120,
                   start_times=[0, 2, 2, 6],
                   track_names=['piano', 'bass', 'harp', 'drum'])
 
