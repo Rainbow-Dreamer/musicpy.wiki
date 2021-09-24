@@ -166,7 +166,7 @@ print(a[1]) # 打印出第1条音轨
     instrument: Acoustic Grand Piano | start time: 0 | [C4, E4, G4] with interval [0, 0, 0]
 
 # 音轨类型的构建语法
-b = track(content, instrument, start_time, tempo=None, track_name=None, channel=None, name=None, pan=None, volume=None)
+b = track(content, instrument, start_time, bpm=None, track_name=None, channel=None, name=None, pan=None, volume=None)
 # content为和弦类型，之后的其他参数可以参考乐曲类型的参数
 
 c = build(track(A1, 1, 0),
