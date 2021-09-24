@@ -146,7 +146,7 @@ piece类型(乐曲类型)可以存储一整首多个不同乐器和不同midi通
 # 首先构建一个乐曲类型，A1, B1, C1, D1都是已经写好的和弦类型
 a = piece(tracks=[A1, B1, C1, D1],
           instruments_list=[1, 35, 1, 49],
-          tempo=150,
+          bpm=150,
           start_times=[0, 8, 8, 16],
           channels=[0,1,9,2],
           track_names=['piano', 'electric bass', 'drums', 'strings'])
