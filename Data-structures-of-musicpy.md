@@ -34,7 +34,7 @@ A5
 ```
 represents the note name and the number of octaves, which together determine the pitch.
 
-The composition of note (note class):
+The composition of note type:
 
 - name: the name of the note (C, D, E, G#, Gb, ...) , a string representing the name of the note
 
@@ -46,36 +46,34 @@ The composition of note (note class):
 
 - degree: the pitch number of a note, C0 is 12, each octave has 12 notes, for example, the pitch number of C1 is 24, the pitch number of D1 is 26, the pitch number of C5 is 72, and so on, each note will automatically calculate its own pitch number corresponding to its name and octave number and store it, which is very useful afterwards. (The pitch number is the midi number that corresponds to the note in the common standard for midi files)
 
-Because of this basic property of pitch number, the note class itself is equivalent to a pure number, i.e. it can be used as a pure number, and the chord class is a collection of note classes.
-It also means that the chord class itself is equivalent to a set of all numbers, and can be treated as a vector or even a matrix
-(For example, the concatenation of multiple chords can be seen as a concatenation of vectors, and therefore as a matrix).
-Therefore, the data structures of this language are designed in such a way that notes, chords, and scales can be used for mathematical operations.
-For example, operations in the field of linear algebra, operations in the field of discrete mathematics, and so on. It is also possible to build a set of algorithms for musical logic based on the data structure of the language.
-It is possible to combine pure mathematical logic to perform various aspects of musical analysis. Many experiments in the field of modern music, such as sequentialism, incidental music, and postmodernism (e.g., minimalist music), have been developed.
-Post-modernist music (e.g., minimalist music) can all theoretically be created rigorously on the basis of the purely digital data structures of this language.
-Even without mentioning experimental music, the language can be used to write any classical, jazz, or pop music.
+Because of this basic property of pitch number, the note class itself is equivalent to a pure number, i.e. it can be used as a pure number, and the chord class is a collection of note classes. It also means that the chord class itself is equivalent to a set of all numbers, and can be treated as a vector or even a matrix (For example, the concatenation of multiple chords can be seen as a concatenation of vectors, and therefore as a matrix). Therefore, the data structures of this language are designed in such a way that notes, chords, and scales can be used for mathematical operations. For example, operations in the field of linear algebra, operations in the field of discrete mathematics, and so on. It is also possible to build a set of algorithms for musical logic based on the data structure of the language. It is possible to combine pure mathematical logic to perform various aspects of musical analysis. Many experiments in the field of modern music, such as sequentialism, incidental music, and postmodernism (e.g., minimalist music), have been developed. Post-modernist music (e.g., minimalist music) can all theoretically be created rigorously on the basis of the purely digital data structures of this language. Even without mentioning experimental music, the language can be used to write any classical, jazz, or pop music.
 
 
 ## chord
-This should be the most important class. In musicpy, a chord class is defined as "a set of notes", which is perhaps more general than the definition of a chord in music theory.
-This definition is perhaps more general than the definition of chords in music theory, because a complete piece of music can fit into a chord class, and it does in this library2333
+This should be the most important class. In musicpy, a chord class is defined as "a set of notes", which is perhaps more general than the definition of a chord in music theory. This definition is perhaps more general than the definition of chords in music theory, because a complete piece of music can fit into a chord class, and it does in this library.
 
-To initialize a chord instance, you just need to give a list of notes. You can also set the duration (the length of all notes), the
-interval (the interval between notes, expressed as a list). One of the more user-friendly things here is that you don't need to initialize the note list with the note class first.
-Instead, you can just write the names of the notes (strings).
+To initialize a chord instance, you just need to give a list of notes. You can also set the duration (the length of all notes), the interval (the interval between notes, expressed as a list). One of the more user-friendly things here is that you don't need to initialize the note list with the note class first. Instead, you can just write the names of the notes (strings).
 
-For example. 
+For example:
 ```python
 Cmaj7 = chord(['C5', 'E5', 'G5', 'B5'])
 ```
 
-This writes a C major seventh chord. We can play this chord with the play function: play(Cmaj7)
+This writes a C major seventh chord.
+
+(There are many more ways of constructing chord types, which could be written more concisely than here, you can refer to the basic syntax chapters for details)
+
+We can play this chord with the play function:
+```python
+play(Cmaj7)
+```
+
 This C major seventh chord is represented as follows.
 ```python
 [C5, E5, G5, B5] with interval [0, 0, 0, 0]
 ```
 
-Composition of chord (chord class):
+The composition of chord type:
 
 - notes: a list of all the notes of the chord (or piece)
 
@@ -84,6 +82,8 @@ Composition of chord (chord class):
 - interval: The interval between each two consecutive notes, in bars, as a list of note intervals (if initialized as an integer, set all intervals to this integer)
 
 - rootpitch: If the element of the note list is not a note type, but a string representing a note, it will be converted to a note type using the toNote function. If the note string does not have an octave, but only the name of the note, the rootpitch will be used as the octave of the note, with a default value of 4.
+
+- start_time: The start time of the chord type, you can understand it as the rest from the beginning to the beginning of the first note.
 
 
 ## scale
@@ -120,7 +120,7 @@ scale notes: [C5, D5, D#5, F5, G5, G#5, A#5, C6]
 etc.
 The scaleTypes in database.py are all musicpy's own scales, but users can also customize their own scales.
 
-The composition of scale (scale class):
+The composition of scale type:
 
 - start: The main note of the scale (start note), which is a note class
 
@@ -134,8 +134,7 @@ The composition of scale (scale class):
 
 - pitch: When the start (the main note of the scale) has only the name of the note and no octave when building the scale, pitch is used as the octave of the main note of the scale, the default value is 4.
 
-The built-in methods of the scale class are rich in musical logic functions, such as harmonic functions, tonic chord, dominant chord, subdominant chord, secondary dominant chord of a degree, and so on.
-Extraction of natural triads and natural seventh chords from the scale in a certain number of steps, modulation in a circle of fifths in a certain number of steps in clockwise or counterclockwise direction, relative key, parallel key, negative harmony (mirror harmony), chord progression extraction by step, modulation to a specified key, derivation of the key from a degree of the note and get the standardized note name notation (the sharp and flat notation of the note names in each key), etc. I will explain the details in the section on basic syntax and how to use it.
+The built-in methods of the scale class are rich in musical logic functions, such as harmonic functions, tonic chord, dominant chord, subdominant chord, secondary dominant chord of a degree, and so on. Extraction of natural triads and natural seventh chords from the scale in a certain number of steps, modulation in a circle of fifths in a certain number of steps in clockwise or counterclockwise direction, relative key, parallel key, negative harmony (mirror harmony), chord progression extraction by step, modulation to a specified key, derivation of the key from a degree of the note and get the standardized note name notation (the sharp and flat notation of the note names in each key), etc. I will explain the details in the section on basic syntax and how to use it.
 
 ## piece
 When we need to write a piece with multiple tracks and each track with its own instrument, we could use the piece type. An instance of the piece type can store any number of tracks, and each track can have its own instrument, and the instrument can be changed at any time via midi messages.
