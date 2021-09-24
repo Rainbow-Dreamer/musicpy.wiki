@@ -96,7 +96,7 @@ a = a.set(1/8,1/8,80)
 a = a % (1/8,1/8,80)
 ```
 
-## Reading midi files will now also read tempo change information and pitch bend messages
+## Reading midi files will now also read tempo change and pitch bend messages
 In the current version of musicpy, when reading a midi file with the `read` function, it also reads the real-time velocity change and pitch bend messages of the midi file.  
 It is converted to tempo type and pitch_bend type, and the time of occurrence parameter is stored in the information, so that when the `play` function is used again to play  
 chord type after reading the midi file, it will reproduce exactly the real time tempo changes and pitch bends of the original midi file.
@@ -184,15 +184,15 @@ b = a - 2
 a.add_tempo_change(bpm=100, start_time=None, ind=None, track_ind=None)
 # bpm: the speed you want to change to, in BPM
 # start_time: time when the speed change occurs, in bars, if not set then ind prevails
-# ind: the position where the speed change information is inserted, needs to be used with track_ind
-# track_ind: you can choose how many midi channels to insert the speed information, with 0 as the first midi channel, ind is the selected midi channel in the first position
-# If ind and track_ind are not set, then by default the speed change information is added to the end of the first midi channel
+# ind: the position where the tempo change message is inserted, needs to be used with track_ind
+# track_ind: you can choose how many midi channels to insert the tempo change message, with 0 as the first midi channel, ind is the selected midi channel in the first position
+# If ind and track_ind are not set, then by default the tempo change message is added to the end of the first midi channel
 
 # You can add real-time pitch bend to the specified position (pitch bend can simulate the effect of note bend, glissando, vibrato, etc.)
 a.add_pitch_bend(value, time=1, channel='all', track=0, mode='cents', ind=None)
 # value: the amount of pitch change of the note
 # start_time: the time at which the pitch change of the note occurs, in bars
-# channel: select the channel to insert the pitch bend information into, 0 is the first midi channel, if 'all' then the same pitch bend information is inserted into all midi channels
+# channel: select the channel to insert the pitch bend message into, 0 is the first midi channel, if 'all' then the same pitch bend message is inserted into all midi channels
 # track: midi track, normally no need to set it
 # mode: the unit of the pitch bend messages, as explained in detail before
 # ind: the position where the pitch bend messages is inserted, if start_time is set, then the position of start_time is used
