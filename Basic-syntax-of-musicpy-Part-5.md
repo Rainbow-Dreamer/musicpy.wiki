@@ -1,10 +1,10 @@
 ## This section I will talk about some new features added in the beginning of 2021 (date of typing now: 2021/2/2)
 ## Contents
 - [Inserting real-time tempo changes into a piece](#Inserting-real-time-tempo-changes-into-a-piece)
-- [Inserting real time bends, glissandos, and vibrato changes into a piece](#Inserting-real-time-bends-glissandos-and-vibrato-changes-into-a-piece)
+- [Inserting real time pitch bends, glissandos, and vibrato changes into a piece](#Inserting-real-time-pitch-bends-glissandos-and-vibrato-changes-into-a-piece)
 - [Another way to set the volume of a chord type](#Another-way-to-set-the-volume-of-a-chord-type)
 - [You can use the setvolume method to set the volume of a chord type](#You-can-use-the-setvolume-method-to-set-the-volume-of-a-chord-type)
-- [Reading midi files will now also read tempo change information and bend information](#Reading-midi-files-will-now-also-read-tempo-change-information-and-bend-information)
+- [Reading midi files will now also read tempo change and pitch bend messages](#Reading-midi-files-will-now-also-read-tempo-change-and-pitch-bend-messages)
 - [Removing all types of a chord type except note types](#Removing-all-types-of-a-chord-type-except-note-types)
 - [Read a midi file converted to a piece type (with instrument information for each midi channel)](#read-a-midi-file-converted-to-a-piece-type-with-instrument-information-for-each-midi-channel)
 - [Get the chord type according to the guitar's fret count and guitar tuning standard](#Get-the-chord-type-according-to-the-guitars-fret-count-and-guitar-tuning-standard)
@@ -48,18 +48,18 @@ a = chord('C5, D5, E5, F5, G5, A5, B5, C6, tempo;150;1.5') % (1/8,1/8)
 
 ```
 
-## Inserting real time bends, glissandos, and vibrato changes into a piece
-You can use the pitch_bend type (bend type) to insert into a chord type, which can change the pitch of a note in a fragment in real time, and can change the pitch very subtly.
+## Inserting real time pitch bends, glissandos, and vibrato changes into a piece
+You can use the pitch_bend type to insert into a chord type, which can change the pitch of a note in a fragment in real time, and can change the pitch very subtly.
 When constructing the pitch_bend type, three different units can be selected using the mode parameter:
 * semitone (any integer, decimal or fraction between -2 and 2, not including -2 and 2 itself)
 * Tone cents (1 semitone = 100 tone cents, any integer, decimal or fraction between -200 and 200, excluding -200 and 200 itself, tone cents is the default unit)
-* midi bend value (any integer between -8192 and 8192, excluding -8192 and 8192 itself)
+* midi pitch bend value (any integer between -8192 and 8192, excluding -8192 and 8192 itself)
 ```python
 # Syntax for constructing pitch_bend types
 pitch_bend(value, start_time=None, channel=None, track=0, mode='cents')
 # mode == 'cents' selects cents as unit, default value, mode selects cents as unit if not set
 # mode == 'semitones' selects semitones as the unit
-# mode == 'values' selects midi bend values as the unit
+# mode == 'values' selects midi pitch bend values as the unit
 # value: the amount of pitch change of the note
 # start_time: the position of the pitch change of the note in bars, if not set, the exact position of the pitch_bend type inserted into the chord type
 # channel: midi channel for the pitch change of the note, usually not needed
@@ -96,10 +96,10 @@ a = a.set(1/8,1/8,80)
 a = a % (1/8,1/8,80)
 ```
 
-## Reading midi files will now also read tempo change information and bend information
-In the current version of musicpy, when reading a midi file with the `read` function, it also reads the real-time velocity change and bend information of the midi file.  
+## Reading midi files will now also read tempo change information and pitch bend messages
+In the current version of musicpy, when reading a midi file with the `read` function, it also reads the real-time velocity change and pitch bend messages of the midi file.  
 It is converted to tempo type and pitch_bend type, and the time of occurrence parameter is stored in the information, so that when the `play` function is used again to play  
-chord type after reading the midi file, it will reproduce exactly the real time velocity changes and bends of the original midi file.
+chord type after reading the midi file, it will reproduce exactly the real time tempo changes and pitch bends of the original midi file.
 
 ## Removing all types of a chord type except note types
 If you want to keep only the note types of a chord type and remove all other types (such as tempo types, pitch_bend types, etc.)  
@@ -110,7 +110,7 @@ a = a.only_notes()
 ```
 
 ## Read a midi file converted to a piece type (with instrument information for each midi channel)
-The `read` function now has the ability to convert each midi channel's instrument type and notes, tempo changes, bends, etc. into a piece type when reading the midi file. The converted piece type stores the names of all the midi channels, the midi channel number, the notes, the instrument type, the start time, the tempo, and any tempo change and bend information can be edited using all functions of musicpy's music theory system.
+The `read` function now has the ability to convert each midi channel's instrument type and notes, tempo changes, pitch bends, etc. into a piece type when reading the midi file. The converted piece type stores the names of all the midi channels, the midi channel number, the notes, the instrument type, the start time, the tempo, and any tempo changes and pitch bends messages can be edited using all functions of musicpy's music theory system.
 ```python
 # Set the to_piece parameter to True and the mode parameter to 'all' to convert the entire midi file to a piece type
 a = read('example.mid', mode='all', to_piece=True)
@@ -147,7 +147,7 @@ You can also do a lot of editing on the whole genre level.
 # First build a piece type, A1, B1, C1, D1 are all chord types already written
 a = piece(tracks=[A1, B1, C1, D1],
           instruments_list=[1, 35, 1, 49],
-          tempo=150,
+          bpm=150,
           start_times=[0, 8, 8, 16],
           channels=[0,1,9,2],
           track_names=['piano', 'electric bass', 'drums', 'strings'])
@@ -188,14 +188,14 @@ a.add_tempo_change(bpm=100, start_time=None, ind=None, track_ind=None)
 # track_ind: you can choose how many midi channels to insert the speed information, with 0 as the first midi channel, ind is the selected midi channel in the first position
 # If ind and track_ind are not set, then by default the speed change information is added to the end of the first midi channel
 
-# You can add real-time bend to the specified position (pitch bend can simulate the effect of note bend, glissando, vibrato, etc.)
+# You can add real-time pitch bend to the specified position (pitch bend can simulate the effect of note bend, glissando, vibrato, etc.)
 a.add_pitch_bend(value, time=1, channel='all', track=0, mode='cents', ind=None)
 # value: the amount of pitch change of the note
 # start_time: the time at which the pitch change of the note occurs, in bars
 # channel: select the channel to insert the pitch bend information into, 0 is the first midi channel, if 'all' then the same pitch bend information is inserted into all midi channels
 # track: midi track, normally no need to set it
-# mode: the unit of the bend information, as explained in detail before
-# ind: the position where the bend information is inserted, if start_time is set, then the position of start_time is used
+# mode: the unit of the pitch bend messages, as explained in detail before
+# ind: the position where the pitch bend messages is inserted, if start_time is set, then the position of start_time is used
 
 # View the number of midi channels of the piece type
 >> len(a)
