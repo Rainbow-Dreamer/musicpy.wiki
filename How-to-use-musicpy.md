@@ -90,7 +90,7 @@ In fact, the write function is used in the play function, which then calls the c
 
 ```python
 write(name_of_midi, current_chord, bpm=80, track_ind=0, channel=0,
-      start_time=0, track_num=1, instrument=None, i=None, save_as_file=True, midi_io=None,
+      start_time=None, track_num=1, instrument=None, i=None, save_as_file=True, midi_io=None,
       **other_args, msg=None, nomsg=False)
 ```
 
@@ -104,7 +104,7 @@ write(name_of_midi, current_chord, bpm=80, track_ind=0, channel=0,
 
 * channel: the channel number you want to write to, note that 9 corresponds to the drum track.
 
-* start_time: the start time of the track to be written (in bars).
+* start_time: the start time of the track to be written (in bars), if it is None, then use the start_time attribute of the chord type.
 
 * track_num: the number of tracks in the midi file you want to write.
 
