@@ -176,7 +176,7 @@ The pitch bend type can be used to change the pitch of notes of a fragment in re
 
 There are detailed introductions of pitch bend type in the basic syntax chapters, here are the links I sort out:
 
-[pitch bend type introduction 1](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-5#inserting-real-time-bends-glissandos-and-vibrato-changes-into-a-piece)
+[pitch bend type introduction 1](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-5#inserting-real-time-pitch-bends-glissandos-and-vibrato-changes-into-a-piece)
 
 ## pan
 The pan type is a type specifically used to store the position of the left and right channel mixing. Using the pan types in the piece type allows you to set the pan of each track.
