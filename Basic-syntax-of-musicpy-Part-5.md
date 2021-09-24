@@ -20,8 +20,8 @@
 - [Get the most occurrences of a chord type](#Get-the-most-occurrences-of-a-chord-type)
 
 ## Inserting real-time tempo changes into a piece
-You can use tempo types (velocity types) to insert into a chord type, and you can set the exact position where the tempo type is inserted.  
-It is also possible to directly follow the position of the insertion as the position of the velocity change. Inserting a real-time tempo change allows you to dynamically change the tempo of your piece.
+You can use tempo types to insert into a chord type, and you can set the exact position where the tempo type is inserted.  
+It is also possible to directly follow the position of the insertion as the position of the tempo change. Inserting a real-time tempo change allows you to dynamically change the tempo of your piece.
 ```python
 # tempo type construction
 tempo(bpm, start_time=None)
@@ -97,7 +97,7 @@ a = a % (1/8,1/8,80)
 ```
 
 ## Reading midi files will now also read tempo change and pitch bend messages
-In the current version of musicpy, when reading a midi file with the `read` function, it also reads the real-time velocity change and pitch bend messages of the midi file.  
+In the current version of musicpy, when reading a midi file with the `read` function, it also reads the real-time tempo change and pitch bend messages of the midi file.  
 It is converted to tempo type and pitch_bend type, and the time of occurrence parameter is stored in the information, so that when the `play` function is used again to play  
 chord type after reading the midi file, it will reproduce exactly the real time tempo changes and pitch bends of the original midi file.
 
