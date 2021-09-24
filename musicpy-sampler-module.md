@@ -183,7 +183,7 @@ part1_harmony = part1_bass + perfect_fifth
 drums = drum('0,1,2,1,0,1,2,1').notes
 drums.setvolume(80)
 current_song = P([part1 % 2 | (part1 + octave) % 2, part1_bass % 4, part1_harmony % 2, drums % 4],
-                 tempo=120,
+                 bpm=120,
                  start_times=[0, 0, 4, 4.03],
                  channels=[0, 1, 1, 2])
 new_song.play(current_song) # play the piece type current_song
