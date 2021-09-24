@@ -92,7 +92,7 @@ bpm, A, start_time = read('Clair de Lune.mid')
 
 ```python
 write(name_of_midi, current_chord, bpm=80, track_ind=0, channel=0,
-      start_time=0, track_num=1, instrument=None, i=None, save_as_file=True, midi_io=None,
+      start_time=None, track_num=1, instrument=None, i=None, save_as_file=True, midi_io=None,
       **other_args, msg=None, nomsg=False)
 ```
 
@@ -106,7 +106,7 @@ write(name_of_midi, current_chord, bpm=80, track_ind=0, channel=0,
 
 * channel: 想要写入的频道编号，需要注意的是9对应的是鼓的轨道。
 
-* start_time: 想要写入的曲子的起始时间（单位为小节）。
+* start_time: 想要写入的曲子的起始时间（单位为小节），如果为None，则使用和弦类型自带的start_time。
 
 * track_num: 想要写入的midi文件的轨道数量。
 
