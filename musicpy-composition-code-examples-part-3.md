@@ -21,7 +21,7 @@ synth1 = synth11
 
 result = P([bass1, guitar1, drum1, synth1],
            [34, 31, 1, 91],
-           tempo=165,
+           bpm=165,
            channels=[0,1,9,2],
            start_times=[0,0,0,4])
 
@@ -118,7 +118,7 @@ drum1.interval[10] = 0
 drum1.setvolume(112)
 result = piece([guitar%2 | guitar2, bass, string1, rhythm_guitar,drum1%4 + 2],
                [2, 34, 49, 31, 1],
-               tempo=165,
+               bpm=165,
                start_times=[0, 4-3/8, 12, 16, 16],
                channels=[0,1,2,3,9])
 play(result-2)
@@ -131,7 +131,7 @@ result = P([arp('C', second_half=True, intervals=1/8).cut(1, 3)|
             arp('D/F#', second_half=True, intervals=1/8).cut(1, 3),
             translate('A2[1](2),[1],D3[1](2)')],
             [6, 4],
-            tempo=100)
+            bpm=100)
 play(result)
 ```
 
@@ -168,7 +168,7 @@ a4 = a41 * 2 + a42
 
 a4.setvolume(80)
 
-result = P([a1, a2, a3, a4], [31, 34, 1, 31], channels=[0, 1, 9, 2], tempo=165, start_times=[0, 0, 3/8, 0])
+result = P([a1, a2, a3, a4], [31, 34, 1, 31], channels=[0, 1, 9, 2], bpm=165, start_times=[0, 0, 3/8, 0])
 
 play(result)
 ```
