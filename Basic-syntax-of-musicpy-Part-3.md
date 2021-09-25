@@ -119,6 +119,19 @@ The dictionary of the 128 instruments of General Midi can be viewed in the file 
 
 The parameters of the piece class (in positional order) are:
 
+```python
+piece(tracks,
+      instruments_list=None,
+      bpm=120,
+      start_times=None,
+      track_names=None,
+      channels=None,
+      name=None,
+      pan=None,
+      volume=None,
+      other_messages=[])
+```
+
 * tracks: a list of chord types for each track
 
 * instruments_list: a list of instruments for each track
