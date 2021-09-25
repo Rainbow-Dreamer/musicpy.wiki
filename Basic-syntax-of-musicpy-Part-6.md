@@ -151,6 +151,29 @@ Note: If you want to set the value of the pan and volume parameters, make sure t
 
 ## Added track type
 The piece type can contain several different tracks. The new track types currently added represent the information contained in each track, including chord type, instrument type, start time, tempo (bpm), pan and volume, etc.
+
+### The composition of track type
+```python
+track(content,
+      instrument=1,
+      start_time=0,
+      bpm=None,
+      track_name=None,
+      channel=None,
+      name=None,
+      pan=None,
+      volume=None)
+```
+- content: chord type, the content of the track type
+- instrument: the instrument type
+- start_time: the start time of the track
+- bpm: the tempo (BPM)
+- track_name: the name of the track
+- channel: the channel number
+- name: the name of the piece the track belongs to
+- pan: the pan of the track
+- volume: the volume of the track
+
 The `__getitem__` built-in function of the piece type (that is, the syntax of a[index], where a is the track type and index is the index of the track, with 1 being the first track) now returns the track type (track type).  
 It has the same complete information as the piece type and can be used to extract type information.  
 In the build function, the track type can now also be passed as a parameter to build the track type.  
