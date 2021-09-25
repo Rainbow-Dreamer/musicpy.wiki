@@ -156,7 +156,7 @@ The piece type can contain several different tracks. The new track types current
 track(content,
       instrument=1,
       start_time=0,
-      bpm=None,
+      bpm=120,
       track_name=None,
       channel=None,
       name=None,
@@ -193,7 +193,7 @@ print(a[1]) # Print out the first track
     instrument: Acoustic Grand Piano | start time: 0 | [C4, E4, G4] with interval [0, 0, 0]
 
 # Syntax for building track types
-b = track(content, instrument, start_time, bpm=None, track_name=None, channel=None, name=None, pan=None, volume=None)
+b = track(content, instrument, start_time, bpm=120, track_name=None, channel=None, name=None, pan=None, volume=None)
 # content is the chord type, after that other parameters can be referred to the parameters of the piece type
 
 c = build(track(A1, 1, 0),
