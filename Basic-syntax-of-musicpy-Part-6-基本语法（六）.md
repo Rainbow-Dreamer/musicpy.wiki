@@ -150,7 +150,7 @@ a.add_volume(value, ind, start_time=1, mode='percentage') # value, start_time, m
 track(content,
       instrument=1,
       start_time=0,
-      bpm=None,
+      bpm=120,
       track_name=None,
       channel=None,
       name=None,
@@ -187,7 +187,7 @@ print(a[1]) # 打印出第1条音轨
     instrument: Acoustic Grand Piano | start time: 0 | [C4, E4, G4] with interval [0, 0, 0]
 
 # 音轨类型的构建语法
-b = track(content, instrument, start_time, bpm=None, track_name=None, channel=None, name=None, pan=None, volume=None)
+b = track(content, instrument, start_time, bpm=120, track_name=None, channel=None, name=None, pan=None, volume=None)
 # content为和弦类型，之后的其他参数可以参考乐曲类型的参数
 
 c = build(track(A1, 1, 0),
