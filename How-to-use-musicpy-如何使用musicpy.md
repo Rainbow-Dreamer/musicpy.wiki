@@ -18,8 +18,7 @@ read(name,
      get_off_drums=True,
      to_piece=False,
      split_channels=False,
-     clear_empty_notes=False,
-     clear_pitch_bend=True)
+     clear_empty_notes=False)
 ```
 
 * name: midi文件名（包括.mid的后缀），
@@ -58,8 +57,6 @@ get_off_drums的默认值为True。
 * split_channels: 当读取的midi文件是把所有不同的乐器的音符全部放在一个midi通道里，设置这个参数为True以转换为正确的乐曲类型。
 
 * clear_empty_notes: 设置为True时，在转换每个音轨为和弦类型时将所有duration <= 0的音符类型去除。
-
-* clear_pitch_bend: 当merge为True时，这个参数设置为True会将所有音轨里的value为0的弯音信息去除。
 
 ### read函数使用示例：
 
