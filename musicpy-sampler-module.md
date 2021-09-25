@@ -220,6 +220,7 @@ new_song.channel_dict[2]['C2'] = 'Kick'
 new_song.channel_dict[2]['E2'] = 'Snare'
 new_song.channel_dict[2]['F#2'] = 'CH1'
 ```
+**Please note, when you have modified the channel mappings dictionary of a channel, if the channel has loaded sound modules, then you need to reload the sound modules of the channel to make the modification of the channel mappings dictionary take effect.**
 
 You can change the sound modules of each channel by 2 ways:
 ```python
