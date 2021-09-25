@@ -36,7 +36,11 @@ A5
 
 使用`note`构建音符类型时，八度数可以省略，默认值为4。
 
-note(音符类)的构成:
+### note(音符类型)的构成
+
+```python
+note(name, num=4, duration=0.25, volume=100)
+```
 
 - name: 音名 (C, D, E, G#, Gb, ...)， 为一个表示音名的字符串
 
@@ -75,7 +79,16 @@ play(Cmaj7)
 [C5, E5, G5, B5] with interval [0, 0, 0, 0]
 ```
 
-chord(和弦类)的构成:
+### chord(和弦类型)的构成
+
+```python
+chord(notes,
+      duration=None,
+      interval=None,
+      rootpitch=4,
+      other_messages=[],
+      start_time=None)
+```
 
 - notes: 音符列表，为一个记载着这个和弦（或者曲子）所有音符的列表
 
@@ -124,7 +137,16 @@ scale notes: [C5, D5, D#5, F5, G5, G#5, A#5, C6]
 等等。
 在database.py里面的scaleTypes是所有musicpy自带的调式，用户也可以自己定制调式。
 
-scale(音阶类)的构成:
+### scale(音阶类型)的构成
+
+```python
+scale(start=None,
+      mode=None,
+      interval=None,
+      name=None,
+      notels=None,
+      pitch=4)
+```
 
 - start: 音阶的主音（起始音） ，为一个音符类
 
