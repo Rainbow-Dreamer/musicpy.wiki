@@ -276,7 +276,7 @@ print(C('Bb9,sus'))
 If we want to see if a note or chord is contained within a scale, we can use the `in` keyword to determine whether a string indicating the name of a note (with or without the pitch), note type or chord type is contained within a scale type, for example
 ```python
 print('A' in S('C major'))
->> True
+>>> True
 
 print('Ab' in S('C major'))
 >>> False
