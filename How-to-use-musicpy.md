@@ -18,8 +18,7 @@ read(name,
      get_off_drums=True,
      to_piece=False,
      split_channels=False,
-     clear_empty_notes=False,
-     clear_pitch_bend=True)
+     clear_empty_notes=False)
 ```
 
 * name: the name of the midi file (including the .mid suffix)
@@ -56,8 +55,6 @@ The default value of get_off_drums is True.
 * split_channels: When reading a midi file that puts all the notes of all the different instruments in one midi channel, set this parameter to True to convert to the correct piece type.
 
 * clear_empty_notes: set to True to remove all note types with duration <= 0 when converting each track to a chord type.
-
-* clear_pitch_bend: When merge is True, this parameter set to True will remove all pitch bends with value 0 in every track.
 
 ### Example of read function usage:
 
