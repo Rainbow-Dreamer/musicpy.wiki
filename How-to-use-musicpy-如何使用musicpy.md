@@ -21,7 +21,7 @@ read(name,
      clear_empty_notes=False)
 ```
 
-* name: midi文件名（包括.mid的后缀），
+* name: midi文件名（包括.mid的后缀）
 
 * trackind: midi文件要读取的轨道数，默认值为1（也就是midi文件的第二个轨道，因为第一个轨道经常用来标记midi文件的初始信息）
 
