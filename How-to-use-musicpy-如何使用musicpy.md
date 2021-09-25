@@ -107,9 +107,7 @@ write(name_of_midi, current_chord, bpm=80, track_ind=0, channel=0,
 
 * track_num: 想要写入的midi文件的轨道数量。
 
-* instrument: 想要写入的轨道的乐器类型，对应的是General Midi的乐器，编号从0~127,可以输入乐器名（General Midi的乐器列表里的乐器名），
-
-也可以直接输入数字（0~127之间的任何一个整数）。
+* instrument: 想要写入的轨道的乐器类型，对应的是General Midi的乐器，编号从0~127,可以输入乐器名（General Midi的乐器列表里的乐器名），也可以直接输入数字（0~127之间的任何一个整数）。
 
 * i: 与instrument参数一样
 
