@@ -36,7 +36,11 @@ represents the note name and the octave number, which together determine the pit
 
 When you use `note` to construct note types, the octave number could be omitted, the default value is 4.
 
-The composition of note type:
+### The composition of note type
+
+```python
+note(name, num=4, duration=0.25, volume=100)
+```
 
 - name: the name of the note (C, D, E, G#, Gb, ...) , a string representing the name of the note
 
@@ -75,7 +79,16 @@ This C major seventh chord is represented as follows.
 [C5, E5, G5, B5] with interval [0, 0, 0, 0]
 ```
 
-The composition of chord type:
+### The composition of chord type
+
+```python
+chord(notes,
+      duration=None,
+      interval=None,
+      rootpitch=4,
+      other_messages=[],
+      start_time=None)
+```
 
 - notes: a list of all the notes of the chord (or piece)
 
@@ -122,7 +135,16 @@ scale notes: [C5, D5, D#5, F5, G5, G#5, A#5, C6]
 etc.
 The scaleTypes in database.py are all musicpy's own scales, but users can also customize their own scales.
 
-The composition of scale type:
+### The composition of scale type
+
+```python
+scale(start=None,
+      mode=None,
+      interval=None,
+      name=None,
+      notels=None,
+      pitch=4)
+```
 
 - start: The main note of the scale (start note), which is a note class
 
