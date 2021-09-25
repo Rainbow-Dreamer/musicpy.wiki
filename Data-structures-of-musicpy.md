@@ -20,7 +20,7 @@ In this chapter, we will introduce some of the most important and most commonly 
   - [volume](#volume)
 
 ## note
-Initializing an instance of note just gives you a note name (one of CDEFGAB) and a pitch (a positive integer), and now you can use that note to do anything in the music. You can also set the duration and volume of the note. The note length defaults to 0.25 (1/4 bar) and the volume defaults to 100.
+Initializing an instance of note just gives you a note name (such as C, Eb, A#, could also be lowercase) and an octave number (an integer), and now you can use that note to do anything in the music. You can also set the duration and volume of the note. The note length defaults to 0.25 (1/4 bar) and the volume defaults to 100.
 
 For example. 
 
@@ -32,13 +32,15 @@ This assigns the note A5 to a, which is represented as follows.
 ```python
 A5
 ```
-represents the note name and the number of octaves, which together determine the pitch.
+represents the note name and the octave number, which together determine the pitch.
+
+When you use `note` to construct note types, the octave number could be omitted, the default value is 4.
 
 The composition of note type:
 
 - name: the name of the note (C, D, E, G#, Gb, ...) , a string representing the name of the note
 
-- num: the number of octaves, (together with the note name, it determines the pitch of a note) as a positive integer
+- num: the octave number, which is an integer, it determines the pitch of a note together with the note name
 
 - duration: the length of the note in bars, e.g. duration = 1 means that the note is 1 bar long, the default value is 0.25
 
