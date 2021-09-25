@@ -18,6 +18,7 @@ In this chapter, we will introduce some of the most important and most commonly 
   - [pitch_bend](#pitch_bend)
   - [pan](#pan)
   - [volume](#volume)
+  - [rest](#rest)
 
 ## note
 Initializing an instance of note just gives you a note name (such as C, Eb, A#, could also be lowercase) and an octave number (an integer), and now you can use that note to do anything in the music. You can also set the duration and volume of the note. The note length defaults to 0.25 (1/4 bar) and the volume defaults to 100.
@@ -92,13 +93,14 @@ chord(notes,
 
 - notes: a list of all the notes of the chord (or piece)
 
-- duration: The length of each note of the chord, default is None, or the length of the note itself if it is None, or the length of the note if it is an integer or a list.
+- duration: The length of each note of the chord, the default value is None, or the length of the note itself if it is None, or the length of the note if it is an integer, a float or a list
 
-- interval: The interval between each two consecutive notes, in bars, as a list of note intervals (if initialized as an integer, set all intervals to this integer)
+- interval: The interval between each two consecutive notes, in bars, as a list of note intervals (if initialized as an integer or a float, set all intervals to this integer or float) The default value is None, if the interval is not specified, all of the intervals of notes are 0 by default.  
+**Please note, the definition of the interval of notes here is the interval from the beginning of current note to the beginning of the next note.**
 
-- rootpitch: If the element of the note list is not a note type, but a string representing a note, it will be converted to a note type using the toNote function. If the note string does not have an octave, but only the name of the note, the rootpitch will be used as the octave of the note, with a default value of 4.
+- rootpitch: If the element of the note list is not a note type, but a string representing a note, it will be converted to a note type using the toNote function. If the note string does not have an octave, but only the name of the note, the rootpitch will be used as the octave of the note, with a default value of 4
 
-- start_time: The start time of the chord type, you can understand it as the rest from the beginning to the beginning of the first note.
+- start_time: The start time of the chord type in bars, you can understand it as the rest from the beginning to the beginning of the first note, the default value is 0
 
 
 ## scale
@@ -214,3 +216,39 @@ Volume type is a type dedicated to storing the overall volume level of a track. 
 There are detailed introductions of volume type in the basic syntax chapters, here are the links I sort out:
 
 [volume type introduction 1](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-6#added-support-for-adjusting-the-left-and-right-mix-position-of-a-track-and-the-overall-volume-of-a-track)
+
+## rest
+Currently, The definition of a rest in musicpy is a data structure that can be passed in during chord type construction and merging, but does not exist as a note in the note list of the chord type, because the interval between adjacent notes is already defined by the list of note intervals of the chord type, so there is not much need for rests to exist in the chord type at this time. When you pass in rests when building a chord type, the rests are reflected in the list of note intervals, but the rests themselves are not added to the note list of the chord type. Currently the note list of chord types can contain only three data structures: note type, tempo type, and pitch_bend type.
+
+### The composition of rest type
+
+```python
+rest(duration=1/4, dotted=None)
+```
+
+- duration: The duration of the rest in bars
+- dotted: The number of dotted notes of the rest, the default value is None, which is not a dotted note
+
+### Use rest when constructing chord types
+
+```python
+# add a half rest between the note D and E
+C1 = chord(['C', 'D', rest(1/2), 'E'])
+
+>>> C1
+[C4, D4, E4] with interval [0, 0.5, 0]
+```
+
+### Use rest when merging chord types
+
+```python
+C1 = C('Cmaj7')
+C2 = C('Dmaj7')
+C3 = C1 | rest(1/2) | C2
+
+# or using a number
+# C3 = C1 | 1/2 | C2
+
+>>> C3
+[C4, E4, G4, B4, D4, F#4, A4, C#5] with interval [0, 0, 0, 0.75, 0, 0, 0, 0]
+```
