@@ -18,6 +18,7 @@ musicpy这门语言可以让你用非常简洁的语法，来表达一段音乐�
   - [pitch_bend (弯音类型)](#pitch_bend-弯音类型)
   - [pan (声相类型)](#pan-声相类型)
   - [volume (音量类型)](#volume-音量类型)
+  - [rest (休止符类型)](#rest-休止符类型)
 
 ## note (音符类型)
 初始化一个note的实例只需要给一个音名（比如C, Eb, A#，也可以是小写）和一个八度数（一个整数），现在你就可以使用这个音符去做音乐里的任何事情了。你还可以设定音符的duration（音符长度）和volume（音符的音量大小）。音符长度默认为0.25（1/4个小节），音量默认为100。
@@ -36,7 +37,7 @@ A5
 
 使用`note`构建音符类型时，八度数可以省略，默认值为4。
 
-### note(音符类型)的构成
+### 音符类型的构成
 
 ```python
 note(name, num=4, duration=0.25, volume=100)
@@ -79,7 +80,7 @@ play(Cmaj7)
 [C5, E5, G5, B5] with interval [0, 0, 0, 0]
 ```
 
-### chord(和弦类型)的构成
+### 和弦类型的构成
 
 ```python
 chord(notes,
@@ -137,7 +138,7 @@ scale notes: [C5, D5, D#5, F5, G5, G#5, A#5, C6]
 等等。
 在database.py里面的scaleTypes是所有musicpy自带的调式，用户也可以自己定制调式。
 
-### scale(音阶类型)的构成
+### 音阶类型的构成
 
 ```python
 scale(start=None,
@@ -216,3 +217,39 @@ scale(start=None,
 在基础语法的章节有关于音量类型的详细介绍，这里是我整理的网址:
 
 [音量类型介绍1](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-6-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E5%85%AD%EF%BC%89#%E6%96%B0%E5%A2%9E%E5%AF%B9%E4%BA%8E%E9%9F%B3%E8%BD%A8%E7%9A%84%E5%B7%A6%E5%8F%B3%E5%A3%B0%E9%81%93%E6%B7%B7%E9%9F%B3%E4%BD%8D%E7%BD%AEpan-position%E5%92%8C%E9%9F%B3%E8%BD%A8%E6%95%B4%E4%BD%93%E9%9F%B3%E9%87%8F%E5%A4%A7%E5%B0%8Fvolume%E8%B0%83%E8%8A%82%E7%9A%84%E6%94%AF%E6%8C%81)
+
+## rest (休止符类型)
+目前在musicpy中休止符的定义是一种数据结构，可以在和弦类型构建与合并时时传入，但是不会作为一个音符存在于和弦类型的音符列表中，因为按照和弦类型的定义，相邻的音符之间的间隔已经由和弦类型的音符间隔的列表定义了，因此休止符目前在和弦类型中存在的必要不是很大。当你在构建和弦类型时传入了休止符，休止符会体现在音符间隔的列表中，但是休止符本身不会添加到和弦类型的音符列表中。目前和弦类型的音符列表只可以包含3种数据结构：音符类型，速度变化类型，弯音类型。
+
+### 休止符类型的构成
+
+```python
+rest(duration=1/4, dotted=None)
+```
+
+- duration: 休止符的长度，单位为小节
+- dotted: 休止符的附点个数，默认为None，也就是不包含附点
+
+### 在构建和弦类型时使用休止符
+
+```python
+# 在音符D与E之间添加1个2分休止符
+C1 = chord(['C', 'D', rest(1/2), 'E'])
+
+>>> C1
+[C4, D4, E4] with interval [0, 0.5, 0]
+```
+
+### 在合并和弦类型时使用休止符
+
+```python
+C1 = C('Cmaj7')
+C2 = C('Dmaj7')
+C3 = C1 | rest(1/2) | C2
+
+# 或者使用数字
+# C3 = C1 | 1/2 | C2
+
+>>> C3
+[C4, E4, G4, B4, D4, F#4, A4, C#5] with interval [0, 0, 0, 0.75, 0, 0, 0, 0]
+```
