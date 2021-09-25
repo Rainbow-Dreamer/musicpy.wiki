@@ -146,7 +146,7 @@ a.add_volume(value, ind, start_time=1, mode='percentage') # value, start_time, m
 ## 新增音轨(track)类型
 在piece类型中，可以包含多个不同的音轨，目前新增的音轨类型就表示着每一个音轨所包含的信息，包括和弦类型，乐器类型，开始时间，速度(bpm)，pan和volume等等。
 
-音轨类型的构成为：
+### 音轨类型的构成
 ```python
 track(content,
       instrument=1,
