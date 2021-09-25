@@ -148,6 +148,23 @@ drum_mapping = {
 你可以使用i关键字参数来设定鼓组的音色，可以参考general midi的鼓组音色对应的数字。  
 
 另外，对于和弦类型也可以使用translate函数，使用和编写鼓点同样的一套语法来写和弦类型或者一段曲子，只需要把自定义的字符换成音符名称就可以了。
+
+### 鼓点类型的构成
+```python
+drum(pattern='',
+     mapping=drum_mapping,
+     name=None,
+     notes=None,
+     i=1,
+     start_time=None)
+```
+- pattern: 用来解析为鼓点的字符串
+- mapping: 鼓点映射的字典，可以自定义，默认值为drum_mapping
+- name: 鼓点的名字
+- notes: 鼓点的和弦类型，可以直接传入作为鼓点，默认为None，也就是按照pattern进行转换作为鼓点
+- i: 鼓点的乐器类型，对应General MIDI的打击乐器编号
+- start_time: 鼓点的开始时间，如果为None，则使用鼓点的和弦类型的开始时间
+
 ```python
 drum_example = drum('0,1,2,1,0;1,0;1,2,1,{2}')
 # 这是一段鼓点的例子，前面4个单音鼓点，然后是2个双音鼓点，然后是2个单音鼓点，最后整段重复2遍，
