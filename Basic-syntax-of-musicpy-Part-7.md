@@ -145,6 +145,23 @@ The drum type can be constructed by passing a string or a chord type, where the 
 You can use the i keyword parameter to set the timbre of the drum kit, see the numbers corresponding to the timbre of the drum kit in the general midi.  
 
 Also, for chord types you can use the translate function, which uses the same set of syntax as writing drums to write chord types or a piece, just replace the custom characters with note names.
+
+### The composition of drum type
+```python
+drum(pattern='',
+     mapping=drum_mapping,
+     name=None,
+     notes=None,
+     i=1,
+     start_time=None)
+```
+- pattern: the string to be parsed to drum beats
+- mapping: the drum mapping dictionary, could be customized, the default value is drum_mapping
+- name: the name of the drum beat
+- notes: the chord type of the drum beat, could be passed in directly as drum beat, the default value is None, which is converting the pattern as drum beat
+- i: the instrument type of the drum beat, corresponding to the instrument number of General MIDI
+- start_time: the start time of the drum beat, if it is None, then use the start time of the chord type of the drum beat
+
 ```python
 drum_example = drum('0,1,2,1,0;1,0;1,2,1,{2}')
 # This is an example of a drum section with 4 monophonic drums in front, then 2 diatonic drums, then 2 monophonic drums, and finally the whole section repeated 2 times,
