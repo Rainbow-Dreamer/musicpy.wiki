@@ -173,10 +173,9 @@ track(content,
 - pan: the pan of the track
 - volume: the volume of the track
 
-The `__getitem__` built-in function of the piece type (that is, the syntax of a[index], where a is the track type and index is the index of the track, with 1 being the first track) now returns the track type (track type).  
-It has the same complete information as the piece type and can be used to extract type information.  
+The `__getitem__` built-in function of the piece type (that is, the syntax of `a[index]`, where a is the track type and index is the index of the track, with 1 being the first track) now returns the track type (track type). It has the same complete information as the piece type and can be used to extract type information.  
 In the build function, the track type can now also be passed as a parameter to build the track type.  
-Now when displaying the piece type and track type, it will show at the beginning whether the currently displayed music type is a piece type or a track type, as follows: [piece] for the piece type and [track] for the track type.
+Now when displaying the piece type and track type, it will show at the beginning whether the currently displayed music type is a piece type or a track type, as follows: `[piece]` for the piece type and `[track]` for the track type.
 ```python
 A1, B1, C1, D1 = [C('C') for i in range(4)]
 a = piece([A1, B1, C1, D1], [1, 47, 35, 2], 150, [0, 2, 2, 8], name='demo') # a is a piece type (track type)
