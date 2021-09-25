@@ -160,7 +160,7 @@ track(content,
 ```
 - content: 和弦类型，音轨类型的内容
 - instrument: 乐器类型
-- start_time: 开始时间
+- start_time: 音轨的开始时间
 - bpm: 曲速 (BPM)
 - track_name: 音轨的名字
 - channel: 通道编号
