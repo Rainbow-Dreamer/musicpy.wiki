@@ -197,11 +197,11 @@ There are detailed introductions of tempo type in the basic syntax chapters, her
 [tempo type introduction 1](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-5#inserting-real-time-tempo-changes-into-a-piece)
 
 ## pitch_bend
-The pitch bend type can be used to change the pitch of notes of a fragment in real time, allowing very subtle pitch changes. Like the tempo type, the pitch bend type can be inserted into a chord type as a note type, or you can set your own time, in bars, when the pitch change begins. The pitch bend types can be applied to chord types, piece types and track types, and are also stored as MIDI events in the MIDI file after being written to it.
+The pitch_bend type can be used to change the pitch of notes of a fragment in real time, allowing very subtle pitch changes. Like the tempo type, the pitch_bend type can be inserted into a chord type as a note type, or you can set your own time, in bars, when the pitch change begins. The pitch_bend types can be applied to chord types, piece types and track types, and are also stored as MIDI events in the MIDI file after being written to it.
 
-There are detailed introductions of pitch bend type in the basic syntax chapters, here are the links I sort out:
+There are detailed introductions of pitch_bend type in the basic syntax chapters, here are the links I sort out:
 
-[pitch bend type introduction 1](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-5#inserting-real-time-pitch-bends-glissandos-and-vibrato-changes-into-a-piece)
+[pitch_bend type introduction 1](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-5#inserting-real-time-pitch-bends-glissandos-and-vibrato-changes-into-a-piece)
 
 ## pan
 The pan type is a type specifically used to store the position of the left and right channel mixing. Using the pan types in the piece type allows you to set the pan of each track.
