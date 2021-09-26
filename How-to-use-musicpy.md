@@ -131,6 +131,7 @@ remove_duplicates=False,
 file_format=1,  
 adjust_origin=False,  
 eventtime_is_ticks=False  
+(please refer to the midiutil documentation for details of these parameters)
 
 * msg: other midi messages you want to write to the midi file, you can see supported types of midi messages at Basic Syntax 8
 
