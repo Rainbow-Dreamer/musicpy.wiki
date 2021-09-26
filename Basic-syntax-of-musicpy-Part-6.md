@@ -156,22 +156,23 @@ The piece type can contain several different tracks. The new track types current
 track(content,
       instrument=1,
       start_time=0,
-      bpm=120,
-      track_name=None,
       channel=None,
-      name=None,
+      track_name=None,
       pan=None,
-      volume=None)
+      volume=None,
+      bpm=120,
+      name=None)
 ```
 - content: chord type, the content of the track type
 - instrument: the instrument type
 - start_time: the start time of the track
-- bpm: the tempo (BPM)
-- track_name: the name of the track
 - channel: the channel number
-- name: the name of the piece the track belongs to
+- track_name: the name of the track
 - pan: the pan of the track
 - volume: the volume of the track
+- bpm: the tempo (BPM)
+- name: the name of the piece the track belongs to
+
 
 The `__getitem__` built-in function of the piece type (that is, the syntax of `a[index]`, where a is the track type and index is the index of the track, with 1 being the first track) now returns the track type (track type). It has the same complete information as the piece type and can be used to extract type information.  
 In the build function, the track type can now also be passed as a parameter to build the track type.  
@@ -191,10 +192,6 @@ print(a[1]) # Print out the first track
 >> [track] demo
     BPM: 150
     instrument: Acoustic Grand Piano | start time: 0 | [C4, E4, G4] with interval [0, 0, 0]
-
-# Syntax for building track types
-b = track(content, instrument, start_time, bpm=120, track_name=None, channel=None, name=None, pan=None, volume=None)
-# content is the chord type, after that other parameters can be referred to the parameters of the piece type
 
 c = build(track(A1, 1, 0),
           track(B1, 1, 2),
