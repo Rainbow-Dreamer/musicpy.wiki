@@ -86,12 +86,21 @@ Use the write function to write any note type, chord type or any line of musicpy
 In fact, the write function is used in the play function, which then calls the computer's player to play the midi file and play it.
 
 ```python
-write(name_of_midi, current_chord, bpm=80, track_ind=0, channel=0,
-      start_time=None, track_num=1, instrument=None, i=None, save_as_file=True, midi_io=None,
-      **other_args, msg=None, nomsg=False)
+write(current_chord, 
+      bpm=80,
+      track_ind=0,
+      channel=0,
+      start_time=None,
+      track_num=1,
+      name='temp.mid',
+      instrument=None,
+      i=None,
+      save_as_file=True,
+      midi_io=None,
+      **other_args,
+      msg=None,
+      nomsg=False)
 ```
-
-* name_of_midi: the name of the midi file you want to form.
 
 * current_chord: the type of chord you want to write, or any musicpy code (as long as the final result is a chord type or note type).
 
@@ -104,6 +113,8 @@ write(name_of_midi, current_chord, bpm=80, track_ind=0, channel=0,
 * start_time: the start time of the track to be written (in bars), if it is None, then use the start_time attribute of the chord type.
 
 * track_num: the number of tracks in the midi file you want to write.
+
+* name: the name of the generated midi file you want to have.
 
 * instrument: the instrument type of the track you want to write, corresponding to the instrument of General Midi, numbered from 0 to 127, you can enter the instrument name (the instrument name in the instrument list of General Midi), or you can enter the number (0 to 127) directly.
 
