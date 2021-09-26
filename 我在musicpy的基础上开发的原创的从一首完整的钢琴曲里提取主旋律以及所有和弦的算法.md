@@ -40,7 +40,7 @@ split_melody(x,
 
 首先我们把曲子准备好，可以是任意的midi文件，然后使用read函数读取（read函数的使用我在《如何使用musicpy》的章节里有写）你想要分离的音轨。（记得把midi文件的文件路径写对才能正确读取）比如
 ```python
-a, tempo, start_time = read('example.mid')
+a, bpm, start_time = read('example.mid')
 ```
 (read函数返回的是一个3个元素的tuple，分别为曲子的和弦类型，曲子的速度(BPM)，曲子开始的时间(单位为小节))
 然后我们可以使用
@@ -49,11 +49,11 @@ example_melody = a.split_melody(mode='hold')
 ```
 得到example这首曲子的主旋律组成的新的和弦类型，然后我们可以使用play函数或者write函数把主旋律写进新的midi文件，(play函数的name可以不写，输出的midi文件的名字默认为temp.mid)
 ```python
-play(melody, tempo, name='example melody.mid')
+play(melody, bpm, name='example melody.mid')
 ```
 或者
 ```python
-write(melody, tempo, name='example melody.mid')
+write(melody, bpm, name='example melody.mid')
 ```
 然后example的主旋律的midi文件就会生成在musicpy文件夹里了，大家可以拿去编曲宿主或者其他需要的场合使用。
 
