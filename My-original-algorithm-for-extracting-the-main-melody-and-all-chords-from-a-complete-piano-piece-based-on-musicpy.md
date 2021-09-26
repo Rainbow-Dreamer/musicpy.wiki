@@ -40,7 +40,7 @@ Next I will describe how to do this.
 
 First we prepare the piece, which can be any midi file, and then use the read function to read (I wrote about the use of the read function in the chapter "How to use musicpy") the track you want to separate. (Remember to write the file path of the midi file correctly in order to read it correctly) for example
 ```python
-a, tempo, start_time = read('example.mid')
+a, bpm, start_time = read('example.mid')
 ```
 (the read function returns a tuples with 3 elements, respectively the chord type of the piece, the tempo of the piece (BPM), and the start time of the piece (in bars))
 Then we can use
@@ -49,11 +49,11 @@ example_melody = a.split_melody(mode='hold')
 ```
 Then we can use the play function or write function to write the main melody into a new midi file (the name of the play function can be left out, the name of the output midi file is temp.mid by default)
 ```python
-play(melody, tempo, name='example melody.mid')
+play(melody, bpm, name='example melody.mid')
 ```
 or
 ```python
-write('example melody.mid', melody, tempo)
+write(melody, bpm, name='example melody.mid')
 ```
 Then the midi file of the main melody of example will be generated in the musicpy folder, which you can take to compose the host piece or use in other occasions as needed.
 
