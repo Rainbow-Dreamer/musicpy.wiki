@@ -85,7 +85,7 @@ bpm, A, start_time = read('Clair de Lune.mid')
 
 使用write函数即可把任意一个音符类型，和弦类型或者任意一句musicpy语言的代码写入midi文件。
 
-实际上play函数里面就有使用到write函数，然后调用电脑的播放器播放midi文件进行演奏。
+实际上play函数里面就有使用到write函数，然后调用pygame播放生成的midi文件。
 
 ```python
 write(current_chord, 
