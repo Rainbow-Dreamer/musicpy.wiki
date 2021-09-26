@@ -175,7 +175,7 @@ is equivalent to
 play(a, instrument=instrument)
 ```
 ## Constructing a piece type can be done using an alternative syntax that is a bit more intuitive
-For example, we now use the piece function to construct a musical type
+For example, we now use the piece function to construct a piece type
 ```python
 A1 = C('Cmaj7') % (1, 1/8)
 B1 = chord('A2') % (1,)
