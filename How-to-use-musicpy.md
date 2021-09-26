@@ -83,7 +83,7 @@ The algorithm for determining the tonality of a piece I am currently developing 
 
 Use the write function to write any note type, chord type or any line of musicpy language code to a midi file.
 
-In fact, the write function is used in the play function, which then calls the computer's player to play the midi file and play it.
+In fact, the write function is used in the play function, which then uses pygame to play the generated midi file.
 
 ```python
 write(current_chord, 
