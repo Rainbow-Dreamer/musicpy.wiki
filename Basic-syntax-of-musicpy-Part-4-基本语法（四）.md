@@ -177,6 +177,11 @@ play(a, instrument=乐器)
 ## 构建乐曲类型可以使用另一种语法，相对更直观一点
 比如现在我们用piece函数构建一个乐曲类型
 ```python
+A1 = C('Cmaj7') % (1, 1/8)
+B1 = chord('A2') % (1,)
+C1 = chord('C,D,E,F,G') % (1/8, 1/8)
+D1 = chord('C5')
+
 new_piece = piece([A1, B1, C1, D1],
                   ['Acoustic Grand Piano', 'Electric Bass (finger)', 'Orchestral Harp', 'Synth Drum'],
                   150,
@@ -196,6 +201,21 @@ new_piece = build([A1, 'Acoustic Grand Piano', 0, 1, 'piano'],
 ```
 除此之外，build函数也可以接收音轨类型作为参数构建乐曲类型。音轨类型和音轨信息的列表可以混合输入。  
 你也可以传入一个元素为音轨类型或者音轨信息的列表(可以混合)的列表，同样也可以构建乐曲类型。
+```python
+# 使用多个音轨类型构建乐曲类型
+new_piece = build(track(A1, instrument='Acoustic Grand Piano', start_time=0, channel=1, track_name='piano'),
+                  track(B1, instrument='Electric Bass (finger)', start_time=2, channel=2, track_name='bass'),
+                  track(C1, instrument='Orchestral Harp', start_time=2, channel=3, track_name='harp'),
+                  track(D1, instrument='Synth Drum', start_time=4, channel=4, track_name='drum'),
+                  bpm=150)
+
+# 使用音轨类型的列表构建乐曲类型
+new_piece = build([track(A1, instrument='Acoustic Grand Piano', start_time=0, channel=1, track_name='piano'),
+                  track(B1, instrument='Electric Bass (finger)', start_time=2, channel=2, track_name='bass'),
+                  track(C1, instrument='Orchestral Harp', start_time=2, channel=3, track_name='harp'),
+                  track(D1, instrument='Synth Drum', start_time=4, channel=4, track_name='drum')],
+                  bpm=150)
+```
 
 ## 得到一个音阶的所有音按照标准音名标记法的列表
 在我们表示一个音阶的时候，最常见的比如大调和小调音阶，我们通常会更喜欢用标准音名标记法来表示音阶里的每一个音符，  标准音名标记法就是一个七音的音阶里，  
