@@ -177,6 +177,11 @@ play(a, instrument=instrument)
 ## Constructing a piece type can be done using an alternative syntax that is a bit more intuitive
 For example, we now use the piece function to construct a musical type
 ```python
+A1 = C('Cmaj7') % (1, 1/8)
+B1 = chord('A2') % (1,)
+C1 = chord('C,D,E,F,G') % (1/8, 1/8)
+D1 = chord('C5')
+
 new_piece = piece([A1, B1, C1, D1],
                   ['Acoustic Grand Piano', 'Electric Bass (finger)', 'Orchestral Harp', 'Synth Drum'],
                   150,
@@ -187,11 +192,6 @@ Using the `build` function, it is possible to construct piece types with an alte
 `[chord type, instrument (optional), start time (in bars) (optional), track number (optional), track name (optional), pan (optional), volume (optional)]`  
 The build function can receive a list of any number of tracks. The default value for the speed of the track (BPM) is 120. To specify the tempo of the piece, you must use the keyword argument `bpm`, other parameters of the piece type could also be specified using the keyword arguments, which can be written, for example, as
 ```python
-A1 = C('Cmaj7') % (1, 1/8)
-B1 = chord('A2') % (1,)
-C1 = chord('C,D,E,F,G') % (1/8, 1/8)
-D1 = chord('C5')
-
 new_piece = build([A1, 'Acoustic Grand Piano', 0, 1, 'piano'],
                   [B1, 'Electric Bass (finger)', 2, 2, 'bass'],
                   [C1, 'Orchestral Harp', 2, 3, 'harp'],
