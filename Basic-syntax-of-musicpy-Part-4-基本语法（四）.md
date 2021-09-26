@@ -209,7 +209,7 @@ new_piece = build(track(A1, instrument='Acoustic Grand Piano', start_time=0, cha
                   track(D1, instrument='Synth Drum', start_time=4, channel=4, track_name='drum'),
                   bpm=150)
 
-# 使用音轨类型的列表构建乐曲类型
+# 使用一个音轨类型的列表构建乐曲类型
 new_piece = build([track(A1, instrument='Acoustic Grand Piano', start_time=0, channel=1, track_name='piano'),
                   track(B1, instrument='Electric Bass (finger)', start_time=2, channel=2, track_name='bass'),
                   track(C1, instrument='Orchestral Harp', start_time=2, channel=3, track_name='harp'),
