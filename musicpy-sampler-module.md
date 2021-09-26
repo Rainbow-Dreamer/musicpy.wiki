@@ -53,7 +53,7 @@ os.chdir(absolute_path)
 
 Initialize a sampler object
 =======
-Let's say we want to make a new song, we'll initialize a sampler called 'my first song'.
+Let's say we want to make a new song, we'll initialize a sampler called `my first song`.
 
 This song will contain 3 instruments, and 1 channel for each instrument, so there will be 3 channels in total.
 
