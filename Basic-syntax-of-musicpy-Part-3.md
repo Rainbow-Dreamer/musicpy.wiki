@@ -193,7 +193,7 @@ That is, the play function is written to the midi file and then played directly,
 write(new_piece, name=the_name_of_the_midi_file_you_want)
 ```
 
-The play and write functions will check if what you pass in is a piece class, and if it is, then they will write the full information about the piece class to the midi file.That is, each part is written to a separate track, each track has its own separate instrument, its own start time, its own name (if one is given), and the channel of each track corresponds to the channel you gave it (if given). So the written midi file is a complete piece of music with multiple instruments and voices.
+The play and write functions will check if what you pass in is a piece class, and if it is, then they will write the full information about the piece class to the midi file. That is, each part is written to a separate track, each track has its own separate instrument, its own start time, its own name (if one is given), and the channel of each track corresponds to the channel you gave it (if given). So the written midi file is a complete piece of music with multiple instruments and voices.
 
 ```python
 piece(...) could be written in simplified form as
