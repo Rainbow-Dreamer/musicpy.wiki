@@ -52,7 +52,7 @@ current_sampler.play(result)
 from musicpy.sampler import *
 
 current_sampler = sampler(3)
-current_sampler.load(1, 'G:/fl studio files/sound modules/sf2 files/16-Bit Style Soundtrack/Music/Arachno.sf2')
+current_sampler.load(1, 'Arachno.sf2')
 
 guitar11 = translate('D,G,D,{!1/8;.},E[1/4;.],G[1/8;.],{},F#,G,F#,G,{!1/16;.|$1},\
 B[1/8;.],G[1/8;.],$1,G[1/8;.],E[1/8;.],E[1/4;.]') % 2
@@ -87,3 +87,66 @@ result.change_instruments([1, 128], 3)
 current_sampler.play(result)
 ```
 [点击这里试听](https://drive.google.com/file/d/1lspnOVY4GGQGQTkV8j-yOA581hESkD8-/view?usp=sharing)
+
+### 3.
+### 使用musicpy还原一小段Rolling Star - Yui
+```python
+from musicpy.sampler import *
+
+current_sampler = sampler(3)
+current_sampler.load(1, 'Arachno.sf2')
+
+bass11 = translate('B1(8)[.8;.],D2(8)[.8;.],A1(8)[.8;.],G1(8)[.8;.]')
+bass12 = translate('G1(5)[.8;.], A1(3)[.8;.]')
+bass1 = bass11 % 2 | bass12
+
+guitar11 = translate('B3[.4;.],D4[.8;.],E4[.4.;.],D4[.8;.],E4[.8;.]')
+guitar12 = guitar11.down(2, 1)
+guitar13 = guitar12.down(1, [2, 4])
+guitar14 = translate('G3[.4;.],B3[.8;.],A4[5/8;.]')
+guitar1 = (guitar11|guitar12|guitar13|guitar14) % 2
+
+rhythm_guitar11 = C('B5(+octave)',2) % (1/8, 0) % 8
+rhythm_guitar12 = (rhythm_guitar11 | rhythm_guitar11 + 3 |
+                   rhythm_guitar11 - 2 | rhythm_guitar11 - 4)
+rhythm_guitar13 = C('G5(+octave)',2) % (1/8, 0) % 5 | C('A5(+octave)',2) % (1/8, 0) % 3
+rhythm_guitar = rhythm_guitar12 % 2 | rhythm_guitar13
+rhythm_guitar.setvolume(70)
+
+drum_mapping['8'] = N('A3').degree
+drum11 = drum('8;0,1,2,1,{1},0,1,2,1,{5},8;0,1;2(2),5,4,2;4(3)').notes
+drum12 = drum('8;0;1;2,1;2(2),5,4,2;4(3)').notes
+drum1 = drum11 % 2 | drum12
+
+synth11 = translate('D6[.8;.],B5[.8;.],{16}')
+synth1 = synth11
+
+result = P([bass1, guitar1, rhythm_guitar, drum1, synth1],
+           [34, 31, 28, 1, 91],
+           bpm=165,
+           channels=[0,0,0,0,0],
+           start_times=[0,0,0,0,4])
+
+result.change_instruments([1,128], 4)
+
+current_sampler.play(result)
+```
+[点击这里试听](https://drive.google.com/file/d/1vWXdNa232J500rlYxlziKwMA75x5SElS/view?usp=sharing)
+
+### 4.
+### 有点神秘空灵的电钢琴配乐
+```python
+from musicpy.sampler import *
+
+current_sampler = sampler(3)
+current_sampler.load(1, 'Arachno.sf2')
+current_sampler.modules(1) < 'Electric Piano'
+
+part1 = chd('bb2', 'm11')%(1/2,1/8)@[1,3,5,4.1,2.2,6.1,5.1,4.1]
+part2 = chd('g2', 'M9#11')%(1/2,1/8)@[1,3,5,4.1,2.2,6.1,5.1,4.1]
+part3 = chd('gb2', '13sus')%(1/2,1/8)@[1,3,4,5,2.1,6,4.1,5.1]
+result = (part1%4 | (part1-2)%2 | part2 | part3)%2
+
+current_sampler.play(result, bpm=100)
+```
+[点击这里试听](https://drive.google.com/file/d/14hp-y_n-GqlI6ZGSPDBRL1Vt9cxLjpuv/view?usp=sharing)
