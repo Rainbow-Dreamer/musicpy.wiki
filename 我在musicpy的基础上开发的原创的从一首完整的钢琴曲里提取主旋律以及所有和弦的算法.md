@@ -53,7 +53,7 @@ play(melody, tempo, name='example melody.mid')
 ```
 或者
 ```python
-write('example melody.mid', melody, tempo)
+write(melody, tempo, name='example melody.mid')
 ```
 然后example的主旋律的midi文件就会生成在musicpy文件夹里了，大家可以拿去编曲宿主或者其他需要的场合使用。
 
