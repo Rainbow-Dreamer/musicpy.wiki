@@ -88,12 +88,21 @@ bpm, A, start_time = read('Clair de Lune.mid')
 实际上play函数里面就有使用到write函数，然后调用电脑的播放器播放midi文件进行演奏。
 
 ```python
-write(name_of_midi, current_chord, bpm=80, track_ind=0, channel=0,
-      start_time=None, track_num=1, instrument=None, i=None, save_as_file=True, midi_io=None,
-      **other_args, msg=None, nomsg=False)
+write(current_chord, 
+      bpm=80,
+      track_ind=0,
+      channel=0,
+      start_time=None,
+      track_num=1,
+      name='temp.mid',
+      instrument=None,
+      i=None,
+      save_as_file=True,
+      midi_io=None,
+      **other_args,
+      msg=None,
+      nomsg=False)
 ```
-
-* name_of_midi: 想要的midi文件名，形成的midi文件的名字。
 
 * current_chord: 想要写入的和弦类型，或者任意的musicpy的代码（只要最后得到的结果是和弦类型或者音符类型即可）。
 
@@ -106,6 +115,8 @@ write(name_of_midi, current_chord, bpm=80, track_ind=0, channel=0,
 * start_time: 想要写入的曲子的起始时间（单位为小节），如果为None，则使用和弦类型自带的start_time。
 
 * track_num: 想要写入的midi文件的轨道数量。
+
+* name: 想要的midi文件名，生成的midi文件的名字。
 
 * instrument: 想要写入的轨道的乐器类型，对应的是General Midi的乐器，编号从0~127,可以输入乐器名（General Midi的乐器列表里的乐器名），也可以直接输入数字（0-127之间的任何一个整数）。
 
@@ -122,6 +133,7 @@ remove_duplicates=False,
 file_format=1,  
 adjust_origin=False,  
 eventtime_is_ticks=False  
+(这些参数具体请参考midiutil的文档)
 
 * msg: 你想要写入midi文件的其他的midi信息，可支持的类型请看基础语法(八)
 
