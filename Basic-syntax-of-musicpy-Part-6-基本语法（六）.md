@@ -150,22 +150,23 @@ a.add_volume(value, ind, start_time=1, mode='percentage') # value, start_time, m
 track(content,
       instrument=1,
       start_time=0,
-      bpm=120,
-      track_name=None,
       channel=None,
-      name=None,
+      track_name=None,
       pan=None,
-      volume=None)
+      volume=None,
+      bpm=120,
+      name=None)
 ```
 - content: 和弦类型，音轨类型的内容
 - instrument: 乐器类型
 - start_time: 音轨的开始时间
-- bpm: 曲速 (BPM)
-- track_name: 音轨的名字
 - channel: 通道编号
-- name: 音轨属于的乐曲的名字
+- track_name: 音轨的名字
 - pan: 音轨的声相
 - volume: 音轨的音量
+- bpm: 曲速 (BPM)
+- name: 音轨属于的乐曲的名字
+
 
 piece类型的`__getitem__`内置函数(也就是`a[index]`的语法,a为乐曲类型，index为音轨的索引，以1作为第1条音轨)的返回值现在改为音轨类型(track类型)，有着完整的和piece类型一样的信息，并且可以进行提取类型信息的操作。  
 在build函数中，现在也可以把音轨类型作为参数传进去构建乐曲类型。  
@@ -185,10 +186,6 @@ print(a[1]) # 打印出第1条音轨
 >>> [track] demo
     BPM: 150
     instrument: Acoustic Grand Piano | start time: 0 | [C4, E4, G4] with interval [0, 0, 0]
-
-# 音轨类型的构建语法
-b = track(content, instrument, start_time, bpm=120, track_name=None, channel=None, name=None, pan=None, volume=None)
-# content为和弦类型，之后的其他参数可以参考乐曲类型的参数
 
 c = build(track(A1, 1, 0),
           track(B1, 1, 2),
