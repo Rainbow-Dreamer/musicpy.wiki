@@ -47,7 +47,7 @@ current_sampler.play(result)
 [点击这里试听](https://drive.google.com/file/d/1j66Ux0KYMiOW6yHGBidIhwF9zcbDG5W0/view?usp=sharing)
 
 ### 2.
-### 使用musicpy还原Iron Maiden的The Trooper
+### 使用musicpy还原一小段Iron Maiden的The Trooper
 ```python
 from musicpy.sampler import *
 
