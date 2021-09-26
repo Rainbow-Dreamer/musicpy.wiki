@@ -188,6 +188,11 @@ and so on, with the order of the parameters for each track's information being:
 `[chord type, instrument (optional), start time (in bars) (optional), track number (optional), track name (optional), pan (optional), volume (optional)]`  
 The build function can receive a list of any number of tracks. The default value for the speed of the track (BPM) is 120. To specify the tempo of the piece, you must use the keyword argument `bpm`, other parameters of the piece type could also be specified using the keyword arguments, which can be written, for example, as
 ```python
+A1 = C('Cmaj7') % (1, 1/8)
+B1 = chord('A2') % (1,)
+C1 = chord('C,D,E,F,G') % (1/8, 1/8)
+D1 = chord('C5')
+
 new_piece = build([A1, 'Acoustic Grand Piano', 0, 1, 'piano'],
                   [B1, 'Electric Bass (finger)', 2, 2, 'bass'],
                   [C1, 'Orchestral Harp', 2, 3, 'harp'],
@@ -196,6 +201,21 @@ new_piece = build([A1, 'Acoustic Grand Piano', 0, 1, 'piano'],
 ```
 In addition, the build function can also take the track types as arguments to build the piece type. The track types and the track information lists could be input mixedly.  
 You can also pass in a list of track types or track information lists (could be mixed), which could also construct the piece type.
+```python
+# construct the piece type with multiple track types
+new_piece = build(track(A1, instrument='Acoustic Grand Piano', start_time=0, channel=1, track_name='piano'),
+                  track(B1, instrument='Electric Bass (finger)', start_time=2, channel=2, track_name='bass'),
+                  track(C1, instrument='Orchestral Harp', start_time=2, channel=3, track_name='harp'),
+                  track(D1, instrument='Synth Drum', start_time=4, channel=4, track_name='drum'),
+                  bpm=150)
+
+# construct the piece type with a list of track types
+new_piece = build([track(A1, instrument='Acoustic Grand Piano', start_time=0, channel=1, track_name='piano'),
+                  track(B1, instrument='Electric Bass (finger)', start_time=2, channel=2, track_name='bass'),
+                  track(C1, instrument='Orchestral Harp', start_time=2, channel=3, track_name='harp'),
+                  track(D1, instrument='Synth Drum', start_time=4, channel=4, track_name='drum')],
+                  bpm=150)
+```
 
 ## Get a list of all the notes of a scale according to the standard notation
 When we represent a scale, most commonly the major and minor scales, we usually prefer to use the standard notation to represent each note of the scale, which is a seven-note scale in which  
