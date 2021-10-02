@@ -21,22 +21,17 @@ read(name,
      clear_empty_notes=False)
 ```
 
-* name: the name of the midi file (including the .mid suffix)
+* name: the name of the midi file (including the .mid filename extension)
 
 * trackind: the number of tracks to read from the midi file, default value is 1 (that is, the second track of the midi file, because the first track is often used to mark the initial information of the midi file)
 
-* mode: reading mode, divided into `find`, `all` and normal mode
+* mode: reading mode, could be divided into `find`, `all` and normal mode. The default value of mode is `find`.
 
-    1. In find mode, the value of mode is `find`, the read function will intelligently find the first track of the midi file with note information, and convert it to chord type, along with the first track of the midi file.
+    1. In find mode, the value of mode is `find`, the read function will intelligently find the first track of the midi file with note information, and convert it to chord type, along with BPM and note start time (in bars), in the order of BPM, chord type and start time.
 
-       It converts it to chord type and returns it along with BPM and note start time (in bars), in the order of BPM, chord type and start time.
+    2. In all mode, the value of mode is `all`, the read function will look for all non-empty tracks (tracks with note information) in the midi file and converts each track to a chord type. The result is a list with a tuple of the BPM of each track, the chord type of each track, and the start time (in bars) of each track.
 
-    2. In all mode, the value of mode is `all`, the read function will look for all non-empty tracks (tracks with note information) in the midi file and converts each track to a chord type.
-
-       The result is a list with a tuple of the BPM of each track, the chord type of each track, and the start time (in bars) of each track.
-
-    3. When the value of mode is set to something other than find or all, the reading is performed in normal mode, extracting the contents of the corresponding track according to the value of the trackind parameter, and converting it to a chord type. The result is also BPM, chord type and start time.  
-The default value of mode is find.
+    3. When the value of mode is set to something other than find or all, the reading is performed in normal mode, extracting the contents of the corresponding track according to the value of the trackind parameter, and converting it to a chord type. The result is also BPM, chord type and start time.
 
 * is_file: is used to handle the case when the first parameter name is passed in as a midi file stream. If the first parameter name is a midi file stream, is_file needs to be set to True for normal reading. The default value is False, which is not used when the first parameter is a midi file name.
 
@@ -54,7 +49,6 @@ The default value of get_off_drums is True.
 * clear_empty_notes: set to True to remove all note types with duration <= 0 when converting each track to a chord type.
 
 ### Example of read function usage:
-
 
 For example, now there is a midi file `Clair de Lune.mid`, this midi file has only one track with notes, the information of all the notes of the whole song is stored in it.
 
