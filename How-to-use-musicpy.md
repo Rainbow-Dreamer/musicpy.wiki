@@ -25,13 +25,13 @@ read(name,
 
 * trackind: the number of tracks to read from the midi file, default value is 1 (that is, the second track of the midi file, because the first track is often used to mark the initial information of the midi file)
 
-* mode: reading mode, divided into 'find', 'all' and normal mode
+* mode: reading mode, divided into `find`, `all` and normal mode
 
-    1. In find mode, the value of mode is 'find', the read function will intelligently find the first track of the midi file with note information, and convert it to chord type, along with the first track of the midi file.
+    1. In find mode, the value of mode is `find`, the read function will intelligently find the first track of the midi file with note information, and convert it to chord type, along with the first track of the midi file.
 
        It converts it to chord type and returns it along with BPM and note start time (in bars), in the order of BPM, chord type and start time.
 
-    2. In all mode, with mode 'all', the read function looks for all non-empty tracks (tracks with note information) in the midi file and converts each track to a chord type.
+    2. In all mode, the value of mode is `all`, the read function will look for all non-empty tracks (tracks with note information) in the midi file and converts each track to a chord type.
 
        The result is a list with a tuple of the BPM of each track, the chord type of each track, and the start time (in bars) of each track.
 
@@ -50,7 +50,7 @@ The default value for merge is False.
 * get_off_drums: When set to True, in all mode, it intelligently finds tracks with drums (channel 9 or drum in the instrument name), and filters them before converting the chord type, and filters out these tracks before converting chord types, and only converts tracks that are not drums, returning a list of tracks that are not drums.
 The default value of get_off_drums is True.
 
-* to_piece: When set to True, when mode is 'all', it will convert the read midi file to piece type, and the information of each instrument and track will be stored in it, the default value is False.
+* to_piece: When set to True, when mode is `all`, it will convert the read midi file to piece type, and the information of each instrument and track will be stored in it, the default value is False.
 
 * split_channels: When reading a midi file that puts all the notes of all the different instruments in one midi channel, set this parameter to True to convert to the correct piece type.
 
@@ -59,7 +59,7 @@ The default value of get_off_drums is True.
 ### Example of read function usage:
 
 
-For example, now there is a midi file 'Clair de Lune.mid', this midi file has only one track with notes, the information of all the notes of the whole song is stored in it.
+For example, now there is a midi file `Clair de Lune.mid`, this midi file has only one track with notes, the information of all the notes of the whole song is stored in it.
 
 This midi file is placed in the musicpy folder, now read it using the read function
 
@@ -194,7 +194,7 @@ The description of the parameters in the settings.
 
 * eachline_character: the maximum number of characters in each line of the auto line feed.
 
-* pairing_symbols: the list of auto-complete symbols, you can customize the symbols you want to auto-complete, for example, type a '('will auto-complete')'.
+* pairing_symbols: the list of auto-complete symbols, you can customize the symbols you want to auto-complete, for example, type a `(` will auto-complete `)`.
 
 * wraplines_number: the number of blank lines between each line when auto-wrap.
 
@@ -202,7 +202,7 @@ The description of the parameters in the settings.
 
 * font_size: the font size of the input and output windows.
 
-* background_mode: the parameter of light on/off mode, 'white' means light on mode, 'black' means light off mode, there will be a button to toggle light on/off in the editor's main interface.
+* background_mode: the parameter of light on/off mode, `white` means light on mode, `black` means light off mode, there will be a button to toggle light on/off in the editor's main interface.
 
 * grammar_highlight: Dictionary for grammar highlighting, key is the color name, value is the list of words that need grammar highlighting to this color.
 
@@ -220,14 +220,14 @@ Without print if you check the box, when you type a line of code, in each line, 
 
 This musicpy editor has several very useful functions, which will be introduced one by one.
 ```python
-1. Adding '/' before a line of musicpy code will play the music represented by this code directly and internally, without opening any player on your computer.
+1. Adding `/` before a line of musicpy code will play the music represented by this code directly and internally, without opening any player on your computer.
 At the same time it will also generate the midi file corresponding to the current musicpy code in the musicpy folder. This syntax is equivalent to putting this line of code inside the play function.
 The parameters of the play function can be set with English commas followed by the code, such as bpm (song speed), instrument (instrument) and so on.
-It is recommended to run in real time while open (the default is open), you can musicpy code to write where, plus '/' can immediately hear.
+It is recommended to run in real time while open (the default is open), you can musicpy code to write where, plus `/` can immediately hear.
 For example, in the editor write
 /C('Dmaj7') % 4 | C('Em7') % 4, 150
 Then you can hear the music corresponding to this musicpy language directly.
-2. Add a '?' before a line of musicpy code (especially a chord code) You can get the name of the chord type according to the music logic, for example
+2. Add a `?` before a line of musicpy code (especially a chord code) You can get the name of the chord type according to the music logic, for example
 ? chord(['C','E','G','B'])
 will return a list of the various versions of the chord type called Cmaj7 (root position chords).
 This syntax is equivalent to representing a musicpy code for a chord placed inside the detect function. The parameters of the detect function can also be configured with English commas following the code.
