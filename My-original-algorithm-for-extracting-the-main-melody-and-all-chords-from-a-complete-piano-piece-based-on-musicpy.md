@@ -42,7 +42,8 @@ First we prepare the piece, which can be any midi file, and then use the read fu
 ```python
 bpm, a, start_time = read('example.mid')
 ```
-(the read function returns a tuples with 3 elements, respectively the chord type of the piece, the tempo of the piece (BPM), and the start time of the piece (in bars))
+The read function returns a tuples with 3 elements, respectively the tempo of the piece (BPM), the chord type of the piece, and the start time of the piece (in bars)
+
 Then we can use
 ```python
 example_melody = a.split_melody(mode='hold')
