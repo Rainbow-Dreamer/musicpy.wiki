@@ -22,14 +22,9 @@
 
 导入前的准备工作
 =======
-首先，来到`musicpy/musicpy`文件夹（如果你用pip安装musicpy，这个路径可以在你的python安装文件夹的`Lib/site-packages`文件夹中找到），打开cmd/terminal，运行`pip install -r "requirements for sampler.txt"`来安装所有需要的python模块和包来运行musicpy sampler。
+首先，打开cmd/terminal，运行`pip install simpleaudio pydub librosa soundfile numpy==1.20.3`来安装运行musicpy sampler所有需要的python模块和包。
 
-
-注意1：如果你使用的是macOS，请先删除`simpleaudio`文件夹，并在`requirements for sampler.txt`文件中添加`simpleaudio`一行，并在安装所需的python模块和包之前保存该文件。或者你也可以单独在cmd运行`pip install simpleaudio`。然后你就可以在cmd/terminal中做同样的事情。
-
-注意2：如果你使用的是Linux，由于Linux需要一些额外的依赖来构建和安装simpleaudio，你必须先在Linux的终端运行`sudo apt-get install -y python3-dev libasound2-dev`，然后再做和注意1一样的事情。
-
-注意3: 在主文件夹的`musicpy`文件夹中的`simpleaudio`文件夹是一个经过修改和重新编译的simpleaudio模块，它与你可以用`pip install simpleaudio`下载的版本不同。它是由我修改的，我改变了它的一些C语言的源代码，以便与musicpy取样机的功能有更好的兼容性，然后我用修改后的C源代码重建了.pyd文件，目前已经兼容32位和64位的python版本。
+注意：如果你使用的是Linux，由于Linux需要一些额外的依赖来构建和安装simpleaudio，你必须先在Linux的终端运行`sudo apt-get install -y python3-dev libasound2-dev`，然后再运行`pip install simpleaudio`，接着再安装其他需要的python模块和包。
 
 接下来，请在[Release](https://github.com/Rainbow-Dreamer/musicpy/releases/latest)中下载`ffmpeg.rar`，从文件中提取ffmpeg文件夹，然后把文件夹放到`C:`，如果你是在Windows上，或者在macOS/Linux上的同等根路径。
 
