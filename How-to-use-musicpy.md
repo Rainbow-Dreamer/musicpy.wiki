@@ -278,6 +278,6 @@ Algorithm to analyze and determine the tonality of a piece (you can select a par
 Algorithm to analyze the chord function of a piece (composition analysis)
 Algorithm for inputting the state of the guitar press (pin number) and getting the specific chord type
 Application of Ideal Piano, a smart piano software I wrote
-Algorithm for negative harmonic conversion
+Algorithm for negative harmony conversion
 ```
 
