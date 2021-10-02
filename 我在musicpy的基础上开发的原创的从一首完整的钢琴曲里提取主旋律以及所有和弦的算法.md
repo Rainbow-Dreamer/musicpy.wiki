@@ -42,7 +42,8 @@ split_melody(x,
 ```python
 bpm, a, start_time = read('example.mid')
 ```
-(read函数返回的是一个3个元素的tuple，分别为曲子的和弦类型，曲子的速度(BPM)，曲子开始的时间(单位为小节))
+read函数返回的是一个3个元素的tuple，分别为曲子的速度(BPM)，曲子的和弦类型，曲子开始的时间(单位为小节)
+
 然后我们可以使用
 ```python
 example_melody = a.split_melody(mode='hold')
