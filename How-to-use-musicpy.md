@@ -35,19 +35,16 @@ read(name,
 
        The result is a list with a tuple of the BPM of each track, the chord type of each track, and the start time (in bars) of each track.
 
-    3. When the value of mode is set to something other than find or all, the reading is performed in normal mode, extracting the contents of the corresponding track according to the value of the trackind parameter, and converting it to a chord type.
-
-       The result is also BPM, chord type and start time.
-
-  The default value of mode is find.
+    3. When the value of mode is set to something other than find or all, the reading is performed in normal mode, extracting the contents of the corresponding track according to the value of the trackind parameter, and converting it to a chord type. The result is also BPM, chord type and start time.  
+The default value of mode is find.
 
 * is_file: is used to handle the case when the first parameter name is passed in as a midi file stream. If the first parameter name is a midi file stream, is_file needs to be set to True for normal reading. The default value is False, which is not used when the first parameter is a midi file name.
 
 * merge: When set to True, in all mode, all non-empty tracks read will be merged into a new chord type.
-The length of each note is recalculated and sorted according to the start time of each track, returning the BPM, the merged chord type, and the start time of the earliest note.
+The length of each note is recalculated and sorted according to the start time of each track, returning the BPM, the merged chord type, and the start time of the earliest note.  
 The default value for merge is False.
 
-* get_off_drums: When set to True, in all mode, it intelligently finds tracks with drums (channel 9 or drum in the instrument name), and filters them before converting the chord type, and filters out these tracks before converting chord types, and only converts tracks that are not drums, returning a list of tracks that are not drums.
+* get_off_drums: When set to True, in all mode, it intelligently finds tracks with drums (channel 9 or drum in the instrument name), and filters them before converting the chord type, and filters out these tracks before converting chord types, and only converts tracks that are not drums, returning a list of tracks that are not drums.  
 The default value of get_off_drums is True.
 
 * to_piece: When set to True, when mode is `all`, it will convert the read midi file to piece type, and the information of each instrument and track will be stored in it, the default value is False.
