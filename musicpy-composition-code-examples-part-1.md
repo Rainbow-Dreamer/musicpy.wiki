@@ -100,15 +100,17 @@ q2 = b + b[4:-1].reverse_chord()
 ```
 
 ## More composition examples will come out, please stay tuned
-Open musicpy editor.pyw in the musicpy folder, a code editor I wrote specifically for the musicpy language, and copy and paste the code into the input box to hear the music immediately. `musicpy editor.pyw` requires additional libraries such as pillow, pygame, If you don't have these two libraries installed on your computer, please install them first in order to use this editor properly. Or you can open the IDE you use for python and write
+Open musicpy editor.pyw in the musicpy folder, a code editor I wrote specifically for the musicpy language, and copy and paste the code into the input box to hear the music immediately.
+
+Or you can open the IDE you use for python and write
 ```python
 from musicpy import *
 ```
-Then copy and paste the code directly to run, but it should be noted that the syntax of the play function to play music is in the code editor I wrote with the syntax sugar I designed, the play function can be simplified to "/" at the beginning of the code editor, followed directly by the music code, no brackets are needed, for example
+Then copy and paste the code directly to run, but it should be noted that the syntax of the play function to play music is in the code editor I wrote with the syntax sugar I designed, the play function can be simplified to `/` at the beginning of the code editor, followed directly by the music code, no brackets are needed, for example
 ```python
 /r*2, instrument=5
 ```
-So, if you are running the code in python's IDE, please replace any statement that starts with "/" in the example with "play (codes after the slash)" to run it properly, e.g.
+So, if you are running the code in python's IDE, please replace any statement that starts with `/` in the example with `play (codes after the slash)` to run it properly, e.g.
 ```python
 play(r*2, instrument=5)
 ```
