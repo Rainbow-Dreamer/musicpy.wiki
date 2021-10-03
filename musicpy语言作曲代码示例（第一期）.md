@@ -25,11 +25,11 @@ play(a | a % (1/4,1/4), 165, instrument=9)
 ### (半音下行大七小七和弦交替)
 ### 5. 
 ```python
-a = C('Bmaj9',3)/[2,3,4,1,5]
-b = C('Bmaj9',3)/[2,3,4,1,5,2]
+a = (C('Bmaj9',3)/[2,3,4,1,5]) % (1/8,1/8)
+b = (C('Bmaj9',3)/[2,3,4,1,5,2]) % (1/8, 1/8)
 q = a + ~a[2:-1]
 q2 = b + ~b[4:-1]
-t = (q % (1/8,1/8) + q2 % (1/8,1/8)) * 2    
+t = (q + q2) * 2
 adding = chord(['Bb5','Ab5','Gb5','Ab5']) % (1/2,1/2) * 2
 t2 = t & adding
 play(t2 + (t2 - 3), 100, instrument=47)
@@ -39,7 +39,7 @@ play(t2 + (t2 - 3), 100, instrument=47)
 ```python
 q = scale('C4', 'major')
 r = q%(6451, 0.5/4, 0.3/4, 5)
-r = [i.omit(3).inversion_highest(3) for i in r]
+r = [i.omit(5).inversion_highest(3) for i in r]
 /r*2, instrument=47
 ```
 ### (很好听的6451和弦配置，竖琴音色)
@@ -47,7 +47,7 @@ r = [i.omit(3).inversion_highest(3) for i in r]
 ```python
 q = scale('C4', 'major')
 r = q%(6451, 0.5/4, 0.3/4, 5)
-r = [i.omit(4).inversion_highest(2) for i in r]
+r = [i.omit(7).inversion_highest(2) for i in r]
 /r*2, instrument=47
 ```
 ### (另一个很好听的6451和弦配置，竖琴音色)
@@ -65,7 +65,7 @@ part2.setvolume(80)
 ```python
 q = scale('C4', 'major')
 r = q%(64516458, 1/2, 0.3/4, 5)
-r = [i.omit(4).inversion_highest(2) for i in r]
+r = [i.omit(7).inversion_highest(2) for i in r]
 /r*2, instrument=5
 ```
 ### (很好听的6451和弦配置，电钢琴音色)
@@ -83,8 +83,8 @@ a2 = chord('C2',1/8,1/8)*32 + chord('Ab1',1/8,1/8)*16 + chord('Bb1',1/8,1/8)*12 
 ```python
 a = chd('B4','maj9').sort([2,3,4,1,5])
 b = chd('B4','maj9').sort([2,3,4,1,5,2])
-q = a + a[2:-1].reverse()
-q2 = b + b[4:-1].reverse()
+q = a + a[2:-1].reverse_chord()
+q2 = b + b[4:-1].reverse_chord()
 /(q.set(1/8,1/8) + q2.set(1/8,1/8))*2, 100, instrument=50
 ```
 ### (恐怖氛围音乐，管弦乐音色)
