@@ -85,8 +85,8 @@ b_duration = [3/4, 1/8, 1/8, 3/4, 1/8, 1/8, 1/4, 1/4, 1/2, 1/2, 1/2]
 b_interval = b_duration
 b = (chord('G5, F5, E5, F5, E5, D5, E5, D5, C5, B4, G4')
         % (b_duration, b_interval)) * 2
-song = build([5, a, 0],
-             [49, b, 4],
+song = build([a, 5, 0],
+             [b, 49, 4],
              bpm=165)
 /song
 ```
@@ -106,8 +106,8 @@ b_harmony = (chord([cmajor(cmajor.names().
 b_harmony.setvolume(80)
 b &= b_harmony
 b *= 2
-song = build([5, a, 0],
-             [49, b, 4],
+song = build([a, 5, 0],
+             [b, 49, 4],
              bpm=165)
 
 /song
@@ -118,8 +118,8 @@ song = build([5, a, 0],
 ```python
 a = (C('Cmaj7') | C('D7') | C('Fmaj7',3) | C('Cmaj7/-3')) % (1, 1/4) * 4
 b = chord('G5[3/4;3/4], F5[.8;.8], E5[.8;.8], F5[3/4;3/4], E5[.8;.8], D5[.8;.8], E5[.4;.4], D5[.4;.4], C5[.2;.2], B4[.2;.2], G4[.2;.2]') * 2
-song = build([5, a, 0],
-             [49, b, 4],
+song = build([a, 5, 0],
+             [b, 49, 4],
              bpm=165)
 /song
 ```
