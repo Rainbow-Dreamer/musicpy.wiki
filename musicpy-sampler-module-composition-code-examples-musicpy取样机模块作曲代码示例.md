@@ -113,7 +113,6 @@ rhythm_guitar13 = C('G5(+octave)',2) % (1/8, 0) % 5 | C('A5(+octave)',2) % (1/8,
 rhythm_guitar = rhythm_guitar12 % 2 | rhythm_guitar13
 rhythm_guitar.setvolume(70)
 
-drum_mapping['8'] = N('A3').degree
 drum11 = drum('8;0,1,2,1,{1},0,1,2,1,{5},8;0,1;2(2),5,4,2;4(3)').notes
 drum12 = drum('8;0;1;2,1;2(2),5,4,2;4(3)').notes
 drum1 = drum11 % 2 | drum12
