@@ -106,7 +106,7 @@ Or you can open the IDE you use for python and write
 ```python
 from musicpy import *
 ```
-Then copy and paste the code directly to run, but it should be noted that the syntax of the play function to play music is in the code editor I wrote with the syntax sugar I designed, the play function can be simplified to `/` at the beginning of the code editor, followed directly by the music code, no brackets are needed, for example
+Then copy and paste the code directly to run, but it should be noted that the syntax of the play function to play music is in the code editor I wrote with the syntactic sugar I designed, the play function can be simplified to `/` at the beginning of the code editor, followed directly by the music code, no brackets are needed, for example
 ```python
 /r*2, instrument=5
 ```
