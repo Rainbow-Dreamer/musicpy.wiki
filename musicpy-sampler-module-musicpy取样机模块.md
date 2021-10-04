@@ -22,7 +22,7 @@
 
 导入前的准备工作
 =======
-首先，打开cmd/terminal，运行`pip install simpleaudio pydub librosa soundfile numpy==1.20.3 py`来安装运行musicpy sampler所有需要的python模块和包。
+首先，打开cmd/terminal，运行`pip install simpleaudio pydub librosa soundfile numpy==1.20.3 py sf2_loader`来安装运行musicpy sampler所有需要的python模块和包。
 
 注意：如果你使用的是Linux，由于Linux需要一些额外的依赖来构建和安装simpleaudio，你必须先在Linux的终端运行`sudo apt-get install -y python3-dev libasound2-dev`，然后再运行`pip install simpleaudio`，接着再安装其他需要的python模块和包。
 
@@ -41,8 +41,8 @@ from musicpy.sampler import *
 你也可以在我写的musicpy编辑器里面使用取样机模块，但是请注意导入取样机模块的代码需要变成:
 ```python
 absolute_path = os.path.dirname(os.path.abspath(__file__))
-os.chdir('../..')
-from musicpy.sampler import *
+os.chdir('../../musicpy')
+from sampler import *
 os.chdir(absolute_path)
 ```
 
