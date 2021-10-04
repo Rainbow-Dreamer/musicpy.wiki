@@ -22,7 +22,7 @@ Making new timbres using these basic waveforms with musicpy sampler will probabl
 
 Preparation before importing
 =======
-Firstly, open cmd/terminal and run `pip install simpleaudio pydub librosa soundfile numpy==1.20.3 py` to install all of the required python modules and packages to run musicpy sampler.
+Firstly, open cmd/terminal and run `pip install simpleaudio pydub librosa soundfile numpy==1.20.3 py sf2_loader` to install all of the required python modules and packages to run musicpy sampler.
 
 Note: If you are using Linux, since for Linux there are some extra dependencies needed to build and install simpleaudio, you must run `sudo apt-get install -y python3-dev libasound2-dev` in terminal in Linux firstly, and then run `pip install simpleaudio`, and then install other required python modules and packages.
 
@@ -41,8 +41,8 @@ There might be some warnings of pydub show up, but it doesn't matter.
 You can also use musicpy sampler moudle in the musicpy editor written by me, but note that the codes for importing should be changed to:
 ```python
 absolute_path = os.path.dirname(os.path.abspath(__file__))
-os.chdir('../..')
-from musicpy.sampler import *
+os.chdir('../../musicpy')
+from sampler import *
 os.chdir(absolute_path)
 ```
 
