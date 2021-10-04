@@ -24,7 +24,9 @@ Preparation before importing
 =======
 Firstly, open cmd/terminal and run `pip install simpleaudio pydub librosa soundfile numpy==1.20.3 py sf2_loader` to install all of the required python modules and packages to run musicpy sampler.
 
-Note: If you are using Linux, since for Linux there are some extra dependencies needed to build and install simpleaudio, you must run `sudo apt-get install -y python3-dev libasound2-dev` in terminal in Linux firstly, and then run `pip install simpleaudio`, and then install other required python modules and packages.
+Note1: If you are using Linux, since for Linux there are some extra dependencies needed to build and install simpleaudio, you must run `sudo apt-get install -y python3-dev libasound2-dev` in terminal in Linux firstly, and then run `pip install simpleaudio`, and then install other required python modules and packages.
+
+Note2: The required module sf2_loader has different installation ways on Windows, Linux and macOS, on Windows you can use pip to install, on Linux and macOS you need to download the compatible versions to install, and there are some necessary configuration steps, you can refer to [here](https://github.com/Rainbow-Dreamer/sf2_loader#installation) for details.
 
 Next, please download `ffmpeg.rar` in [Releases](https://github.com/Rainbow-Dreamer/musicpy/releases/latest), extract the ffmpeg folder from the file, and then put the folder to `C:\` if you are on Windows or equivalent root path on macOS/Linux.
 
