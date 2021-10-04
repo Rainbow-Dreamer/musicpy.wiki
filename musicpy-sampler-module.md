@@ -40,7 +40,7 @@ There might be some warnings of pydub show up, but it doesn't matter.
 
 You can also use musicpy sampler moudle in the musicpy editor written by me, but note that the codes for importing should be changed to:
 ```python
-absolute_path = os.path.dirname(os.path.abspath(__file__))
+absolute_path = os.path.dirname(sys.executable)
 os.chdir('../../musicpy')
 from sampler import *
 os.chdir(absolute_path)
