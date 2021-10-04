@@ -22,9 +22,9 @@ Making new timbres using these basic waveforms with musicpy sampler will probabl
 
 Preparation before importing
 =======
-Firstly, open cmd/terminal and run `pip install simpleaudio pydub librosa soundfile numpy==1.20.3 py sf2_loader` to install all of the required python modules and packages to run musicpy sampler.
+Firstly, open cmd/terminal and run `pip install simpleaudio pydub librosa soundfile numpy==1.20.3 py sf2_loader` to install all of the required python modules and packages to run musicpy sampler. But please note, you can directly run this line only if you are using Windows, if you are using Linux or macOS, please look at the notes below, except the modules mentioned in the notes, the other modules could be installed by using pip.
 
-Note1: If you are using Linux, since for Linux there are some extra dependencies needed to build and install simpleaudio, you must run `sudo apt-get install -y python3-dev libasound2-dev` in terminal in Linux firstly, and then run `pip install simpleaudio`, and then install other required python modules and packages.
+Note1: If you are using Linux, since for Linux there are some extra dependencies needed to build and install simpleaudio, you must run `sudo apt-get install -y python3-dev libasound2-dev` in terminal in Linux firstly, and then run `pip install simpleaudio`.
 
 Note2: The required module sf2_loader has different installation ways on Windows, Linux and macOS, on Windows you can use pip to install, on Linux and macOS you need to download the compatible versions to install, and there are some necessary configuration steps, you can refer to [here](https://github.com/Rainbow-Dreamer/sf2_loader#installation) for details.
 
