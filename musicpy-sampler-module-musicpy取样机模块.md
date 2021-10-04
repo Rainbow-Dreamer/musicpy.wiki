@@ -22,7 +22,7 @@
 
 导入前的准备工作
 =======
-首先，打开cmd/terminal，运行`pip install simpleaudio pydub librosa soundfile numpy==1.20.3`来安装运行musicpy sampler所有需要的python模块和包。
+首先，打开cmd/terminal，运行`pip install simpleaudio pydub librosa soundfile numpy==1.20.3 py`来安装运行musicpy sampler所有需要的python模块和包。
 
 注意：如果你使用的是Linux，由于Linux需要一些额外的依赖来构建和安装simpleaudio，你必须先在Linux的终端运行`sudo apt-get install -y python3-dev libasound2-dev`，然后再运行`pip install simpleaudio`，接着再安装其他需要的python模块和包。
 
