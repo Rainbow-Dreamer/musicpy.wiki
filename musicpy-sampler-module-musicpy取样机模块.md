@@ -40,7 +40,7 @@ from musicpy.sampler import *
 
 你也可以在我写的musicpy编辑器里面使用取样机模块，但是请注意导入取样机模块的代码需要变成:
 ```python
-absolute_path = os.path.dirname(os.path.abspath(__file__))
+absolute_path = os.path.dirname(sys.executable)
 os.chdir('../../musicpy')
 from sampler import *
 os.chdir(absolute_path)
