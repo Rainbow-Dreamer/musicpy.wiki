@@ -67,6 +67,20 @@ example_melody & (example_chords, shift)
 ```
 来得到跟之前的曲子开始位置一样的新的曲子。
 
+请注意：`split_all`函数返回的主旋律与和弦音的2个和弦类型的音符列表都含有和分离前的曲子相同的pitch_bend和tempo类型，因为非音符类型不参与分离算法，但是会在分离结果中进行保留。因此当你合并主旋律与和弦音的时候，请清除其中一个和弦类型的pitch_bend和tempo类型再进行合并，以避免pitch_bend和tempo类型重复出现，推荐使用和弦类型自带的`only_notes`函数直接获得一个只含有音符类型的和弦类型。比如:
+```python
+example_melody & (example_chords.only_notes(), shift)
+```
+主旋律与和弦音保留的pitch_bend和tempo类型的开始时间都是相对于原曲的，因此在主旋律或者和弦音不是从原曲最开始出现的情况下，pitch_bend和tempo类型的开始时间在主旋律或者和弦音单独播放的时候可能会有偏差，如果想要获得准确的pitch_bend和tempo类型相对于主旋律或者和弦音的开始时间，可以使用`split_all`函数的返回值的第3个值`shift`来将pitch_bend和tempo类型的开始时间进行移位 (如果要合并为原曲就不需要改变开始时间)，使用和弦类型自带的`apply_start_time_to_changes`函数，参数值为`start_time`，为一个数值，可以将和弦类型里的非音符类型的开始时间加上`start_time`。如果shift为正数，那么表示主旋律从头开始，和弦音在主旋律开始之后一段时间开始，因此主旋律不需要修改非音符类型的开始时间，和弦音的非音符类型的开始时间全部减去`shift`的值，就可以在和弦音单独播放的时候与原曲的弯音和速度变化的开始时间同步。如果shift为负数，那么和弦音不用做出修改，主旋律的非音符类型的开始时间全部减去`-shift`的值。比如:
+```python
+example_melody_individual = copy(example_melody)
+example_chords_individual = copy(example_chords)
+if shift >= 0:
+    example_chords_individual.apply_start_time_to_changes(-shift)
+else:
+    example_melody_individual.apply_start_time_to_changes(shift)
+```
+
 对于不同的曲子，设置不同的3个容许阈值可能会让效果更好，默认的3个容许阈值可以适用于大部分流行或者爵士钢琴曲。
 
 这个我在musicpy的基础上开发的原创的从一首完整的曲子里提取主旋律以及所有和弦的算法的效果超级好，已经先后被开发编曲宿主软件的大佬和研究人工智能音乐作曲的开发团队看上并且找我授权拿去实际使用了。在我写的一个智能钢琴软件Ideal Piano中，我也有把这个算法作为其中一项特色的功能，大家选择midi文件之后可以选择分离主旋律，只听和弦音。
