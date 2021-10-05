@@ -47,6 +47,7 @@ os.chdir('../../musicpy')
 from sampler import *
 os.chdir(absolute_path)
 ```
+这段代码只需要运行一次就可以删掉了，sampler模块已经导入，之后不需要再次运行这段代码也可以使用。请注意，这段代码是当你使用`musicpy.editor.exe`的时候使用的，如果你是直接打开`musicpy editor.pyw`来使用，这段代码中的`sys.executable`需要改成`os.path.abspath(__file__)`才可以成功导入sampler模块。
 
 初始化一个取样机对象
 =======
