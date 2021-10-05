@@ -67,6 +67,20 @@ example_melody & (example_chords, shift)
 ```
 to get a new piece that starts at the same position as the previous piece.
 
+Note that the 2 chord types which are the main melody and chords returned by `split_all` function both contain the same pitch_bend and tempo types as the piece before the separation in their notes list, because the non-note types are not involved in the separation algorithm, but are retained in the separation result. So when you merge the main melody with the chord notes, please clear the pitch_bend and tempo types of one of the chord types before merging, to avoid duplication of the pitch_bend and tempo types, and it is recommended to use the `only_notes` function that comes with the chord type to get a chord type containing only the note types. For example:
+```python
+example_melody & (example_chords.only_notes(), shift)
+```
+The start times of the pitch_bend and tempo types reserved for the main melody and chord notes are relative to the original piece, so in case where the main melody or chord notes do not appear from the very beginning of the original piece, the start times of the pitch_bend and tempo types may be off when the main melody or chord notes are played individually, if you want to get the precise start time of pith_bend and tempo types relative to the main melody or chord notes, you can use the third returned value of the `split_all` function, `shift`, to shift the start times of the pitch_bend and tempo types (you don't need to change the start times if you want to merge them into the original piece), and use the chord types' own `apply_ start_time_to_changes` function with the argument `start_time`, which is a numeric value that adds `start_time` to the start time of the non-note types in the chord type. If shift is positive, then it means that the main melody starts from the beginning and the chords starts some time after the main melody starts, so the main melody does not need to modify the start times of the non-note types, and the start times of the non-note types of the chord notes are all subtracted from the value of `shift` to synchronize with the start times of the pitch bends and tempo changes of the original piece when the chord notes are played individually. If shift is negative, then the chord notes is not modified and the start times of the non-note types of the main melody is subtracted by the value of `-shift`. For example:
+```python
+example_melody_individual = copy(example_melody)
+example_chords_individual = copy(example_chords)
+if shift >= 0:
+    example_chords_individual.apply_start_time_to_changes(-shift)
+else:
+    example_melody_individual.apply_start_time_to_changes(shift)
+```
+
 For different pieces, setting different 3 tolerance thresholds may give better results. The default 3 tolerance thresholds will work for most pop or jazz piano pieces.
 
 This algorithm I developed based on musicpy to extract the main melody and all the chords from a complete song is so good that it has been used by a programmer who developed a DAW for arranging music and a development team who researched AI music composition and asked me to license it for practical use. I have also included this algorithm as one of the features in an intelligent piano software I wrote, where you can choose to separate the main melody and listen to the chords only after selecting the midi file.
