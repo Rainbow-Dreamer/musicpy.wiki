@@ -47,6 +47,7 @@ os.chdir('../../musicpy')
 from sampler import *
 os.chdir(absolute_path)
 ```
+This code only needs to be run once, and then you can delete it, the sampler module has already been imported, and you can use it without running this code again afterwards. Please note that this code is used when you are using `musicpy.editor.exe`, if you open `musicpy editor.pyw` directly to use it, `sys.executable` in this code needs to be changed to `os.path.abspath(__file__)` in order to import the sampler module successfully.
 
 Initialize a sampler object
 =======
