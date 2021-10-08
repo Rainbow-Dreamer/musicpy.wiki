@@ -48,7 +48,7 @@ get_off_drums的默认值为False。
 
 * clear_empty_notes: 设置为True时，在转换每个音轨为和弦类型时将所有duration <= 0的音符类型去除。
 
-* clear_other_channel_msg: 设置为True时，会清除返回的每一个音轨中不属于当前音轨的通道编号的midi信息，如果merge设置为True，则会清除合并的音轨中所有含有`channel`属性的midi信息
+* clear_other_channel_msg: 设置为True时，会清除返回的每一个音轨中不属于当前音轨的通道编号的midi信息，如果merge设置为True，则会清除合并的音轨中所有含有`channel`属性的midi信息。
 
 ### read函数使用示例：
 
