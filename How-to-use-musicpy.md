@@ -41,7 +41,7 @@ The length of each note is recalculated and sorted according to the start time o
 The default value of merge is False.
 
 * get_off_drums: When set to True, in all mode, it intelligently finds tracks with drums (channel 9 or drum in the instrument name), and filters them before converting the chord type, and filters out these tracks before converting chord types, and only converts tracks that are not drums, returning a list of tracks that are not drums.  
-The default value of get_off_drums is True.
+The default value of get_off_drums is False.
 
 * to_piece: When set to True, when mode is `all`, it will convert the read midi file to piece type, and the information of each instrument and track will be stored in it, the default value is False.
 
