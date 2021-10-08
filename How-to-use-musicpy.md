@@ -49,7 +49,7 @@ The default value of get_off_drums is True.
 
 * clear_empty_notes: set to True to remove all note types with duration <= 0 when converting each track to a chord type.
 
-* clear_other_channel_msg: when it is set to True, it will clear the midi messages that do not belong to the channel number of current track of each track returned, if merge is set to True, it will clear all of the midi messages with the `channel` attribute of the merged track.
+* clear_other_channel_msg: When it is set to True, it will clear the midi messages that do not belong to the channel number of current track of each track returned, if merge is set to True, it will clear all of the midi messages with the `channel` attribute of the merged track.
 
 ### Example of read function usage:
 
