@@ -15,10 +15,11 @@ read(name,
      mode='find',
      is_file=False,
      merge=False,
-     get_off_drums=True,
+     get_off_drums=False,
      to_piece=False,
      split_channels=False,
-     clear_empty_notes=False)
+     clear_empty_notes=False,
+     clear_other_channel_msg=True)
 ```
 
 * name: midi文件名（包括.mid文件扩展名）
@@ -39,13 +40,15 @@ read(name,
 merge的默认值为False。
 
 * get_off_drums: 设置为True的时候，在all模式下，会智能查找内容为鼓的轨道（channel为9），并且在转换和弦类型之前过滤掉这些轨道，只转换那些不是鼓的轨道，返回的列表中的轨道都为不是鼓的轨道。  
-get_off_drums的默认值为True。
+get_off_drums的默认值为False。
 
 * to_piece: 设置为True的时候，在mode为`all`的时候，会把读取的midi文件转换为piece类型，每个乐器和轨道的信息都会存储在里面，默认值为False。
 
 * split_channels: 当读取的midi文件是把所有不同的乐器的音符全部放在一个midi通道里，设置这个参数为True以转换为正确的乐曲类型。
 
 * clear_empty_notes: 设置为True时，在转换每个音轨为和弦类型时将所有duration <= 0的音符类型去除。
+
+* clear_other_channel_msg: 设置为True时，会清除返回的每一个音轨中不属于当前音轨的通道编号的midi信息，如果merge设置为True，则会清除合并的音轨中所有含有`channel`属性的midi信息
 
 ### read函数使用示例：
 
