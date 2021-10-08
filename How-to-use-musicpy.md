@@ -15,10 +15,11 @@ read(name,
      mode='find',
      is_file=False,
      merge=False,
-     get_off_drums=True,
+     get_off_drums=False,
      to_piece=False,
      split_channels=False,
-     clear_empty_notes=False)
+     clear_empty_notes=False,
+     clear_other_channel_msg=True)
 ```
 
 * name: the name of the midi file (including the .mid filename extension)
@@ -37,7 +38,7 @@ read(name,
 
 * merge: When set to True, in all mode, all non-empty tracks read will be merged into a new chord type.
 The length of each note is recalculated and sorted according to the start time of each track, returning the BPM, the merged chord type, and the start time of the earliest note.  
-The default value for merge is False.
+The default value of merge is False.
 
 * get_off_drums: When set to True, in all mode, it intelligently finds tracks with drums (channel 9 or drum in the instrument name), and filters them before converting the chord type, and filters out these tracks before converting chord types, and only converts tracks that are not drums, returning a list of tracks that are not drums.  
 The default value of get_off_drums is True.
@@ -47,6 +48,8 @@ The default value of get_off_drums is True.
 * split_channels: When reading a midi file that puts all the notes of all the different instruments in one midi channel, set this parameter to True to convert to the correct piece type.
 
 * clear_empty_notes: set to True to remove all note types with duration <= 0 when converting each track to a chord type.
+
+* clear_other_channel_msg: when it is set to True, it will clear the midi messages that do not belong to the channel number of current track of each track returned, if merge is set to True, it will clear all of the midi messages with the `channel` attribute of the merged track.
 
 ### Example of read function usage:
 
