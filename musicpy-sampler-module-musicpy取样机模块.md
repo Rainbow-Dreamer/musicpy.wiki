@@ -42,12 +42,12 @@ from musicpy.sampler import *
 
 你也可以在我写的musicpy编辑器里面使用取样机模块，但是请注意导入取样机模块的代码需要变成:
 ```python
-absolute_path = os.path.dirname(sys.executable)
-os.chdir('../../musicpy')
-from sampler import *
+absolute_path = os.path.dirname(os.path.abspath(__file__))
+os.chdir('../..')
+from musicpy.sampler import *
 os.chdir(absolute_path)
 ```
-这段代码只需要运行一次就可以删掉了，sampler模块已经导入，之后不需要再次运行这段代码也可以使用。请注意，这段代码是当你使用`musicpy.editor.exe`的时候使用的，如果你是直接打开`musicpy editor.pyw`来使用，这段代码中的`sys.executable`需要改成`os.path.abspath(__file__)`才可以成功导入sampler模块。
+这段代码只需要运行一次就可以删掉了，sampler模块已经导入，之后不需要再次运行这段代码也可以使用。
 
 初始化一个取样机对象
 =======
