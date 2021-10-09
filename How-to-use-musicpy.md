@@ -171,7 +171,7 @@ The exact meaning and usage of these parameters of the detect function are also 
 
 ## I wrote an efficient IDE specifically for musicpy for everyone to use
 
-musicpy editor.pyw is an IDE I developed specifically for musicpy language, you can open musicpy editor.pyw directly if you have python installed on your computer, because this editor needs dependencies pygame and pillow in pip install musicpy is already installed when you install musicpy, so you don't need to install other dependencies. If you don't have python installed on your computer, you can download the latest version of musicpy.editor.exe from the release side, put it in the musicpy editor folder, open the exe file and you can use it.
+musicpy editor.pyw is an IDE I developed specifically for musicpy language, you can open musicpy editor.pyw directly if you have python installed on your computer, because this editor needs dependencies pygame and pillow in pip install musicpy is already installed when you install musicpy, so you don't need to install other dependencies. If you don't have python installed on your computer, you can download the latest version of musicpy.editor.exe from the release side, put it in the `English Version/中文版` folder in `musicpy editor` folder, open the exe file and you can use it.
 
 This editor has a lot of features to facilitate the quick writing of musicpy code, and you can hear the corresponding music in real time.
 
