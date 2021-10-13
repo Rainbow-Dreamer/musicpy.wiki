@@ -40,7 +40,7 @@ guitar_part = (guitar1 % 2 | guitar2 % 4) + 3
 drum_part = (drum1 % 4 | drum3 % 16)
 synth_pad_part = (synth_pad1 % 4) + 3
 
-result = P([bass_part, guitar_part, drum_part, synth_pad_part], [34, 3, 1, 51], channels=[1, 0, 1, 1], start_times=[0, 0, 4, 8], bpm=165)
+result = P([bass_part, guitar_part, drum_part, synth_pad_part], [34, 3, 1, 51], sampler_channels=[1, 0, 1, 1], start_times=[0, 0, 4, 8], bpm=165)
 result.change_instruments([26, 128], 3)
 current_sampler.play(result)
 ```
@@ -82,7 +82,7 @@ guitar2_part = guitar21 * 2 + guitar22
 
 guitar2_part.setvolume(80)
 
-result = P([guitar1_part, bass_part, drum_part, guitar2_part], [31, 34, 1, 31], channels=[0, 0, 0, 0], bpm=165, start_times=[0, 0, 3/8, 0])
+result = P([guitar1_part, bass_part, drum_part, guitar2_part], [31, 34, 1, 31], sampler_channels=[0, 0, 0, 0], bpm=165, start_times=[0, 0, 3/8, 0])
 result.change_instruments([1, 128], 3)
 current_sampler.play(result)
 ```
@@ -123,7 +123,7 @@ synth1 = synth11
 result = P([bass1, guitar1, rhythm_guitar, drum1, synth1],
            [34, 31, 28, 1, 91],
            bpm=165,
-           channels=[0,0,0,0,0],
+           sampler_channels=[0,0,0,0,0],
            start_times=[0,0,0,0,4])
 
 result.change_instruments([1,128], 4)
