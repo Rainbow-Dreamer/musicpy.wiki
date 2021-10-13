@@ -109,7 +109,7 @@ Play and export audio files
 You can convert musicpy data structures to an audio file using `export` function of the sampler object, or play using loaded sound modules
 in the sampler object using `play` function of the sampler object.  
 Supported musicpy data structures to export or play include note, chord, piece and track.  
-You can also specify using which channel to play or export if the input is not a piece type. If the input is a piece type, you can specify using which channel for each track using the `channels` attribute of the piece type.
+You can also specify using which channel to play or export if the input is not a piece type. If the input is a piece type, you can specify using which channel for each track using the `sampler_channels` attribute of the piece type.
 ```python
 play(current_chord,
      channel_num=1,
@@ -143,7 +143,9 @@ export(obj,
        length=None,
        extra_length=None,
        track_lengths=None,
-       track_extra_lengths=None)
+       track_extra_lengths=None,
+       export_args={},
+       show_msg=False)
 
 # obj: the musicpy data structures you want to export by the sampler
 
@@ -161,6 +163,11 @@ export(obj,
 # bpm: the BPM (tempo) used to export, if not specified, the sampler will use its own default bpm
 
 # length - track_extra_lengths: same as play function
+
+# export_args: The keyword arguments dictionary of the format settings parameters of the exported audio file,
+# you can refer to the parameters of export function of AudioSegment in pydub
+
+# show_msg: When set to True, it will print the current progress when rendering the audio
 
 
 # play/export chord types examples
@@ -183,7 +190,7 @@ drums.setvolume(80)
 current_song = P([part1 % 2 | (part1 + octave) % 2, part1_bass % 4, part1_harmony % 2, drums % 4],
                  bpm=120,
                  start_times=[0, 0, 4, 4.03],
-                 channels=[0, 1, 1, 2])
+                 sampler_channels=[0, 1, 1, 2])
 new_song.play(current_song) # play the piece type current_song
 new_song.export(current_song, filename='my first song.wav') # export the piece type current_song to
 # a wav file named "my first song.wav"
@@ -439,11 +446,11 @@ You can add a reverse effect to common musicpy data structures by using `reverse
 a = C('Cmaj9') % (1, 1/8)
 new_song.export(set_effect(a, reverse), 1) # export a Cmaj9 chord with a reverse effect
 
-current_song = P([A1, set_effect(B1, reverse), C1, D1], channels=[0, 1, 2, 3])
+current_song = P([A1, set_effect(B1, reverse), C1, D1], sampler_channels=[0, 1, 2, 3])
 new_song.export(current_song)
 # export the piece type current_song with the track B1 having a reverse effect
 
-current_song2 = P([A1, B1, C1, D1], channels=[0, 1, 2, 3])
+current_song2 = P([A1, B1, C1, D1], sampler_channels=[0, 1, 2, 3])
 new_song.export(set_effect(current_song2, reverse))
 # export the piece type current_song2 with the whole piece type having a reverse effect
 ```
@@ -455,7 +462,7 @@ a = C('Cmaj9') % (1, 1/8)
 new_song.export(set_effect(a, offset(1/8)), 1)
 # export a Cmaj9 chord with an offset at 1/8 bar, which means the audio will start to play at the place of 1/8 bar
 
-current_song = P([A1, B1, C1, D1], channels=[0, 1, 2, 3])
+current_song = P([A1, B1, C1, D1], sampler_channels=[0, 1, 2, 3])
 new_song.export(set_effect(current_song, offset(1))) # export the piece type current_song with an offset at 1 bar
 ```
 
