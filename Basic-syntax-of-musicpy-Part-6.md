@@ -2,7 +2,7 @@
 - [Unify all sharp and flat signs of notes of a chord type](#Unify-all-sharp-and-flat-signs-of-notes-of-a-chord-type)
 - [Re-quantize the chord type with note length and note interval according to the tempo change inside](#Re-quantize-the-chord-type-with-note-length-and-note-interval-according-to-the-tempo-change-inside)
 - [Merge a piece type into a chord type](#Merge-a-piece-type-into-a-chord-type)
-- [When reading a midi file with all the notes of different instruments in one midi channel, how to convert it to a piece type](#When-reading-a-midi-file-with-all-the-notes-of-different-instruments-in-one-midi-channel-how-to-convert-it-to-a-piece-type)
+- [When reading a midi file with all the notes of different instruments in one midi track, how to convert it to a piece type](#When-reading-a-midi-file-with-all-the-notes-of-different-instruments-in-one-midi-track-how-to-convert-it-to-a-piece-type)
 - [New attribute of piece name and BPM display for piece type](#New-attribute-of-piece-name-and-BPM-display-for-piece-type)
 - [Added support for lowercase note names](#Added-support-for-lowercase-note-names)
 - [Added support for adjusting the left and right mix position of a track and the overall volume of a track](#Added-support-for-adjusting-the-left-and-right-mix-position-of-a-track-and-the-overall-volume-of-a-track)
@@ -61,13 +61,19 @@ bpm, b, start_time = a.merge()
 # (bpm, merged chord type, start_time), with the start_time in bars
 ```
 
-## When reading a midi file with all the notes of different instruments in one midi channel, how to convert it to a piece type
+## When reading a midi file with all the notes of different instruments in one midi track, how to convert it to a piece type
 I was recently reading some official midi files from Touhou Project and found that ZUN seems to basically put all the notes of all the different instruments in one midi track, generally speaking, a midi file can have up to 16 midi channels, multiple midi tracks, each midi track can have its own instruments settings, notes played by its own instruments, and each midi track can have its own name, and midi channel number. Each midi channel can have its own instrument settings, its own notes, and each midi channel can also have its own name and midi channel number. However, when I tried to read some of ZUN's official midi files (downloaded from THBWiki), I found that ZUN's midi files put all the notes of all the midi channels of different instruments in one midi track, and each note has a midi channel number attribute to distinguish which midi channel each note belongs to, and there are program change messages at the beginning of the midi file to specify the instrument types of each midi channel number, but there is only one midi track actually, so I had to design some algorithm to assign these notes to the midi track they belong to, and set the instruments for each midi track, and then it was easy to convert the midi file to the piece type. And since ZUN puts all the notes of all the different midi channels (corresponding to different instruments) in one midi track, the interval between notes is not the interval between the notes in each midi track after separation, I need to recalculate the correct interval of notes for each midi track, as well as the length of the notes, and the start time of each midi track start time. If you encounter this situation when reading a midi file, set `split_channels` to True when using the read function to do the above.
 
 (That said, so far, I have used musicpy to read all kinds of midi files, only ZUN's midi file is like this lol, but it also helps me to improve the special case handling functionality of the read function, which is not a bad thing)
 ```python
-# Read the official midi file of the first piece of "Touhou Koumakyou", which is the title theme piece "Scarlet Beyond a Crimson Dream", that is, the midi file that ZUN made itself and made public in the game
-# th06 refers to the sixth Touhou Project series official work games, the first five works as the old work, all released in the late 90s. "Touhou Koumakyou", the sixth work, is also the first work of the new works.
+# Read the official midi file of the first piece of "Touhou Koumakyou",
+# which is the title theme piece "Scarlet Beyond a Crimson Dream", that is,
+# the midi file that ZUN made itself and made public in the game
+
+# th06 refers to the sixth Touhou Project series official work games,
+# the first five works as the old work, all released in the late 90s.
+# "Touhou Koumakyou", the sixth work, is also the first work of the new works.
+
 a = read('th06_01.mid', mode='all', to_piece=True, split_channels=True)
 >> print(a)
 th06_01
