@@ -143,7 +143,9 @@ export(obj,
        length=None,
        extra_length=None,
        track_lengths=None,
-       track_extra_lengths=None)
+       track_extra_lengths=None,
+       export_args={},
+       show_msg=False)
 
 # obj：你想由取样机导出的musicpy数据结构
 
@@ -161,6 +163,11 @@ export(obj,
 # bpm：用于导出的BPM（速度），如果不指定，取样机将使用自己的默认bpm
 
 # length - track_extra_lengths: 和play函数相同
+
+# export_args: 导出的音频文件的格式设置参数的关键字参数字典，
+# 具体请参考pydub的AudioSegment的export函数的参数
+
+# show_msg: 为True的时候，会在渲染为音频时打印当前的进度
 
 
 # 播放/导出和弦类型的例子
