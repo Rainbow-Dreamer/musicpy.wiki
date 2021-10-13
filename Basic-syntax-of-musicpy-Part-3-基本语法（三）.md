@@ -130,7 +130,8 @@ piece(tracks,
       name=None,
       pan=None,
       volume=None,
-      other_messages=[])
+      other_messages=[],
+      sampler_channels=None)
 ```
 
 * tracks: 每个音轨的和弦类型的列表
@@ -152,6 +153,8 @@ piece(tracks,
 * volume: 每个音轨的整体音量大小的列表（可以留空不写）
 
 * other_messages: 乐曲的其他的midi信息(可支持的类型请看基础语法(八))（可以留空不写）
+
+* sampler_channels: 在easy sampler里用来指明每个音轨对应的取样机的通道编号（可以留空不写）
 
 按照我们现在的要求，可以这样构建一个乐曲类型：
 ```python
