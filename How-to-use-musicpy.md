@@ -52,7 +52,7 @@ The default value of get_off_drums is False.
 
 * clear_other_channel_msg: When it is set to True, it will clear the midi messages that do not belong to the channel number of current track of each track returned, if merge is set to True, it will clear all of the midi messages with the `channel` attribute of the merged track.
 
-* add_pan_volume: When it is set to True, when mode is `all`, merge is True, the pan and volume messages read will be converted to MIDI cc messages and stored in the `other_messages` of the returned chord type.
+* add_pan_volume: When it is set to True, when mode is `all`, merge is True, the pan and volume messages read will be converted to MIDI CC messages and stored in the `other_messages` of the returned chord type.
 
 ### Example of read function usage:
 
