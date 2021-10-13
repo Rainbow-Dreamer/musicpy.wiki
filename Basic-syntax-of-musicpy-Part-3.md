@@ -129,7 +129,8 @@ piece(tracks,
       name=None,
       pan=None,
       volume=None,
-      other_messages=[])
+      other_messages=[],
+      sampler_channels=None)
 ```
 
 * tracks: a list of chord types for each track
@@ -151,6 +152,8 @@ piece(tracks,
 * volume: a list of volume messages of each channel (can be left blank)
 
 * other_messages: other messages of the piece (you can see supported types of midi messages at Basic Syntax 8) (can be left blank)
+
+* sampler_channels: specify the corresponding sampler channel number of each track in the sampler module (can be left blank)
 
 For our current requirements, we can build a piece class like this.
 ```python
