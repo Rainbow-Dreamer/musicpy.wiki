@@ -109,7 +109,7 @@ new_song.load(1, esi='piano.esi') # 载入一个esi文件作为第一个通道�
 你可以使用取样机对象的`export`功能将musicpy数据结构转换为音频文件，或者使用加载的音源播放
 使用取样机对象的`play`功能来播放。 
 支持导出或播放的musicpy数据结构包括音符、和弦、乐曲和轨道。 
-如果输入的不是乐曲类型，你还可以指定使用哪个通道来播放或导出。如果输入的是乐曲类型，你可以用乐曲类型的`channels`属性来指定每个音轨使用哪个通道。
+如果输入的不是乐曲类型，你还可以指定使用哪个通道来播放或导出。如果输入的是乐曲类型，你可以用乐曲类型的`sampler_channels`属性来指定每个音轨使用哪个通道。
 ```python
 play(current_chord,
      channel_num=1,
@@ -183,7 +183,7 @@ drums.setvolume(80)
 current_song = P([part1 % 2 | (part1 + octave) % 2, part1_bass % 4, part1_harmony % 2, drums % 4],
                  bpm=120,
                  start_times=[0, 0, 4, 4.03],
-                 channels=[0, 1, 1, 2])
+                 sampler_channels=[0, 1, 1, 2])
 new_song.play(current_song) # 播放当前的乐曲类型 current_song
 new_song.export(current_song, filename='my first song.wav') # 将current_song的乐曲类型导出到
 # 一个名为'my first song.wav'的wav文件
@@ -437,11 +437,11 @@ Cmaj7_chord = mixer1(Cmaj7_chord)
 a = C('Cmaj9') % (1, 1/8)
 new_song.export(set_effect(a, reverse), 1) #导出一个带有反向效果的Cmaj9和弦
 
-current_song = P([A1, set_effect(B1, reverse), C1, D1], channels=[0, 1, 2, 3])
+current_song = P([A1, set_effect(B1, reverse), C1, D1], sampler_channels=[0, 1, 2, 3])
 new_song.export(current_song)
 #导出当前歌曲类型，其中B1轨道具有反向效果
 
-current_song2 = P([A1, B1, C1, D1], channels=[0, 1, 2, 3])
+current_song2 = P([A1, B1, C1, D1], sampler_channels=[0, 1, 2, 3])
 new_song.export(set_effect(current_song2, reverse))
 #导出current_song2这个乐曲类型，整个乐曲类型有一个反向效果
 ```
@@ -453,7 +453,7 @@ a = C('Cmaj9') % (1, 1/8)
 new_song.export(set_effect(a, offset(1/8)), 1)
 # 输出一个Cmaj9和弦，偏移量为1/8小节，这意味着音频将在1/8小节的地方开始播放
 
-current_song = P([A1, B1, C1, D1], channels=[0, 1, 2, 3])
+current_song = P([A1, B1, C1, D1], sampler_channels=[0, 1, 2, 3])
 new_song.export(set_effect(current_song, offset(1)) #导出的乐曲类型current_song，偏移量为1 bar
 ```
 
