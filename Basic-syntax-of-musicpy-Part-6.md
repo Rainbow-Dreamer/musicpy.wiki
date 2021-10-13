@@ -46,14 +46,15 @@ then we can use the built-in function `merge` of the piece type.
 a = read('example.mid', mode='all', to_piece=True) # a is the piece type to convert to after reading
 # the midi file example.mid
 
-a.merge(add_labels=True, clear_pitch_bend=True)
+a.merge(add_labels=True, add_pan_volume=False)
 
 # add_labels: when set to True, adds a new attribute track_num to each note of each track of the
 # piece type with the value of index of the current channel, index is the current number of channels
 # starting with 0 for the first channel, and track_num can be called later for each note in each channel,
 # you can record which channel the notes came from before the merging
 
-# clear_pitch_bend: When set to True, all pitch bends with value 0 in every track will be removed
+# add_pan_volume: When set to True, the pan and volume messages will be converted to MIDI CC messages,
+# and stored in other_messages in the returned chord type
 
 bpm, b, start_time = a.merge()
 # Use the built-in function merge of the piece type to get the tuple of
