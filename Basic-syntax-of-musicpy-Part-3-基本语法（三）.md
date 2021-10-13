@@ -154,7 +154,7 @@ piece(tracks,
 
 * other_messages: 乐曲的其他的midi信息(可支持的类型请看基础语法(八))（可以留空不写）
 
-* sampler_channels: 在easy sampler里用来指明每个音轨对应的取样机的通道编号（可以留空不写）
+* sampler_channels: 在sampler模块里用来指明每个音轨对应的sampler的通道编号（可以留空不写）
 
 按照我们现在的要求，可以这样构建一个乐曲类型：
 ```python
