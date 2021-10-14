@@ -22,7 +22,7 @@ Making new timbres using these basic waveforms with musicpy sampler will probabl
 
 Preparation before importing
 =======
-Firstly, open cmd/terminal and run `pip install simpleaudio pydub librosa soundfile numpy==1.20.3 py sf2_loader` to install all of the required python modules and packages to run musicpy sampler. But please note, you can directly run this line only if you are using Windows, if you are using Linux or macOS, please look at the notes below, except the modules mentioned in the notes, the other modules could be installed by using pip.
+Firstly, open cmd/terminal and run `pip install simpleaudio pydub numpy==1.20.3 sf2_loader` to install all of the required python modules and packages to run musicpy sampler. But please note, you can directly run this line only if you are using Windows, if you are using Linux or macOS, please look at the notes below, except the modules mentioned in the notes, the other modules could be installed by using pip.
 
 Note1: If you are using Linux, since for Linux there are some extra dependencies needed to build and install simpleaudio, you must run `sudo apt-get install -y python3-dev libasound2-dev` in terminal in Linux firstly, and then run `pip install simpleaudio`.
 
@@ -655,6 +655,8 @@ write a new class that inherits SignalGenerator (which is set SignalGenerator as
 Pitch shifter (make a whole sound module using only one recording audio file)
 =======
 There is a pitch shifter written in musicpy sampler module to make pitch changes of audio clips.
+
+**Please note: python libraries `librosa` and `soundfile` are required for using this part of functionality, you can run `pip install librosa soundfile` in cmd/terminal to install.**
 
 You can change the pitch of audio clips to higher or lower by semitones, or more microtonal unit.
 
