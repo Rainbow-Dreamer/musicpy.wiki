@@ -22,7 +22,7 @@
 
 导入前的准备工作
 =======
-首先，打开cmd/terminal，运行`pip install simpleaudio pydub numpy==1.20.3 sf2_loader`来安装运行musicpy sampler所有需要的python模块和包。但是请注意，如果你使用的是Windows才可以直接运行这一行，如果你使用的是Linux或者macOS，请看下面的注意事项，除了注意事项里提到的库，其他的都可以用pip安装。
+首先，打开cmd/terminal，运行`pip install simpleaudio pydub sf2_loader`来安装运行musicpy sampler所有需要的python模块和包。但是请注意，如果你使用的是Windows才可以直接运行这一行，如果你使用的是Linux或者macOS，请看下面的注意事项，除了注意事项里提到的库，其他的都可以用pip安装。
 
 注意1：如果你使用的是Linux，由于Linux需要一些额外的依赖来构建和安装simpleaudio，你必须先在Linux的终端运行`sudo apt-get install -y python3-dev libasound2-dev`，然后再运行`pip install simpleaudio`。
 
