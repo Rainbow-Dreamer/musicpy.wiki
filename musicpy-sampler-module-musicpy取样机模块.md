@@ -648,7 +648,7 @@ from pydub.generators import SignalGenerator
 =======
 在musicpy取样机模块中写有一个音高变换器，用于改变音频片段的音高。
 
-**请注意: 使用这部分的功能需要安装python库`librosa`和`soundfile`，你可以在cmd/terminal里运行`pip install librosa soundfile`来进行安装。**
+**请注意: 使用这部分的功能需要安装python库`librosa`, `soundfile`, `numpy==1.20.3`, 你可以在cmd/terminal里运行`pip install librosa soundfile numpy==1.20.3`来进行安装。**
 
 你可以通过半音或更多的微调单位来改变音频片段的音高或降低。
 
