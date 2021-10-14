@@ -22,7 +22,7 @@
 
 导入前的准备工作
 =======
-首先，打开cmd/terminal，运行`pip install simpleaudio pydub librosa soundfile numpy==1.20.3 py sf2_loader`来安装运行musicpy sampler所有需要的python模块和包。但是请注意，如果你使用的是Windows才可以直接运行这一行，如果你使用的是Linux或者macOS，请看下面的注意事项，除了注意事项里提到的库，其他的都可以用pip安装。
+首先，打开cmd/terminal，运行`pip install simpleaudio pydub numpy==1.20.3 py sf2_loader`来安装运行musicpy sampler所有需要的python模块和包。但是请注意，如果你使用的是Windows才可以直接运行这一行，如果你使用的是Linux或者macOS，请看下面的注意事项，除了注意事项里提到的库，其他的都可以用pip安装。
 
 注意1：如果你使用的是Linux，由于Linux需要一些额外的依赖来构建和安装simpleaudio，你必须先在Linux的终端运行`sudo apt-get install -y python3-dev libasound2-dev`，然后再运行`pip install simpleaudio`。
 
@@ -647,6 +647,8 @@ from pydub.generators import SignalGenerator
 变调器（只用一个录音音频文件就可以制作一个完整的音源)
 =======
 在musicpy取样机模块中写有一个音高变换器，用于改变音频片段的音高。
+
+**请注意: 使用这部分的功能需要安装python库`librosa`和`soundfile`，你可以在cmd/terminal里运行`pip install librosa soundfile`来进行安装。**
 
 你可以通过半音或更多的微调单位来改变音频片段的音高或降低。
 
