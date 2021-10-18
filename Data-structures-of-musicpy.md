@@ -40,7 +40,11 @@ When you use `note` to construct note types, the octave number could be omitted,
 ### The composition of note type
 
 ```python
-note(name, num=4, duration=0.25, volume=100)
+note(name,
+     num=4,
+     duration=0.25,
+     volume=100,
+     channel=None)
 ```
 
 - name: the name of the note (C, D, E, G#, Gb, ...) , a string representing the name of the note
@@ -50,6 +54,8 @@ note(name, num=4, duration=0.25, volume=100)
 - duration: the length of the note in bars, e.g. duration = 1 means that the note is 1 bar long, the default value is 0.25
 
 - volume: the intensity of the note, corresponding to the intensity of the note in the midi file, ranging from 0 to 127, with a default value of 100
+
+- channel: the MIDI channel number of the note, when write to MIDI file, if channel is not None, then it will write to the corresponding channel
 
 - degree: the pitch number of a note, C0 is 12, each octave has 12 notes, for example, the pitch number of C1 is 24, the pitch number of D1 is 26, the pitch number of C5 is 72, and so on, each note will automatically calculate its own pitch number corresponding to its name and octave number and store it, which is very useful afterwards. (The pitch number is the midi number that corresponds to the note in the common standard for midi files)
 
