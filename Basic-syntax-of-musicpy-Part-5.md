@@ -22,68 +22,77 @@
 ## Inserting real-time tempo changes into a piece
 You can use tempo types to insert into a chord type, and you can set the exact position where the tempo type is inserted.  
 It is also possible to directly follow the position of the insertion as the position of the tempo change. Inserting a real-time tempo change allows you to dynamically change the tempo of your piece.
+# The composition of tempo type
 ```python
-# tempo type construction
-tempo(bpm, start_time=None)
-# bpm: the speed of the piece you want to change to
-# start_time: the time at which you want to change position, in bars, can be an integer, decimal or fraction, can be unset, default is None
-# If start_time is not set, the start_time will be the exact position of the chord type tempo is inserted into
+tempo(bpm, start_time=None, channel=None, track=None)
+```
+- bpm: the speed of the piece you want to change to
+- start_time: the time at which you want to change position, in bars, can be an integer, decimal or fraction, can be unset, default is None. If start_time is not set, the start_time will be the exact position of the chord type tempo is inserted into
+- channel: MIDI channel number
+- track: MIDI track number
 
-# The tempo type is inserted into the chord type
-# Just insert the tempo type as a note type into the chord type
+### The tempo type is inserted into the chord type
+Just insert the tempo type as a note type into the chord type.
+```python
 a = chord(['C5', 'D5', 'E5', tempo(150), 'F5', 'G5', 'A5', 'B5', 'C6']) % (1/8,1/8)
 play(a, 80)
 # The chord type a will be played at 80 BPM from the beginning to E5, and 150 BPM thereafter
+```
 
-# Set start_time to choose where to start the tempo change
+### Set start_time to choose where to start the tempo change
+```python
 a = chord(['C5', 'D5', 'E5', 'F5', 'G5', 'A5', 'B5', tempo(150, 1.5)]) % (1/8,1/8)
 play(a, 80)
 # Chord type a will play at 80 BPM from the beginning to bar 1.5, and 150 BPM thereafter (starting with bar 1)
+```
 
-# Syntax for tempo type construction written in a string
+### Syntax for tempo type construction written in a string
+```python
 a = chord('C5, D5, E5, tempo;150, F5, G5, A5, B5, C6') % (1/8,1/8)
 a = chord('C5, D5, E5, F5, G5, A5, B5, C6, tempo;150;1.5') % (1/8,1/8)
 # Note that since the tempo type is not a note type per se, but just a message informing of a change in tempo, in the syntax written in a string
 # There is no syntax for setting the length, interval, etc. of the note type using parentheses, e.g. tempo;150(.8;.) This will not work.
-
 ```
 
 ## Inserting real time pitch bends, glissandos, and vibrato changes into a piece
 You can use the pitch_bend type to insert into a chord type, which can change the pitch of a note in a fragment in real time, and can change the pitch very subtly.
 When constructing the pitch_bend type, three different units can be selected using the mode parameter:
 * semitone (any integer, decimal or fraction between -2 and 2, not including -2 and 2 itself)
-* Tone cents (1 semitone = 100 tone cents, any integer, decimal or fraction between -200 and 200, excluding -200 and 200 itself, tone cents is the default unit)
-* midi pitch bend value (any integer between -8192 and 8192, excluding -8192 and 8192 itself)
+* cent (1 semitone = 100 cents, any integer, decimal or fraction between -200 and 200, not including -200 and 200 itself, cent is the default unit)
+* midi pitch bend value (any integer between -8192 and 8192, not including -8192 and 8192 itself)
+### The composition of pitch_bend type
 ```python
-# Syntax for constructing pitch_bend types
-pitch_bend(value, start_time=None, channel=None, track=0, mode='cents')
-# mode == 'cents' selects cents as unit, default value, mode selects cents as unit if not set
-# mode == 'semitones' selects semitones as the unit
-# mode == 'values' selects midi pitch bend values as the unit
-# value: the amount of pitch change of the note
-# start_time: the position of the pitch change of the note in bars, if not set, the exact position of the pitch_bend type inserted into the chord type
-# channel: midi channel for the pitch change of the note, usually not needed
-# track: midi channel for the pitch change of the note, usually not needed
+pitch_bend(value, start_time=None, mode='cents', channel=None, track=None)
+```
+- value: the amount of pitch change of the note
+- start_time: the position of the pitch change of the note in bars, if not set, the exact position of the pitch_bend type inserted into the chord type
+- mode: mode == 'cents' selects cents as unit, default value, mode selects cents as unit if not set; mode == 'semitones' selects semitones as the unit; mode == 'values' selects midi pitch bend values as the unit
+- channel: MIDI channel number
+- track: MIDI track number
 
-# pitch_bend type is inserted into the chord type
-# just insert pitch_bend type as a note type into the chord type
+### pitch_bend type is inserted into the chord type
+Just insert pitch_bend type as a note type into the chord type
+```python
 a = chord(['C5', 'D5', 'E5', pitch_bend(30), 'F5', 'G5', 'A5', 'B5', 'C6']) % (1/8,1/8)
 play(a, 80)
 # The chord type a will be played at normal pitch from the beginning to E5, and the notes after that will be played 30 cents higher (that's 0.3 semitones)
+```
 
-# Set time to choose where to start changing the pitch of the notes
+### Set time to choose where to start changing the pitch of the notes
+```python
 a = chord(['C5', 'D5', 'E5', 'F5', 'G5', 'A5', 'B5', pitch_bend(30, 1.5)]) % (1/8,1/8)
 play(a, 80)
 # The chord type a will be played at normal pitch from the beginning to bar 1.5, and subsequent notes will be played at a pitch of 30 cents (that is, 0.3 semitone) (with bar 1 as the beginning)
+```
 
-# Syntax for pitch_bend type construction written in a string
+### Syntax for pitch_bend type construction written in a string
+```python
 a = chord('C5, D5, E5, pitch;30, F5, G5, A5, B5, C6') % (1/8,1/8)
 a = chord('C5, D5, E5, F5, G5, A5, B5, C6, pitch;30;1.5') % (1/8,1/8)
 a = chord('C5, D5, E5, F5, G5, A5, B5, C6, pitch;1.37;1.5;semitones') % (1/8,1/8)
 # Note that since the pitch_bend type is not a note type per se, but just a message informing of a change in pitch of a note, in the syntax written in a string
 # There is no syntax for setting the length, interval, etc. of a note type using parentheses, e.g. pitch_bend;30(.8;.) This does not work.
 # In syntax written in a string, the mode argument is the third argument, after value and start_time, and the next two arguments are channel and track
-
 ```
 
 ## Another way to set the volume of a chord type
