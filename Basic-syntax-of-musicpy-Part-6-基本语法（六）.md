@@ -114,32 +114,38 @@ g = chord('c5, eb5, g5, a#5, d#6, bb6, f5')
 当你构建了一个piece类型(乐曲类型)的时候，每一个音轨都各自有自己的独立的乐器，并且想要进行每个音轨的左右声道的位置摆放调节。  
 比如，音轨1我想要把声道的位置调到非常偏左的声道，音轨2我想留在中间，音轨3我想调到稍微偏右边一些的声道。  
 这时候可以使用piece类型的`add_pan`的内置函数，对于指定的音轨设定左右声道的混音位置。  
-pan类型是专门用来存储左右声道混音位置的类型，构建语法为：
+pan类型是专门用来存储左右声道混音位置的类型。
+### pan类型的构成
 ```python
-pan_1 = pan(value, start_time=1, mode='percentage')
-# 当mode == 'percentage', value指的是左右声道的百分比，值为从0到100的整数或者小数，表示从0%到100%,
-# 0%表示最左的声道, 100%表示最右的声道, 50%则表示正中间。
-# 当mode == 'value', value指的是midi文件中control change message的第10种信息，也就是pan position信息的值,
-# 从0到127，值为正整数，也是从最左的声道到最右的声道。
-# start_time为左右声道混音调节开始的时间，单位为小节。
+pan(value, start_time=1, mode='percentage', channel=None, track=None)
+```
+- value: 当mode == 'percentage', value指的是左右声道的百分比，值为从0到100的整数或者小数，表示从0%到100%, 0%表示最左的声道, 100%表示最右的声道, 50%则表示正中间。当mode == 'value', value指的是MIDI CC 10的值，也就是pan position信息的值, 从0到127，值为正整数，也是从最左的声道到最右的声道。
+- start_time: 声相变化开始的时间，单位为小节。
+- mode: 用来设定value的单位
+- channel: MIDI通道编号
+- track: MIDI音轨编号
+```python
 a = piece([A, B, C, D], [1, 47, 35, 2], 150, [0, 2, 2, 8]) # a是一个piece类型(乐曲类型)
 a.add_pan(value, ind, start_time=1, mode='percentage') # value, start_time, mode都是对应pan类型的构建参数,
-# ind是想要加入左右声道混音调节的音轨的index,以0作为第1条轨道
+# ind是想要加入左右声道混音调节的音轨的index, 以0作为第1条轨道
 ```
 
 如果你想要调节指定音轨的总体音量大小，也就是对应到编曲软件里的其中一个音轨的音量旋钮的调节角度，  
 可以使用piece类型的`add_volume`的内置函数，对于指定的音轨设定总体音量的大小。  
-volume类型是专门用来存储音轨的总体音量大小的类型，构建语法为:
+volume类型是专门用来存储音轨的总体音量大小的类型。
+### volume类型的构成
 ```python
-volume_1 = volume(value, start_time=1, mode='percentage')
-# 当mode == 'percentage', value指的是总体音量大小的百分比，值为从0到100的整数或者小数，表示从0%到100%,
-# 0%表示音量最小(静音), 100%表示音量最大, 50%则表示正中间。
-# 当mode == 'value', value指的是midi文件中control change message的第7种信息，也就是volume信息的值,
-# 从0到127，值为正整数，也是从最小的总体音量(静音)到最大的总体音量。
-# start_time为左右声道混音调节开始的时间，单位为小节。
+volume(value, start_time=1, mode='percentage', channel=None, track=None)
+```
+- value: 当mode == 'percentage', value指的是总体音量大小的百分比，值为从0到100的整数或者小数，表示从0%到100%, 0%表示音量最小(静音), 100%表示音量最大, 50%则表示正中间。当mode == 'value', value指的是MIDI CC 7的值，也就是volume信息的值, 从0到127，值为正整数，也是从最小的总体音量(静音)到最大的总体音量。
+- start_time: 左右声道混音调节开始的时间，单位为小节。
+- mode: 用来设定value的单位
+- channel: MIDI通道编号
+- track: MIDI音轨编号
+```python
 a = piece([A, B, C, D], [1, 47, 35, 2], 150, [0, 2, 2, 8]) # a是一个piece类型(乐曲类型)
 a.add_volume(value, ind, start_time=1, mode='percentage') # value, start_time, mode都是对应volume类型的构建参数,
-# ind是想要加入总体音量大小调节的音轨的index,以0作为第1条轨道
+# ind是想要加入总体音量大小调节的音轨的index, 以0作为第1条轨道
 ```
 
 另外，在构建piece类型的时候，也新增了两个新的参数`pan`和`volume`，可以用来设定每一条音轨的左右声道混音调节和总体音量大小，这两个参数的值都为一个列表，元素为pan/volume类型的列表，表示每个音轨的pan/volume的设定。如果不设定则默认值为None，在构建piece类型时会转化为一个元素为空列表的列表，元素个数为构建的piece类型所含有的音轨数。在构建乐曲类型中传入pan/volume的列表时，每个音轨的pan/volume可以是单个pan/volume类型，也可以是pan/volume类型的列表。
