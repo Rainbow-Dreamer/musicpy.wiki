@@ -28,6 +28,8 @@ tempo(bpm, start_time=None, channel=None, track=None)
 ```
 - bpm: 想要变化到的曲速
 - start_time: 想要在什么时间改变位置，单位为小节，可以是整数，小数或者分数，可以不设置，默认值为None。如果start_time没有设置，则会按照tempo插入到和弦类型中的具体位置作为start_time
+- channel: 通道编号
+- track: 音轨编号
 
 ### tempo类型插入到和弦类型中
 只需要把tempo类型当做一个音符类型插入到和弦类型中就行了。
@@ -58,36 +60,40 @@ a = chord('C5, D5, E5, F5, G5, A5, B5, C6, tempo;150;1.5') % (1/8,1/8)
 * 半音 (-2到2之间的任意整数，小数或者分数，不包括-2和2本身)
 * 音分 (1个半音 = 100音分，-200到200之间的任意整数，小数或者分数，不包括-200和200本身，音分是默认单位)
 * midi弯音值 (-8192到8192之间的任意整数，不包括-8192和8192本身)
-```python
-# 构建pitch_bend类型的语法
-pitch_bend(value, start_time=None, channel=None, track=0, mode='cents')
-# mode == 'cents' 选择音分作为单位，为默认值，mode如果不设置就选择音分作为单位
-# mode == 'semitones' 选择半音作为单位
-# mode == 'values' 选择midi弯音值作为单位
-# value: 音符的音高变化的量
-# start_time: 音符的音高变化的位置，单位为小节，如果不设置，则以pitch_bend类型插入和弦类型的具体位置为准
-# channel: 音符的音高变化的midi通道，一般不需要设置
-# track: 音符的音高变化的midi通道，一般不需要设置
 
-# pitch_bend类型插入到和弦类型中
-# 只需要把pitch_bend类型当做一个音符类型插入到和弦类型中就行了
+### 构建pitch_bend类型的语法
+```python
+pitch_bend(value, start_time=None, mode='cents', channel=None, track=0)
+```
+- value: 音符的音高变化的量
+- start_time: 音符的音高变化的位置，单位为小节，如果不设置，则以pitch_bend类型插入和弦类型的具体位置为准
+- mode: mode == 'cents' 选择音分作为单位，为默认值，mode如果不设置就选择音分作为单位; mode == 'semitones' 选择半音作为单位; mode == 'values' 选择midi弯音值作为单位
+- channel: 通道编号
+- track: 音轨编号
+
+### pitch_bend类型插入到和弦类型中
+只需要把pitch_bend类型当做一个音符类型插入到和弦类型中就行了。
+```python
 a = chord(['C5', 'D5', 'E5', pitch_bend(30), 'F5', 'G5', 'A5', 'B5', 'C6']) % (1/8,1/8)
 play(a, 80)
 # 和弦类型a从开始到E5会以正常的音高演奏，之后的音符会调高30音分进行演奏（也就是0.3个半音）
+```
 
-# 设定start_time可以选择在哪里开始变化音符的音高
+### 设定start_time可以选择在哪里开始变化音符的音高
+```python
 a = chord(['C5', 'D5', 'E5', 'F5', 'G5', 'A5', 'B5', pitch_bend(30, 1.5)]) % (1/8,1/8)
 play(a, 80)
 # 和弦类型a从开始到第1.5小节会以正常的音高演奏，之后的音符会调高30音分进行演奏（也就是0.3个半音）(以第1小节作为开头)
+```
 
-# 写在一个字符串里的pitch_bend类型构建的语法
+### 写在一个字符串里的pitch_bend类型构建的语法
+```python
 a = chord('C5, D5, E5, pitch;30, F5, G5, A5, B5, C6') % (1/8,1/8)
 a = chord('C5, D5, E5, F5, G5, A5, B5, C6, pitch;30;1.5') % (1/8,1/8)
 a = chord('C5, D5, E5, F5, G5, A5, B5, C6, pitch;1.37;1.5;semitones') % (1/8,1/8)
 # 请注意，因为pitch_bend类型本身不是音符类型，只是一个通知改变音符的音高的信息，因此在写在一个字符串里的语法中
 # 没有使用括号设定音符类型的长度，间隔等的语法，比如pitch_bend;30(.8;.)这样是不行的。
 # 在写在一个字符串里的语法中，mode参数是第三个参数，在value和start_time之后，后面的两个参数分别是channel和track
-
 ```
 
 ## 设定一个和弦类型的音量的另一种方法
