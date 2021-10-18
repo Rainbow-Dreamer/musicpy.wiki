@@ -40,7 +40,11 @@ A5
 ### 音符类型的构成
 
 ```python
-note(name, num=4, duration=0.25, volume=100)
+note(name,
+     num=4,
+     duration=0.25,
+     volume=100,
+     channel=None)
 ```
 
 - name: 音名 (C, D, E, G#, Gb, ...)， 为一个表示音名的字符串
@@ -50,6 +54,8 @@ note(name, num=4, duration=0.25, volume=100)
 - duration: 音符的长度，单位为小节，比如duration = 1 表示音符长度为1个小节，默认值为0.25
 
 - volume: 音符的力度，对应的是midi文件里的音符的力度，范围从0到127，默认值为100
+
+- channel: 音符的MIDI通道编号，在写入MIDI文件时如果channel不为None，则写入对应的通道
 
 - degree: 音符的音高数，以C0为12，每一个八度有十二个音，比如C1的音高数就是24，D1的音高数就是26，C5的音高数就是72，以此类推，每一个音符在构建的时候都会自动计算自己的音名和八度数所对应的音高数并且存储起来，之后的用处非常多。（这个音高数是对应midi文件的通用标准里的音符的midi数字）
 
