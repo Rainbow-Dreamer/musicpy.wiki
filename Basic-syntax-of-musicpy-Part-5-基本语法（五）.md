@@ -28,8 +28,8 @@ tempo(bpm, start_time=None, channel=None, track=None)
 ```
 - bpm: 想要变化到的曲速
 - start_time: 想要在什么时间改变位置，单位为小节，可以是整数，小数或者分数，可以不设置，默认值为None。如果start_time没有设置，则会按照tempo插入到和弦类型中的具体位置作为start_time
-- channel: 通道编号
-- track: 音轨编号
+- channel: MIDI通道编号
+- track: MIDI音轨编号
 
 ### tempo类型插入到和弦类型中
 只需要把tempo类型当做一个音符类型插入到和弦类型中就行了。
@@ -68,8 +68,8 @@ pitch_bend(value, start_time=None, mode='cents', channel=None, track=0)
 - value: 音符的音高变化的量
 - start_time: 音符的音高变化的位置，单位为小节，如果不设置，则以pitch_bend类型插入和弦类型的具体位置为准
 - mode: mode == 'cents' 选择音分作为单位，为默认值，mode如果不设置就选择音分作为单位; mode == 'semitones' 选择半音作为单位; mode == 'values' 选择midi弯音值作为单位
-- channel: 通道编号
-- track: 音轨编号
+- channel: MIDI通道编号
+- track: MIDI音轨编号
 
 ### pitch_bend类型插入到和弦类型中
 只需要把pitch_bend类型当做一个音符类型插入到和弦类型中就行了。
@@ -120,7 +120,7 @@ a = a.only_notes()
 ```
 
 ## 读取一个midi文件转换成为piece类型(含有每个midi通道的乐器信息)
-`read`函数现在有了可以在读取midi文件时把每个midi通道的乐器类型和音符，速度变化，弯音等信息转换成为piece类型的功能，转换后的piece类型会存储读取的midi文件的所有的midi通道的名字，midi通道编号，音符，乐器类型，开始时间，速度，以及任何的速度变化信息和弯音信息，并且可以使用musicpy的乐理系统的所有功能进行编辑。
+`read`函数现在有了可以在读取midi文件时把每个midi通道的乐器类型和音符，速度变化，弯音等信息转换成为piece类型的功能，转换后的piece类型会存储读取的midi文件的所有的midi通道的名字，MIDI通道编号，音符，乐器类型，开始时间，速度，以及任何的速度变化信息和弯音信息，并且可以使用musicpy的乐理系统的所有功能进行编辑。
 ```python
 # 把to_piece参数设置为True，mode参数设置为'all'，即可把整个midi文件转换成为piece类型
 a = read('example.mid', mode='all', to_piece=True)
