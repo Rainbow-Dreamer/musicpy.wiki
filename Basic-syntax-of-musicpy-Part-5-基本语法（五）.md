@@ -63,7 +63,7 @@ a = chord('C5, D5, E5, F5, G5, A5, B5, C6, tempo;150;1.5') % (1/8,1/8)
 
 ### pitch_bend类型的构成
 ```python
-pitch_bend(value, start_time=None, mode='cents', channel=None, track=0)
+pitch_bend(value, start_time=None, mode='cents', channel=None, track=None)
 ```
 - value: 音符的音高变化的量
 - start_time: 音符的音高变化的位置，单位为小节，如果不设置，则以pitch_bend类型插入和弦类型的具体位置为准
