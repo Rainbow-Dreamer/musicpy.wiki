@@ -61,7 +61,7 @@ a = chord('C5, D5, E5, F5, G5, A5, B5, C6, tempo;150;1.5') % (1/8,1/8)
 * 音分 (1个半音 = 100音分，-200到200之间的任意整数，小数或者分数，不包括-200和200本身，音分是默认单位)
 * midi弯音值 (-8192到8192之间的任意整数，不包括-8192和8192本身)
 
-### 构建pitch_bend类型的语法
+### pitch_bend类型的构成
 ```python
 pitch_bend(value, start_time=None, mode='cents', channel=None, track=0)
 ```
