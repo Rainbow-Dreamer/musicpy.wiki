@@ -120,7 +120,7 @@ a = a.only_notes()
 ```
 
 ## 读取一个midi文件转换成为piece类型(含有每个midi通道的乐器信息)
-`read`函数现在有了可以在读取midi文件时把每个midi通道的乐器类型和音符，速度变化，弯音等信息转换成为piece类型的功能，转换后的piece类型会存储读取的midi文件的所有的midi通道的名字，MIDI通道编号，音符，乐器类型，开始时间，速度，以及任何的速度变化信息和弯音信息，并且可以使用musicpy的乐理系统的所有功能进行编辑。
+`read`函数现在有了可以在读取midi文件时把每个midi通道的乐器类型和音符，速度变化，弯音等信息转换成为piece类型的功能，转换后的piece类型会存储读取的midi文件的所有的midi通道的名字，midi通道编号，音符，乐器类型，开始时间，速度，以及任何的速度变化信息和弯音信息，并且可以使用musicpy的乐理系统的所有功能进行编辑。
 ```python
 # 把to_piece参数设置为True，mode参数设置为'all'，即可把整个midi文件转换成为piece类型
 a = read('example.mid', mode='all', to_piece=True)
