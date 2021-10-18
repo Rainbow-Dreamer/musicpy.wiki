@@ -139,8 +139,7 @@ a.add_pan(value, ind, start_time=1, mode='percentage') # value, start_time, mode
 # ind is the index of the track you want to add to the left/right mix, with 0 as the first track
 ```
 
-If you want to adjust the overall volume level of a given track, i.e. the angle of the volume knob of one of the tracks in the sequencer  
-You can use the built-in function `add_volume` of type piece to set the overall volume level for the specified track.  
+If you want to adjust the overall volume level of a given track, i.e. the angle of the volume knob of one of the tracks in the sequencer, you can use the built-in function `add_volume` of type piece to set the overall volume level for the specified track.  
 The volume type is used to store the overall volume level of a track.
 ### The composition of volume type
 ```python
