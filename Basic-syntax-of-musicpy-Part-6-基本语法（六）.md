@@ -126,7 +126,8 @@ pan(value, start_time=1, mode='percentage', channel=None, track=None)
 - track: MIDI音轨编号
 ```python
 a = piece([A, B, C, D], [1, 47, 35, 2], 150, [0, 2, 2, 8]) # a是一个piece类型(乐曲类型)
-a.add_pan(value, ind, start_time=1, mode='percentage') # value, start_time, mode都是对应pan类型的构建参数,
+a.add_pan(value, ind, start_time=1, mode='percentage', channel=None, track=None)
+# value, start_time, mode, channel, track都是对应pan类型的构建参数,
 # ind是想要加入左右声道混音调节的音轨的index, 以0作为第1条轨道
 ```
 
@@ -144,7 +145,8 @@ volume(value, start_time=1, mode='percentage', channel=None, track=None)
 - track: MIDI音轨编号
 ```python
 a = piece([A, B, C, D], [1, 47, 35, 2], 150, [0, 2, 2, 8]) # a是一个piece类型(乐曲类型)
-a.add_volume(value, ind, start_time=1, mode='percentage') # value, start_time, mode都是对应volume类型的构建参数,
+a.add_volume(value, ind, start_time=1, mode='percentage', channel=None, track=None)
+# value, start_time, mode, channel, track都是对应volume类型的构建参数,
 # ind是想要加入总体音量大小调节的音轨的index, 以0作为第1条轨道
 ```
 
