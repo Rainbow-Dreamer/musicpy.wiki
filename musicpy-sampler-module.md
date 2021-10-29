@@ -36,16 +36,6 @@ Then you can import the sampler module in IDE or cmd/terminal using this line:
 ```python
 from musicpy.sampler import *
 ```
-There might be some warnings of pydub show up, but it doesn't matter.
-
-You can also use musicpy sampler moudle in the musicpy editor written by me, but note that the codes for importing should be changed to:
-```python
-absolute_path = os.path.dirname(os.path.abspath(__file__))
-os.chdir('../..')
-from musicpy.sampler import *
-os.chdir(absolute_path)
-```
-This code only needs to be run once, and then you can delete it, the sampler module has already been imported, and you can use it without running this code again afterwards.
 
 Initialize a sampler object
 =======
