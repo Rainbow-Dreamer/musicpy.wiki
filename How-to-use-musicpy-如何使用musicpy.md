@@ -172,7 +172,7 @@ detect函数的这些参数的具体含义和用法也在这里有写。
 
 ## 我专门为musicpy这个项目写了一个高效的IDE供大家使用
 
-musicpy editor.pyw这个文件是我专门为musicpy语言开发的一个IDE，电脑上有安装python的可以直接打开musicpy editor.pyw使用，因为这个编辑器需要的依赖库pygame和pillow在pip install musicpy的时候已经顺带安装了，不需要再安装其他的依赖库。电脑上没有安装python的可以到release那边下载最新版的musicpy.editor.exe，放到`musicpy editor`这个文件夹里的`English Version/中文版`文件夹里，打开exe文件就可以使用了。
+[musicpy_editor](https://github.com/Rainbow-Dreamer/musicpy_editor)是我专门为musicpy语言开发的一个IDE。
 
 这个编辑器里面有很多方便快速写musicpy代码的功能，并且可以实时听到对应的音乐。
 
