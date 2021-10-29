@@ -36,16 +36,6 @@
 ```python
 from musicpy.sampler import *
 ```
-可能会有一些pydub的警告显示出来，但这并没有关系。
-
-你也可以在我写的musicpy编辑器里面使用取样机模块，但是请注意导入取样机模块的代码需要变成:
-```python
-absolute_path = os.path.dirname(os.path.abspath(__file__))
-os.chdir('../..')
-from musicpy.sampler import *
-os.chdir(absolute_path)
-```
-这段代码只需要运行一次就可以删掉了，sampler模块已经导入，之后不需要再次运行这段代码也可以使用。
 
 初始化一个取样机对象
 =======
