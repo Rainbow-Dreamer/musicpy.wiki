@@ -115,7 +115,7 @@ write(current_chord,
 
 * i: 与instrument参数一样
 
-* save_as_file: 设置为True的时候，在本地写入或者生成midi文件，不返回任何值。save_as_file设置为False的时候，返回一个midi文件流。默认值为True。
+* save_as_file: 设置为True的时候，在本地写入或者生成midi文件，不返回任何值。设置为False的时候，返回一个midi文件流。默认值为True。
 
 * other_args: 其他的midi文件写入的一些配置参数，包括：  
 deinterleave=False,  
