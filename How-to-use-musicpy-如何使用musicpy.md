@@ -92,7 +92,6 @@ write(current_chord,
       instrument=None,
       i=None,
       save_as_file=True,
-      midi_io=None,
       **other_args,
       msg=None,
       nomsg=False)
@@ -117,8 +116,6 @@ write(current_chord,
 * i: 与instrument参数一样
 
 * save_as_file: 设置为True的时候，在本地写入或者生成midi文件，不返回任何值。save_as_file设置为False的时候，返回一个midi文件流。默认值为True。
-
-* midi_io: 在save_as_file设置为False的时候，在函数调用中起到传参作用的参数，用来在函数之间传递midi文件流。
 
 * other_args: 其他的midi文件写入的一些配置参数，包括：  
 deinterleave=False,  
