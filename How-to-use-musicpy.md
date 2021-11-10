@@ -116,7 +116,7 @@ write(current_chord,
 
 * i: same as instrument
 
-* save_as_file: When save_as_file is set to True, the midi file is written or generated locally and no value is returned. save_as_file is set to False, a midi file stream is returned. The default value is True.
+* save_as_file: When set to True, the midi file is written or generated locally and no value is returned. When set to False, a midi file stream is returned. The default value is True.
 
 * other_args: some other config parameters when midi file is written, including:  
 deinterleave=False,  
