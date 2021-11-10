@@ -93,7 +93,6 @@ write(current_chord,
       instrument=None,
       i=None,
       save_as_file=True,
-      midi_io=None,
       **other_args,
       msg=None,
       nomsg=False)
@@ -118,8 +117,6 @@ write(current_chord,
 * i: same as instrument
 
 * save_as_file: When save_as_file is set to True, the midi file is written or generated locally and no value is returned. save_as_file is set to False, a midi file stream is returned. The default value is True.
-
-* midi_io: a parameter that acts as a pass-through parameter in function calls when save_as_file is set to False, and is used to pass a midi file stream between functions.
 
 * other_args: some other config parameters when midi file is written, including:  
 deinterleave=False,  
