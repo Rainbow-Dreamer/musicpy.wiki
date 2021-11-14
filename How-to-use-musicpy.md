@@ -5,6 +5,7 @@
   - [Write chord types to midi files for easy viewing and editing in DAW](#Write-chord-types-to-midi-files-for-easy-viewing-and-editing-in-DAW)
   - [Music logic algorithm to determine the type of chord formed by any set of notes](#Music-logic-algorithm-to-determine-the-type-of-chord-formed-by-any-set-of-notes)
   - [I wrote an efficient IDE specifically for musicpy for everyone to use](#I-wrote-an-efficient-IDE-specifically-for-musicpy-for-everyone-to-use)
+  - [Storing musicpy's musical data structures as a separate data file](#Storing-musicpys-musical-data-structures-as-a-separate-data-file)
 
 ## Read midi files and convert them to chord types for various music theory operations
 Using the read function you can read a midi file and convert the contents of the midi file to chord types.
@@ -264,14 +265,19 @@ alt + z plays the selected musicpy code
 alt + x to play the selected musicpy code visually
 
 I will improve this musicpy editor afterwards, hope you will have fun with it!
-```
-(The following algorithms are the algorithms I have developed in musicpy, most of them already have very good results, I will find time to write these algorithms to the wiki later)
-Algorithm for separating the main melody from the chords of any song
-Algorithm to extract all chords of a piece one by one according to the logic of music theory
-Algorithm to analyze and determine the tonality of a piece (you can select a part of the piece)
-Algorithm to analyze the chord function of a piece (composition analysis)
-Algorithm for inputting the state of the guitar press (pin number) and getting the specific chord type
-Application of Ideal Piano, a smart piano software I wrote
-Algorithm for negative harmony conversion
-```
 
+## Storing musicpy's musical data structures as a separate data file
+You can use the `write_data` function to store any of musicpy's musical data structures as a single binary data file, with the suggested file extension `mpb` (musicpy binary), for example
+```python
+write_data(C('C'), name='C major chord.mpb')
+```
+This line of code creates a binary data file of musicpy's musical data structures called `C major chord.mpb` in the current file directory.
+
+You can use the `load_data` function to load any mpb file as musicpy's musical data structures, for example
+```python
+result = load_data('C major chord.mpb')
+
+>>> result
+[C4, E4, G4] with interval [0, 0, 0]
+```
+There are times when you don't want to store musicpy code or its generated MIDI files, storing them as binary data files is a good option.
