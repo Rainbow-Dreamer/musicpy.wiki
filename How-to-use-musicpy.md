@@ -5,7 +5,7 @@
   - [Write chord types to midi files for easy viewing and editing in DAW](#Write-chord-types-to-midi-files-for-easy-viewing-and-editing-in-DAW)
   - [Music logic algorithm to determine the type of chord formed by any set of notes](#Music-logic-algorithm-to-determine-the-type-of-chord-formed-by-any-set-of-notes)
   - [I wrote an efficient IDE specifically for musicpy for everyone to use](#I-wrote-an-efficient-IDE-specifically-for-musicpy-for-everyone-to-use)
-  - [Storing musicpy's musical data structures as a separate data file](#Storing-musicpys-musical-data-structures-as-a-separate-data-file)
+  - [Storing musicpy's data structures as a separate data file](#Storing-musicpys-data-structures-as-a-separate-data-file)
 
 ## Read midi files and convert them to chord types for various music theory operations
 Using the read function you can read a midi file and convert the contents of the midi file to chord types.
@@ -266,14 +266,14 @@ alt + x to play the selected musicpy code visually
 
 I will improve this musicpy editor afterwards, hope you will have fun with it!
 
-## Storing musicpy's musical data structures as a separate data file
-You can use the `write_data` function to store any of musicpy's musical data structures as a single binary data file, with the suggested file extension `mpb` (musicpy binary), for example
+## Storing musicpy's data structures as a separate data file
+You can use the `write_data` function to store any of musicpy's data structures as a single binary data file, with the suggested file extension `mpb` (musicpy binary), for example
 ```python
 write_data(C('C'), name='C major chord.mpb')
 ```
-This line of code creates a binary data file of musicpy's musical data structures called `C major chord.mpb` in the current file directory.
+This line of code creates a binary data file of musicpy's data structures called `C major chord.mpb` in the current file directory.
 
-You can use the `load_data` function to load any mpb file as musicpy's musical data structures, for example
+You can use the `load_data` function to load any mpb file as musicpy's data structures, for example
 ```python
 result = load_data('C major chord.mpb')
 
