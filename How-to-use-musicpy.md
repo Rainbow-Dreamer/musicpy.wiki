@@ -9,7 +9,6 @@
 
 ## Read midi files and convert them to chord types for various music theory operations
 Using the read function you can read a midi file and convert the contents of the midi file to chord types.
-
 ```python
 read(name,
      trackind=1,
@@ -56,29 +55,17 @@ The default value of get_off_drums is False.
 * add_pan_volume: When it is set to True, when mode is `all`, merge is True, the pan and volume messages read will be converted to MIDI CC messages and stored in the `other_messages` of the returned chord type.
 
 ### Example of read function usage:
-
-For example, now there is a midi file `Clair de Lune.mid`, this midi file has only one track with notes, the information of all the notes of the whole song is stored in it.
-
-This midi file is placed in the musicpy folder, now read it using the read function
-
+For example, now there is a midi file `Clair de Lune.mid`, this midi file has only one track with notes, the information of all the notes of the whole song is stored in it. This midi file is placed in the musicpy folder, now read it using the read function
 ```python
 bpm, A, start_time = read('Clair de Lune.mid')
 ```
+Since the default value of mode is find, the default is to read the midi file using find mode, which means intelligently finding the first track with note information, converting it to chord type. The result is BPM, chord type, and start time, where the three variables bpm, A, and start_time are used to correspond to each other.
 
-Since the default value of mode is find, the default is to read the midi file using find mode, which means intelligently finding the first track with note information, converting it to chord type.
-
-The result is BPM, chord type, and start time, where the three variables bpm, A, and start_time are used to correspond to each other.
-
-Now we can perform various music theory operations on chord type A.
-
-The chord type A stores information about the whole piece, including all the notes and their intervals.
-
-You can use many of the syntaxes mentioned in the basic syntax section to play with the music theory of chord type A, such as modulation, key changes upwards and downwards, slice, invert, etc.
+Now we can perform various music theory operations on chord type A. The chord type A stores information about the whole piece, including all the notes and their intervals. You can use many of the syntaxes mentioned in the basic syntax section to play with the music theory of chord type A, such as modulation, key changes upwards and downwards, slice, invert, etc.
 
 The algorithm for determining the tonality of a piece I am currently developing can also be used here directly, but it is still in the development stage and there is still a lot of room for improvement, see the detect_scale function for details.
 
 ## Write chord types to midi files for easy viewing and editing in DAW
-
 Use the write function to write any note type, chord type or any line of musicpy language code to a midi file.
 
 In fact, the write function is used in the play function, which then uses pygame to play the generated midi file.
@@ -133,14 +120,7 @@ eventtime_is_ticks=False
 * nomsg: set whether write other midi messages to midi file or not, if set to True, then not written
 
 ## Music logic algorithm to determine the type of chord formed by any set of notes
-
-This logic algorithm, which I developed entirely using the musicpy language and its data structures, can determine the composition of very complex chords.
-
-It can determine very complex chord compositions, including root position chords, inverted chords, omitted notes, voicings, polychords, etc. The algorithm has a number of logic parameters that can be set.
-
-The algorithm has many logical parameters that can be set, and different logical parameters can lead to different results. The default parameter settings are the most widely used.
-
-The algorithm is also very fast in determining chord types, and the results are very fast for most of the chords.
+This logic algorithm, which I developed entirely using the musicpy language and its data structures, can determine the composition of very complex chords. It can determine very complex chord compositions, including root position chords, inverted chords, omitted notes, voicings, polychords, etc. The algorithm has a number of logic parameters that can be set. The algorithm has many logical parameters that can be set, and different logical parameters can lead to different results. The default parameter settings are the most widely used. This algorithm is also very fast in determining chord types, and the results are very fast for most of the chords.
 
 The algorithm for determining chords is in the detect function, which itself contains the algorithm for determining chords, and the usage of the detect function is described next. (Along with the update of the algorithm, new parameters are added all the time, so the last is an ellipsis)
 ```python
@@ -166,12 +146,11 @@ detect('A5, C5, E5, G5')
 ```
 The musical logic of the notes A5, C5, E5, G5 is analyzed and the chord type (including the root note's name) `Am7` is returned.
 
-If you want to know the complete details of this algorithm, please see my wiki for this algorithm.  
-See the chapter I wrote for this algorithm in the wiki [my original algorithm for determining the chord type of any set of notes according to music logic, developed on the basis of musicpy](https://github.com/Rainbow-Dreamer/musicpy/wiki/My-original-algorithm-based-on-musicpy-to-determine-the-chord-type-of-any-group-of-notes-according-to-the-logic-of-music-theory)  
+If you want to know the complete details of this algorithm, please see my wiki for this algorithm, see the chapter I wrote for this algorithm in the wiki [my original algorithm for determining the chord type of any set of notes according to music logic, developed on the basis of musicpy](https://github.com/Rainbow-Dreamer/musicpy/wiki/My-original-algorithm-based-on-musicpy-to-determine-the-chord-type-of-any-group-of-notes-according-to-the-logic-of-music-theory)
+
 The exact meaning and usage of these parameters of the detect function are also written here.
 
 ## I wrote an efficient IDE specifically for musicpy for everyone to use
-
 [musicpy_editor](https://github.com/Rainbow-Dreamer/musicpy_editor) is an IDE I developed specifically for musicpy language.
 
 This editor has a lot of features to facilitate the quick writing of musicpy code, and you can hear the corresponding music in real time.
@@ -214,25 +193,27 @@ The description of the parameters in the settings.
 Without print if you check the box, when you type a line of code, in each line, if there is something that can be shown, the box below will be shown, equivalent to automatically adding print. real-time run if you check the box, the editor will run the code you wrote in real time when the code you wrote changes, and the result will be shown in the box below (if you do not use print to check the box). In this musicpy editor, in addition to the live run, auto-completion, no-print checkboxes and the file bar, there is also a save button, which saves the current code as a file; a run button, which runs the current code, and displays the error message in the box below if the current code runs with an error, and does not affect the normal work of the editor. When running in real time, if the current code will run with errors, nothing will be shown in the box below, at this time click the run button to see the error message; the auto line feed button, you can make the following box show the running result automatically line feed.
 
 This musicpy editor has several very useful functions, which will be introduced one by one.
-```python
-1. Adding `/` before a line of musicpy code will play the music represented by this code directly and internally, without opening any player on your computer.
-At the same time it will also generate the midi file corresponding to the current musicpy code in the musicpy folder. This syntax is equivalent to putting this line of code inside the play function.
-The parameters of the play function can be set with English commas followed by the code, such as bpm (song speed), instrument (instrument) and so on.
-It is recommended to run in real time while open (the default is open), you can musicpy code to write where, plus `/` can immediately hear.
-For example, in the editor write
-/C('Dmaj7') % 4 | C('Em7') % 4, 150
-Then you can hear the music corresponding to this musicpy language directly.
-2. Add a `?` before a line of musicpy code (especially a chord code) You can get the name of the chord type according to the music logic, for example
-? chord(['C','E','G','B'])
-will return a list of the various versions of the chord type called Cmaj7 (root position chords).
-This syntax is equivalent to representing a musicpy code for a chord placed inside the detect function. The parameters of the detect function can also be configured with English commas following the code.
-```
-Click the right mouse button to bring up the IDE menu, you can choose to play the selected musicpy statement, you can also choose to play the selected musicpy statement visually, the visualization window is the body of another music-related project I wrote, [Ideal Piano](https://github.com/Rainbow-Dreamer/Ideal-Piano).
 
-In the right mouse menu, you can choose to import a midi file, (also available in the file bar) and after selecting a midi file a code for the read function with default parameters is automatically generated and assigned to a variable new_midi_file.
+1.Adding `/` before a line of musicpy code will play the music represented by this code directly and internally, without opening any player on your computer. At the same time it will also generate the midi file corresponding to the current musicpy code in the musicpy folder. This syntax is equivalent to putting this line of code inside the play function. The parameters of the play function can be set with English commas followed by the code, such as bpm (song speed), instrument (instrument) and so on. It is recommended to run in real time while open (the default is open), you can musicpy code to write where, plus `/` can immediately hear. For example, in the editor write
+```python
+/C('Dmaj7') % 4 | C('Em7') % 4, 150
+```
+Then you can hear the music corresponding to this musicpy language directly.
+
+2.Add a `?` before a line of musicpy code (especially a chord code) You can get the name of the chord type according to the music logic, for example
+```python
+? chord(['C','E','G','B'])
+```
+will return `Cmaj7`.
+
+This syntax is equivalent to representing a musicpy code for a chord placed inside the detect function. The parameters of the detect function can also be configured with English commas following the code.
+
+3.Click the right mouse button to bring up the IDE menu, you can choose to play the selected musicpy statement, you can also choose to play the selected musicpy statement visually, the visualization window is the body of another music-related project I wrote, [Ideal Piano](https://github.com/Rainbow-Dreamer/Ideal-Piano).
+
+4.In the right mouse menu, you can choose to import a midi file, (also available in the file bar) and after selecting a midi file a code for the read function with default parameters is automatically generated and assigned to a variable new_midi_file.
 The variable name can be changed by yourself. Stop play is used when playing musicpy code, if you only want to listen to a section, but not the whole song, then you can stop playing immediately. Use the search function to search for keywords.
 
-There are many combinations of computer keyboard shortcuts built into this editor, each corresponding to a variety of different functions.
+5.There are many combinations of computer keyboard shortcuts built into this editor, each corresponding to a variety of different functions.
 
 ctrl + f pops up the search box  
 
