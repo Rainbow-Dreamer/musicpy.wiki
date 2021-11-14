@@ -248,13 +248,13 @@ alt + x to play the selected musicpy code visually
 I will improve this musicpy editor afterwards, hope you will have fun with it!
 
 ## Storing musicpy's data structures as a separate data file
-You can use the `write_data` function to store any of musicpy's data structures as a single binary data file, with the suggested file extension `mpb` (musicpy binary), for example
+You can use `write_data` function to store any of musicpy's data structures as a single binary data file, with the suggested file extension `mpb` (musicpy binary), for example
 ```python
 write_data(C('C'), name='C major chord.mpb')
 ```
 This line of code creates a binary data file of musicpy's data structures called `C major chord.mpb` in the current file directory.
 
-You can use the `load_data` function to load any mpb file as musicpy's data structures, for example
+You can use `load_data` function to load any mpb file as musicpy's data structures, for example
 ```python
 result = load_data('C major chord.mpb')
 
