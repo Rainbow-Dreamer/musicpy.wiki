@@ -5,7 +5,7 @@
   - [把和弦类型写入midi文件，以方便DAW中查看和编辑](#把和弦类型写入midi文件以方便DAW中查看和编辑)
   - [判断任意一组音组成的和弦类型的乐理逻辑算法](#判断任意一组音组成的和弦类型的乐理逻辑算法)
   - [我专门为musicpy这个项目写了一个高效的IDE供大家使用](#我专门为musicpy这个项目写了一个高效的IDE供大家使用)
-  - [将musicpy的乐理数据结构存储为单独的数据文件](#将musicpy的乐理数据结构存储为单独的数据文件)
+  - [将musicpy的数据结构存储为单独的数据文件](#将musicpy的数据结构存储为单独的数据文件)
 
 ## 读取midi文件，转换成和弦类型，以便于进行各种乐理上的操作
 使用read函数可以读取一个midi文件，将midi文件的内容转换成和弦类型。
@@ -264,14 +264,14 @@ alt + x 可视化播放选中的musicpy代码
 
 这个musicpy编辑器我之后还会多加完善，希望大家用的开心~
 
-## 将musicpy的乐理数据结构存储为单独的数据文件
-你可以使用`write_data`函数将任何的musicpy的乐理数据结构存储为一个单独的二进制数据文件，建议的文件后缀名为`mpb` (musicpy binary), 比如
+## 将musicpy的数据结构存储为单独的数据文件
+你可以使用`write_data`函数将任何的musicpy的数据结构存储为一个单独的二进制数据文件，建议的文件后缀名为`mpb` (musicpy binary), 比如
 ```python
 write_data(C('C'), name='C major chord.mpb')
 ```
-这行代码会在当前的文件目录下创建一个名为`C major chord.mpb`的musicpy的乐理数据结构的二进制数据文件。
+这行代码会在当前的文件目录下创建一个名为`C major chord.mpb`的musicpy的数据结构的二进制数据文件。
 
-你可以使用`load_data`函数加载任何的mpb文件为musicpy的乐理数据结构，比如
+你可以使用`load_data`函数加载任何的mpb文件为musicpy的数据结构，比如
 ```python
 result = load_data('C major chord.mpb')
 
