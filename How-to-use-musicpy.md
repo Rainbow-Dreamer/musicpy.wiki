@@ -202,7 +202,7 @@ Then you can hear the music corresponding to this musicpy language directly.
 
 2.Add a `?` before a line of musicpy code (especially a chord code) You can get the name of the chord type according to the music logic, for example
 ```python
-? chord(['C','E','G','B'])
+?chord(['C','E','G','B'])
 ```
 will return `Cmaj7`.
 
