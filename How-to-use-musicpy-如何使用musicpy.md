@@ -150,7 +150,6 @@ detect('A5, C5, E5, G5')
 detect函数的这些参数的具体含义和用法也在这里有写。
 
 ## 我专门为musicpy这个项目写了一个高效的IDE供大家使用
-
 [musicpy_editor](https://github.com/Rainbow-Dreamer/musicpy_editor)是我专门为musicpy语言开发的一个IDE。
 
 这个编辑器里面有很多方便快速写musicpy代码的功能，并且可以实时听到对应的音乐。
