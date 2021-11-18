@@ -100,7 +100,7 @@ a = chord('C5, D5, E5, F5, G5, A5, B5, C6, pitch;1.37;1.5;semitones') % (1/8,1/8
 ## You can use the setvolume method to set the volume of a chord type
 a = C('Emaj7')
 a.setvolume(80)
-# You can also use the set function or the advanced write % to set the volume as the third argument after the first note length and interval
+# You can also use the set function or the advanced syntax % to set the volume as the third argument after the first note length and interval
 a = a.set(1/8,1/8,80)
 a = a % (1/8,1/8,80)
 ```
