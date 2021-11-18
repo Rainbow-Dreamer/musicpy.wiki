@@ -26,8 +26,7 @@ Here 1, 2, 3 are the notes in chord A. The decimal numbers 1.1 indicate the numb
 
 If you want a note to be lowered by a few octaves, then just write a negative decimal number, for example -2.1 for the note after lowering the second note by one octave.
 
-Advanced writing method.
-
+Advanced syntax:
 ```python
 A @ [1, 3, 2, 3, 1.1, 3, 2, 3]
 ```
