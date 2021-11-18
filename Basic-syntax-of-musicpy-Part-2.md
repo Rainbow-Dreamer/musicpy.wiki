@@ -70,7 +70,7 @@ A.add(B, mode='head', start=8)
 
 You can get the merged piece of music that B plays from bar 8 of A.
 
-Advanced writing.
+Advanced syntax:
 ```python
 A & B
 A & (B, start)
@@ -98,7 +98,7 @@ A.add(B, mode='after')
 You can get the new music clip after the music clip B is appended to the music clip A. The difference with the tail mode is that this mode will specifically calculate whether more notes need to be spaced between A and B
 This mode differs from the tail mode in that it specifically calculates whether more notes need to be spaced between A and B to avoid the situation where the end of A and the beginning of B overlap in some cases in the tail mode. So it is best to use this mode when you are not sure if the last few notes of A are zero.
 
-Advanced writing.
+Advanced syntax:
 ```python
 A // B
 ```
@@ -160,7 +160,7 @@ This is expressed as
 [C5, G5, B5, D6] with interval [0, 0, 0, 0]
 ```
 
-Advanced writing.
+Advanced syntax:
 ```python
 A % 'C5'
 ```
@@ -187,7 +187,7 @@ A.rest(n)
 ```
 which adds a rest of n bars to chord A. The result is a new chord with chord A plus a rest of n bars.
 
-Advanced writing.
+Advanced syntax:
 ```python
 A // n
 ```
@@ -335,7 +335,7 @@ A.inversion_highest(2)
 ```
 That is, put the second note of the chord A to the highest note, and the resulting chord will have the notes C, G, E
 
-Advanced writing.
+Advanced syntax:
 ```python
 A / -2
 ```
@@ -361,7 +361,7 @@ Generally speaking, a chord is inversioned in the classical sense by raising the
 
 However, a more generalized inversion requires only that the lowest note is the one inversioned.
 
-Advanced writing.
+Advanced syntax:
 ```python
 A @ 2
 ```
@@ -490,7 +490,7 @@ will get a G major triad.
 
 The function pickchord_by_degree, which picks the corresponding chord according to the step of the scale, can be abbreviated as a scale type followed by parentheses with arguments inside.
 
-Advanced writing.
+Advanced syntax:
 ```python
 S('C major')(5)
 ```
@@ -611,8 +611,7 @@ The default value of step is 2, which means that 2 notes of the scale are skippe
 
 Each time it skips two notes in the scale, C, two notes to E, then two notes to G. (Here, skipping a few notes means taking a few steps forward, each step is to the next note in the scale)
 
-Advanced writing method.
-
+Advanced syntax:
 ```python
 S('C major') % 6451
 S('C major') % (6451, 1/2, 0)
