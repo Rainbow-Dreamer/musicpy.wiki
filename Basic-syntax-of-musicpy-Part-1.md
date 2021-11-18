@@ -56,7 +56,7 @@ N is the initial capitalization of the note note
 ## Set the note length and volume for existing notes
 ```python
 a.set(duration, volume) # Returns a new chord type
-a % (duration, volume) # Advanced writing
+a % (duration, volume) # Advanced syntax
 a = a % (duration, volume) # Write it this way if you want to replace the original note type directly, or just use it alone
 ```
 duration is the note length in bars, volume is the note strength, corresponding to midi 0~127, any integer between 0 and 127 (including 0 and 127)
@@ -88,7 +88,7 @@ a.down(n)
 ```
 means lower the a note by n semitones
 
-Advanced writing.
+Advanced syntax:
 ```python
 +++a #(note a raised by 3 semitones)
 ---a #(note a lowered three semitones)
@@ -130,21 +130,17 @@ Here I will explain how to set the note interval and note length for a chord.
 # Basic syntax of chord types
 
 ## Setting the interval and length of a chord
-For example, if you have a chord A and you want to set the note interval to 1 bar and the note length to 1.5 bars, you can use the built-in method set of the chord class.
-
-The first parameter of set is the note length duration, and the second parameter is the note interval interval.
+For example, if you have a chord A and you want to set the note interval to 1 bar and the note length to 1.5 bars, you can use the built-in method set of the chord class. The first parameter of set is the note length duration, and the second parameter is the note interval interval.
 ```python
 A.set(1.5, 1)
 ```
-The result is a new chord type with all the note lengths of chord A set to 1.5 and all the note intervals set to 1.
-Note that instead of modifying the internal properties of chord A, a new chord is returned with the modified internal properties of chord A.
-If you have different settings for note length or note spacing for each note, you can pass in a list, for example
+The result is a new chord type with all the note lengths of chord A set to 1.5 and all the note intervals set to 1. Note that instead of modifying the internal properties of chord A, a new chord is returned with the modified internal properties of chord A. If you have different settings for note length or note spacing for each note, you can pass in a list, for example
 ```python
 A.set([0.5, 0.5, 1, 1], [1, 1, 2, 2])
 ```
 Returns a chord with note lengths of 0.5, 0.5, 1, 1 (in bars) and note intervals of 1, 1, 2, 2 (in bars).
 
-Advanced writing.
+Advanced syntax:
 ```python
 A % (1.5, 1)
 ```
@@ -165,10 +161,7 @@ chd('A4', 'm7'), and if you specify a specific pitch for the root note, for exam
 ```python
 Dmaj7 = chd('D6', 'maj7')
 ```
-In addition, the chd function has a very large number of parameters that can be used to set the chord's omission, altered notes, added notes, as well as the exact length of each note of the chord, the interval of the notes, etc.
-You can even enter the intervals of the notes to build the chords (you can also set the value of cummulative to determine whether you want to enter the interval of each note to the root note or the interval between each two notes).
-In musicpy, the name of each interval is already defined and can be used directly, for example, the value of major_third is 4, which is the number of semitones in the major third.
-For example, to construct a C major seventh chord according to the intervals, you can write it like this
+In addition, the chd function has a very large number of parameters that can be used to set the chord's omission, altered notes, added notes, as well as the exact length of each note of the chord, the interval of the notes, etc. You can even enter the intervals of the notes to build the chords (you can also set the value of cummulative to determine whether you want to enter the interval of each note to the root note or the interval between each two notes). In musicpy, the name of each interval is already defined and can be used directly, for example, the value of major_third is 4, which is the number of semitones in the major third. For example, to construct a C major seventh chord according to the intervals, you can write it like this
 
 ```python
 chd('C', interval=[major_third, perfect_fifth, major_seventh])
@@ -219,7 +212,7 @@ You can get the first inversion of the minor seventh chord of A, expressed as fo
 ```python
 [C6, E6, G6, A6] with interval [0, 0, 0, 0]
 ```
-Advanced writing: (I designed symbolic writing for many functions of musicpy, it's faster to write)
+Advanced syntax: (I designed symbolic syntax for many functions of musicpy to write faster)
 ```python
 chd('A', 'm7') / 1
 ```
@@ -283,7 +276,7 @@ A.reverse()
 ```
 and that's it. What you get is the new chord in reverse order.
 
-Advanced writing.
+Advanced syntax:
 ```python
 ~A
 ```
@@ -291,9 +284,7 @@ You can also get the chord A in reverse order.
 
 ```python
 '''
-Note that chord A here is not necessarily just a chord in music theory, but can be a melody, or even a melody with a chord underlay.
-This is because the definition of a chord class in musicpy is "a collection of notes". Therefore, an instance of a chord class in musicpy can store information about a whole piece.
-This information includes all the notes in the piece, the length of each note, the intensity, and the interval between each two notes.
+Note that chord A here is not necessarily just a chord in music theory, but can be a melody, or even a melody with a chord underlay. This is because the definition of a chord class in musicpy is "a collection of notes". Therefore, an instance of a chord class in musicpy can store information about a whole piece. This information includes all the notes in the piece, the length of each note, the velocity, and the interval between each two notes.
 '''
 ```
 
@@ -416,9 +407,7 @@ Play chord A with a BPM of 150
 
 
 ## Raise or lower a chord
-If you want to raise or lower a chord (or of course a melody or musical fragment), then you can use the up and down functions.
-Given a chord A, the
-
+If you want to raise or lower a chord (or of course a melody or musical fragment), then you can use the up and down functions. Given a chord A, the
 ```python
 A.up(x)
 ```
@@ -429,7 +418,7 @@ A.down(x)
 ```
 means to lower the chord A by x semitones.
 
-Advanced writing.
+Advanced syntax:
 ```python
 +A
 ```
@@ -510,15 +499,14 @@ A.sort([2, 3, 1, 4])
 ```
 and that works.
 
-Advanced writing.
+Advanced syntax:
 ```python
 A / [2, 3, 1, 4]
 ```
 Equivalent to A.sort([2, 3, 1, 4])
 
 ## Transpose a chord (or a piece)
-If you want to transpose a melody (including the chord underlay), then you can use the modulation function.
-For example, if you want to transpose a piece of music A right now, then you can
+If you want to transpose a melody (including the chord underlay), then you can use the modulation function. For example, if you want to transpose a piece of music A right now, then you can
 ```python
 A.moulation #(the previous key, the key to transpose to)
 ```
