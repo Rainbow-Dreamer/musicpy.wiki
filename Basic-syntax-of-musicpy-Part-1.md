@@ -60,13 +60,8 @@ a % (duration, volume) # Advanced writing
 a = a % (duration, volume) # Write it this way if you want to replace the original note type directly, or just use it alone
 ```
 duration is the note length in bars, volume is the note strength, corresponding to midi 0~127, any integer between 0 and 127 (including 0 and 127)
-You can set only one of these parameters, (you can leave it blank if you don't set it) or you can set both of them.  
-Using the built-in function set for note types returns a new note type with modified parameters.  
-It is completely independent from the previous note type, because when writing musicpy code  
-This is because when writing musicpy code, you can build blocks to write parameters such as pitch, note spacing, note length, volume level, etc. in one sentence.  
-This is also one of my requirements for the syntax design of musicpy. The set method for other music types, such as chord types  
-I will explain this in more detail when I talk about chord types.
 
+You can set only one of these parameters, (you can leave it blank if you don't set it) or you can set both of them. Using the built-in function set for note types returns a new note type with modified parameters. It is completely independent from the previous note type, because when writing musicpy code, you can build blocks to write parameters such as pitch, note interval, note duration, volume level, etc. in one sentence. This is also one of my requirements for the syntax design of musicpy. The set methods for other music types such as chord types are similar to this, I will explain this in more detail when I talk about chord types.
 
 ## Converting pitch numbers of notes to note types and getting pitch numbers from note types
 You can convert an integer to a note using the degree_to_note function, for example
