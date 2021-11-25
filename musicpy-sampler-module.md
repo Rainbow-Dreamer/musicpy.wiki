@@ -133,7 +133,8 @@ export(obj,
        track_lengths=None,
        track_extra_lengths=None,
        export_args={},
-       show_msg=False)
+       show_msg=False,
+       soundfont_args=soundfont_args)
 
 # obj: the musicpy data structures you want to export by the sampler
 
@@ -156,6 +157,9 @@ export(obj,
 # you can refer to the parameters of export function of AudioSegment in pydub
 
 # show_msg: When set to True, it will print the current progress when rendering the audio
+
+# soundfont_args: When the sound module is SoundFont files, the dictionary of keyword arguments of rendering audio,
+# here the arguments are corresponding to the arguments of export_chord function of sf2_loader
 
 
 # play/export chord types examples
