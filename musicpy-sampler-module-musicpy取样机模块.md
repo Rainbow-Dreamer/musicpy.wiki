@@ -133,7 +133,8 @@ export(obj,
        track_lengths=None,
        track_extra_lengths=None,
        export_args={},
-       show_msg=False)
+       show_msg=False,
+       soundfont_args=soundfont_args)
 
 # obj：你想由取样机导出的musicpy数据结构
 
@@ -156,6 +157,9 @@ export(obj,
 # 具体请参考pydub的AudioSegment的export函数的参数
 
 # show_msg: 为True的时候，会在渲染为音频时打印当前的进度
+
+# soundfont_args: 当音源为SoundFont文件的时候，渲染音频的关键字参数的字典，
+# 这里的参数对应的是sf2_loader里的export_chord函数的参数
 
 
 # 播放/导出和弦类型的例子
