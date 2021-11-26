@@ -134,7 +134,7 @@ export(obj,
        track_extra_lengths=None,
        export_args={},
        show_msg=False,
-       soundfont_args=soundfont_args)
+       soundfont_args=default_soundfont_args)
 
 # obj: the musicpy data structures you want to export by the sampler
 
