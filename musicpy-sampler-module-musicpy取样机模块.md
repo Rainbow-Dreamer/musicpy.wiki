@@ -134,7 +134,7 @@ export(obj,
        track_extra_lengths=None,
        export_args={},
        show_msg=False,
-       soundfont_args=default_soundfont_args)
+       soundfont_args=None)
 
 # obj：你想由取样机导出的musicpy数据结构
 
