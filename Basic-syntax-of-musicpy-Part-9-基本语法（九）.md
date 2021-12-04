@@ -413,7 +413,7 @@ a = C('Cmaj7')
 ```
 
 ## 筛选和弦类型和乐曲类型中的某一种MIDI信息
-你可以使用`get_msg`函数来筛选和弦类型中的某一种MIDI信息，比如
+你可以使用`get_msg`函数来筛选和弦类型中的某一种MIDI信息，返回一个MIDI信息的列表，比如
 ```python
 a.get_msg(program_change) # 筛选和弦类型a中的program_change信息
 ```
