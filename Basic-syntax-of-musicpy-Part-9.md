@@ -15,7 +15,7 @@
 - [Stop all currently playing sounds](#Stop-all-currently-playing-sounds)
 - [Move the position of tracks of the piece type by bar length](#Move-the-position-of-tracks-of-the-piece-type-by-bar-length)
 - [Reset the overall pitch of chord types](#Reset-the-overall-pitch-of-chord-types)
-- [Filtering a type of MIDI message in a chord type and a piece type](#filtering-a-type-of-midi-message-in-a-chord-type-and-a-piece-type)
+- [Filtering a type of MIDI message in chord type and piece type](#filtering-a-type-of-midi-message-in-chord-type-and-piece-type)
 
 ## Make arpeggios quickly
 New in August 2021 is the function `arpeggio` to quickly create chord arpeggios. You can specify the chord type, the octave range of the chord arpeggio, the note length and the note interval, and you can choose to play either the top line arpeggio or the bottom line arpeggio, or both. You can also use `arp` as shorthand.
@@ -412,7 +412,7 @@ a = C('Cmaj7')
 [E3, G#3, B3, D#4] with interval [0, 0, 0, 0]
 ```
 
-## Filtering a type of MIDI message in a chord type and a piece type
+## Filtering a type of MIDI message in chord type and piece type
 You can use the `get_msg` function to filter for a type of MIDI message in a chord type, which returns a list of MIDI messages, for example
 ```python
 a.get_msg(program_change) # Filter program_change messages in chord type a
