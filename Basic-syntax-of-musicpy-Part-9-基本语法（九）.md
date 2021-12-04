@@ -418,6 +418,6 @@ a = C('Cmaj7')
 a.get_msg(program_change) # 筛选和弦类型a中的program_change信息
 ```
 乐曲类型也有`get_msg`函数，你可以通过指定`ind`参数来提取某一个音轨的某一种MIDI信息，如果不指定，则从所有音轨中查找。
-``python
+```python
 a.get_msg(program_change, ind=0) # 筛选第1条音轨中的program_change信息
 ```
