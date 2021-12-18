@@ -171,14 +171,14 @@ For example, if the chord A is an Fmaj9 chord with the root note F5, in the orig
 ```python
 A.index('E6')
 ```
-The result is 4, which means that the note E is on the 4th note of the Fmaj9 chord.
-If the note is not in the chord, -1 is returned,
+The result is 3, which means that the note E is the 4th note of the Fmaj9 chord.
+If the note is not in the chord, -1 is returned.
 You can also omit the number of octaves and just write the name of the note to find it, returning the position of the first note with the same name, e.g.
 
 ```python
 A.index('G')
 ```
-The result is 5, which means that the note G is on the fifth note of the Fmaj9 chord.
+The result is 4, which means that the note G is the fifth note of the Fmaj9 chord.
 
 ## Adding a rest to the end of a chord
 If you want to add an n-bar rest to the chord A, then you can use the built-in function rest of the chord class
