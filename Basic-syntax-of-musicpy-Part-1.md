@@ -319,16 +319,16 @@ A = chd('C', 'maj7')
 ```
 If we want to get the 1st note of the chord A, then we write
 ```python
-A[1]
+A[0]
 ```
 If we want to get the 2nd note of the chord A, then write.
 ```python
-A[2]
+A[1]
 ```
 If we want to get the last note of chord A, then write.
 ```python
 A[-1]
-# Note that the index value of the chord starts from 1 as the first note, that is, 1 corresponds to the first note of the chord, 2 corresponds to the second note of the chord, and so on.
+# Note that the index value of the chord starts from 0 as the first note, that is, 0 corresponds to the first note of the chord, 1 corresponds to the second note of the chord, and so on.
 # To get the penultimate first note of the chord, the index value is -1, the penultimate note is -2, and so on.
 ```
 If you want to intercept a part of a chord/melody/track A, then just A
@@ -339,24 +339,24 @@ and that's it. What you get is a new chord with the notes in it as the intercept
 
 For example, if chord B has 6 notes, and you want to get the first 5 notes of chord B, then you can write.
 ```python
-B[:6]
+B[:5]
 # The ending position 6 is not included, so it corresponds to the 1st, 2nd, 3rd, 4th, and 5th notes of B
 ```
 
 If you want to get the 2nd to 5th notes of chord B, then you can write.
 ```python
-B[2:6]
-# Note that here the left is closed and the right is open, which means that the ending position 6 is not included in the result, so B[2:6] is extracting the 2nd to the 5th note of B, for a total of 4 notes.
+B[1:5]
+# Note that here the left is closed and the right is open, which means that the ending position 5 is not included in the result, so B[1:5] is extracting the 2nd to the 5th note of B, for a total of 4 notes.
 ```
 
 If you want to get the 2nd note of chord B and all the notes after it, then you can write.
 ```python
-B[2:]
+B[1:]
 ```
 
-To get the 3rd to the 1st note of the backward chord B, write
+To get the last 3rd to the last 1st note of the chord B, write
 ```python
-B[-3:0]
+B[-3:]
 ```
 
 
