@@ -41,9 +41,9 @@ play(a, 80)
 
 ### Set start_time to choose where to start the tempo change
 ```python
-a = chord(['C5', 'D5', 'E5', 'F5', 'G5', 'A5', 'B5', tempo(150, 1.5)]) % (1/8,1/8)
+a = chord(['C5', 'D5', 'E5', 'F5', 'G5', 'A5', 'B5', tempo(150, 0.5)]) % (1/8,1/8)
 play(a, 80)
-# Chord type a will play at 80 BPM from the beginning to bar 1.5, and 150 BPM thereafter (starting with bar 1)
+# Chord type a will play at 80 BPM from the beginning to bar 0.5, and 150 BPM thereafter (starting with bar 0)
 ```
 
 ### Syntax for tempo type construction written in a string
@@ -80,9 +80,9 @@ play(a, 80)
 
 ### Set time to choose where to start changing the pitch of the notes
 ```python
-a = chord(['C5', 'D5', 'E5', 'F5', 'G5', 'A5', 'B5', pitch_bend(30, 1.5)]) % (1/8,1/8)
+a = chord(['C5', 'D5', 'E5', 'F5', 'G5', 'A5', 'B5', pitch_bend(30, 0.5)]) % (1/8,1/8)
 play(a, 80)
-# The chord type a will be played at normal pitch from the beginning to bar 1.5, and subsequent notes will be played at a pitch of 30 cents (that is, 0.3 semitone) (with bar 1 as the beginning)
+# The chord type a will be played at normal pitch from the beginning to bar 0.5, and subsequent notes will be played at a pitch of 30 cents (that is, 0.3 semitone) (with bar 0 as the beginning)
 ```
 
 ### Syntax for pitch_bend type construction written in a string
