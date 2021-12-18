@@ -793,21 +793,13 @@ unzip_esi('drum.esi', 'drum from esi')
 Some other reminders and thoughts
 =======
 1. Note that the tempo changes and pitch bends will not work for musicpy sampler, but there are some ways to work out.  
-   For tempo changes, with `normalize_tempo` function, you can normalize a chord type or a piece type's tempo changes as the tempo changes will 
-   straightly appear on the durations and intervals of the notes, which will result in a new chord type or piece type that is essentially the same as 
-   before but without tempo changes.  
-   For pitch bends, it works for SoundFont files, but not for the audio samples. The reason that why it is not working for audio samples in the musicpy 
-   sampler is that currently the pitch of audio samples (audio files) cannot be modified primarily, so pitch bends are ignored by musicpy sampler when 
-   using audio samples, but I write codes to make this works with the loaded SounFont files, so if you are using SoundFont files as sound modules on the 
-   channels, then it will work perfectly.
-   If you want to have pitch bends in the exported audio files when using audio samples, you can have audio samples that is pitch bend itself in the 
-   sound modules and set a special pitch with pitch bends audio samples in the mappings of channels.
-
+   For tempo changes, with `normalize_tempo` function, you can normalize a chord type or a piece type's tempo changes as the tempo changes will straightly appear on the durations and intervals of the notes, which will result in a new chord type or piece type that is essentially the same as before but without tempo changes.  
+   For pitch bends, it works for SoundFont files, but not for the audio samples. The reason that why it is not working for audio samples in the musicpy sampler is that currently the pitch of audio samples (audio files) cannot be modified primarily, so pitch bends are ignored by musicpy sampler when using audio samples, but I write codes to make this works with the loaded SounFont files, so if you are using SoundFont files as sound modules on the channels, then it will work perfectly.
+   If you want to have pitch bends in the exported audio files when using audio samples, you can have audio samples that is pitch bend itself in the sound modules and set a special pitch with pitch bends audio samples in the mappings of channels.
+   
 2. If you hear some crackles sounds when notes start or end when playing or in the exported audio files, 
    you can add some little fade effects to each note in the chord types or piece types to remove the crackles sounds, 
-   usually 20 milliseconds is enough to remove the crackles sounds entirely, and it is very effective, since the fade in and fade out time are 
-   very short that you won't be able to notice that while the crackles sounds are removed entirely. You can do list comprehensions or for loops to 
-   add little fade effects to each note in the chord types or piece types. For example:
+   usually 20 milliseconds is enough to remove the crackles sounds entirely, and it is very effective, since the fade in and fade out time are very short that you won't be able to notice that while the crackles sounds are removed entirely. You can do list comprehensions or for loops to add little fade effects to each note in the chord types or piece types. For example:
    ```python
    # add little fade effects to all of the notes in chord types
    piano.notes = [set_effect(i, fade(20, 20)) for i in piano.notes]
