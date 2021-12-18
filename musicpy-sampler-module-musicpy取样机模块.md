@@ -61,7 +61,7 @@ Musicpy取样机目前可以加载的音源格式有: SoundFont音源文件(.sf2
 ### SoundFont音源文件
 SoundFont是一种非常流行的音源文件格式，你可以加载任何的SoundFont音源文件到musicpy的取样机中，支持.sf2, .sf3, .dls。
 
-这个取样机模块自带[sf2_loader](https://github.com/Rainbow-Dreamer/sf2_loader)，这是我的另一个项目，使用教程可以看这个项目的readme，你可以使用sf2_loader的语法来切换加载的SoundFont的当前的乐器，单独播放一段musicpy代码等等。你可以通过`current_sampler.modules(i)`来得到第i个通道上加载的音源对象(从1开始)，(current_sampler是你当前的取样机的变量名) 如果第i个通道上加载的是SoundFont文件，那么将会返回一个sf2_loader对象。
+这个取样机模块自带[sf2_loader](https://github.com/Rainbow-Dreamer/sf2_loader)，这是我的另一个项目，使用教程可以看这个项目的readme，你可以使用sf2_loader的语法来切换加载的SoundFont的当前的乐器，单独播放一段musicpy代码等等。你可以通过`current_sampler.modules(i)`来得到第i个通道上加载的音源对象(从0开始)，(current_sampler是你当前的取样机的变量名) 如果第i个通道上加载的是SoundFont文件，那么将会返回一个sf2_loader对象。
 
 ### 音频文件
 Musicpy取样机可以加载一个文件夹的音频文件作为每个通道的音源，音频文件的格式可以是混合的（例如，文件夹可以包含wav、mp3、ogg等文件的混合物）。强烈建议将每个音频文件命名为一个音高，例如，`C5.wav`，这是一个带有八度数的音符名称。如果音符名中含有降号，建议改成带有升号的同等音名（在十二音平均律中），例如，如果是`Ab5.wav`，改成`G#5.wav`。
@@ -83,7 +83,7 @@ make_esi(path_of_sound_modules_folder, name_of_sound_modules_you_want_to_have)
 =======
 你可以为取样机对象中的每个通道加载一个音源。
 ```python
-new_song.load(channel_number, path_of_sound_modules) # channel number从1开始
+new_song.load(channel_number, path_of_sound_modules) # channel number从0开始
 
 new_song.load(1, 'piano') #加载一个名为'piano'的其中有音频文件的文件夹作为第一个通道的音源
 
@@ -100,7 +100,7 @@ new_song.load(1, esi='piano.esi') # 载入一个esi文件作为第一个通道�
 如果输入的不是乐曲类型，你还可以指定使用哪个通道来播放或导出。如果输入的是乐曲类型，你可以用乐曲类型的`sampler_channels`属性来指定每个音轨使用哪个通道。
 ```python
 play(current_chord,
-     channel_num=1,
+     channel_num=0,
      bpm=None,
      length=None,
      extra_length=None,
@@ -129,7 +129,7 @@ export(obj,
        mode='wav',
        action='export',
        filename='Untitled.wav',
-       channel_num=1,
+       channel_num=0,
        bpm=None,
        length=None,
        extra_length=None,
@@ -278,7 +278,7 @@ Channel 5 | not loaded
 ```python
 new_song.delete_channel(1) # 删除第一个通道
 # 或者你可以使用del关键字，索引也是基于1的
-del new_song[1] # 删除第一个频道
+del new_song[0] # 删除第一个频道
 ```
 
 要清除取样机对象的一个通道，使用`clear_channel`方法，索引是基于1的。 
@@ -497,13 +497,13 @@ new_song.export(set_effect(a, adsr(500, 1000, 20, 2000)), 1)
 并做许多其他的音频编辑操作，关于更多的细节，你可以参考pydub的API文档。AudioSegment实例也可以 
 放入musicpy的数据结构中，如和弦类型和乐曲类型，并传递给取样机来播放或导出。
 ```python
-audio(obj, sampler, channel_num=1, bpm=None)
+audio(obj, sampler, channel_num=0, bpm=None)
 
 # obj：要处理的musicpy数据结构，可以是音符/和弦/乐曲/音轨
 
 # sampler：你希望obj传递的取样机对象
 
-# channel_num：你想在取样机对象中使用的通道索引，以1为基准
+# channel_num：你想在取样机对象中使用的通道索引，从0开始
 
 # bpm: 用于生成音频的BPM(速度)，如果没有指定，则使用取样机的默认bpm
 
@@ -593,7 +593,7 @@ white_noise(2000, 20) # 产生一个持续时间为2s、音量为20%的白噪音
 好了，现在你可能会想：是的，我们可以生成这些基本波形，这有点酷，但我们如何在musicpy取样机中使用它们?
 我们怎样才能得到这些基本波形的和弦类型甚至是乐曲类型? 这里有答案。
 
-首先，你需要在取样机对象中至少加载1个音源，以便能够播放基本波形。如果你只想播放基本波形，而不需要加载任何音源，你可以修改`channel_sound_modules`属性，将其中的一个通道设置为为某个非None的值，例如，一个整数，一个非空的字符串也行。然后你就可以用这个你修改音源的索引对应的通道来播放基本波形（注意，播放或导出功能中的通道编号参数是从1开始的）。
+首先，你需要在取样机对象中至少加载1个音源，以便能够播放基本波形。如果你只想播放基本波形，而不需要加载任何音源，你可以修改`channel_sound_modules`属性，将其中的一个通道设置为为某个非None的值，例如，一个整数，一个非空的字符串也行。然后你就可以用这个你修改音源的索引对应的通道来播放基本波形（注意，播放或导出功能中的通道编号参数是从0开始的）。
 
 要生成和弦类型的基本波形，你可以使用`get_wave`函数（这是一个全局函数），这是一个从musicpy的数据结构中生成基本波形的方便的函数。
 ```python
