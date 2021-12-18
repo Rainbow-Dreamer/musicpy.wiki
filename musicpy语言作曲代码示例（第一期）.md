@@ -8,7 +8,7 @@ play((getchord_by_interval('D#4', [5,7,10,7,5], 1/2, 1/8)*3 + getchord_by_interv
 ### (以上这两个例子都是没有使用进阶写法的，使用进阶写法可以让musicpy语言看起来更加紧凑，简短)
 ```python
 a = C('Am7') % (1/8,0)
-play(a%4 | a.up(2)%4 | chd(a[1].up(3), 'maj7').set(interval=1/8))
+play(a%4 | a.up(2)%4 | chd(a[0].up(3), 'maj7').set(interval=1/8))
 ```
 
 ### 3.
@@ -32,8 +32,8 @@ play(a | a % (1/4,1/4), 165, instrument=9)
 ```python
 a = (C('Bmaj9',3)/[2,3,4,1,5]) % (1/8,1/8)
 b = (C('Bmaj9',3)/[2,3,4,1,5,2]) % (1/8, 1/8)
-q = a + ~a[2:-1]
-q2 = b + ~b[4:-1]
+q = a + ~a[1:-1]
+q2 = b + ~b[3:-1]
 t = (q + q2) * 2
 adding = chord(['Bb5','Ab5','Gb5','Ab5']) % (1/2,1/2) * 2
 t2 = t & adding
@@ -94,8 +94,8 @@ a2 = chord('C2',1/8,1/8)*32 + chord('Ab1',1/8,1/8)*16 + chord('Bb1',1/8,1/8)*12 
 ```python
 a = chd('B4','maj9').sort([2,3,4,1,5])
 b = chd('B4','maj9').sort([2,3,4,1,5,2])
-q = a + a[2:-1].reverse_chord()
-q2 = b + b[4:-1].reverse_chord()
+q = a + a[1:-1].reverse_chord()
+q2 = b + b[3:-1].reverse_chord()
 /(q.set(1/8,1/8) + q2.set(1/8,1/8))*2, 100, instrument=50
 ```
 
