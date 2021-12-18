@@ -56,18 +56,18 @@ C5
 
 ### 替换一个乐曲类型中的音轨
 ```python
-a[i] = new_track # 把乐曲类型a的第i个音轨(从1开始)替换为new_track, 这里的new_track为音轨类型
+a[i] = new_track # 把乐曲类型a的第i个音轨(从0开始)替换为new_track, 这里的new_track为音轨类型
 ```
 
 ### 删除一个乐曲类型中的音轨
 ```python
-del a[i] # 删除乐曲类型a的第i个音轨(从1开始)
+del a[i] # 删除乐曲类型a的第i个音轨(从0开始)
 ```
 
 ### 把一个乐曲类型的音轨静音
 你可以使用`mute`函数把一个乐曲类型中的音轨静音，使用`unmute`函数取消静音。
 ```python
-a.mute(i=None) # 如果不指定i，则将全部的音轨静音，如果指定i，则将第i个音轨静音(从1开始)
+a.mute(i=None) # 如果不指定i，则将全部的音轨静音，如果指定i，则将第i个音轨静音(从0开始)
 a.unmute(i=None) # 取消静音，参数的用法和mute函数一样
 ```
 
@@ -92,24 +92,24 @@ a.unmute(i=None) # 取消静音，参数的用法和mute函数一样
 ### 目前musicpy已经定义的其他midi信息的类型
 其他的midi信息的类型以General MIDI为标准。
 
-大部分的midi信息类型都有`track` (音轨编号，从0开始), `channel` (通道编号，从0开始), `time` (开始时间，从1开始，单位为小节)这3个参数，用法都是一样的，以下不作介绍。
+大部分的midi信息类型都有`track` (音轨编号，从0开始), `channel` (通道编号，从0开始), `time` (开始时间，从0开始，单位为小节)这3个参数，用法都是一样的，以下不作介绍。
 
 1. 控制器事件  
 controller_event(track=0,
                  channel=0,
-                 time=1,
+                 time=0,
                  controller_number=None,
                  parameter=None)
 * controller_number: 控制器事件的数字
 * parameter: 控制器事件的参数
 
 2. 版权事件  
-copyright_event(track=0, time=1, notice=None)
+copyright_event(track=0, time=0, notice=None)
 * notice: 版权声明的内容，字符串
 
 3. 调号事件  
 key_signature(track=0,
-              time=1,
+              time=0,
               accidentals=None,
               accidental_type=None,
               mode=None)
@@ -118,17 +118,17 @@ key_signature(track=0,
 * mode: 调式，可以指定大调(MAJOR)或者小调(MINOR)
 
 4. 系统专用数据事件  
-sysex(track=0, time=1, manID=None, payload=None)
+sysex(track=0, time=0, manID=None, payload=None)
 * manID: 制造商的ID
 * payload: 实际数据(负载)，必须是以二进制打包的值
 
 5. 文本事件  
-text_event(track=0, time=1, text='')
+text_event(track=0, time=0, text='')
 * text: 写入的文本，字符串
 
 6. 拍号事件  
 time_signature(track=0,
-               time=1,
+               time=0,
                numerator=None,
                denominator=None,
                clocks_per_tick=None,
@@ -140,7 +140,7 @@ time_signature(track=0,
 
 7. 普遍系统专用数据事件  
 universal_sysex(track=0,
-                time=1,
+                time=0,
                 code=None,
                 subcode=None,
                 payload=None,
@@ -155,7 +155,7 @@ universal_sysex(track=0,
 8. 注册参数编号事件  
 rpn(track=0,
     channel=0,
-    time=1,
+    time=0,
     controller_msb=None,
     controller_lsb=None,
     data_msb=None,
@@ -172,7 +172,7 @@ rpn(track=0,
 9. 调节群组事件  
 tuning_bank(track=0,
             channel=0,
-            time=1,
+            time=0,
             bank=None,
             time_order=False)
 * bank: 调节群组编号 (0 - 127)
@@ -181,22 +181,22 @@ tuning_bank(track=0,
 10. 调节音色事件  
 tuning_program(track=0,
                channel=0,
-               time=1,
+               time=0,
                program=None,
                time_order=False)
 * program: 调节音色编号 (0 - 127)
 * time_order: 是否按照时间顺序排序组件事件
 
 11. 通道压力事件  
-channel_pressure(track=0, channel=0, time=1, pressure_value=None)
+channel_pressure(track=0, channel=0, time=0, pressure_value=None)
 * pressure_value: 通道压力 (0 - 127)
 
 12. 音色转换事件  
-program_change(track=0, channel=0, time=1, program=0)
+program_change(track=0, channel=0, time=0, program=0)
 * program: 音色编号 (0 - 127)
 
 13. 音轨名称事件  
-track_name(track=0, time=1, name='')
+track_name(track=0, time=0, name='')
 * name: 分配给音轨的名称，字符串
 
 ### 可以使用event函数生成任意一种其他的midi信息
