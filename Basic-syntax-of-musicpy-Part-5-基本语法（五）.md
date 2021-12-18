@@ -241,7 +241,7 @@ eval_time(bpm, ind1=None, ind2=None, mode='seconds', start_time=0)
 ## 按照小节数的范围进行和弦类型的切片
 如果我们想要提取一个和弦类型的第6个小节到第8个小节的片段，可以使用`cut`这个内置函数
 ```python
-cut(ind1=1, ind2=None, start_time=0)
+cut(ind1=0, ind2=None, start_time=0)
 # ind1, ind2: 提取的小节数的范围，ind2如果不设置，则提取到最后，ind1默认值为0，也就是从开头第0个小节开始提取。
 # start_time: 在读取一个midi文件时，一个midi通道的音符会有自己的开始时间，在这里可以作为和弦类型延后演奏的设置，这里的单位为小节
 # cut函数返回的是一个新的和弦类型，内容为指定的小节数的范围内的切片
