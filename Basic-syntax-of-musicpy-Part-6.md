@@ -188,7 +188,7 @@ track(content,
 - sampler_channel: the sampler channel number the track corresponds to in sampler module
 
 
-The `__getitem__` built-in function of the piece type (that is, the syntax of `a[index]`, where a is the track type and index is the index of the track, with 1 being the first track) now returns the track type (track type). It has the same complete information as the piece type and can be used to extract type information.  
+The `__getitem__` built-in function of the piece type (that is, the syntax of `a[index]`, where a is the track type and index is the index of the track, with 0 being the first track) now returns the track type (track type). It has the same complete information as the piece type and can be used to extract type information.  
 In the build function, the track type can now also be passed as a parameter to build the track type.  
 Now when displaying the piece type and track type, it will show at the beginning whether the currently displayed music type is a piece type or a track type, as follows: `[piece]` for the piece type and `[track]` for the track type.
 ```python
@@ -202,7 +202,7 @@ print(a)
     track 3 | instrument: Electric Bass (pick) | start time: 2 | [C4, E4, G4] with interval [0, 0, 0]
     track 4 | instrument: Bright Acoustic Piano | start time: 8 | [C4, E4, G4] with interval [0, 0, 0]
 
-print(a[1]) # Print out the first track
+print(a[0]) # Print out the first track
 >> [track] demo
     BPM: 150
     instrument: Acoustic Grand Piano | start time: 0 | [C4, E4, G4] with interval [0, 0, 0]
@@ -268,9 +268,7 @@ print(a.split(pitch_bend))
 >>> [pitch bend up by 50.0 cents] with interval [0]
 print(a.split(note))
 >>> [A5, B5, C5, D5, E5, F5] with interval [0, 0, 0, 0, 0, 0, 0]
-# The chord type returned is the set of music types you want to extract and can be used as a list. Note that when you extract one of the music theory types using index
-# The chord type is extracted directly with 1 as the first element, not as a list with 0 as the first element. If you want to extract the same as a list, you can extract the chord type from the
-# If you want to extract the same as a list, you can do it from a list of notes (a.notes, where a is a chord type), where 0 is the first element.
+# The chord type returned is the set of music types you want to extract and can be used as a list.
 ```
 ## Next chapter [Basic syntax of musicpy Part 7](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-7)
 
