@@ -109,12 +109,12 @@ A | B
 
 ## Making changes to the notes within a chord
 
-I've already talked about how to access the notes within a chord by index value, e.g. A[1] will give you the first note of chord A.
+I've already talked about how to access the notes within a chord by index value, e.g. A[0] will give you the first note of chord A.
 If you want to modify the notes within a chord, for example, if chord A is a C major seventh chord
 
 (in the original form, C, E, G, B) We want to change the second note (third) of chord A to F, that is, turn chord A into a maj7sus4 chord, we can write it like this
 ```python
-A[2] = 'F5'
+A[1] = 'F5'
 ```
 Then we print the chord A, again
 ```python
