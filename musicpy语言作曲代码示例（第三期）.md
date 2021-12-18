@@ -126,8 +126,8 @@ play(result-2)
 ### 8.
 ### 放松的轻音乐，氛围音乐
 ```python
-result = P([arp('C', second_half=True, intervals=1/8).cut(1, 3)|
-            arp('D/F#', second_half=True, intervals=1/8).cut(1, 3),
+result = P([arp('C', second_half=True, intervals=1/8).cut(0, 2)|
+            arp('D/F#', second_half=True, intervals=1/8).cut(0, 2),
             translate('A2[1](2),[1],D3[1](2)')],
             [6, 4],
             bpm=100)
