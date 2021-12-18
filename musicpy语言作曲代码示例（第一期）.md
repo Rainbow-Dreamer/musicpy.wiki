@@ -99,21 +99,5 @@ q2 = b + b[3:-1].reverse_chord()
 /(q.set(1/8,1/8) + q2.set(1/8,1/8))*2, 100, instrument=50
 ```
 
-## 后续会有更多作曲示例，敬请期待
-打开musicpy文件夹里musicpy editor.pyw这个我专门为musicpy这门语言编写的代码编辑器，复制粘贴代码进去输入框就可以马上听到音乐了。
-
-或者你也可以打开你用的python的IDE，先写
-```python
-from musicpy import *
-```
-然后直接复制粘贴代码运行，不过需要注意的是播放音乐的play函数的语法在我写的代码编辑器里是有我设计的语法糖的，play函数可以在代码编辑器里简化成`/`放在开头，后面直接跟着音乐代码，不需要括号，比如
-```python
-/r*2, instrument=5
-```
-这样，如果是在python的IDE里运行代码，请将例子中的任何有`/`开头的语句换成`play(斜杠后的语句)`才可以正常地运行，比如
-```python
-play(r*2, instrument=5)
-```
-
 ## 下一章 [musicpy语言作曲代码示例（第二期）](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy%E8%AF%AD%E8%A8%80%E4%BD%9C%E6%9B%B2%E4%BB%A3%E7%A0%81%E7%A4%BA%E4%BE%8B%EF%BC%88%E7%AC%AC%E4%BA%8C%E6%9C%9F%EF%BC%89)
 
