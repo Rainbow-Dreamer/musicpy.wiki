@@ -241,7 +241,7 @@ eval_time(bpm, ind1=None, ind2=None, mode='seconds', start_time=0)
 ## Slicing chord types by range of bars
 If we want to extract a slice of a chord type from bar 6 to bar 8, we can use the built-in function ``cut``
 ```python
-cut(ind1=1, ind2=None, start_time=0)
+cut(ind1=0, ind2=None, start_time=0)
 # ind1, ind2: the range of the number of bars to extract, ind2 if not set, then extract to the end, ind1 default value is 0, that is, from the beginning of bar 0 to extract.
 # start_time: When reading a midi file, the notes of a midi channel will have their own start time, which can be set here as a chord type delay, the unit here is bars
 # The cut function returns a new chord type with a slice in the range of the specified number of bars
