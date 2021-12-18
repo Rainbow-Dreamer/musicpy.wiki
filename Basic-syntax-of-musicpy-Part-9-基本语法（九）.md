@@ -120,7 +120,7 @@ change_instruments(instruments_list, ind=None)
 # General MIDI的乐器名和midi编号的对应关系可以打印变量'instruments'或者'reverse_instruments'来查看
 
 # ind: 如果为None，则进行乐曲类型的音轨的乐器的整体替换，此时instruments_list必须为一个list或者tuple，
-# 如果为一个整数，则把对应的index的音轨的乐器进行替换，index从1开始
+# 如果为一个整数，则把对应的index的音轨的乐器进行替换，index从0开始
 
 piece1 = P([C('C'), C('D')], [1, 49])
 >>> piece1
@@ -195,7 +195,7 @@ combined_chord = concat(chord_list, '|')
 ```python
 distribute(current_chord,
            length=1 / 4,
-           start=1,
+           start=0,
            stop=None,
            method=translate,
            mode=0)
@@ -204,9 +204,9 @@ distribute(current_chord,
 
 # length: 用来分配的总长度，单位为小节
 
-# start: 和弦中开始进行分配的音符的index，从1开始，默认从第1个音开始
+# start: 和弦中开始进行分配的音符的index，从0开始，默认从第1个音开始
 
-# stop: 和弦中结束进行分配的音符的index，从1开始，如果为None，则到最后1个音，默认值为None
+# stop: 和弦中结束进行分配的音符的index，从0开始，如果为None，则到最后1个音，默认值为None
 
 # method: 传入的是表示和弦的字符串时，用来解析的方法，默认值为translate，可以选择chord, translate
 
@@ -381,7 +381,7 @@ move(time=0, ind='all')
 
 # time: 移动的长度，单位为小节，为正表示向右方向移动，为负表示向左方向移动
 
-ind: 进行移动的音轨的index，如果为'all'，则移动所有的音轨，如果为整数，则移动对应的index的音轨，从1开始
+ind: 进行移动的音轨的index，如果为'all'，则移动所有的音轨，如果为整数，则移动对应的index的音轨，从0开始
 
 >>> a.start_times
 [0, 2, 3]
