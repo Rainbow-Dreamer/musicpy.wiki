@@ -110,7 +110,7 @@ play(current_chord,
 
 # current_chord: 你想由取样机播放的musicpy数据结构
 
-# channel_num：用于播放的通道的索引，基于1，当current_chord是音符或和弦类型时使用
+# channel_num：用于播放的通道的索引，基于0，当current_chord是音符或和弦类型时使用
 
 # bpm：用于播放的BPM（速度），如果没有指定，取样机将使用自己的默认bpm
 
@@ -150,7 +150,7 @@ export(obj,
 
 # filename：你想要的导出的音频文件的文件名
 
-# channel_num：用于导出的通道索引，基于1，当current_chord为音符或和弦类型时使用
+# channel_num：用于导出的通道索引，基于0，当current_chord为音符或和弦类型时使用
 
 # bpm：用于导出的BPM（速度），如果不指定，取样机将使用自己的默认bpm
 
@@ -207,7 +207,7 @@ Electric Guitar | not loaded
 
 new_song.channel_names[0] = 'Piano 2' # 将第一个通道的名字改为'Piano 2'
 
-# 或者你可以使用"set_channel_name"方法来设置通道的名称，索引是基于1的
+# 或者你可以使用"set_channel_name"方法来设置通道的名称，索引是基于0的
 new_song.set_channel_name(1, 'Piano 2') # 将第一个通道的名称改为'Piano 2'
 ```
 
@@ -274,14 +274,14 @@ Strings | not loaded
 Channel 5 | not loaded
 ```
 
-要删除取样机对象的一个通道，请使用`delete_channel`方法，索引是基于1的。
+要删除取样机对象的一个通道，请使用`delete_channel`方法，索引是基于0的。
 ```python
 new_song.delete_channel(1) # 删除第一个通道
-# 或者你可以使用del关键字，索引也是基于1的
+# 或者你可以使用del关键字，索引也是基于0的
 del new_song[0] # 删除第一个频道
 ```
 
-要清除取样机对象的一个通道，使用`clear_channel`方法，索引是基于1的。 
+要清除取样机对象的一个通道，使用`clear_channel`方法，索引是基于0的。 
 (清除一个通道意味着重置该通道的名称、音源和其他设置的属性)
 ```python
 new_song.clear_channel(1) # 清除第一个通道
