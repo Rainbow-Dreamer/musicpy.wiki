@@ -181,7 +181,7 @@ track(content,
 - sampler_channel: 在sampler模块中音轨对应的取样机的通道编号
 
 
-piece类型的`__getitem__`内置函数(也就是`a[index]`的语法,a为乐曲类型，index为音轨的索引，以1作为第1条音轨)的返回值现在改为音轨类型(track类型)，有着完整的和piece类型一样的信息，并且可以进行提取类型信息的操作。  
+piece类型的`__getitem__`内置函数(也就是`a[index]`的语法,a为乐曲类型，index为音轨的索引，以0作为第1条音轨)的返回值现在改为音轨类型(track类型)，有着完整的和piece类型一样的信息，并且可以进行提取类型信息的操作。  
 在build函数中，现在也可以把音轨类型作为参数传进去构建乐曲类型。  
 现在在显示乐曲类型和音轨类型的时候，会在开头显示当前显示的乐理类型是乐曲类型还是音轨类型，表示方法为：`[piece]`表示乐曲类型，`[track]`表示音轨类型。
 ```python
@@ -234,7 +234,7 @@ track类型(音轨类型)是可以单独存储一条音轨的信息的类型，�
 ```python
 count_bars(ind1, ind2, bars_range=True)
 # ind1, ind2为开始和结束的音符的index(第几个音)，为一个整数，
-# 以1作为第1个音的index, bars_range为True的时候返回小节范围，值为一个列表[起始小节数，结束小节数]，
+# 以0作为第1个音的index, bars_range为True的时候返回小节范围，值为一个列表[起始小节数，结束小节数]，
 # 为False的时候返回两个index之间经过的小节长度，值为一个数值
 a = chord('A5, B5, C6, G5, G#5, ...') % (duration, interval) # 和弦a有100个音符
 bar_length = a.count_bars(2, 10)
@@ -260,8 +260,6 @@ print(a.split(pitch_bend))
 >>> [pitch bend up by 50.0 cents] with interval [0]
 print(a.split(note))
 >>> [A5, B5, C5, D5, E5, F5] with interval [0, 0, 0, 0, 0, 0]
-# 返回的和弦类型是你想要提取的乐理类型的集合，可以当做列表来使用。请注意，当你用index提取其中的乐理类型的时候，
-# 和弦类型直接提取是以1作为第1个元素的，并不是列表的以0作为第1个元素，如果想要和列表提取一样，可以从和弦类型的
-# 音符列表(a.notes, 此处a为一个和弦类型)进行提取，此时就是以0作为第1个元素了。
+# 返回的和弦类型是你想要提取的乐理类型的集合，可以当做列表来使用。
 ```
 ## 下一章 [Basic syntax of musicpy Part 7 基本语法（七）](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-7-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%B8%83%EF%BC%89)
