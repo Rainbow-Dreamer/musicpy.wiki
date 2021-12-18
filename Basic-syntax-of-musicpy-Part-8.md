@@ -56,18 +56,18 @@ C5
 
 ### Replace a track in a piece type
 ```python
-a[i] = new_track # Replace the i-th track (starting from 1) of a track type a with new_track, where new_track is the track type
+a[i] = new_track # Replace the i-th track (starting from 0) of a track type a with new_track, where new_track is the track type
 ```
 
 ### Delete a track from a piece type
 ```python
-del a[i] # Delete the i-th track (starting from 1) of track type a
+del a[i] # Delete the i-th track (starting from 0) of track type a
 ```
 
 ### Mute a track of a piece type
 You can use the `mute` function to mute a track of a track type, and the `unmute` function to unmute it.
 ```python
-a.mute(i=None) # mute all tracks if i is not specified, or mute the ith track (starting from 1) if i is specified
+a.mute(i=None) # mute all tracks if i is not specified, or mute the ith track (starting from 0) if i is specified
 a.unmute(i=None) # unmute, the use of parameters and mute function is the same
 ```
 
@@ -92,24 +92,24 @@ If you don't want to write any `other_messages`, then you can set the `nomsg` pa
 
 ### Other types of midi messages currently defined by musicpy
 The types of other midi messages are standardized on General MIDI.
-Most of the midi message types have three parameters `track` (track number, starting from 0), `channel` (channel number, starting from 0), `time` (start time, starting from 1, in bars), they are all used in the same way, so they are not described below.
+Most of the midi message types have three parameters `track` (track number, starting from 0), `channel` (channel number, starting from 0), `time` (start time, starting from 0, in bars), they are all used in the same way, so they are not described below.
 
 1. controller event  
 controller_event(track=0,
                  channel=0,
-                 time=1,
+                 time=0,
                  controller_number=None,
                  parameter=None)
 * controller_number: the number of the controller event
 * parameter: the parameter of the controller event
 
 2. copyright event  
-copyright_event(track=0, time=1, notice=None)
+copyright_event(track=0, time=0, notice=None)
 * notice: the content of the copyright declaration, string
 
 3. key signature event  
 key_signature(track=0,
-              time=1,
+              time=0,
               accidentals=None,
               accidental_type=None,
               mode=None)
@@ -118,17 +118,17 @@ key_signature(track=0,
 * mode: modulation, you can specify MAJOR or MINOR
 
 4. sysex event  
-sysex(track=0, time=1, manID=None, payload=None)
+sysex(track=0, time=0, manID=None, payload=None)
 * manID: manufacturer's ID
 * payload: actual data (load), must be packed in binary value
 
 5. text event  
-text_event(track=0, time=1, text='')
+text_event(track=0, time=0, text='')
 * text: text written, string
 
 6. time signature event  
 time_signature(track=0,
-               time=1,
+               time=0,
                numerator=None,
                denominator=None,
                clocks_per_tick=None,
@@ -140,7 +140,7 @@ time_signature(track=0,
 
 7. universal sysex event  
 universal_sysex(track=0,
-                time=1,
+                time=0,
                 code=None,
                 subcode=None,
                 payload=None,
@@ -155,7 +155,7 @@ universal_sysex(track=0,
 8. registered parameter number event  
 rpn(track=0,
     channel=0,
-    time=1,
+    time=0,
     controller_msb=None,
     controller_lsb=None,
     data_msb=None,
@@ -172,7 +172,7 @@ rpn(track=0,
 9. tuning bank event  
 tuning_bank(track=0,
             channel=0,
-            time=1,
+            time=0,
             bank=None,
             time_order=False)
 * bank: tuning group number (0 - 127)
@@ -181,22 +181,22 @@ tuning_bank(track=0,
 10. tuning program event  
 tuning_program(track=0,
                channel=0,
-               time=1,
+               time=0,
                program=None,
                time_order=False)
 * program: the tuning program number (0 - 127)
 * time_order: Whether to order component events in chronological order
 
 11. channel pressure event  
-channel_pressure(track=0, channel=0, time=1, pressure_value=None)
+channel_pressure(track=0, channel=0, time=0, pressure_value=None)
 * pressure_value: channel pressure (0 - 127)
 
 12. program change event  
-program_change(track=0, channel=0, time=1, program=0)
+program_change(track=0, channel=0, time=0, program=0)
 * program: program number (0 - 127)
 
 13. track name event  
-track_name(track=0, time=1, name='')
+track_name(track=0, time=0, name='')
 * name: name assigned to the track, string
 
 ### You can use the event function to generate any other types of midi information
