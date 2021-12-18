@@ -195,7 +195,7 @@ print(a)
     track 3 | instrument: Electric Bass (pick) | start time: 2 | [C4, E4, G4] with interval [0, 0, 0]
     track 4 | instrument: Bright Acoustic Piano | start time: 8 | [C4, E4, G4] with interval [0, 0, 0]
 
-print(a[1]) # 打印出第1条音轨
+print(a[0]) # 打印出第1条音轨
 >>> [track] demo
     BPM: 150
     instrument: Acoustic Grand Piano | start time: 0 | [C4, E4, G4] with interval [0, 0, 0]
