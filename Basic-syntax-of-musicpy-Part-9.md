@@ -120,7 +120,7 @@ change_instruments(instruments_list, ind=None)
 # General MIDI instrument name and midi number correspondence can be seen by printing the variable 'instruments' or 'reverse_instruments'
 
 # ind: If None, then the whole instrument of the track of the type of music is replaced, and the instrument_list must be a list or a tuple.
-# If it is an integer, then the instrument of the track with the corresponding index is replaced, the index starts from 1
+# If it is an integer, then the instrument of the track with the corresponding index is replaced, the index starts from 0
 
 piece1 = P([C('C'), C('D')], [1, 49])
 >>> piece1
@@ -195,7 +195,7 @@ You can use the `distribute` function to distribute multiple notes evenly over a
 ```python
 distribute(current_chord,
            length=1 / 4,
-           start=1,
+           start=0,
            stop=None,
            method=translate,
            mode=0)
@@ -204,9 +204,9 @@ distribute(current_chord,
 
 # length: total length of the chord to be assigned, in bars
 
-# start: index of the note in the chord to start assigning, starting from 1, default starts from the 1st note
+# start: index of the note in the chord to start assigning, starting from 0, default starts from the 1st note
 
-# stop: index of the end note of the chord to be assigned, starting from 1 and ending with the last note if it is None, default is None
+# stop: index of the end note of the chord to be assigned, starting from 0 and ending with the last note if it is None, default is None
 
 # method: The method used to parse the chord when the string is passed in, the default value is translate, you can choose chord, translate
 
@@ -381,7 +381,7 @@ move(time=0, ind='all')
 
 # time: the length of the move in bars, positive means move to the right, negative means move to the left
 
-ind: index of the track to move, if 'all', then move all tracks, if integer, then move the track with the corresponding index, starting from 1
+ind: index of the track to move, if 'all', then move all tracks, if integer, then move the track with the corresponding index, starting from 0
 
 >>> a.start_times
 [0, 2, 3]
