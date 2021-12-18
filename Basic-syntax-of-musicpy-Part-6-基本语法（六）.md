@@ -117,7 +117,7 @@ g = chord('c5, eb5, g5, a#5, d#6, bb6, f5')
 pan类型是专门用来存储左右声道混音位置的类型。
 ### pan类型的构成
 ```python
-pan(value, start_time=1, mode='percentage', channel=None, track=None)
+pan(value, start_time=0, mode='percentage', channel=None, track=None)
 ```
 - value: 当mode == 'percentage', value指的是左右声道的百分比，值为从0到100的整数或者小数，表示从0%到100%, 0%表示最左的声道, 100%表示最右的声道, 50%则表示正中间。当mode == 'value', value指的是MIDI CC 10的值，也就是pan position信息的值, 从0到127，值为正整数，也是从最左的声道到最右的声道。
 - start_time: 声相变化开始的时间，单位为小节。
@@ -126,7 +126,7 @@ pan(value, start_time=1, mode='percentage', channel=None, track=None)
 - track: MIDI音轨编号
 ```python
 a = piece([A, B, C, D], [1, 47, 35, 2], 150, [0, 2, 2, 8]) # a是一个piece类型(乐曲类型)
-a.add_pan(value, ind, start_time=1, mode='percentage', channel=None, track=None)
+a.add_pan(value, ind, start_time=0, mode='percentage', channel=None, track=None)
 # value, start_time, mode, channel, track都是对应pan类型的构建参数,
 # ind是想要加入左右声道混音调节的音轨的index, 以0作为第1条轨道
 ```
@@ -135,7 +135,7 @@ a.add_pan(value, ind, start_time=1, mode='percentage', channel=None, track=None)
 volume类型是专门用来存储音轨的总体音量大小的类型。
 ### volume类型的构成
 ```python
-volume(value, start_time=1, mode='percentage', channel=None, track=None)
+volume(value, start_time=0, mode='percentage', channel=None, track=None)
 ```
 - value: 当mode == 'percentage', value指的是总体音量大小的百分比，值为从0到100的整数或者小数，表示从0%到100%, 0%表示音量最小(静音), 100%表示音量最大, 50%则表示正中间。当mode == 'value', value指的是MIDI CC 7的值，也就是volume信息的值, 从0到127，值为正整数，也是从最小的总体音量(静音)到最大的总体音量。
 - start_time: 左右声道混音调节开始的时间，单位为小节。
@@ -144,7 +144,7 @@ volume(value, start_time=1, mode='percentage', channel=None, track=None)
 - track: MIDI音轨编号
 ```python
 a = piece([A, B, C, D], [1, 47, 35, 2], 150, [0, 2, 2, 8]) # a是一个piece类型(乐曲类型)
-a.add_volume(value, ind, start_time=1, mode='percentage', channel=None, track=None)
+a.add_volume(value, ind, start_time=0, mode='percentage', channel=None, track=None)
 # value, start_time, mode, channel, track都是对应volume类型的构建参数,
 # ind是想要加入总体音量大小调节的音轨的index, 以0作为第1条轨道
 ```
