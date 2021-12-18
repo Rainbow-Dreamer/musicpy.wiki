@@ -101,7 +101,7 @@ b = (chord('G5, F5, E5, F5, E5, D5, E5, D5, C5, B4, G4')
         % (b_duration, b_interval))
 cmajor = scale('C5', 'major')
 b_harmony = (chord([cmajor(cmajor.names().
-             index(i.name)+1)[2]-octave for i in b])
+             index(i.name))[1]-octave for i in b])
                 % (b_duration, b_interval))
 b_harmony.setvolume(80)
 b &= b_harmony
@@ -199,7 +199,7 @@ guitar = ((C('Cmaj7')@1)@[1,2,3,4,1,2,3,2] |
 (C('G7sus',3)^2)@[1,2,3,4,1,2,3,2] |
 C('Am11',3)@[1,2,4,6,1,4,6,4] |
 (C('Cmaj7')@1)@[1,2,3,4,1,2,3,2] |
-C('Fadd9',3).up(2,2)@[1,2,3,4,1,2,3,2] |
+C('Fadd9',3).up(2,1)@[1,2,3,4,1,2,3,2] |
 (C('G7sus',3)^2)@[1,2,3,4,1,2,3,2] |
 C('Am11',3)@[1,2,4,6,1,4,6,4]) % (1/2,1/8)
 bass1 = chord('D2[.8;.],E2[.8;.],D2[.8;.],E2[1;.], F2[1;.], G2[1;.], A1[.2;.], A2[.8;.], G2[.8;.], E2[.8;.], D2[.8;.]')
