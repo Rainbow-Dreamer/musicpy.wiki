@@ -198,7 +198,7 @@ a.add_tempo_change(bpm=100, start_time=None, ind=None, track_ind=None)
 # If ind and track_ind are not set, then by default the tempo change message is added to the end of the first midi channel
 
 # You can add real-time pitch bend to the specified position (pitch bend can simulate the effect of note bend, glissando, vibrato, etc.)
-a.add_pitch_bend(value, time=1, channel='all', track=0, mode='cents', ind=None)
+a.add_pitch_bend(value, start_time=0, channel='all', track=0, mode='cents', ind=None)
 # value: the amount of pitch change of the note
 # start_time: the time at which the pitch change of the note occurs, in bars
 # channel: select the channel to insert the pitch bend message into, 0 is the first midi channel, if 'all' then the same pitch bend message is inserted into all midi channels
@@ -242,7 +242,7 @@ eval_time(bpm, ind1=None, ind2=None, mode='seconds', start_time=0)
 If we want to extract a slice of a chord type from bar 6 to bar 8, we can use the built-in function ``cut``
 ```python
 cut(ind1=1, ind2=None, start_time=0)
-# ind1, ind2: the range of the number of bars to extract, ind2 if not set, then extract to the end, ind1 default value is 1, that is, from the beginning of the first bar to extract.
+# ind1, ind2: the range of the number of bars to extract, ind2 if not set, then extract to the end, ind1 default value is 0, that is, from the beginning of bar 0 to extract.
 # start_time: When reading a midi file, the notes of a midi channel will have their own start time, which can be set here as a chord type delay, the unit here is bars
 # The cut function returns a new chord type with a slice in the range of the specified number of bars
 a.cut(6, 8)
