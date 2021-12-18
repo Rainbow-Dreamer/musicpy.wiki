@@ -5,7 +5,7 @@ a = C('Cm7',4,1,1/8) @ [1,3,4,2.1,4.1] | 3/8
 piano = a % 4 | (a - 3) % 4
 bass = (chord('C2, C2, G2, C2, A#2, C2, C3, C2') % 4) % (1/8, 1/8)
 bass += (bass - 3)
-/P([piano, bass], [1, 34], 165, [0, 0]) * 2
+play(P([piano, bass], [1, 34], 165, [0, 0]) * 2)
 ```
 
 ### 2.
@@ -17,7 +17,7 @@ bass = (chord('C2, C2, G2, C2, A#2, C2, C3, C2') % 4) % (1/8, 1/8)
 bass += (bass + 3)
 import random
 drum = concat([chord(random.choice(['D2','E2','G2'])) for i in range(64)]) % (1/8, 1/8)
-/P([piano, bass, drum], [1, 34, 1], 500, [0, 0, 0], channels=[1,2,9]) * 2
+play(P([piano, bass, drum], [1, 34, 1], 500, [0, 0, 0], channels=[1,2,9]) * 2)
 ```
 
 ### 3.
@@ -29,7 +29,7 @@ bass = (chord('C2, C2, G2, C2, A#2, C2, C3, C2') % 4) % (1/8, 1/8)
 bass += (bass + 3)
 import random
 drum = concat([chord(random.choice(['D2','E2','G2'])) for i in range(64)]) % (1/8, 1/8)
-/P([piano, bass, drum], [31, 34, 1], 25, [0, 0, 0], channels=[1,2,9]) * 8
+play(P([piano, bass, drum], [31, 34, 1], 25, [0, 0, 0], channels=[1,2,9]) * 8)
 ```
 
 ### 4.
@@ -41,14 +41,14 @@ piano = (a | a - 2) * 4
 string = C('Caug9', 4) % (1, 0)
 string |= string - 2
 string.setvolume(60)
-/P([piano, bass, string%4], [9, 34, 49], 80, [0, 0, 0])
+play(P([piano, bass, string%4], [9, 34, 49], 80, [0, 0, 0]))
 ```
 
 ### 5.
 ### 吉他分解和弦演奏 (nylon string)
 ```python
 guitar = C('CM7',4, 1)^2 | C('G7sus', 3, 1)^2 | C('A7sus', 3, 1)^2 | C('FM7', 3, 1)^2
-/(guitar%(1/4, 1/8) * 2)-octave, 100, instrument=25
+play((guitar%(1/4, 1/8) * 2)-octave, 100, instrument=25)
 ```
 
 ### 6.
@@ -58,7 +58,7 @@ guitar = (C('CM7',4, 1/4, 1/8)^2 | C('G7sus', 3, 1/4, 1/8)^2
 | C('A7sus', 3, 1/4, 1/8)^2 | C('Em7', 3, 1/4, 1/8)^2 | 
 C('FM7', 3, 1/4, 1/8)^2 | C('CM7', 4, 1/4, 1/8)@1 |
 C('AbM7', 3, 1/4, 1/8)^2 | C('G7sus', 3, 1/4, 1/8)^2)
-/(guitar * 2)-octave, 100, instrument=25
+play((guitar * 2)-octave, 100, instrument=25)
 ```
 
 ### 7.
@@ -74,7 +74,7 @@ a = (rule(C('Cmaj7',4)) |
      rule2(C('D7', 3) ^ 2) |
      rule2(C('FmM7', 3) ^ 2) |
      rule2(C('G7,#5', 3)))
-/a * 2, 150, instrument=5
+play(a * 2, 150, instrument=5)
 ```
 
 ### 8.
@@ -88,7 +88,7 @@ b = (chord('G5, F5, E5, F5, E5, D5, E5, D5, C5, B4, G4')
 song = build([a, 5, 0],
              [b, 49, 4],
              bpm=165)
-/song
+play(song)
 ```
 
 ### 9.
@@ -110,7 +110,7 @@ song = build([a, 5, 0],
              [b, 49, 4],
              bpm=165)
 
-/song
+play(song)
 ```
 
 ### 10.
@@ -121,7 +121,7 @@ b = chord('G5[3/4;3/4], F5[.8;.8], E5[.8;.8], F5[3/4;3/4], E5[.8;.8], D5[.8;.8],
 song = build([a, 5, 0],
              [b, 49, 4],
              bpm=165)
-/song
+play(song)
 ```
 
 ### 11.
@@ -133,7 +133,7 @@ piano = (a | a - 2) * 4
 string = C('CM9', 4) % (1, 0)
 string |= string - 2
 string.setvolume(50)
-/P([piano, bass, string%4], [9, 34, 49], 80, [0, 0, 0])
+play(P([piano, bass, string%4], [9, 34, 49], 80, [0, 0, 0]))
 ```
 
 ### 12.
@@ -142,7 +142,7 @@ string.setvolume(50)
 q = S('C major', 4)
 r = q%(64516458, 1/2, 0.3/4, 5)
 r = [i('omit7')^2 for i in r]
-/r*2, instrument=5
+play(r*2, instrument=5)
 ```
 
 ### 13.
@@ -160,7 +160,7 @@ part1 = P([piano | piano-4, bass | bass-4, string | string-4, oboe1 | oboe1-4],
           [9, 34, 49, 'Pan Flute'], 
           90,
           [0, 0, 0, 3+7/8])
-/part1
+play(part1)
 ```
 ### 14.
 ### 电子游戏8-bit曲风
@@ -209,7 +209,7 @@ string1 = chord('B5[1;.],C6[1;.],D6[.2;.],E6[.2;.],\
 F6[.2;.],E6[.2;.],C6[1;.],B5[.2;.],C6[.2;.],G5[1;.],\
 F5[.2;.],E5[.2;.],C5[1;.],D5[.4;.],E5[.4;.],F5[.4;.],\
 E5[.4;.],D5[.2;.],G5[.2;.],E5[1;.]')
-/piece([guitar%3, bass, string1], [28, 34, 49], 135, [0, 4-3/8, 12])
+play(piece([guitar%3, bass, string1], [28, 34, 49], 135, [0, 4-3/8, 12]))
 ```
 
 ## 下一章 [musicpy语言作曲代码示例（第三期）](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy%E8%AF%AD%E8%A8%80%E4%BD%9C%E6%9B%B2%E4%BB%A3%E7%A0%81%E7%A4%BA%E4%BE%8B%EF%BC%88%E7%AC%AC%E4%B8%89%E6%9C%9F%EF%BC%89)
