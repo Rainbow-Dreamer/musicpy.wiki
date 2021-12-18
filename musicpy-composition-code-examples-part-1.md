@@ -46,7 +46,7 @@ play(t2 + (t2 - 3), 100, instrument=47)
 q = scale('C4', 'major')
 r = q%(6451, 0.5/4, 0.3/4, 5)
 r = [i.omit(5).inversion_highest(3) for i in r]
-/r*2, instrument=47
+play(r*2, instrument=47)
 ```
 
 ### 7.
@@ -55,7 +55,7 @@ r = [i.omit(5).inversion_highest(3) for i in r]
 q = scale('C4', 'major')
 r = q%(6451, 0.5/4, 0.3/4, 5)
 r = [i.omit(7).inversion_highest(2) for i in r]
-/r*2, instrument=47
+play(r*2, instrument=47)
 ```
 
 ### 8.
@@ -66,7 +66,7 @@ b = C('BmM9', 4) @ [2, 3, 4, 1.1, 5, 2.1, 5, 1.1] % (1/8,1/8)
 part1 = (a + b)*2
 part2 = (C('Baug9',4, 1, 0) | C('BmM9',4, 1, 0)) % 2
 part2.setvolume(80)
-/P([part1, part2], [26,49], 100, [0,0])
+play(P([part1, part2], [26,49], 100, [0,0]))
 ```
 
 ### 9.
@@ -75,7 +75,7 @@ part2.setvolume(80)
 q = scale('C4', 'major')
 r = q%(64516458, 1/2, 0.3/4, 5)
 r = [i.omit(7).inversion_highest(2) for i in r]
-/r*2, instrument=5
+play(r*2, instrument=5)
 ```
 
 ### 10.
@@ -86,7 +86,7 @@ b = C('Cm', 5, 1/8) | 1/4 | C('Bb', 4, 1/8) | 1/4 | C('Ab', 4, 1/8) | 1/4 | C('B
 b2 = C('Cm', 5, 1/8) | 1/4 | C('Bb', 4, 1/8) | 1/4 | C('Abmaj7', 4, 1/8) | 1/4 | C('Gsus', 4, 3/4) | 1/8
 c = (b % 3) | b2
 a2 = chord('C2',1/8,1/8)*32 + chord('Ab1',1/8,1/8)*16 + chord('Bb1',1/8,1/8)*12 + chord('G1',1/8,1/8)*4
-/piece([a, c, a2%2, c%2], [1, 81, 34, 81], 130, [0, 1/4, 8, 33/4])
+play(piece([a, c, a2%2, c%2], [1, 81, 34, 81], 130, [0, 1/4, 8, 33/4]))
 ```
 
 ### 11.
@@ -96,7 +96,7 @@ a = chd('B4','maj9').sort([2,3,4,1,5])
 b = chd('B4','maj9').sort([2,3,4,1,5,2])
 q = a + a[1:-1].reverse_chord()
 q2 = b + b[3:-1].reverse_chord()
-/(q.set(1/8,1/8) + q2.set(1/8,1/8))*2, 100, instrument=50
+play((q.set(1/8,1/8) + q2.set(1/8,1/8))*2, 100, instrument=50)
 ```
 
 ## Next chapter [musicpy composition code examples part 2](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy-composition-code-examples-part-2)
