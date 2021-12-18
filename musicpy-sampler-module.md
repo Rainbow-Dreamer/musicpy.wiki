@@ -61,7 +61,7 @@ The file formats that musicpy sampler currently could load: SoundFont files (.sf
 ### SoundFont files
 SoundFont is a very popular virtual instruments file format, you can load any SoundFont files into musicpy sampler, supports .sf2, .sf3, .dls.
 
-This sampler module has built-in [sf2_loader](https://github.com/Rainbow-Dreamer/sf2_loader), which is my another project, you can refer to readme for documentation, you can use the syntax of sf2_loader to change the current instrument of loaded SoundFont files, play a piece of musicpy code by itself and so on. You can use `current_sampler.modules(i)` to get the sound module object that is loaded in the ith channel (1-based), (current_sampler is the name of the variable of your current sampler object), if there are SoundFont files loaded in the ith channel, then it will return a sf2_loader object.
+This sampler module has built-in [sf2_loader](https://github.com/Rainbow-Dreamer/sf2_loader), which is my another project, you can refer to readme for documentation, you can use the syntax of sf2_loader to change the current instrument of loaded SoundFont files, play a piece of musicpy code by itself and so on. You can use `current_sampler.modules(i)` to get the sound module object that is loaded in the ith channel (0-based), (current_sampler is the name of the variable of your current sampler object), if there are SoundFont files loaded in the ith channel, then it will return a sf2_loader object.
 
 ### Audio files
 Musicpy sampler currently could load a folder of audio files as a sound module for each channel, the formats of the audio files could be mixed (for example, the folder could contains a mixture of wav, mp3, ogg files and so on). It is strongly recommended to name each audio file as a pitch, for example, `C5.wav`, which is a note name with an octave number. If the pitch name contains a flat sign, it is recommended to change it to an equivalent pitch name with a sharp sign (in twelve-tone equal temperament), for example, if it is `Ab5.wav`, change it to `G#5.wav`.
@@ -83,7 +83,7 @@ Load sound modules
 =======
 You can load a sound module for each channel in a sampler object.
 ```python
-new_song.load(channel_number, path_of_sound_modules) # channel number is 1-based
+new_song.load(channel_number, path_of_sound_modules) # channel number is 0-based
 
 new_song.load(1, 'piano') # load a folder named 'piano' with audio files as a sound module for the first channel
 
@@ -100,7 +100,7 @@ Supported musicpy data structures to export or play include note, chord, piece a
 You can also specify using which channel to play or export if the input is not a piece type. If the input is a piece type, you can specify using which channel for each track using the `sampler_channels` attribute of the piece type.
 ```python
 play(current_chord,
-     channel_num=1,
+     channel_num=0,
      bpm=None,
      length=None,
      extra_length=None,
@@ -110,7 +110,7 @@ play(current_chord,
 
 # current_chord: the musicpy data structures you want to play by the sampler
 
-# channel_num: the index of channel used to play, 1-based, used when current_chord is note or chord type
+# channel_num: the index of channel used to play, 0-based, used when current_chord is note or chord type
 
 # bpm: the BPM (tempo) used to play, if not specified, the sampler will use its own default bpm
 
@@ -129,7 +129,7 @@ export(obj,
        mode='wav',
        action='export',
        filename='Untitled.wav',
-       channel_num=1,
+       channel_num=0,
        bpm=None,
        length=None,
        extra_length=None,
@@ -150,7 +150,7 @@ export(obj,
 
 # filename: the file name of the exported audio file you want to have
 
-# channel_num: the index of channel used to export, 1-based, used when current_chord is note or chord type
+# channel_num: the index of channel used to export, 0-based, used when current_chord is note or chord type
 
 # bpm: the BPM (tempo) used to export, if not specified, the sampler will use its own default bpm
 
@@ -207,7 +207,7 @@ Electric Guitar | not loaded
 
 new_song.channel_names[0] = 'Piano 2' # change the name of the first channel to 'Piano 2'
 
-# or you can use "set_channel_name" method to set the name of the channels, the indexing is 1-based
+# or you can use "set_channel_name" method to set the name of the channels, the indexing is 0-based
 new_song.set_channel_name(1, 'Piano 2') # change the name of the first channel to 'Piano 2'
 ```
 
@@ -275,14 +275,14 @@ Strings | not loaded
 Channel 5 | not loaded
 ```
 
-To delete a channel of the sampler object, use `delete_channel` method, the indexing is 1-based:
+To delete a channel of the sampler object, use `delete_channel` method, the indexing is 0-based:
 ```python
 new_song.delete_channel(1) # delete the first channel
-# or you can use del keyword, the indexing is also 1-based
+# or you can use del keyword, the indexing is also 0-based
 del new_song[1] # delete the first channel
 ```
 
-To clear a channel of the sampler object, use `clear_channel` method, the indexing is 1-based:  
+To clear a channel of the sampler object, use `clear_channel` method, the indexing is 0-based:  
 (clear a channel means to reset the channel's name, sound modules and other set attributes)
 ```python
 new_song.clear_channel(1) # clear the first channel
@@ -499,13 +499,13 @@ You can use `audio` function to get an AudioSegment instance from the sampler ob
 and do many other audio editing operations, for more details, you can refer to pydub's API documentations. The AudioSegment instance could also 
 be put in musicpy data structures such as chord types and piece types, and pass to the sampler to play or export.
 ```python
-audio(obj, sampler, channel_num=1, bpm=None)
+audio(obj, sampler, channel_num=0, bpm=None)
 
 # obj: the musicpy data structures to process, could be note/chord/piece/track
 
 # sampler: the sampler object you want obj to pass
 
-# channel_num: the index of channel you want to use in the sampler object, 1-based
+# channel_num: the index of channel you want to use in the sampler object, 0-based
 
 # bpm: the BPM (tempo) used to generate audio, if not specified, then use the sampler's default bpm
 
@@ -601,7 +601,7 @@ And how can we get a chord type or even piece type of these basic waveforms? Her
 First of all, you need to load at least 1 sound module into the sampler object to be able to play basic waveforms. If you only want to play 
 basic waveforms and don't need to load any sound modules, you can modify the `channel_sound_modules` attribute, and set one of the channels 
 to some value that is not None, for example, an integer, a non-empty string will work fine. Then you can use the channel number as the index of 
-the channel you modify the sound modules (note that the channel number parameter in play or export function is 1-based) to play basic waveforms.
+the channel you modify the sound modules (note that the channel number parameter in play or export function is 0-based) to play basic waveforms.
 
 To generate a chord type of basic waveforms, you can use `get_wave` function (this is a global function), this is a convenient function to generate 
 basic waveforms from musicpy data structures.
