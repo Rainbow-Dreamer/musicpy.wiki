@@ -8,8 +8,8 @@
 from musicpy.sampler import *
 
 current_sampler = sampler(3)
-current_sampler.load(1, 'EMU II ACOUSTIC GUITAR.sf2')
-current_sampler.load(2, 'Arachno.sf2')
+current_sampler.load(0, 'EMU II ACOUSTIC GUITAR.sf2')
+current_sampler.load(1, 'Arachno.sf2')
 
 bass1 = chord('A1') % (1,) % 4
 bass2 = (chord('A1, A2') % (1/16, 1/8) % 4 |
@@ -52,7 +52,7 @@ current_sampler.play(result)
 from musicpy.sampler import *
 
 current_sampler = sampler(3)
-current_sampler.load(1, 'Arachno.sf2')
+current_sampler.load(0, 'Arachno.sf2')
 
 guitar11 = translate('D,G,D,{!1/8;.},E[1/4;.],G[1/8;.],{},F#,G,F#,G,{!1/16;.|$1},\
 B[1/8;.],G[1/8;.],$1,G[1/8;.],E[1/8;.],E[1/4;.]') % 2
@@ -94,7 +94,7 @@ current_sampler.play(result)
 from musicpy.sampler import *
 
 current_sampler = sampler(3)
-current_sampler.load(1, 'Arachno.sf2')
+current_sampler.load(0, 'Arachno.sf2')
 
 bass11 = translate('B1(8)[.8;.],D2(8)[.8;.],A1(8)[.8;.],G1(8)[.8;.]')
 bass12 = translate('G1(5)[.8;.], A1(3)[.8;.]')
@@ -138,7 +138,7 @@ current_sampler.play(result)
 from musicpy.sampler import *
 
 current_sampler = sampler(3)
-current_sampler.load(1, 'Arachno.sf2')
+current_sampler.load(0, 'Arachno.sf2')
 current_sampler.modules(1) < 'Electric Piano'
 
 part1 = chd('bb2', 'm11')%(1/2,1/8)@[1,3,5,4.1,2.2,6.1,5.1,4.1]
