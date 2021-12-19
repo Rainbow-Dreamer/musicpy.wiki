@@ -85,11 +85,11 @@ make_esi(path_of_sound_modules_folder, name_of_sound_modules_you_want_to_have)
 ```python
 new_song.load(channel_number, path_of_sound_modules) # channel number从0开始
 
-new_song.load(1, 'piano') #加载一个名为'piano'的其中有音频文件的文件夹作为第一个通道的音源
+new_song.load(0, 'piano') #加载一个名为'piano'的其中有音频文件的文件夹作为第一个通道的音源
 
-new_song.load(1, 'test.sf2') # 加载一个名为'test.sf2'的sondfont音源文件作为第一个通道的音源
+new_song.load(0, 'test.sf2') # 加载一个名为'test.sf2'的sondfont音源文件作为第一个通道的音源
 
-new_song.load(1, esi='piano.esi') # 载入一个esi文件作为第一个通道的音源
+new_song.load(0, esi='piano.esi') # 载入一个esi文件作为第一个通道的音源
 ```
 
 播放和导出音频文件
@@ -225,12 +225,12 @@ new_song.channel_dict[2]['F#2'] = 'CH1'
 你可以通过2种方式改变每个通道的音源。
 ```python
 # 使用新的路径为通道加载新的音源
-new_song.load(1, new_path_of_sound_modules)
+new_song.load(0, new_path_of_sound_modules)
 
 # 或者在取样机对象的"channel_sound_modules_name"属性中修改某些通道的音源的路径
 # 然后为修改了音源路径的通道重新加载
 new_song.channel_sound_modules_name[0] = new_path_of_sound_modules
-new_song.reload_channel_sounds(1)
+new_song.reload_channel_sounds(0)
 ```
 
 你可以通过修改`name`属性来改变取样机对象的名称。
@@ -757,7 +757,7 @@ F#2,CH1
 ```
 然后使用
 ```python
-new_song.load(3, esi='drum.esi')
+new_song.load(2, esi='drum.esi')
 ```
 来加载鼓的音源 (如果鼓的ESI文件的名称是drum.esi)
 
