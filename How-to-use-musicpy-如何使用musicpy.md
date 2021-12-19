@@ -51,7 +51,7 @@ get_off_drums的默认值为False。
 
 * clear_other_channel_msg: 设置为True时，会清除返回的每一个音轨中不属于当前音轨的通道编号的midi信息，如果merge设置为True，则会清除合并的音轨中所有含有`channel`属性的midi信息。
 
-* add_pan_volume: 设置为True时，当mode为`all`, merge为True时，读取到的pan和volume信息会转换为MIDI的CC信息存到返回的和弦类型的`other_messages`里。
+* add_pan_volume: 设置为True时，当不是转换为piece类型时，读取到的pan和volume信息会转换为MIDI的CC信息存到返回的和弦类型的`other_messages`里。
 
 ### read函数使用示例：
 比如现在有一个midi文件`Clair de Lune.mid`，这个midi文件只有一个有音符的轨道，里面存储着整首曲子的所有音符的信息，这个midi文件放在musicpy的文件夹里，现在使用read函数读取
