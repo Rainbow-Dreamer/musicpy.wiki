@@ -101,8 +101,8 @@ bass12 = translate('G1(5)[.8;.], A1(3)[.8;.]')
 bass1 = bass11 % 2 | bass12
 
 guitar11 = translate('B3[.4;.],D4[.8;.],E4[.4.;.],D4[.8;.],E4[.8;.]')
-guitar12 = guitar11.down(2, 1)
-guitar13 = guitar12.down(1, [2, 4])
+guitar12 = guitar11.down(2, 0)
+guitar13 = guitar12.down(1, [1, 3])
 guitar14 = translate('G3[.4;.],B3[.8;.],A4[5/8;.]')
 guitar1 = (guitar11|guitar12|guitar13|guitar14) % 2
 
