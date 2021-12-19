@@ -139,7 +139,7 @@ from musicpy.sampler import *
 
 current_sampler = sampler(3)
 current_sampler.load(0, 'Arachno.sf2')
-current_sampler.modules(1) < 'Electric Piano'
+current_sampler.modules(0) < 'Electric Piano'
 
 part1 = chd('bb2', 'm11')%(1/2,1/8)@[1,3,5,4.1,2.2,6.1,5.1,4.1]
 part2 = chd('g2', 'M9#11')%(1/2,1/8)@[1,3,5,4.1,2.2,6.1,5.1,4.1]
