@@ -139,7 +139,7 @@ track 2 | instrument: Orchestral Harp | start time: 0 | [D4, F#4, A4] with inter
 # 或者也可以写
 piece1.change_instruments(['Bright Acoustic Piano', 'Orchestral Harp'])
 
-piece1.change_instruments(5, 1) # 把第1条音轨的乐器改变为midi编号为5的乐器
+piece1.change_instruments(5, 0) # 把第1条音轨的乐器改变为midi编号为5的乐器
 >>> piece1
 [piece] 
 BPM: 120
@@ -147,7 +147,7 @@ track 1 | instrument: Electric Piano 1 | start time: 0 | [C4, E4, G4] with inter
 track 2 | instrument: Orchestral Harp | start time: 0 | [D4, F#4, A4] with interval [0, 0, 0]
 
 # 或者也可以写
-piece1.change_instruments('Electric Piano 1', 1)
+piece1.change_instruments('Electric Piano 1', 0)
 ```
 
 ## 按照多声部来写和弦类型
