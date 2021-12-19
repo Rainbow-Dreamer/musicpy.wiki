@@ -139,7 +139,7 @@ track 2 | instrument: Orchestral Harp | start time: 0 | [D4, F#4, A4] with inter
 # Or you can write
 piece1.change_instruments(['Bright Acoustic Piano', 'Orchestral Harp'])
 
-piece1.change_instruments(5, 1) # Change the instrument on track 1 to the midi number 5
+piece1.change_instruments(5, 0) # Change the instrument on track 1 to the midi number 5
 >>> piece1
 [piece] 
 BPM: 120
@@ -147,7 +147,7 @@ track 1 | instrument: Electric Piano 1 | start time: 0 | [C4, E4, G4] with inter
 track 2 | instrument: Orchestral Harp | start time: 0 | [D4, F#4, A4] with interval [0, 0, 0]
 
 # Or you can write
-piece1.change_instruments('Electric Piano 1', 1)
+piece1.change_instruments('Electric Piano 1', 0)
 ```
 
 ## Write chord types by polyphony
