@@ -85,11 +85,11 @@ You can load a sound module for each channel in a sampler object.
 ```python
 new_song.load(channel_number, path_of_sound_modules) # channel number is 0-based
 
-new_song.load(1, 'piano') # load a folder named 'piano' with audio files as a sound module for the first channel
+new_song.load(0, 'piano') # load a folder named 'piano' with audio files as a sound module for the first channel
 
-new_song.load(1, 'test.sf2') # load a soundfont file named 'test.sf2' as a sound module for the first channel
+new_song.load(0, 'test.sf2') # load a soundfont file named 'test.sf2' as a sound module for the first channel
 
-new_song.load(1, esi='piano.esi') # load an esi file as a sound module for the first channel
+new_song.load(0, esi='piano.esi') # load an esi file as a sound module for the first channel
 ```
 
 Play and export audio files
@@ -225,13 +225,13 @@ new_song.channel_dict[2]['F#2'] = 'CH1'
 You can change the sound modules of each channel by 2 ways:
 ```python
 # simply load new sound modules with new path for some of the channels
-new_song.load(1, new_path_of_sound_modules)
+new_song.load(0, new_path_of_sound_modules)
 
 # or modify the path of sound modules for some of the channels
 # in 'channel_sound_modules_name' attribute of the sampler object
 # and then reload for the channels which sound modules path has been modified
 new_song.channel_sound_modules_name[0] = new_path_of_sound_modules
-new_song.reload_channel_sounds(1)
+new_song.reload_channel_sounds(0)
 ```
 
 You can change the name of the sampler object by modifying `name` attribute.
@@ -772,7 +772,7 @@ F#2,CH1
 ```
 and then use
 ```python
-new_song.load(3, esi='drum.esi')
+new_song.load(2, esi='drum.esi')
 ```
 to load drum sound modules (if the name of drum's ESI file is called drum.esi).
 
