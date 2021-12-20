@@ -411,7 +411,7 @@ Recently, it has been improved to play directly internally with pygame, without 
 
 This generated midi file is also easy to keep in the sequencer for later viewing and use.
 
-In addition, any of the note and chord types can also be played by calling their own play function, for example,to play chord A, you can write
+In addition, any of the note and chord types can also be played by calling their own play function, for example, to play chord A, you can write
 ```python
 A.play(150)
 ```
