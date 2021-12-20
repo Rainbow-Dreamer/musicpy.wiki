@@ -369,6 +369,11 @@ a = note('A', 5)
 play(a)
 ```
 运行就可以听到音符A5的钢琴声音了。
+```python
+# 在某些IDE里需要设置`wait`参数为True才可以听到声音
+a = note('A', 5)
+play(a, wait=True)
+```
 
 * ### 播放和弦
 ```python
