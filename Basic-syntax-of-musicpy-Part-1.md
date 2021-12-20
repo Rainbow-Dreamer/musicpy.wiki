@@ -405,11 +405,9 @@ will play the same thing as before with the midi sound of a violin.
 * ### The mechanism for running the play function
 When the play function is run, it automatically generates a midi file in the musicpy folder, which contains the musicpy code that the play function receives.
 
-In fact, the mechanism of the play function is to write the content of the musicpy code to a new midi file, and then call pygame's function to play the midi file (previously, the local player was called.
+In fact, the mechanism of the play function is to write the content of the musicpy code to a new midi file, and then call pygame's function to play the midi file (previously, the local player was called, recently it has been improved to play directly internally with pygame, without calling the local player).
 
-Recently, it has been improved to play directly internally with pygame, without calling the local player).
-
-This generated midi file is also easy to keep in the sequencer for later viewing and use.
+This generated midi file is also easy to keep in the DAW for later viewing and use.
 
 In addition, any of the note and chord types can also be played by calling their own play function, for example, to play chord A, you can write
 ```python
