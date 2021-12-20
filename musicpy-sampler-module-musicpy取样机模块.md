@@ -106,7 +106,8 @@ play(current_chord,
      extra_length=None,
      track_lengths=None,
      track_extra_lengths=None,
-     soundfont_args=None)
+     soundfont_args=None,
+     wait=False)
 
 # current_chord: 你想由取样机播放的musicpy数据结构
 
@@ -123,6 +124,8 @@ play(current_chord,
 # track_extra_lengths: 当current_chord是piece类型的实例时，每一个音轨的extra_length的设置，可以是一个list或者tuple
 
 # soundfont_args: 参考export函数
+
+# wait: 与musicpy的play函数中的`wait`参数作用相同
 
 
 export(obj,
