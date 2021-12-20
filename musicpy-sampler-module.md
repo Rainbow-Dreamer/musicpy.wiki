@@ -106,7 +106,8 @@ play(current_chord,
      extra_length=None,
      track_lengths=None,
      track_extra_lengths=None,
-     soundfont_args=None)
+     soundfont_args=None,
+     wait=False)
 
 # current_chord: the musicpy data structures you want to play by the sampler
 
@@ -123,6 +124,8 @@ play(current_chord,
 # track_extra_lengths: the extra length settings of each track, could be a list or a tuple, used when current_chord is a piece instance
 
 # soundfont_args: refer to export function
+
+# wait: function the same as the `wait` parameter in the play function of musicpy
 
 
 export(obj,
