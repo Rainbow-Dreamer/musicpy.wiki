@@ -364,19 +364,27 @@ B[-3:]
 
 musicpy has a function called `play`, which plays any sentences that matches the correct syntax of musicpy, and generates a midi file at the same time.
 The first argument of the `play` function is sentences which results in musicpy data structures, followed by several important keyword arguments: `bpm` (tempo), `name` (name of the midi file), `instrument` (the type of instrument). For other parameters, you can refer to the parameters of the `write` function, which I will talk about in the documentation later.
+
+**Note: In some IDEs (e.g. VS Code) this play function may not make sound, this is because the program exits early before the playing starts. You can set the `wait` parameter in the `play` function to True, this will allow the program to wait before the playing is guaranteed to finish and you will be able to hear the sound.**
+
 * ### Play notes
 ```python
 a = note('A', 5)
 play(a)
 ```
-Run it and you'll hear the piano sound of note A5. <br /><br />
+Run it and you'll hear the piano sound of note A5.
+```python
+# in some IDEs you need to set the `wait` parameter to True in order to hear the sound
+a = note('A', 5)
+play(a, wait=True)
+```
 
 * ### Play the chords
 ```python
 b = chd('C', 'maj7', intervals=1, duration=2)
 play(b, 150)
 ```
-Play a broken chord of a C major seventh chord at 150 BPM. <br /><br />
+Play a broken chord of a C major seventh chord at 150 BPM.
 
 * ### Play any piece of musicpy language code
 As long as the code matches the musicpy syntax, the result can be played as long as it is a note type or a chord type, e.g.
@@ -385,26 +393,29 @@ c = chd('D', 'm7', intervals=1)*2 + chd('E', 'maj9', intervals=0.5).reverse()
 play(c, 100)
 ```
 Play the D minor seventh chord twice at 100 BPM (each note spacing is 1 bar), then play the E major ninth chord backwards (each note spacing is 0.5 bars).
-There is much, much more grammar left to cover, so the examples given here can only be demonstrated by taking what we have covered first. <br /><br /> <br
+There is much, much more grammar left to cover, so the examples given here can only be demonstrated by taking what we have covered first.
 
 * ### Selecting the instrument type
 The instrument argument in the play function is the instrument name, which defaults to None and corresponds to the list of instruments in General Midi. In addition to entering the instrument name, you can also directly enter the instrument number (any integer between 0 and 127), for example
 ```python
 play(c, 100, instrument='Violin')
 ```
-will play the same thing as before with the midi sound of a violin. <br /><br />
+will play the same thing as before with the midi sound of a violin.
 
 * ### The mechanism for running the play function
 When the play function is run, it automatically generates a midi file in the musicpy folder, which contains the musicpy code that the play function receives.
+
 In fact, the mechanism of the play function is to write the content of the musicpy code to a new midi file, and then call pygame's function to play the midi file (previously, the local player was called.
+
 Recently, it has been improved to play directly internally with pygame, without calling the local player).
-This generated midi file is also easy to keep in the sequencer for later viewing and use. 
-In addition, any of the note and chord types can also be played by calling their own play function, for example to play chord A, you can write.
+
+This generated midi file is also easy to keep in the sequencer for later viewing and use.
+
+In addition, any of the note and chord types can also be played by calling their own play function, for example,to play chord A, you can write
 ```python
 A.play(150)
 ```
-Play chord A with a BPM of 150
-
+play chord A with 150 BPM
 
 ## Raise or lower a chord
 If you want to raise or lower a chord (or of course a melody or musical fragment), then you can use the up and down functions. Given a chord A, the
@@ -485,7 +496,6 @@ A + [1,2,0,-1]
 ```
 means to raise the first four notes of the chord A by one semitone, raise them by two semitones, leave them unchanged, and lower them by one semitone.
 The down case goes on like that.
-<br /><br />
 
 ## Sequencing a chord
 If you want to sequence the constituent notes of a chord A, then just
