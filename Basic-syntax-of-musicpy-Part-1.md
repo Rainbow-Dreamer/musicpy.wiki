@@ -479,7 +479,7 @@ gives a new chord, each note of which is a semitone higher than the previous cho
 The notes of the chord are C#, F, G#.
 
 ```python
-chd('C','maj').up(1,1)
+chd('C','maj').up(1,0)
 ```
 will get a new chord with only the first note raised a semitone and the notes of the chord are C#, E, G.
 
