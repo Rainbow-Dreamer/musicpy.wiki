@@ -171,14 +171,14 @@ b = a % n
 
 # You can use the index value to see the information of a channel of a piece type, 1 as the first channel
 # Using the syntax of a[n] you can get the nth track type
->>> a[1]
+>>> a[0]
 [track] 
 BPM: 150
 channel 0 piano | instrument: Acoustic Grand Piano | start time: 0 | [C4, E4, G4, B4] with interval [0, 0, 0, 0]
 
 # Use the syntax of a(n) to get a list with the chord type, instrument, BPM, start time,
 # channel number, track name, channel pan, channel volume of the nth midi channel
->>> a(1)
+>>> a(0)
 [[C4, E4, G4, B4] with interval [0, 0, 0, 0], 'Acoustic Grand Piano', 150, 0, 0, 'piano', [], []]
 
 # Raise/lower the whole piece by n semitones, again with the same syntax as the note type, chord type, either using the up/down function or the +/- progression syntax
