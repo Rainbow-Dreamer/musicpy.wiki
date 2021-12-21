@@ -170,16 +170,16 @@ b = a * n
 b = a % n
 # 分别对应不同的add模式，可以参考和弦类型的对应的符号化写法的运作逻辑
 
-# 可以使用index值查看一个乐曲类型的某一个音轨的信息，以1作为第1个音轨
+# 可以使用index值查看一个乐曲类型的某一个音轨的信息，以0作为第1个音轨
 # 使用a[n]的语法可以得到第n个音轨类型
->>> a[1]
+>>> a[0]
 [track] 
 BPM: 150
 channel 0 piano | instrument: Acoustic Grand Piano | start time: 0 | [C4, E4, G4, B4] with interval [0, 0, 0, 0]
 
 # 使用a(n)的语法可以得到一个列表，元素依次为第n个midi通道的和弦类型，乐器类型，BPM，开始时间，
 # 通道编号，音轨名称，通道声相，通道音量
->>> a(1)
+>>> a(0)
 [[C4, E4, G4, B4] with interval [0, 0, 0, 0], 'Acoustic Grand Piano', 150, 0, 0, 'piano', [], []]
 
 # 升高/降低整首曲子n个半音，同样也是与音符类型，和弦类型相同的语法，可以使用up/down函数或者+/-的进阶语法
