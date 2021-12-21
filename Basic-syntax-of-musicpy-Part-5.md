@@ -169,7 +169,7 @@ b = a * n
 b = a % n
 # The chord types are written in different add modes, see the symbolic logic of the chord types
 
-# You can use the index value to see the information of a channel of a piece type, 1 as the first channel
+# You can use the index value to see the information of a channel of a piece type, 0 as the first channel
 # Using the syntax of a[n] you can get the nth track type
 >>> a[0]
 [track] 
@@ -234,7 +234,7 @@ a = C('Cmaj7') | C('Dm7') | C('E9sus') | C('Amaj9', 3)
 
 eval_time(bpm, ind1=None, ind2=None, mode='seconds', start_time=0)
 # bpm: the specified speed BPM
-# ind1, ind2: select the bar interval, 1 as the first bar, if not set then default to the whole song
+# ind1, ind2: select the bar interval, 0 as the first bar, if not set then default to the whole song
 # mode: you can choose 'seconds' to return the format of seconds, or 'hms' to return the format of hours, minutes, seconds time
 ```
 
