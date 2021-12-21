@@ -470,21 +470,21 @@ p.modulation(scale('A', 'major'), scale('A', 'minor'))
 
 ## 按照音阶的级数选取对应的和弦
 
-比如C大调的4级三和弦是F，6级三和弦是Am，这时候可以用pickchord_by_degree函数，其中的参数degree1是和弦级数， 
+比如C大调的4级三和弦是F，6级三和弦是Am，这时候可以用pickchord_by_degree函数，其中的参数degree1是和弦级数，从0开始，
 
 num是选取多少个音，step是每一次跨越几个音阶中的音。按照默认值，
 
 ```python
-scale('C', 'major').pickchord_by_degree(5)
+scale('C', 'major').pickchord_by_degree(4)
 ```
 
-会得到一个G大三和弦。
+会得到C大调音阶的5级三和弦G大三和弦。
 
 按照音阶的级数选取对应的和弦的函数pickchord_by_degree可以简写成在一个音阶类型后面加上小括号，里面写参数。
 
 进阶写法：
 ```python
-S('C major')(5)
+S('C major')(4)
 ```
 pickchord_by_degree还有很多其他的设定参数，可以用来提取自然三和弦，自然七和弦，自然九和弦等等，还可以设定每次按照三度堆叠还是其他度的堆叠，以及设定返回的和弦类型的音符长度和音符间隔等等。
 
@@ -501,7 +501,7 @@ step: 提取的和弦每次往下找音阶内的下一个和弦音的步数，�
 # 构建一个C大调音阶，叫做c_major_scale
 c_major_scale = S('C major')
 # 提取C大调音阶的3级自然七和弦
-a = c_major_scale(3, num=4)
+a = c_major_scale(2, num=4)
 >>> print(a)
 # 把和弦显示出来，C大调音阶的3级自然七和弦是Em7和弦
 [E4, G4, B4, D5] with interval [0, 0, 0, 0]
