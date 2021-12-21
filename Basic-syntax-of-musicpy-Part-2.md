@@ -478,21 +478,19 @@ This will shift the music clip p from A major to A minor.
 
 ## Selecting the chords according to the number of steps in the scale
 
-For example, if the 4th triad of C major is F and the 6th triad is Am, you can use the pickchord_by_degree function, where the parameter degree-1 is the number of chord steps and num is the number of chord steps. 
-
-num is the number of notes to pick, and step is the number of notes in the scale to span each time. By default, the
+For example, if the 4th triad of C major is F and the 6th triad is Am, you can use the pickchord_by_degree function, where the parameter `degree1` is the chord degree, starts from 0, `num` is the number of notes to pick, and `step` is the number of notes in the scale to span each time. By default,
 
 ```python
-scale('C', 'major').pickchord_by_degree(5)
+scale('C', 'major').pickchord_by_degree(4)
 ```
 
-will get a G major triad.
+will get the 5th triad of C major scale G major triad.
 
 The function pickchord_by_degree, which picks the corresponding chord according to the step of the scale, can be abbreviated as a scale type followed by parentheses with arguments inside.
 
 Advanced syntax:
 ```python
-S('C major')(5)
+S('C major')(4)
 ```
 pickchord_by_degree has many other parameters that can be used to extract natural triads, natural seventh chords, natural ninth chords, etc. You can also set whether to stack in thirds or other degrees each time, as well as set the note length and note spacing of the returned chord type, etc.
 
@@ -509,7 +507,7 @@ Since the pickchord_by_degree function can be abbreviated to a pair of parenthes
 # Build a C major scale called c_major_scale
 c_major_scale = S('C major')
 # Extract the 3rd degree natural 7th chord of the C major scale
-a = c_major_scale(3, num=4)
+a = c_major_scale(2, num=4)
 >> print(a)
 # Show the chord. The natural 7th chord of the 3rd degree of the C major scale is the Em7 chord
 [E4, G4, B4, D5] with interval [0, 0, 0, 0]
