@@ -234,7 +234,7 @@ a = C('Cmaj7') | C('Dm7') | C('E9sus') | C('Amaj9', 3)
 
 eval_time(bpm, ind1=None, ind2=None, mode='seconds', start_time=0)
 # bpm: 指定的速度BPM
-# ind1, ind2: 选择小节的区间，以1作为第1个小节，如果不设置则默认以整首曲子为准
+# ind1, ind2: 选择小节的区间，以0作为第1个小节，如果不设置则默认以整首曲子为准
 # mode: 可以选择'seconds'返回格式为秒数的时间，或者'hms'返回格式为小时,分钟，秒的时间
 ```
 
