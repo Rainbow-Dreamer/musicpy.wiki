@@ -470,9 +470,7 @@ p.modulation(scale('A', 'major'), scale('A', 'minor'))
 
 ## 按照音阶的级数选取对应的和弦
 
-比如C大调的4级三和弦是F，6级三和弦是Am，这时候可以用pickchord_by_degree函数，其中的参数degree1是和弦级数，从0开始，
-
-num是选取多少个音，step是每一次跨越几个音阶中的音。按照默认值，
+比如C大调的4级三和弦是F，6级三和弦是Am，这时候可以用pickchord_by_degree函数，其中的参数degree1是和弦级数，从0开始，num是选取多少个音，step是每一次跨越几个音阶中的音。按照默认值，
 
 ```python
 scale('C', 'major').pickchord_by_degree(4)
