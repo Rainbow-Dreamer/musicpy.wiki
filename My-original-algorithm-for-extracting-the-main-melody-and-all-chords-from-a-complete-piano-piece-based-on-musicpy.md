@@ -14,7 +14,7 @@ In musicpy I wrote this original algorithm for separating the main melody and ch
 
 The arguments to the split_melody function are, in order
 ```python
-split_melody(x,
+split_melody(current_chord,
              mode='index',
              melody_tol=minor_seventh,
              chord_tol=major_sixth,
@@ -22,7 +22,7 @@ split_melody(x,
              average_degree_length=8,
              melody_degree_tol=toNote('B4'))
 ```
-- x: the chord type you want to separate the main melody from the chord notes (a chord type itself can store a complete piece for a single instrument, such as a piano piece)
+- current_chord: the chord type you want to separate the main melody from the chord notes (a chord type itself can store a complete piece for a single instrument, such as a piano piece)
 
 - mode: an expression of what is returned after separating the main melody, mode='index' returns the position of all the main melody notes in x (the first note), mode='notes' returns a list of all the main melody notes, mode='hold' returns a new chord type composed of all the main melody notes, whose note intervals The note spacing is recalculated so that it is the same as the spacing of the remaining notes after the chord notes are actually removed.
 
