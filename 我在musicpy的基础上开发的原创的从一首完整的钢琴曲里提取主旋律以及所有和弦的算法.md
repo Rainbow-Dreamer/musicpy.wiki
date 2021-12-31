@@ -14,7 +14,7 @@
 
 split_melody函数的参数按照顺序为：
 ```python
-split_melody(x,
+split_melody(current_chord,
              mode='index',
              melody_tol=minor_seventh,
              chord_tol=major_sixth,
