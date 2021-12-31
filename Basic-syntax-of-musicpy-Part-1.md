@@ -516,7 +516,7 @@ Equivalent to A.sort([2, 3, 1, 4])
 ## Transpose a chord (or a piece)
 If you want to transpose a melody (including the chord underlay), then you can use the modulation function. For example, if you want to transpose a piece of music A right now, then you can
 ```python
-A.moulation #(the previous key, the key to transpose to)
+A.moulation(the previous key, the key to transpose to)
 ```
 We'll talk about how to represent a tonic next.
 For example, if you have a music clip p in the key of A major, and you want to shift to A minor, you can write:
