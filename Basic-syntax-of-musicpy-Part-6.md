@@ -29,11 +29,11 @@ For example, now we have a chord type that holds a piece with some tempo types (
 ```python
 # Use the built-in function normalize_tempo to re-quantize notes according to the tempo change type stored in a chord type.
 # The normalize_tempo function supports both chord types (chord types) and piece types (piece types)
-a = read('example.mid', mode='all', to_piece=True) # a is the piece type converted to after reading the midi file example.mid
+a = read('example.mid') # a is the piece type converted to after reading the midi file example.mid
 a.normalize_tempo() # parameter bpm, default value is None, if bpm is None, use the tempo parameter that comes with the piece type
 a.normalize_tempo(100) # set bpm to 100, unify bpm to 100 for the whole piece, re-quantize each part of the notes
 
-bpm, b, start_time = read('example.mid', mode='all', merge=True) # b is the chord type after reading the midi file example.mid and merging all the tracks
+bpm, b, start_time = read('example.mid').merge() # b is the chord type after reading the midi file example.mid and merging all the tracks
 b.normalize_tempo(bpm=100, start_time=0) # The bpm parameter is the tempo you want to normalize, and the start_time parameter is the time in bars when the chord type starts playing, the default is 0
 # Here we unify the speed of the chord type b to 100 BPM
 ```
@@ -43,7 +43,7 @@ different tracks and many different instruments, into one chord type, to facilit
 manipulation of some editing and music theory functions (since many music theory functions are unique to chord types), 
 then we can use the built-in function `merge` of the piece type.
 ```python
-a = read('example.mid', mode='all', to_piece=True) # a is the piece type to convert to after reading
+a = read('example.mid') # a is the piece type to convert to after reading
 # the midi file example.mid
 
 a.merge(add_labels=True, add_pan_volume=False)
@@ -74,7 +74,7 @@ I was recently reading some official midi files from Touhou Project and found th
 # the first five works as the old work, all released in the late 90s.
 # "Touhou Koumakyou", the sixth work, is also the first work of the new works.
 
-a = read('th06_01.mid', mode='all', to_piece=True, split_channels=True)
+a = read('th06_01.mid', split_channels=True)
 >> print(a)
 [piece] th06_01
 BPM: 142.0
