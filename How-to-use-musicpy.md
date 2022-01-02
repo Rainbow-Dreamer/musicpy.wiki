@@ -85,7 +85,7 @@ write(current_chord,
 * other_args: some other config parameters when midi file is written, including:  
 deinterleave=False,  
 remove_duplicates=False,  
-**midi_args
+**midi_args  
 (please refer to the midiutil documentation for details of these parameters)
 
 ## Music logic algorithm to determine the type of chord formed by any set of notes
