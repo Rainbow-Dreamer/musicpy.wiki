@@ -6,7 +6,6 @@
 - [You can use the setvolume method to set the volume of a chord type](#You-can-use-the-setvolume-method-to-set-the-volume-of-a-chord-type)
 - [Reading midi files will now also read tempo change and pitch bend messages](#Reading-midi-files-will-now-also-read-tempo-change-and-pitch-bend-messages)
 - [Removing all types of a chord type except note types](#Removing-all-types-of-a-chord-type-except-note-types)
-- [Read a midi file converted to a piece type (with instrument information for each midi channel)](#read-a-midi-file-converted-to-a-piece-type-with-instrument-information-for-each-midi-channel)
 - [Get the chord type according to the guitar's fret count and guitar tuning standard](#Get-the-chord-type-according-to-the-guitars-fret-count-and-guitar-tuning-standard)
 - [List of piece type editing operations](#List-of-piece-type-editing-operations)
 - [Calculate the actual playing time of a chord type according to the specified BPM](#Calculate-the-actual-playing-time-of-a-chord-type-according-to-the-specified-BPM)
@@ -114,15 +113,8 @@ chord type after reading the midi file, it will reproduce exactly the real time 
 If you want to keep only the note types of a chord type and remove all other types (such as tempo types, pitch_bend types, etc.)  
 then you can use the built-in function `only_notes`.
 ```python
-bpm, a, start_time = read('example.mid')
+bpm, a, start_time = read('example.mid').merge()
 a = a.only_notes()
-```
-
-## Read a midi file converted to a piece type (with instrument information for each midi channel)
-The `read` function now has the ability to convert each midi channel's instrument type and notes, tempo changes, pitch bends, etc. into a piece type when reading the midi file. The converted piece type stores the names of all the midi channels, the midi channel number, the notes, the instrument type, the start time, the tempo, and any tempo changes and pitch bends messages can be edited using all functions of musicpy's music theory system.
-```python
-# Set the to_piece parameter to True and the mode parameter to 'all' to convert the entire midi file to a piece type
-a = read('example.mid', mode='all', to_piece=True)
 ```
 
 ## Get the chord type according to the guitar's fret count and guitar tuning standard
