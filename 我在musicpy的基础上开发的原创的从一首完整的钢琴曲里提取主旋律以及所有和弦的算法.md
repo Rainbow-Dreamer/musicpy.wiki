@@ -40,9 +40,9 @@ split_melody(current_chord,
 
 首先我们把曲子准备好，可以是任意的midi文件，然后使用read函数读取（read函数的使用我在《如何使用musicpy》的章节里有写）你想要分离的音轨。（记得把midi文件的文件路径写对才能正确读取）比如
 ```python
-bpm, a, start_time = read('example.mid')
+bpm, a, start_time = read('example.mid').merge()
 ```
-read函数返回的是一个3个元素的tuple，分别为曲子的速度(BPM)，曲子的和弦类型，曲子开始的时间(单位为小节)
+read函数返回的是一个乐曲类型，使用`merge`函数可以得到1个有着3个元素的tuple，分别为曲子的速度(BPM)，曲子的和弦类型，曲子开始的时间(单位为小节)
 
 然后我们可以使用
 ```python
