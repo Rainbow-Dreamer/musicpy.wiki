@@ -8,43 +8,22 @@
   - [Storing musicpy's data structures as a separate data file](#Storing-musicpys-data-structures-as-a-separate-data-file)
 
 ## Read midi files and convert them to chord types for various music theory operations
-Using the read function you can read a midi file and convert the contents of the midi file to chord types.
+Using the read function you can read a midi file and convert the contents of the midi file to a piece type.
 ```python
 read(name,
-     trackind=1,
-     mode='find',
      is_file=False,
-     merge=False,
      get_off_drums=False,
-     to_piece=False,
      split_channels=False,
      clear_empty_notes=False,
-     clear_other_channel_msg=True,
-     add_pan_volume=True)
+     clear_other_channel_msg=False)
 ```
 
 * name: the name of the midi file (including the .mid filename extension)
 
-* trackind: the number of tracks to read from the midi file, default value is 1 (that is, the second track of the midi file, because the first track is often used to mark the initial information of the midi file)
-
-* mode: reading mode, could be divided into `find`, `all` and normal mode. The default value of mode is `find`.
-
-    1. In find mode, the value of mode is `find`, the read function will intelligently find the first track of the midi file with note information, and convert it to chord type, along with BPM and note start time (in bars), the return value is a list with BPM, chord type and start time as the elements.
-
-    2. In all mode, the value of mode is `all`, the read function will look for all non-empty tracks (tracks with note information) in the midi file and converts each track to a chord type. The return value is a list with a list of the BPM of each track, the chord type of each track, and the start time (in bars) of each track as the elements.
-
-    3. When the value of mode is set to something other than find or all, the reading is performed in normal mode, extracting the contents of the corresponding track according to the value of the trackind parameter, and converting it to a chord type. The return value is also a list with BPM, chord type and start time as the elements.
-
 * is_file: is used to handle the case when the first parameter name is passed in as a midi file stream. If the first parameter name is a midi file stream, is_file needs to be set to True for normal reading. The default value is False, which is not used when the first parameter is a midi file name.
-
-* merge: When set to True, in all mode, all non-empty tracks read will be merged into a new chord type.
-The length of each note is recalculated and sorted according to the start time of each track, returning the BPM, the merged chord type, and the start time of the earliest note.  
-The default value of merge is False.
 
 * get_off_drums: When set to True, in all mode, it intelligently finds tracks with drums (channel 9 or drum in the instrument name), and filters them before converting the chord type, and filters out these tracks before converting chord types, and only converts tracks that are not drums, returning a list of tracks that are not drums.  
 The default value of get_off_drums is False.
-
-* to_piece: When set to True, when mode is `all`, it will convert the read midi file to piece type, and the information of each instrument and track will be stored in it, the default value is False.
 
 * split_channels: When reading a midi file that puts all the notes of all the different instruments in one midi channel, set this parameter to True to convert to the correct piece type.
 
@@ -52,14 +31,12 @@ The default value of get_off_drums is False.
 
 * clear_other_channel_msg: When it is set to True, it will clear the midi messages that do not belong to the channel number of current track of each track returned, if merge is set to True, it will clear all of the midi messages with the `channel` attribute of the merged track.
 
-* add_pan_volume: When it is set to True, when not converting to piece type, the pan and volume messages read will be converted to MIDI CC messages and stored in the `other_messages` of the returned chord type.
-
 ### Example of read function usage:
 For example, now there is a midi file `Clair de Lune.mid`, this midi file has only one track with notes, the information of all the notes of the whole song is stored in it. This midi file is placed in the musicpy folder, now read it using the read function
 ```python
-bpm, A, start_time = read('Clair de Lune.mid')
+current_piece = read('Clair de Lune.mid')
+A = current_piece.tracks[0]
 ```
-Since the default value of mode is find, the default is to read the midi file using find mode, which means intelligently finding the first track with note information, converting it to chord type. The result is BPM, chord type, and start time, where the three variables bpm, A, and start_time are used to correspond to each other.
 
 Now we can perform various music theory operations on chord type A. The chord type A stores information about the whole piece, including all the notes and their intervals. You can use many of the syntaxes mentioned in the basic syntax section to play with the music theory of chord type A, such as modulation, key changes upwards and downwards, slice, invert, etc.
 
@@ -71,32 +48,28 @@ Use the write function to write any note type, chord type or any line of musicpy
 In fact, the write function is used in the play function, which then uses pygame to play the generated midi file.
 
 ```python
-write(current_chord, 
-      bpm=80,
-      track_ind=0,
+write(current_chord,
+      bpm=120,
       channel=0,
       start_time=None,
-      track_num=1,
       name='temp.mid',
       instrument=None,
       i=None,
       save_as_file=True,
-      **other_args,
       msg=None,
-      nomsg=False)
+      nomsg=False,
+      deinterleave=False,
+      remove_duplicates=False,
+      **midi_args)
 ```
 
 * current_chord: the type of chord you want to write, or any musicpy code (as long as the final result is a chord type or note type).
 
 * bpm: the BPM of the piece you want to write.
 
-* track_ind: the track number you want to write.
-
 * channel: the channel number you want to write to, note that 9 corresponds to the drum track.
 
 * start_time: the start time of the track to be written (in bars), if it is None, then use the start_time attribute of the chord type.
-
-* track_num: the number of tracks in the midi file you want to write.
 
 * name: the name of the generated midi file you want to have.
 
@@ -106,18 +79,15 @@ write(current_chord,
 
 * save_as_file: When set to True, the midi file is written or generated locally and no value is returned. When set to False, a midi file stream is returned. The default value is True.
 
-* other_args: some other config parameters when midi file is written, including:  
-deinterleave=False,  
-ticks_per_quarternote=960,  
-remove_duplicates=False,  
-file_format=1,  
-adjust_origin=False,  
-eventtime_is_ticks=False  
-(please refer to the midiutil documentation for details of these parameters)
-
 * msg: other midi messages you want to write to the midi file, you can see supported types of midi messages at Basic Syntax 8
 
 * nomsg: set whether write other midi messages to midi file or not, if set to True, then not written
+
+* other_args: some other config parameters when midi file is written, including:  
+deinterleave=False,  
+remove_duplicates=False,  
+**midi_args
+(please refer to the midiutil documentation for details of these parameters)
 
 ## Music logic algorithm to determine the type of chord formed by any set of notes
 This logic algorithm, which I developed entirely using the musicpy language and its data structures, can determine the composition of very complex chords. It can determine very complex chord compositions, including root position chords, inverted chords, omitted notes, voicings, polychords, etc. The algorithm has a number of logic parameters that can be set. The algorithm has many logical parameters that can be set, and different logical parameters can lead to different results. The default parameter settings are the most widely used. This algorithm is also very fast in determining chord types, and the results are very fast for most of the chords.
