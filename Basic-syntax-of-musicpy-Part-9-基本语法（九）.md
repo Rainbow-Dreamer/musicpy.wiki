@@ -172,13 +172,15 @@ a = multi_voice(chord('C2') % (1, 1) % 2,
 ## 把一个列表中的和弦类型进行合并
 你可以使用`concat`函数，通过指定一种合并方式把一个列表中的所有的和弦类型进行合并，得到的是一个新的合并过后的和弦类型，可以指定的合并方式有`tail`, `head`, 'after', 分别以`+`, `&`, `|`来指定。
 ```python
-concat(chordlist, mode='+', extra=None)
+concat(chordlist, mode='+', extra=None, start=None)
 
 # chordlist: 要进行合并的和弦类型的列表
 
 # mode: 合并方式，可以接收的值有'+', '&', '|'，分别对应'tail', 'head', 'after'，默认值为'+'
 
 # extra: 每两个相邻的和弦类型进行合并时需要额外添加的间隔，单位为小节
+
+# start: 合并的起始值，如果为None，则使用列表的第一个元素为起始值
 
 chord_list = [C('C'), C('D'), C('E')]
 >>> chord_list
