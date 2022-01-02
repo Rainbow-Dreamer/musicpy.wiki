@@ -172,13 +172,15 @@ a = multi_voice(chord('C2') % (1, 1) % 2,
 ## Concatenate chord types in a list
 You can use the `concat` function to merge all the chord types in a list by specifying a merge method, resulting in a new merged chord type, which can be specified as `tail`, `head`, `after`, with `+`, `&`, `|` respectively.
 ```python
-concat(chordlist, mode='+', extra=None)
+concat(chordlist, mode='+', extra=None, start=None)
 
 # chordlist: list of chord types to merge
 
 # mode: mode of concatenation, can receive values '+', '&', '|', corresponding to 'tail', 'head', 'after' respectively, default value is '+'
 
 # extra: extra interval to be added when merging two adjacent chord types, in bars
+
+# start: The start value of the concatenation, if it is None, then use the first element of the list as the start value
 
 chord_list = [C('C'), C('D'), C('E')]
 >>> chord_list
