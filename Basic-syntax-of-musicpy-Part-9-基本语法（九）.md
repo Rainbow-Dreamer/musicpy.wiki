@@ -82,7 +82,7 @@ b = a.with_other_messages([controller_event(controller_number=1, parameter=50)])
 ## 清除音色改变的midi信息
 当你读取一个midi文件时，经常会有其他的midi信息被读取到`other_messages`中，作为转换为的musicpy数据结构的属性，如果其中有`program_change`信息，就会在再次写入时也一样写入到midi文件中，让音轨的乐器强制改变，这会在你重新设定写入midi文件的乐器时造成困扰。你可以在写入midi文件的`write`函数中把`nomsg`的值设定为`True`,这样就不会写入其他的midi信息，但是有的时候你又想保留其他的不是改变乐器的midi信息，那么怎么办呢？为了解决这个问题，你可以使用`clear_program_change`函数来单独清除一个和弦类型或者乐曲类型的`program_change`信息，这样当再次写入midi文件时，midi文件的每个音轨就会按照你设定的乐器来进行播放了。
 ```python
-a = read('test.mid', mode='all', to_piece=True) # 读取一个midi文件，转换为乐曲类型
+a = read('test.mid') # 读取一个midi文件，转换为乐曲类型
 
 a.clear_program_change() # 清除乐曲类型的program_change信息
 
