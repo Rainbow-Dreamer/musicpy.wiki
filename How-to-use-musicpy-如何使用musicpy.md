@@ -11,54 +11,31 @@
 使用read函数可以读取一个midi文件，将midi文件的内容转换成和弦类型。
 ```python
 read(name,
-     trackind=1,
-     mode='find',
      is_file=False,
-     merge=False,
      get_off_drums=False,
-     to_piece=False,
      split_channels=False,
      clear_empty_notes=False,
-     clear_other_channel_msg=True,
-     add_pan_volume=True)
+     clear_other_channel_msg=False)
 ```
 
 * name: midi文件名（包括.mid文件扩展名）
 
-* trackind: midi文件要读取的轨道数，默认值为1（也就是midi文件的第二个轨道，因为第一个轨道经常用来标记midi文件的初始信息）
-
-* mode: 读取模式，分为`find`, `all`和普通模式。mode的默认值为`find`。
-
-    1. 在find模式下，mode的值为`find`, read函数会智能查找midi文件第一个有音符信息的轨道，并且转换成和弦类型，伴随着BPM（曲速）和音符开始时间（单位为小节）一起返回，返回的是一个元素为BPM，和弦类型，开始时间的列表。
-
-    2. 在all模式下，mode的值为`all`, read函数会查找midi文件的所有的非空的轨道（有音符信息的轨道），并且把每个轨道都转换为和弦类型，返回的是一个列表，元素为每个轨道的BPM，每个轨道的和弦类型，每个轨道的开始时间（单位为小节）组成的列表。
-
-    3. 当mode的值设置为不是`find`或者`all`的时候，就按照普通模式来执行读取，按照参数trackind的值来提取对应的轨道的内容，并且转换为和弦类型，返回的结果也是一个元素为BPM，和弦类型，开始时间的列表。
-
 * is_file: 是用来处理当第一个参数name传入的是一个midi文件流的情况。第一个参数name如果是midi文件流，is_file需要设置为True以进行正常的读取。默认值为False，第一个参数为midi文件名的时候用不到这个参数。
 
-* merge: 设置为True的时候，在all模式下，会合并所有读取到的非空的轨道到一个新的和弦类型，按照每个轨道的开始时间，重新计算每个音符的长度的间隔，并且排序好，返回的是BPM，合并过后的和弦类型，最早的音符的开始时间。  
-merge的默认值为False。
-
-* get_off_drums: 设置为True的时候，在all模式下，会智能查找内容为鼓的轨道（channel为9），并且在转换和弦类型之前过滤掉这些轨道，只转换那些不是鼓的轨道，返回的列表中的轨道都为不是鼓的轨道。  
-get_off_drums的默认值为False。
-
-* to_piece: 设置为True的时候，在mode为`all`的时候，会把读取的midi文件转换为piece类型，每个乐器和轨道的信息都会存储在里面，默认值为False。
+* get_off_drums: 设置为True的时候，过滤掉鼓轨。get_off_drums的默认值为False。
 
 * split_channels: 当读取的midi文件是把所有不同的乐器的音符全部放在一个midi通道里，设置这个参数为True以转换为正确的乐曲类型。
 
 * clear_empty_notes: 设置为True时，在转换每个音轨为和弦类型时将所有duration <= 0的音符类型去除。
 
-* clear_other_channel_msg: 设置为True时，会清除返回的每一个音轨中不属于当前音轨的通道编号的midi信息，如果merge设置为True，则会清除合并的音轨中所有含有`channel`属性的midi信息。
-
-* add_pan_volume: 设置为True时，当不是转换为piece类型时，读取到的pan和volume信息会转换为MIDI的CC信息存到返回的和弦类型的`other_messages`里。
+* clear_other_channel_msg: 设置为True时，会清除返回的每一个音轨中不属于当前音轨的通道编号的midi信息。
 
 ### read函数使用示例：
 比如现在有一个midi文件`Clair de Lune.mid`，这个midi文件只有一个有音符的轨道，里面存储着整首曲子的所有音符的信息，这个midi文件放在musicpy的文件夹里，现在使用read函数读取
 ```python
-bpm, A, start_time = read('Clair de Lune.mid')
+current_piece = read('Clair de Lune.mid')
+A = current_piece.tracks[0]
 ```
-因为mode的默认值是find，所以默认是使用find模式读取midi文件，也就是智能查找第一个有音符信息的轨道，转换成和弦类型，返回的结果是BPM，和弦类型，开始时间，在这里使用bpm, A, start_time三个变量来分别对应。
 
 现在我们可以对和弦类型A进行各种乐理上的操作了。和弦类型A里面存储的是整首曲子的信息，包括所有的音符，音符的间隔。可以使用基础语法部分里面讲到的很多语法来对曲子A进行乐理上的玩转，比如转调，升调，降调，切片，倒序等等。
 
@@ -70,32 +47,28 @@ bpm, A, start_time = read('Clair de Lune.mid')
 实际上play函数里面就有使用到write函数，然后调用pygame播放生成的midi文件。
 
 ```python
-write(current_chord, 
-      bpm=80,
-      track_ind=0,
+write(current_chord,
+      bpm=120,
       channel=0,
       start_time=None,
-      track_num=1,
       name='temp.mid',
       instrument=None,
       i=None,
       save_as_file=True,
-      **other_args,
       msg=None,
-      nomsg=False)
+      nomsg=False,
+      deinterleave=False,
+      remove_duplicates=False,
+      **midi_args)
 ```
 
 * current_chord: 想要写入的和弦类型，或者任意的musicpy的代码（只要最后得到的结果是和弦类型或者音符类型即可）。
 
 * bpm: 想要写入的曲子的BPM（曲速）。
 
-* track_ind: 想要写入的轨道编号。
-
 * channel: 想要写入的频道编号，需要注意的是9对应的是鼓的轨道。
 
 * start_time: 想要写入的曲子的起始时间（单位为小节），如果为None，则使用和弦类型自带的start_time。
-
-* track_num: 想要写入的midi文件的轨道数量。
 
 * name: 想要的midi文件名，生成的midi文件的名字。
 
@@ -105,18 +78,15 @@ write(current_chord,
 
 * save_as_file: 设置为True的时候，在本地写入或者生成midi文件，不返回任何值。设置为False的时候，返回一个midi文件流。默认值为True。
 
-* other_args: 其他的midi文件写入的一些配置参数，包括：  
-deinterleave=False,  
-ticks_per_quarternote=960,  
-remove_duplicates=False,  
-file_format=1,  
-adjust_origin=False,  
-eventtime_is_ticks=False  
-(这些参数具体请参考midiutil的文档)
-
 * msg: 你想要写入midi文件的其他的midi信息，可支持的类型请看基础语法(八)
 
 * nomsg: 可以设置是否写入其他的midi信息,为True的时候将不会写入
+
+* other_args: 其他的midi文件写入的一些配置参数，包括：  
+deinterleave=False,  
+remove_duplicates=False,  
+**midi_args  
+(这些参数具体请参考midiutil的文档)
 
 ## 判断任意一组音组成的和弦类型的乐理逻辑算法
 这个乐理逻辑算法是我完全使用musicpy语言以及其数据结构开发出来的，可以判断非常复杂的和弦组成，包括原位和弦，转位和弦，省略音，变化音，voicings, 复合和弦等等，这个算法有很多乐理逻辑参数可以设置，不同的乐理逻辑参数的设置可能会导致不同的判断结果。默认的参数设置适用程度最广泛。这个乐理逻辑算法判断和弦类型的速度也很快，对于绝大部分的和弦都是极速判断出结果。
