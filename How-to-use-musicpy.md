@@ -22,14 +22,13 @@ read(name,
 
 * is_file: is used to handle the case when the first parameter name is passed in as a midi file stream. If the first parameter name is a midi file stream, is_file needs to be set to True for normal reading. The default value is False, which is not used when the first parameter is a midi file name.
 
-* get_off_drums: When set to True, in all mode, it intelligently finds tracks with drums (channel 9 or drum in the instrument name), and filters them before converting the chord type, and filters out these tracks before converting chord types, and only converts tracks that are not drums, returning a list of tracks that are not drums.  
-The default value of get_off_drums is False.
+* get_off_drums: When set to True, filter out the drum track. The default value of get_off_drums is False.
 
 * split_channels: When reading a midi file that puts all the notes of all the different instruments in one midi channel, set this parameter to True to convert to the correct piece type.
 
 * clear_empty_notes: set to True to remove all note types with duration <= 0 when converting each track to a chord type.
 
-* clear_other_channel_msg: When it is set to True, it will clear the midi messages that do not belong to the channel number of current track of each track returned, if merge is set to True, it will clear all of the midi messages with the `channel` attribute of the merged track.
+* clear_other_channel_msg: When it is set to True, it will clear the midi messages that do not belong to the channel number of current track of each track returned.
 
 ### Example of read function usage:
 For example, now there is a midi file `Clair de Lune.mid`, this midi file has only one track with notes, the information of all the notes of the whole song is stored in it. This midi file is placed in the musicpy folder, now read it using the read function
