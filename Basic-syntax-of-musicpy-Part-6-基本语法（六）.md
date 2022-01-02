@@ -28,11 +28,11 @@ a = a.standard_notation()
 ```python
 # 使用内置函数normalize_tempo可以根据一个和弦类型里面存着的速度变化类型重新量化音符，
 # normalize_tempo函数同时支持和弦类型(chord类型)和乐曲类型(piece类型)
-a = read('example.mid', mode='all', to_piece=True) # a是读取example.mid这个midi文件之后转换为的乐曲类型
+a = read('example.mid') # a是读取example.mid这个midi文件之后转换为的乐曲类型
 a.normalize_tempo() # 参数bpm, 默认值为None, 如果bpm为None，使用乐曲类型自带的速度参数
 a.normalize_tempo(100) # 设定bpm为100，统一整首曲子的bpm为100，重新量化每一部分的音符
 
-bpm, b, start_time = read('example.mid', mode='all', merge=True) # b是读取example.mid这个midi文件之后合并所有音轨之后的和弦类型
+bpm, b, start_time = read('example.mid').merge() # b是读取example.mid这个midi文件之后合并所有音轨之后的和弦类型
 b.normalize_tempo(bpm=100, start_time=0) # bpm参数是想要统一的速度，start_time参数是和弦类型开始演奏的时间，单位为小节，默认值为0
 # 在这里我们把b这个和弦类型的速度统一为100BPM
 ```
@@ -40,7 +40,7 @@ b.normalize_tempo(bpm=100, start_time=0) # bpm参数是想要统一的速度，s
 有的时候我们需要把一个乐曲类型(piece类型)，也就是拥有多个不同的音轨和多种不同的乐器的乐理类型的所有音轨的音符都合并为一个和弦类型，
 以便于一些剪辑和乐理功能的操作（因为有很多乐理功能是和弦类型独有的），那么我们可以使用乐曲类型的内置函数`merge`。
 ```python
-a = read('example.mid', mode='all', to_piece=True) # a是读取example.mid这个midi文件之后转换为的乐曲类型
+a = read('example.mid') # a是读取example.mid这个midi文件之后转换为的乐曲类型
 
 a.merge(add_labels=True, add_pan_volume=False)
 
@@ -65,7 +65,7 @@ bpm, b, start_time = a.merge()
 # th06自然指的是东方系列正作游戏的第六作，前五作为旧作，都是在90年代末发行的。
 # 《东方红魔乡》作为第六作，也是新作的第一作。
 
-a = read('th06_01.mid', mode='all', to_piece=True, split_channels=True)
+a = read('th06_01.mid', split_channels=True)
 >>> print(a)
 [piece] th06_01
 BPM: 142.0
