@@ -26,7 +26,7 @@ Firstly, open cmd/terminal and run `pip install sf2_loader` to install all of th
 
 Note: The required module sf2_loader has different installation ways on Windows, Linux and macOS, on Windows you can use pip to install, on Linux and macOS you need to download the compatible versions to install, and there are some necessary configuration steps, you can refer to [here](https://github.com/Rainbow-Dreamer/sf2_loader#installation) for details.
 
-Next, please download `ffmpeg.rar` in [Releases](https://github.com/Rainbow-Dreamer/musicpy/releases/latest), extract the ffmpeg folder from the file, and then put the folder to `C:\` if you are on Windows or equivalent root path on macOS/Linux.
+Next, please download `ffmpeg.zip` in [Releases](https://github.com/Rainbow-Dreamer/musicpy/releases/latest), extract the ffmpeg folder from the file, and then put the folder to `C:\` if you are on Windows or equivalent root path on macOS/Linux.
 
 Then add the path `C:\ffmpeg\bin` to environment variables of your system (the path will be different if you are on macOS/Linux depends on the path you put the ffmpeg folder).
 
