@@ -26,7 +26,7 @@
 
 注意：依赖库sf2_loader在Windows, Linux和macOS的安装方式不同，在Windows上可以使用pip安装，在Linux和macOS上需要下载兼容版本安装，并且有一些必须的配置步骤，详情请看[这里](https://github.com/Rainbow-Dreamer/sf2_loader#installation)。
 
-接下来，请在[Release](https://github.com/Rainbow-Dreamer/musicpy/releases/latest)中下载`ffmpeg.rar`，从文件中提取ffmpeg文件夹，然后把文件夹放到`C:`，如果你是在Windows上，或者在macOS/Linux上的同等根路径。
+接下来，请在[Release](https://github.com/Rainbow-Dreamer/musicpy/releases/latest)中下载`ffmpeg.zip`，从文件中提取ffmpeg文件夹，然后把文件夹放到`C:`，如果你是在Windows上，或者在macOS/Linux上的同等根路径。
 
 然后将路径`C:\ffmpeg\bin`添加到系统的环境变量中（如果你是在macOS/Linux上，路径会有所不同，这取决于你放置ffmpeg文件夹的路径）。
 
