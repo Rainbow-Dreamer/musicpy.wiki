@@ -16,7 +16,7 @@ modulation(old_scale, new_scale, mode=1, inds='all')
 # inds: when inds is 'all', convert all tracks, also can be a list of indexes, convert the indexes in the list corresponding to the tracks
 ```
 
-## Apply functions to the piece type as a whole
+## Apply function to the piece type as a whole
 Use the `apply` function for a song type to apply a function to each track of the song type.
 ```python
 apply(func, inds='all', mode=0, new=True)
