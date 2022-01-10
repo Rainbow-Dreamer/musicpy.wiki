@@ -488,4 +488,4 @@ chord4 = C('Am7, omit5', 4).near_voicing(chord1, keep_root=True) % (1,[1/4,1/4,1
 play(chord1 | chord2 | chord3 | chord4, 165)
 ```
 
-## 下一章 [Basic syntax of musicpy Part 9 基本语法（九）](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-9-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%B9%9D%EF%BC%89)
+## 下一章 [musicpy的基本语法（九）](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy%E7%9A%84%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%B9%9D%EF%BC%89)
