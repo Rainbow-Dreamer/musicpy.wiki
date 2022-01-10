@@ -423,3 +423,5 @@ The piece type also has the `get_msg` function, which you can use to extract a t
 ```python
 a.get_msg(program_change, ind=0) # Filter program_change messages in the first track
 ```
+
+## Next chapter [Basic syntax of musicpy Part 10](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-10)
