@@ -14,6 +14,7 @@
 * [Basic syntax of musicpy Part 7](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-7)
 * [Basic syntax of musicpy Part 8](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-8)
 * [Basic syntax of musicpy Part 9](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-9)
+* [Basic syntax of musicpy Part 10](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-10)
 
 ## How to use musicpy
 * [How to use musicpy](https://github.com/Rainbow-Dreamer/musicpy/wiki/How-to-use-musicpy)
