@@ -176,55 +176,55 @@ scale(start=None,
 
 在基础语法的章节有关于乐曲类型的详细介绍，这里是我整理的网址:
 
-[乐曲类型介绍1](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-3-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%B8%89%EF%BC%89#piece%E7%B1%BB%E5%9E%8B%E4%B9%90%E6%9B%B2%E7%B1%BB%E5%9E%8B%E7%94%A8%E6%9D%A5%E5%A4%84%E7%90%86%E5%A4%9A%E4%B8%AA%E9%9F%B3%E8%BD%A8%E4%BB%A5%E5%8F%8A%E6%AF%8F%E4%B8%AA%E9%9F%B3%E8%BD%A8%E6%9C%89%E8%87%AA%E5%B7%B1%E7%9A%84%E4%B9%90%E5%99%A8%E7%9A%84%E6%9B%B2%E5%AD%90)
+[乐曲类型介绍1](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy%E7%9A%84%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%B8%89%EF%BC%89#piece%E7%B1%BB%E5%9E%8B%E4%B9%90%E6%9B%B2%E7%B1%BB%E5%9E%8B%E7%94%A8%E6%9D%A5%E5%A4%84%E7%90%86%E5%A4%9A%E4%B8%AA%E9%9F%B3%E8%BD%A8%E4%BB%A5%E5%8F%8A%E6%AF%8F%E4%B8%AA%E9%9F%B3%E8%BD%A8%E6%9C%89%E8%87%AA%E5%B7%B1%E7%9A%84%E4%B9%90%E5%99%A8%E7%9A%84%E6%9B%B2%E5%AD%90)
 
-[乐曲类型介绍2](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-5-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%BA%94%EF%BC%89#piece%E7%B1%BB%E5%9E%8B%E7%9A%84%E7%BC%96%E8%BE%91%E6%93%8D%E4%BD%9C%E4%B8%80%E8%A7%88)
+[乐曲类型介绍2](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy%E7%9A%84%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%BA%94%EF%BC%89#piece%E7%B1%BB%E5%9E%8B%E7%9A%84%E7%BC%96%E8%BE%91%E6%93%8D%E4%BD%9C%E4%B8%80%E8%A7%88)
 
-[乐曲类型介绍3](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-4-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E5%9B%9B%EF%BC%89#%E6%9E%84%E5%BB%BA%E4%B9%90%E6%9B%B2%E7%B1%BB%E5%9E%8B%E5%8F%AF%E4%BB%A5%E4%BD%BF%E7%94%A8%E5%8F%A6%E4%B8%80%E7%A7%8D%E8%AF%AD%E6%B3%95%E7%9B%B8%E5%AF%B9%E6%9B%B4%E7%9B%B4%E8%A7%82%E4%B8%80%E7%82%B9)
+[乐曲类型介绍3](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy%E7%9A%84%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E5%9B%9B%EF%BC%89#%E6%9E%84%E5%BB%BA%E4%B9%90%E6%9B%B2%E7%B1%BB%E5%9E%8B%E5%8F%AF%E4%BB%A5%E4%BD%BF%E7%94%A8%E5%8F%A6%E4%B8%80%E7%A7%8D%E8%AF%AD%E6%B3%95%E7%9B%B8%E5%AF%B9%E6%9B%B4%E7%9B%B4%E8%A7%82%E4%B8%80%E7%82%B9)
 
 ## track (音轨类型)
 音轨类型是用来存储乐曲类型中单个音轨的信息的数据结构，虽然乐曲类型本身并不是由音轨类型构成的，但是音轨类型可以从乐曲类型中提取出来，也可以添加到乐曲类型中，音轨类型本身也可以直接播放和写入MIDI文件。
 
 在基础语法的章节有关于音轨类型的详细介绍，这里是我整理的网址:
 
-[音轨类型介绍1](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-6-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E5%85%AD%EF%BC%89#%E6%96%B0%E5%A2%9E%E9%9F%B3%E8%BD%A8track%E7%B1%BB%E5%9E%8B)
+[音轨类型介绍1](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy%E7%9A%84%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E5%85%AD%EF%BC%89#%E6%96%B0%E5%A2%9E%E9%9F%B3%E8%BD%A8track%E7%B1%BB%E5%9E%8B)
 
 ## drum (鼓点类型)
 鼓点类型是一种特殊的数据结构，专门用来表示鼓点，也就是打击乐节奏，鼓点类型本质上与和弦类型很相似，其内部也是存储音符类型，在写入MIDI文件时可以对应到鼓的轨道的不同类型的鼓点上。鼓点类型最大的特点是在构建时可以使用一种独特的语法来写鼓点。这种语法比较简洁，不用考虑不同音高的音符对应到的是MIDI文件中的哪个类型的鼓点，而且支持一定程度上的批处理的操作。
 
 在基础语法的章节有关于鼓点类型的详细介绍，这里是我整理的网址:
 
-[鼓点类型介绍1](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-7-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%B8%83%EF%BC%89#%E6%96%B0%E5%A2%9E%E9%BC%93%E7%82%B9%E7%B1%BB%E5%9E%8B%E7%9A%84%E6%94%AF%E6%8C%81%E4%BB%A5%E5%8F%8A%E4%B8%80%E5%A5%97%E5%85%A8%E6%96%B0%E7%9A%84%E5%86%99%E9%BC%93%E7%82%B9%E7%9A%84%E8%AF%AD%E6%B3%95)
+[鼓点类型介绍1](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy%E7%9A%84%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%B8%83%EF%BC%89#%E6%96%B0%E5%A2%9E%E9%BC%93%E7%82%B9%E7%B1%BB%E5%9E%8B%E7%9A%84%E6%94%AF%E6%8C%81%E4%BB%A5%E5%8F%8A%E4%B8%80%E5%A5%97%E5%85%A8%E6%96%B0%E7%9A%84%E5%86%99%E9%BC%93%E7%82%B9%E7%9A%84%E8%AF%AD%E6%B3%95)
 
-[鼓点类型介绍2](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-7-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%B8%83%EF%BC%89#%E9%BC%93%E7%82%B9%E7%B1%BB%E5%9E%8B%E7%9A%84%E6%9E%84%E5%BB%BA%E4%B8%8E%E7%94%A8%E6%B3%95%E4%BB%8B%E7%BB%8D)
+[鼓点类型介绍2](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy%E7%9A%84%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%B8%83%EF%BC%89#%E9%BC%93%E7%82%B9%E7%B1%BB%E5%9E%8B%E7%9A%84%E6%9E%84%E5%BB%BA%E4%B8%8E%E7%94%A8%E6%B3%95%E4%BB%8B%E7%BB%8D)
 
 ## tempo (速度变化类型)
 速度变化类型可以用来实时地改变当前乐曲的速度(BPM)，速度变化类型的实例可以当做音符类型插入到和弦类型中，可以在任意的两个音符类型之间改变当前乐曲的速度，也可以自己设定开始改变的时间，单位为小节，这样可以设定更加精确的速度变化的开始时间。速度变化类型可以作用于和弦类型，乐曲类型和音轨类型，并且在写入MIDI文件后也会作为MIDI事件存储在MIDI文件中。
 
 在基础语法的章节有关于速度变化类型的详细介绍，这里是我整理的网址:
 
-[速度变化类型介绍1](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-5-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%BA%94%EF%BC%89#%E5%BE%80%E4%B8%80%E9%A6%96%E6%9B%B2%E5%AD%90%E6%8F%92%E5%85%A5%E5%AE%9E%E6%97%B6%E9%80%9F%E5%BA%A6%E5%8F%98%E5%8C%96)
+[速度变化类型介绍1](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy%E7%9A%84%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%BA%94%EF%BC%89#%E5%BE%80%E4%B8%80%E9%A6%96%E6%9B%B2%E5%AD%90%E6%8F%92%E5%85%A5%E5%AE%9E%E6%97%B6%E9%80%9F%E5%BA%A6%E5%8F%98%E5%8C%96)
 
 ## pitch_bend (弯音类型)
 弯音类型可以用来实时地改变某一个片段的音符的音高，可以很细微地变化音高。与速度变化类型一样，弯音类型也可以当做音符类型插入到和弦类型中，或者自己设定开始变化音高的时间，单位为小节。弯音类型可以作用于和弦类型，乐曲类型和音轨类型，并且在写入MIDI文件后也会作为MIDI事件存储在MIDI文件中。
 
 在基础语法的章节有关于弯音类型的详细介绍，这里是我整理的网址:
 
-[弯音类型介绍1](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-5-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%BA%94%EF%BC%89#%E5%BE%80%E4%B8%80%E9%A6%96%E6%9B%B2%E5%AD%90%E6%8F%92%E5%85%A5%E5%AE%9E%E6%97%B6%E7%9A%84%E5%BC%AF%E9%9F%B3%E6%BB%91%E9%9F%B3%E9%A2%A4%E9%9F%B3%E5%8F%98%E5%8C%96)
+[弯音类型介绍1](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy%E7%9A%84%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%BA%94%EF%BC%89#%E5%BE%80%E4%B8%80%E9%A6%96%E6%9B%B2%E5%AD%90%E6%8F%92%E5%85%A5%E5%AE%9E%E6%97%B6%E7%9A%84%E5%BC%AF%E9%9F%B3%E6%BB%91%E9%9F%B3%E9%A2%A4%E9%9F%B3%E5%8F%98%E5%8C%96)
 
 ## pan (声相类型)
 声相类型是专门用来存储左右声道混音位置的类型，在乐曲类型中使用声相类型可以设置每一个音轨的声相。
 
 在基础语法的章节有关于声相类型的详细介绍，这里是我整理的网址:
 
-[声相类型介绍1](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-6-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E5%85%AD%EF%BC%89#%E6%96%B0%E5%A2%9E%E5%AF%B9%E4%BA%8E%E9%9F%B3%E8%BD%A8%E7%9A%84%E5%B7%A6%E5%8F%B3%E5%A3%B0%E9%81%93%E6%B7%B7%E9%9F%B3%E4%BD%8D%E7%BD%AEpan-position%E5%92%8C%E9%9F%B3%E8%BD%A8%E6%95%B4%E4%BD%93%E9%9F%B3%E9%87%8F%E5%A4%A7%E5%B0%8Fvolume%E8%B0%83%E8%8A%82%E7%9A%84%E6%94%AF%E6%8C%81)
+[声相类型介绍1](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy%E7%9A%84%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E5%85%AD%EF%BC%89#%E6%96%B0%E5%A2%9E%E5%AF%B9%E4%BA%8E%E9%9F%B3%E8%BD%A8%E7%9A%84%E5%B7%A6%E5%8F%B3%E5%A3%B0%E9%81%93%E6%B7%B7%E9%9F%B3%E4%BD%8D%E7%BD%AEpan-position%E5%92%8C%E9%9F%B3%E8%BD%A8%E6%95%B4%E4%BD%93%E9%9F%B3%E9%87%8F%E5%A4%A7%E5%B0%8Fvolume%E8%B0%83%E8%8A%82%E7%9A%84%E6%94%AF%E6%8C%81)
 
 ## volume (音量类型)
 音量类型是专门用来存储音轨的整体音量大小的类型，在乐曲类型中使用音量类型可以设置每一个音轨的整体音量大小。
 
 在基础语法的章节有关于音量类型的详细介绍，这里是我整理的网址:
 
-[音量类型介绍1](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-6-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E5%85%AD%EF%BC%89#%E6%96%B0%E5%A2%9E%E5%AF%B9%E4%BA%8E%E9%9F%B3%E8%BD%A8%E7%9A%84%E5%B7%A6%E5%8F%B3%E5%A3%B0%E9%81%93%E6%B7%B7%E9%9F%B3%E4%BD%8D%E7%BD%AEpan-position%E5%92%8C%E9%9F%B3%E8%BD%A8%E6%95%B4%E4%BD%93%E9%9F%B3%E9%87%8F%E5%A4%A7%E5%B0%8Fvolume%E8%B0%83%E8%8A%82%E7%9A%84%E6%94%AF%E6%8C%81)
+[音量类型介绍1](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy%E7%9A%84%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E5%85%AD%EF%BC%89#%E6%96%B0%E5%A2%9E%E5%AF%B9%E4%BA%8E%E9%9F%B3%E8%BD%A8%E7%9A%84%E5%B7%A6%E5%8F%B3%E5%A3%B0%E9%81%93%E6%B7%B7%E9%9F%B3%E4%BD%8D%E7%BD%AEpan-position%E5%92%8C%E9%9F%B3%E8%BD%A8%E6%95%B4%E4%BD%93%E9%9F%B3%E9%87%8F%E5%A4%A7%E5%B0%8Fvolume%E8%B0%83%E8%8A%82%E7%9A%84%E6%94%AF%E6%8C%81)
 
 ## rest (休止符类型)
 目前在musicpy中休止符的定义是一种数据结构，可以在和弦类型构建与合并时传入，但是不会作为一个音符存在于和弦类型的音符列表中，因为按照和弦类型的定义，相邻的音符之间的间隔已经由和弦类型的音符间隔的列表定义了，因此休止符目前在和弦类型中存在的必要不是很大。当你在构建和弦类型时传入了休止符，休止符会体现在音符间隔的列表中，但是休止符本身不会添加到和弦类型的音符列表中。目前和弦类型的音符列表只可以包含3种数据结构：音符类型，速度变化类型，弯音类型。
