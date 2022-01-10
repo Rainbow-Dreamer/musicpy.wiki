@@ -262,4 +262,4 @@ print(a.split(note))
 >>> [A5, B5, C5, D5, E5, F5] with interval [0, 0, 0, 0, 0, 0]
 # 返回的和弦类型是你想要提取的乐理类型的集合，可以当做列表来使用。
 ```
-## 下一章 [Basic syntax of musicpy Part 7 基本语法（七）](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-7-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%B8%83%EF%BC%89)
+## 下一章 [musicpy的基本语法（七）](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy%E7%9A%84%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%B8%83%EF%BC%89)
