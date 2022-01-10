@@ -6,8 +6,29 @@
 - [修改乐理类型的属性的同时返回新的乐理类型](#修改乐理类型的属性的同时返回新的乐理类型)
 
 ## 对乐曲类型整体进行转调
+使用乐曲类型的`modulation`函数可以对于乐曲类型整体进行转调，返回的是转调之后的新的乐曲类型。
+```python
+modulation(self, old_scale, new_scale, mode=1, inds='all')
+
+# old_scale: 之前的音阶类型
+# new_scale: 之后的音阶类型
+# mode: 当mode为1时，通道编号为9的轨道(鼓轨)不会进行转调
+# inds: 当inds为'all'时，转换所有的音轨，也可以为一个index的列表，转换列表中的index对应的音轨
+```
 
 ## 对乐曲类型整体应用函数
+使用乐曲类型的`apply`函数可以对于乐曲类型的每个音轨都应用一个函数。
+```python
+apply(self, func, inds='all', mode=0, new=True)
+
+# func: 应用到每个音轨上的函数
+
+# inds: 当inds为'all'时，应用函数到所有的音轨上，也可以为一个index或者index的列表
+
+# mode: 当mode为0时，应用函数的音轨会被应用的结果所替代，当mode为1时，只进行应用函数到音轨的步骤
+
+# new: 当new为True时，返回全新的乐曲类型，当new为False时，直接在原来的乐曲类型上修改
+```
 
 ## 重新设置MIDI通道编号和音轨编号
 
