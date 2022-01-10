@@ -89,8 +89,8 @@ pick(indlist)
 reset(**kwargs)
 
 a = C('C')
->>> a.interval
-[0, 0, 0]
+>>> a
+[C4, E4, G4] with interval [0, 0, 0]
 >>> a.reset(interval=[1,1,1])
 [C4, E4, G4] with interval [1, 1, 1]
 ```
