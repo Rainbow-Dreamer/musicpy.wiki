@@ -608,4 +608,4 @@ S('C major') % 6451
 S('C major') % (6451, 1/2, 0)
 ```
 
-## 下一章 [Basic syntax of musicpy Part 3 基本语法（三）](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-3-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%B8%89%EF%BC%89)
+## 下一章 [Basic syntax of musicpy Part 3 基本语法（三）](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy%E7%9A%84%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%B8%89%EF%BC%89)
