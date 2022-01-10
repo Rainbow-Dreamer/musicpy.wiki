@@ -24,4 +24,4 @@ For musicpy composition codes examples, just see the page ["musicpy composition 
 I added a new module called `sampler` for musicpy in June 2021, this module can load sound modules such as audio files and soundfonts files (.sf2, .sf3, .dls) and play or export audio files with musicpy, it is very easy and convenient to use.  
 To learn how to use this module, please refer to the documentation here ["musicpy sampler module"](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy-sampler-module)
 
-If you want to explore more on the music analysis algorithms side with musicpy, you can start from here ["split the main melody and chords from a piece of music"](https://github.com/Rainbow-Dreamer/musicpy/wiki/My-original-algorithm-for-extracting-the-main-melody-and-all-chords-from-a-complete-piano-piece-based-on-musicpy)
+If you want to explore more on the music analysis algorithms side with musicpy, you can start from here ["the algorithm to split the main melody and chords from a piece of music"](https://github.com/Rainbow-Dreamer/musicpy/wiki/the-algorithm-to-split-the-main-melody-and-chords-from-a-piece-of-music)
