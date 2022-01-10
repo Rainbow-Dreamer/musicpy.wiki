@@ -423,3 +423,5 @@ a.get_msg(program_change) # 筛选和弦类型a中的program_change信息
 ```python
 a.get_msg(program_change, ind=0) # 筛选第1条音轨中的program_change信息
 ```
+
+## 下一章 [musicpy的基本语法（十）](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy%E7%9A%84%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E5%8D%81%EF%BC%89)
