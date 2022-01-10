@@ -306,4 +306,4 @@ print(C('Am7') in S('C major'))
 print(C('Em9') in S('C major'))
 >>> False
 ```
-## 下一章 [Basic syntax of musicpy Part 8 基本语法（八）](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-8-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E5%85%AB%EF%BC%89)
+## 下一章 [musicpy的基本语法（八）](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy%E7%9A%84%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E5%85%AB%EF%BC%89)
