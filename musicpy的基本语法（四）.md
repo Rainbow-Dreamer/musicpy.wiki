@@ -291,4 +291,4 @@ a.pitch_inversion()
 a.retrograde().pitch_inversion()
 a.pitch_inversion().retrograde()
 ```
-## 下一章 [Basic syntax of musicpy Part 5 基本语法（五）](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-5-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%BA%94%EF%BC%89)
+## 下一章 [musicpy的基本语法（五）](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy%E7%9A%84%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%BA%94%EF%BC%89)
