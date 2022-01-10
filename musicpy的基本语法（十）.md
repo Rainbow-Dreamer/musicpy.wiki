@@ -8,7 +8,7 @@
 ## 对乐曲类型整体进行转调
 使用乐曲类型的`modulation`函数可以对于乐曲类型整体进行转调，返回的是转调之后的新的乐曲类型。
 ```python
-modulation(self, old_scale, new_scale, mode=1, inds='all')
+modulation(old_scale, new_scale, mode=1, inds='all')
 
 # old_scale: 之前的音阶类型
 # new_scale: 之后的音阶类型
@@ -19,7 +19,7 @@ modulation(self, old_scale, new_scale, mode=1, inds='all')
 ## 对乐曲类型整体应用函数
 使用乐曲类型的`apply`函数可以对于乐曲类型的每个音轨都应用一个函数。
 ```python
-apply(self, func, inds='all', mode=0, new=True)
+apply(func, inds='all', mode=0, new=True)
 
 # func: 应用到每个音轨上的函数
 
@@ -31,6 +31,49 @@ apply(self, func, inds='all', mode=0, new=True)
 ```
 
 ## 重新设置MIDI通道编号和音轨编号
+和弦类型和乐曲类型有`reset_channel`和`reset_track`函数，可以重新设置所有音符，弯音信息，其他MIDI信息的MIDI通道编号和MIDI音轨编号。这两个函数都是直接在原来的对象上直接修改。
+```python
+# 和弦类型
+reset_channel(channel,
+              reset_msg=True,
+              reset_pitch_bend=True,
+              reset_note=True)
+
+# channel: MIDI通道编号
+# reset_msg: 是否重新设置所有其他MIDI信息的MIDI通道编号
+# reset_pitch_bend: 是否重新设置所有弯音信息的MIDI通道编号
+# reset_note: 是否重新设置所有音符的MIDI通道编号
+
+reset_track(track, reset_msg=True, reset_pitch_bend=True)
+
+# track: MIDI音轨编号
+# reset_msg: 是否重新设置所有其他MIDI信息的MIDI音轨编号
+# reset_pitch_bend: 是否重新设置所有弯音信息的MIDI音轨编号
+
+
+# 乐曲类型
+reset_channel(channels,
+              reset_msg=True,
+              reset_pitch_bend=True,
+              reset_pan_volume=True,
+              reset_note=True)
+
+# channels: MIDI通道编号的列表，也可以为一个整数，将每个音轨的MIDI通道编号都设置为这个整数
+# reset_msg: 是否重新设置所有其他MIDI信息的MIDI通道编号
+# reset_pitch_bend: 是否重新设置所有弯音信息的MIDI通道编号
+# reset_pan_volume: 是否重新设置所有声相和音轨音量的MIDI通道编号
+# reset_note: 是否重新设置所有音符的MIDI通道编号
+
+reset_track(tracks,
+            reset_msg=True,
+            reset_pitch_bend=True,
+            reset_pan_volume=True)
+
+# tracks: MIDI音轨编号的列表，也可以为一个整数，将每个音轨的MIDI音轨编号都设置为这个整数
+# reset_msg: 是否重新设置所有其他MIDI信息的MIDI音轨编号
+# reset_pitch_bend: 是否重新设置所有弯音信息的MIDI音轨编号
+# reset_pan_volume: 是否重新设置所有声相和音轨音量的MIDI音轨编号
+```
 
 ## 和弦类型从index列表中提取音符组成新的和弦类型
 
