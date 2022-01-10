@@ -286,4 +286,4 @@ a.count('F#5')
 a.most_appear()
 # choices参数可以设置要从哪些音里面选，如果不设置则默认为全部的12音
 ```
-## 下一章 [Basic syntax of musicpy Part 6 基本语法（六）](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-6-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E5%85%AD%EF%BC%89)
+## 下一章 [musicpy的基本语法（六）](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy%E7%9A%84%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E4%BA%94%EF%BC%89)
