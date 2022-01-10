@@ -203,4 +203,4 @@ play和write函数会检查你传入的是不是乐曲类型，如果是，那�
 piece(...)的简化写法是
 P(...)
 ```
-## 下一章 [Basic syntax of musicpy Part 4 基本语法（四）](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-4-%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E5%9B%9B%EF%BC%89)
+## 下一章 [musicpy的基本语法（四）](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy%E7%9A%84%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%EF%BC%88%E5%9B%9B%EF%BC%89)
