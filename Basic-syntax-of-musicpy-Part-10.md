@@ -17,7 +17,7 @@ modulation(old_scale, new_scale, mode=1, inds='all')
 ```
 
 ## Apply function to the piece type as a whole
-Use the `apply` function for a song type to apply a function to each track of the song type.
+Use the `apply` function for a piece type to apply a function to each track of the piece type.
 ```python
 apply(func, inds='all', mode=0, new=True)
 
@@ -51,7 +51,7 @@ reset_track(track, reset_msg=True, reset_pitch_bend=True)
 # reset_pitch_bend: whether to reset the MIDI track number of all bend messages
 
 
-# song type
+# piece type
 reset_channel(channels,
               reset_msg=True,
               reset_pitch_bend=True,
