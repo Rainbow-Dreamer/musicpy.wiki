@@ -11,7 +11,7 @@ You can use the `modulation` function of a piece type to transpose the entire pi
 modulation(old_scale, new_scale, mode=1, inds='all')
 
 # old_scale: the previous scale type
-# new_scale: the type of the scale after
+# new_scale: the new scale type
 # mode: when mode is 1, tracks with channel number 9 (drum tracks) will not be transposed
 # inds: when inds is 'all', convert all tracks, also can be a list of indexes, convert the indexes in the list corresponding to the tracks
 ```
@@ -31,7 +31,7 @@ apply(func, inds='all', mode=0, new=True)
 ```
 
 ## Reset MIDI channel number and track number
-The chord type and the track type have the `reset_channel` and `reset_track` functions, which reset the MIDI channel number and MIDI track number of all notes, bend messages, and other MIDI messages. Both of these functions are modified directly on the original object.
+The chord type and the track type have the `reset_channel` and `reset_track` functions, which reset the MIDI channel number and MIDI track number of all notes, pitch bend messages, and other MIDI messages. Both of these functions are modified directly on the original object.
 ```python
 # chord type
 reset_channel(channel,
@@ -76,7 +76,7 @@ reset_track(tracks,
 ```
 
 ## Chord type extracts notes from the index list to form a new chord type
-When you have picked some notes from the chord type by index and want to take them out, but still want to keep the distance relationship between the original notes, then you can use the ``pick`` function of the chord type, which returns a new chord type composed of the extracted notes.
+When you have picked some notes from the chord type by index and want to take them out, but still want to keep the distance relationship between the original notes, then you can use the `pick` function of the chord type, which returns a new chord type composed of the extracted notes.
 ```python
 pick(indlist)
 
