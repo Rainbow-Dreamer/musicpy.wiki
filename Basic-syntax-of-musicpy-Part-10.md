@@ -33,7 +33,7 @@ apply(func, inds='all', mode=0, new=True)
 ## Reset MIDI channel number and track number
 The chord type and the track type have the `reset_channel` and `reset_track` functions, which reset the MIDI channel number and MIDI track number of all notes, bend messages, and other MIDI messages. Both of these functions are modified directly on the original object.
 ```python
-# Chord types
+# chord type
 reset_channel(channel,
               reset_msg=True,
               reset_pitch_bend=True,
