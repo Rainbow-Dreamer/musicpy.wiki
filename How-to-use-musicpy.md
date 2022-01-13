@@ -42,7 +42,7 @@ Now we can perform various music theory operations on chord type A. The chord ty
 The algorithm for determining the tonality of a piece I am currently developing can also be used here directly, but it is still in the development stage and there is still a lot of room for improvement, see the detect_scale function for details.
 
 ## Write chord types to midi files for easy viewing and editing in DAW
-Use the write function to write any note type, chord type or any line of musicpy language code to a midi file.
+Use the write function to write a music theory type like note type, chord type, piece type to a midi file.
 
 In fact, the write function is used in the play function, which then uses pygame to play the generated midi file.
 
@@ -62,7 +62,7 @@ write(current_chord,
       **midi_args)
 ```
 
-* current_chord: the type of chord you want to write, or any musicpy code (as long as the final result is a chord type or note type).
+* current_chord: the music theory type you want to write, could be note type, chord type, piece type, track type, drum type or a list of chord types.
 
 * bpm: the BPM of the piece you want to write.
 
