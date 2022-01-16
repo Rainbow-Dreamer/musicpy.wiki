@@ -654,7 +654,7 @@ Pitch shifter (make a whole sound module using only one recording audio file)
 =======
 There is a pitch shifter written in musicpy sampler module to make pitch changes of audio clips.
 
-**Please note: python libraries `librosa`, `soundfile`, `numpy==1.20.3` are required for using this part of functionality, you can run `pip install librosa soundfile numpy==1.20.3` in cmd/terminal to install.**
+**Please note: some extra python libraries are required for using this part of functionality, you can run `pip install librosa soundfile numpy==1.20.3 numba==0.48` in cmd/terminal to install.**
 
 You can change the pitch of audio clips to higher or lower by semitones, or more microtonal unit.
 
