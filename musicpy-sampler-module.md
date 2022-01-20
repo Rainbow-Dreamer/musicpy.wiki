@@ -22,9 +22,7 @@ Making new timbres using these basic waveforms with musicpy sampler will probabl
 
 Preparation before importing
 =======
-Firstly, open cmd/terminal and run `pip install sf2_loader` to install all of the required python modules and packages to run musicpy sampler. But please note, you can directly run this line only if you are using Windows, if you are using Linux or macOS, please look at the notes below, except the modules mentioned in the notes, the other modules could be installed by using pip.
-
-Note: The required module sf2_loader has different installation ways on Windows, Linux and macOS, on Windows you can use pip to install, on Linux and macOS you need to download the compatible versions to install, and there are some necessary configuration steps, you can refer to [here](https://github.com/Rainbow-Dreamer/sf2_loader#installation) for details.
+Firstly, open cmd/terminal and run `pip install sf2_loader` to install all of the required python modules and packages to run musicpy sampler. If you are using Linux or macOS, there are some necessary configuration steps for the required module sf2_loader, you can refer to [here](https://github.com/Rainbow-Dreamer/sf2_loader#installation) for details.
 
 Next, please download `ffmpeg.zip` in [Releases](https://github.com/Rainbow-Dreamer/musicpy/releases/latest), extract the ffmpeg folder from the file, and then put the folder to `C:\` if you are on Windows or equivalent root path on macOS/Linux.
 
