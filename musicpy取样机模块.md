@@ -22,9 +22,7 @@
 
 导入前的准备工作
 =======
-首先，打开cmd/terminal，运行`pip install sf2_loader`来安装运行musicpy sampler所有需要的python模块和包。但是请注意，如果你使用的是Windows才可以直接运行这一行，如果你使用的是Linux或者macOS，请看下面的注意事项，除了注意事项里提到的库，其他的都可以用pip安装。
-
-注意：依赖库sf2_loader在Windows, Linux和macOS的安装方式不同，在Windows上可以使用pip安装，在Linux和macOS上需要下载兼容版本安装，并且有一些必须的配置步骤，详情请看[这里](https://github.com/Rainbow-Dreamer/sf2_loader#installation)。
+首先，打开cmd/terminal，运行`pip install sf2_loader`来安装运行musicpy sampler所有需要的python模块和包。如果你使用的是Linux或者macOS，依赖库sf2_loader有一些必须的配置步骤，详情请看[这里](https://github.com/Rainbow-Dreamer/sf2_loader#installation)。
 
 接下来，请在[Release](https://github.com/Rainbow-Dreamer/musicpy/releases/latest)中下载`ffmpeg.zip`，从文件中提取ffmpeg文件夹，然后把文件夹放到`C:`，如果你是在Windows上，或者在macOS/Linux上的同等根路径。
 
