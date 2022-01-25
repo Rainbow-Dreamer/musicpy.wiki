@@ -3,7 +3,7 @@
 - [Apply function to the piece type as a whole](#Apply-function-to-the-piece-type-as-a-whole)
 - [Reset MIDI channel number and track number](#Reset-MIDI-channel-number-and-track-number)
 - [Chord type extracts notes from the index list to form a new chord type](#Chord-type-extracts-notes-from-the-index-list-to-form-a-new-chord-type)
-- [Modify the properties of the music theory type and return the new piece type](#Modify-the-properties-of-the-piece-type-and-return-the-new-music-theory-type)
+- [Modify the properties of the music theory type and return the new piece type](#Modify-the-properties-of-the-music-theory-type-and-return-the-new-music-theory-type)
 
 ## Transpose the whole piece type
 You can use the `modulation` function of a piece type to transpose the entire piece type, returning the new piece type after transposition.
