@@ -83,7 +83,7 @@ pick(indlist)
 # indlist: a list of the indices of the notes
 ```
 
-## Modify the properties of the piece type and return the new music theory type
+## Modify the properties of the music theory type and return the new music theory type
 The `reset` function can be used to reset any number of properties of a common music theory type and return a new music theory type, accepting only keyword arguments.
 ```python
 reset(**kwargs)
