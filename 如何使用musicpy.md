@@ -3,7 +3,6 @@
 ## 目录
   - [读取midi文件，转换成和弦类型，以便于进行各种乐理上的操作](#读取midi文件转换成和弦类型以便于进行各种乐理上的操作)
   - [把和弦类型写入midi文件，以方便DAW中查看和编辑](#把和弦类型写入midi文件以方便DAW中查看和编辑)
-  - [判断任意一组音组成的和弦类型的乐理逻辑算法](#判断任意一组音组成的和弦类型的乐理逻辑算法)
   - [我专门为musicpy这个项目写了一个高效的IDE供大家使用](#我专门为musicpy这个项目写了一个高效的IDE供大家使用)
   - [将musicpy的数据结构存储为单独的数据文件](#将musicpy的数据结构存储为单独的数据文件)
 
@@ -87,35 +86,6 @@ deinterleave=False,
 remove_duplicates=False,  
 **midi_args  
 (这些参数具体请参考midiutil的文档)
-
-## 判断任意一组音组成的和弦类型的乐理逻辑算法
-这个乐理逻辑算法是我完全使用musicpy语言以及其数据结构开发出来的，可以判断非常复杂的和弦组成，包括原位和弦，转位和弦，省略音，变化音，voicings, 复合和弦等等，这个算法有很多乐理逻辑参数可以设置，不同的乐理逻辑参数的设置可能会导致不同的判断结果。默认的参数设置适用程度最广泛。这个乐理逻辑算法判断和弦类型的速度也很快，对于绝大部分的和弦都是极速判断出结果。
-
-这个和弦判断的算法在detect函数里，detect函数本身的内容就是这个和弦判断的算法，接下来讲讲detect函数的用法。（伴随着算法的更新改进，一直有新的乐理配置参数加入，所以最后是省略号）
-```python
-detect(a,
-       mode='chord',
-       inv_num=False,
-       change_from_first=True,
-       original_first=True,
-       same_note_special=False,
-       whole_detect=True,
-       return_fromchord=False,
-       poly_chord_first=False,
-       root_position_return_first=True,
-       alter_notes_show_degree=False,
-       ...)
-```
-具体的使用的例子如下：
-```python
-detect('A5, C5, E5, G5')
->>> Am7
-```
-会对A5, C5, E5, G5这组音符进行乐理逻辑分析，返回的是这组音符组成的和弦类型（包括根音的音名）`Am7`。
-
-这里只稍微提一下这个算法的大概，这个算法想要详细讲解的话需要一整个章节，如果想了解这个算法的完整的细节请看我在wiki为这个算法写的章节[按照乐理逻辑判断任意一组音组成的和弦类型的算法](https://github.com/Rainbow-Dreamer/musicpy/wiki/%E6%8C%89%E7%85%A7%E4%B9%90%E7%90%86%E9%80%BB%E8%BE%91%E5%88%A4%E6%96%AD%E4%BB%BB%E6%84%8F%E4%B8%80%E7%BB%84%E9%9F%B3%E7%BB%84%E6%88%90%E7%9A%84%E5%92%8C%E5%BC%A6%E7%B1%BB%E5%9E%8B%E7%9A%84%E7%AE%97%E6%B3%95)
-
-detect函数的这些参数的具体含义和用法也在这里有写。
 
 ## 我专门为musicpy这个项目写了一个高效的IDE供大家使用
 [musicpy_editor](https://github.com/Rainbow-Dreamer/musicpy_editor)是我专门为musicpy语言开发的一个IDE。
