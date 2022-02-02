@@ -3,7 +3,6 @@
 ## Contents
   - [Read midi files and convert them to chord types for various music theory operations](#Read-midi-files-and-convert-them-to-chord-types-for-various-music-theory-operations)
   - [Write chord types to midi files for easy viewing and editing in DAW](#Write-chord-types-to-midi-files-for-easy-viewing-and-editing-in-DAW)
-  - [Music logic algorithm to determine the type of chord formed by any set of notes](#Music-logic-algorithm-to-determine-the-type-of-chord-formed-by-any-set-of-notes)
   - [I wrote an efficient IDE specifically for musicpy for everyone to use](#I-wrote-an-efficient-IDE-specifically-for-musicpy-for-everyone-to-use)
   - [Storing musicpy's data structures as a separate data file](#Storing-musicpys-data-structures-as-a-separate-data-file)
 
