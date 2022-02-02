@@ -88,35 +88,6 @@ remove_duplicates=False,
 **midi_args  
 (please refer to the midiutil documentation for details of these parameters)
 
-## Music logic algorithm to determine the type of chord formed by any set of notes
-This logic algorithm, which I developed entirely using the musicpy language and its data structures, can determine the composition of very complex chords. It can determine very complex chord compositions, including root position chords, inverted chords, omitted notes, voicings, polychords, etc. The algorithm has a number of logic parameters that can be set. The algorithm has many logical parameters that can be set, and different logical parameters can lead to different results. The default parameter settings are the most widely used. This algorithm is also very fast in determining chord types, and the results are very fast for most of the chords.
-
-The algorithm for determining chords is in the detect function, which itself contains the algorithm for determining chords, and the usage of the detect function is described next. (Along with the update of the algorithm, new parameters are added all the time, so the last is an ellipsis)
-```python
-detect(a,
-       mode='chord',
-       inv_num=False,
-       change_from_first=True,
-       original_first=True,
-       same_note_special=False,
-       whole_detect=True,
-       return_fromchord=False,
-       poly_chord_first=False,
-       root_position_return_first=True,
-       alter_notes_show_degree=False,
-       ...)
-```
-An example of the specific usage is as follows.
-```python
-detect('A5, C5, E5, G5')
->> Am7
-```
-The musical logic of the notes A5, C5, E5, G5 is analyzed and the chord type (including the root note's name) `Am7` is returned.
-
-If you want to know the complete details of this algorithm, please see my wiki for this algorithm, see the chapter I wrote for this algorithm in the wiki [the algorithm to determine the chord type of any group of notes according to the logic of music theory](https://github.com/Rainbow-Dreamer/musicpy/wiki/the-algorithm-to-determine-the-chord-type-of-any-group-of-notes-according-to-the-logic-of-music-theory)
-
-The exact meaning and usage of these parameters of the detect function are also written here.
-
 ## I wrote an efficient IDE specifically for musicpy for everyone to use
 [musicpy_editor](https://github.com/Rainbow-Dreamer/musicpy_editor) is an IDE I developed specifically for musicpy language.
 
