@@ -14,7 +14,7 @@ This is because some MIDI files has duplicate notes in some tracks, here duplica
 Solution: you can set the parameter `remove_duplicates` of the `write` or `play` function to True to make the written MIDI file the same as when you view the original MIDI file in the DAW.
 
 * ### I get `pygame.error: Couldn't open /etc/timidity/freepats.cfg` error on Linux
-On linux, the pygame library uses the freepats sound libraries to play MIDI files, so you need to install freepats.
+On Linux, the pygame library uses the freepats sound libraries to play MIDI files, so you need to install freepats.
 
 Solution: open the terminal and run `sudo apt-get install freepats` and it will fix the errors. This solution works mostly for Ubuntu, for other linux distributions you need to search the internet to find the install command to install freepats for them, on some linux distributions you may also need to install timidity++.
 
