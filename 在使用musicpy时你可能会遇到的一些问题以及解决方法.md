@@ -5,7 +5,7 @@
 
 当你试图读取一些过去的MIDI文件时，你可能会遇到这个问题，当时制作者制作的MIDI文件只有一个音轨，但仍然有多个独立的音轨，每个音轨都有自己的乐器，这实际上是可能的，因为每个音符的开/关信息（和其他MIDI信息）都有自己的通道号，所以当你这样播放MIDI文件时，你仍然可以听到所有的独立音轨。
 
-解决方法：你可以通过设置`read'函数的参数`split_channels'来分离音轨，musicpy会将单个音轨中的信息分离到多个独立的音轨中，通过算法将其存储在一个作品实例中作为返回值。
+解决方法：你可以通过设置`read`函数的参数`split_channels`来分离音轨，musicpy会将单个音轨中的信息分离到多个独立的音轨中，通过算法将其存储在一个作品实例中作为返回值。
 
 * ### 我试图把从MIDI文件中读到的乐曲实例播放或写入一个新的MIDI文件，但当我在DAW中看到新的MIDI文件时，有些音符变得很长，与原来的MIDI文件的长度完全不同
 
@@ -23,7 +23,7 @@
 
 解决方法：你可以在`play`函数的参数中加入`wait=True`，这将阻止该函数直到播放结束，所以你可以听到声音。
 
-* ### 当我试图用`deinterleave=True'播放/写入一个MIDI文件的乐曲实例时，我得到了`builtins.IndexError: pop from empty list'错误
+* ### 当我试图用`deinterleave=True`播放/写入一个MIDI文件的乐曲实例时，我得到了`builtins.IndexError: pop from empty list`错误
 这是midiutil的一个已知错误，midiutil是musicpy使用的python MIDI库之一。这个问题几年前就有人在github[here](https://github.com/MarkCWirt/MIDIUtil/issues/24)的midiutil问题板块中提到过，这个bug的修复方法其实很简单，就是增加一个边界检查，但是midiutil的作者到现在还没有修复这个bug。
 
 解决方法：找到你目前使用的python版本的安装路径，然后进入`Lib/site-packages/midiutil`，在IDE或文本编辑器中打开`MidiFile.py`文件，找到`MIDITrack`类的`deInterleaveNotes`函数，修改这一部分。
