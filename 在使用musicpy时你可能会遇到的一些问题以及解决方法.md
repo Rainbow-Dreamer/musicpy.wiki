@@ -5,28 +5,28 @@
 
 当你试图读取一些过去的MIDI文件时，你可能会遇到这个问题，当时制作者制作的MIDI文件只有一个音轨，但仍然有多个独立的音轨，每个音轨都有自己的乐器，这实际上是可能的，因为每个音符的开/关信息（和其他MIDI信息）都有自己的通道号，所以当你这样播放MIDI文件时，你仍然可以听到所有的独立音轨。
 
-解决方法：你可以通过设置`read`函数的参数`split_channels`来分离音轨，musicpy会将单个音轨中的信息分离到多个独立的音轨中，通过算法将其存储在一个作品实例中作为返回值。
+解决方法：你可以通过设置`read`函数的参数`split_channels`为True来分离音轨，musicpy会将单个音轨中的信息分离到多个独立的音轨中，通过算法将其存储在一个作品实例中作为返回值。
 
 * ### 我试图把从MIDI文件中读到的乐曲实例播放或写入一个新的MIDI文件，但当我在DAW中看到新的MIDI文件时，有些音符变得很长，与原来的MIDI文件的长度完全不同
 
 这是因为有些MIDI文件在某些轨道上有重复的音符，这里的重复音符指的是这些音符的音高完全一样，在同一时间开始，或者有某些部分重叠，在这种情况下，一些python MIDI库可能会把这些重复的音符视为一个完整的音符，从而导致问题发生。
 
-解决方法：你可以把 "write "或 "play "函数的参数 "remove_duplicates "设置为True，使写入的MIDI文件与你在DAW中查看原始MIDI文件时一样。
+解决方法：你可以把`write`或`play`函数的参数`remove_duplicates`设置为True，使写入的MIDI文件与你在DAW中查看原始MIDI文件时一样。
 
 * ### 我在Linux上得到`pygame.error: 无法打开/etc/timidity/freepats.cfg`错误
 在Linux上，pygame库使用freepats声音库来播放MIDI文件，所以你需要安装freepats。
 
-解决方法：打开终端，运行`sudo apt-get install freepats`，它将修复错误。这个解决方法主要适用于Ubuntu，对于其他Linux发行版，你需要在互联网上搜索安装命令，为它们安装freepats，在一些Linux发行版上，你可能还需要安装timidity++。
+解决方法：打开终端，运行`sudo apt-get install freepats`，就可以修复错误了。这个解决方法主要适用于Ubuntu，对于其他Linux发行版，你需要在互联网上搜索安装指令，为它们安装freepats，在一些Linux发行版上，你可能还需要安装timidity++。
 
 * ### 当我在IDE中运行代码时，play函数不能发出任何声音
-当你使用Pycharm或VS Code这样的python IDE时，会出现这个问题，因为这些IDE不会等到播放MIDI文件的pygame函数结束，它们会在所有代码执行完毕后停止整个过程，而不等待MIDI文件的播放。在交互性更强的Python IDE中不会遇到这个问题，比如Jupyter Notebook、Wing IDE，或者直接在终端使用Python的交互式外壳。
+当你使用Pycharm或VS Code这样的python IDE时，会出现这个问题，因为这些IDE不会等到播放MIDI文件的pygame函数结束，它们会在所有代码执行完毕后停止整个过程，而不等待MIDI文件的播放。在交互性更强的Python IDE中不会遇到这个问题，比如Jupyter Notebook, Wing IDE，或者直接在终端使用Python的交互式shell。
 
-解决方法：你可以在`play`函数的参数中加入`wait=True`，这将阻止该函数直到播放结束，所以你可以听到声音。
+解决方法：你可以在`play`函数的参数中加入`wait=True`，这将锁住这个函数直到播放结束，所以你可以听到声音。
 
 * ### 当我试图用`deinterleave=True`播放/写入一个MIDI文件的乐曲实例时，我得到了`builtins.IndexError: pop from empty list`错误
 这是midiutil的一个已知错误，midiutil是musicpy使用的python MIDI库之一。这个问题几年前就有人在github的midiutil的issue板块中[提到过](https://github.com/MarkCWirt/MIDIUtil/issues/24)，这个bug的修复方法其实很简单，就是增加一个边界检查，但是midiutil的作者到现在还没有修复这个bug。
 
-解决方法：找到你目前使用的python版本的安装路径，然后进入`Lib/site-packages/midiutil`，在IDE或文本编辑器中打开`MidiFile.py`文件，找到`MIDITrack`类的`deInterleaveNotes`函数，修改这一部分。
+解决方法：找到你目前使用的python版本的安装路径，然后进入`Lib/site-packages/midiutil`，在IDE或文本编辑器中打开`MidiFile.py`文件，找到`MIDITrack`类的`deInterleaveNotes`函数，修改这一部分:
 ```python
 elif event.evtname == 'NoteOff':
     if len(stack[noteeventkey]) > 1:
