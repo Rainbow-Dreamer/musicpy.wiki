@@ -24,7 +24,7 @@
 解决方法：你可以在`play`函数的参数中加入`wait=True`，这将阻止该函数直到播放结束，所以你可以听到声音。
 
 * ### 当我试图用`deinterleave=True`播放/写入一个MIDI文件的乐曲实例时，我得到了`builtins.IndexError: pop from empty list`错误
-这是midiutil的一个已知错误，midiutil是musicpy使用的python MIDI库之一。这个问题几年前就有人在github[here](https://github.com/MarkCWirt/MIDIUtil/issues/24)的midiutil问题板块中提到过，这个bug的修复方法其实很简单，就是增加一个边界检查，但是midiutil的作者到现在还没有修复这个bug。
+这是midiutil的一个已知错误，midiutil是musicpy使用的python MIDI库之一。这个问题几年前就有人在github的midiutil的issue板块中[提到过]((https://github.com/MarkCWirt/MIDIUtil/issues/24)，这个bug的修复方法其实很简单，就是增加一个边界检查，但是midiutil的作者到现在还没有修复这个bug。
 
 解决方法：找到你目前使用的python版本的安装路径，然后进入`Lib/site-packages/midiutil`，在IDE或文本编辑器中打开`MidiFile.py`文件，找到`MIDITrack`类的`deInterleaveNotes`函数，修改这一部分。
 ```python
