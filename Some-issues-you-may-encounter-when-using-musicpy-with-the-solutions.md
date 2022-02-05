@@ -16,7 +16,7 @@ Solution: you can set the parameter `remove_duplicates` of the `write` or `play`
 * ### I get `pygame.error: Couldn't open /etc/timidity/freepats.cfg` error on Linux
 On Linux, the pygame library uses the freepats sound libraries to play MIDI files, so you need to install freepats.
 
-Solution: open the terminal and run `sudo apt-get install freepats` and it will fix the errors. This solution works mostly for Ubuntu, for other linux distributions you need to search the internet to find the install command to install freepats for them, on some linux distributions you may also need to install timidity++.
+Solution: open the terminal and run `sudo apt-get install freepats` and it will fix the errors. This solution works mostly for Ubuntu, for other Linux distributions you need to search the internet to find the install command to install freepats for them, on some Linux distributions you may also need to install timidity++.
 
 * ### When I run the code in the IDE, the play function does not make any sound
 When you use python IDE like Pycharm or VS Code, this issue will occur, since these IDE won't wait till the pygame's function that plays MIDI file ends, they will stops the whole process after all of the code are executed without waiting for the playback of the MIDI file. You won't encounter this issue with more interactive python IDE, such as Jupyter Notebook, Wing IDE, or directly use the interactive shell of python in terminal.
