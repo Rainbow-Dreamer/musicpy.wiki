@@ -16,7 +16,7 @@
 * ### 我在Linux上得到`pygame.error: 无法打开/etc/timidity/freepats.cfg`错误
 在Linux上，pygame库使用freepats声音库来播放MIDI文件，所以你需要安装freepats。
 
-解决方法：打开终端，运行`sudo apt-get install freepats`，它将修复错误。这个解决方案主要适用于Ubuntu，对于其他Linux发行版，你需要在互联网上搜索安装命令，为它们安装freepats，在一些Linux发行版上，你可能还需要安装timidity++。
+解决方法：打开终端，运行`sudo apt-get install freepats`，它将修复错误。这个解决方法主要适用于Ubuntu，对于其他Linux发行版，你需要在互联网上搜索安装命令，为它们安装freepats，在一些Linux发行版上，你可能还需要安装timidity++。
 
 * ### 当我在IDE中运行代码时，play函数不能发出任何声音
 当你使用Pycharm或VS Code这样的python IDE时，会出现这个问题，因为这些IDE不会等到播放MIDI文件的pygame函数结束，它们会在所有代码执行完毕后停止整个过程，而不等待MIDI文件的播放。在交互性更强的Python IDE中不会遇到这个问题，比如Jupyter Notebook、Wing IDE，或者直接在终端使用Python的交互式外壳。
