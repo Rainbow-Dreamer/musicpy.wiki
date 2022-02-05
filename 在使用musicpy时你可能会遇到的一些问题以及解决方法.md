@@ -13,7 +13,7 @@
 
 解决方法：你可以把 "write "或 "play "函数的参数 "remove_duplicates "设置为True，使写入的MIDI文件与你在DAW中查看原始MIDI文件时一样。
 
-* ### 我得到`pygame.error: 无法打开/etc/timidity/freepats.cfg "错误。
+* ### 我得到`pygame.error: 无法打开/etc/timidity/freepats.cfg`错误。
 在linux上，pygame库使用freepats声音库来播放MIDI文件，所以你需要安装freepats。
 
 解决方法：打开终端，运行`sudo apt-get install freepats`，它将修复错误。这个解决方案主要适用于Ubuntu，对于其他Linux发行版，你需要在互联网上搜索安装命令，为它们安装freepats，在一些Linux发行版上，你可能还需要安装timidity++。
