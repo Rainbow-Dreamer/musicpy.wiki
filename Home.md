@@ -25,3 +25,5 @@ I added a new module called `sampler` for musicpy in June 2021, this module can 
 To learn how to use this module, please refer to the documentation here ["musicpy sampler module"](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy-sampler-module)
 
 If you want to explore more on the music analysis algorithms side with musicpy, you can start from here ["the algorithm to split the main melody and chords from a piece of music"](https://github.com/Rainbow-Dreamer/musicpy/wiki/the-algorithm-to-split-the-main-melody-and-chords-from-a-piece-of-music)
+
+**Note: If you encounter any issue when using musicpy, you can firstly look at this chapter [Some issues you may encounter when using musicpy with the solutions](https://github.com/Rainbow-Dreamer/musicpy/wiki/Some-issues-you-may-encounter-when-using-musicpy-with-the-solutions) to see if your issue is one of them and find the solutions here.**
