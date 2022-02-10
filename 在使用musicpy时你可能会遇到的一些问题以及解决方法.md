@@ -43,7 +43,7 @@ elif event.evtname == 'NoteOff':
         event.tick = stack[noteeventkey].pop()
         tempEventList.append(event)
     else:
-        如果stack[noteeventkey]:
+        if stack[noteeventkey]:
             stack[noteeventkey].pop()
             tempEventList.append(event)
 ```
