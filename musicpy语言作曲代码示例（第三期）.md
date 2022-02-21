@@ -33,9 +33,9 @@ play(result)
 a = (C('G/C',3) @ [1,2,3,2,1.1,2,3,2]) % (2,1/8) | (2, 1)
 result = (a | 1 | a - 2) + octave
 result.other_messages = [
-controller_event(controller_number=10, parameter=0, time=1),
-controller_event(controller_number=10, parameter=127, time=3),
-controller_event(controller_number=10, parameter=64, time=5),
+controller_event(controller_number=10, parameter=0, time=0),
+controller_event(controller_number=10, parameter=127, time=2),
+controller_event(controller_number=10, parameter=64, time=4),
 ]
 play(result, 165)
 ```
@@ -92,7 +92,7 @@ guitar = ((C('Cmaj7')@1)@[1,2,3,4,1,2,3,2] |
 (C('G7sus',3)^2)@[1,2,3,4,1,2,3,2] |
 C('Am11',3)@[1,2,4,6,1,4,6,4] |
 (C('Cmaj7')@1)@[1,2,3,4,1,2,3,2] |
-C('Fadd9',3).up(2,2)@[1,2,3,4,1,2,3,2] |
+C('Fadd9',3).up(2,1)@[1,2,3,4,1,2,3,2] |
 (C('G7sus',3)^2)@[1,2,3,4,1,2,3,2] |
 C('Am11',3)@[1,2,4,6,1,4,6,4]) % (1/2,1/8)
 guitar2 = (C('Am11',3)@[1,2,4,6,1,4,6,4] |
