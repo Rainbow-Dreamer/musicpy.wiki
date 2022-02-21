@@ -17,7 +17,7 @@ play(a%4 | a.up(2)%4 | chd(a[0].up(3), 'maj7').set(interval=1/8))
 ```python
 a = C('Dmaj7') % (1/4,1/4) | C('Cmaj7') | C('Fadd9',3) | C('D#maj7',4) | (C('Dmaj7',3)/-2) % (5/4,)
 b = chord(['F#5','G5','A5','B5','G5'], 1/8,1/8)   
-play(a & b, 140, instrument=1)
+play(a & b, 140, instrument=1, bpm=80)
 ```
 
 ### 4.
@@ -37,7 +37,7 @@ q2 = b + ~b[3:-1]
 t = (q + q2) * 2
 adding = chord(['Bb5','Ab5','Gb5','Ab5']) % (1/2,1/2) * 2
 t2 = t & adding
-play(t2 + (t2 - 3), 100, instrument=47)
+play(t2 + (t2 - 3), 100, bpm=80, instrument=47)
 ```
 
 ### 6.
@@ -46,7 +46,7 @@ play(t2 + (t2 - 3), 100, instrument=47)
 q = scale('C4', 'major')
 r = q%(6451, 0.5/4, 0.3/4, 5)
 r = [i.omit(5).inversion_highest(3) for i in r]
-play(r*2, instrument=47)
+play(r*2, bpm=80, instrument=47)
 ```
 
 ### 7.
@@ -55,7 +55,7 @@ play(r*2, instrument=47)
 q = scale('C4', 'major')
 r = q%(6451, 0.5/4, 0.3/4, 5)
 r = [i.omit(7).inversion_highest(2) for i in r]
-play(r*2, instrument=47)
+play(r*2, bpm=80, instrument=47)
 ```
 
 ### 8.
@@ -75,7 +75,7 @@ play(P([part1, part2], [26,49], 100, [0,0]))
 q = scale('C4', 'major')
 r = q%(64516458, 1/2, 0.3/4, 5)
 r = [i.omit(7).inversion_highest(2) for i in r]
-play(r*2, instrument=5)
+play(r*2, bpm=80, instrument=5)
 ```
 
 ### 10.
