@@ -55,7 +55,7 @@ play(r*2, bpm=80, instrument=47)
 q = scale('C4', 'major')
 r = q%(6451, 0.5/4, 0.3/4, 5)
 r = [i.omit(7).inversion_highest(2) for i in r]
-play(r*2, instrument=47)
+play(r*2, bpm=80, instrument=47)
 ```
 
 ### 8.
@@ -75,7 +75,7 @@ play(P([part1, part2], [26,49], 100, [0,0]))
 q = scale('C4', 'major')
 r = q%(64516458, 1/2, 0.3/4, 5)
 r = [i.omit(7).inversion_highest(2) for i in r]
-play(r*2, instrument=5)
+play(r*2, bpm=80, instrument=5)
 ```
 
 ### 10.
