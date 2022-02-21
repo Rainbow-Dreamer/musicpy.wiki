@@ -142,7 +142,7 @@ play(P([piano, bass, string%4], [9, 34, 49], 80, [0, 0, 0]))
 q = S('C major', 4)
 r = q%(64516458, 1/2, 0.3/4, 5)
 r = [i('omit7')^2 for i in r]
-play(r*2, instrument=5)
+play(r*2, bpm=80, instrument=5)
 ```
 
 ### 13.
