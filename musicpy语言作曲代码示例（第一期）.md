@@ -37,7 +37,7 @@ q2 = b + ~b[3:-1]
 t = (q + q2) * 2
 adding = chord(['Bb5','Ab5','Gb5','Ab5']) % (1/2,1/2) * 2
 t2 = t & adding
-play(t2 + (t2 - 3), 100, bpm=80, instrument=47)
+play(t2 + (t2 - 3), 100, instrument=47)
 ```
 
 ### 6.
