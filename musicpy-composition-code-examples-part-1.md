@@ -8,7 +8,7 @@ play((getchord_by_interval('D#4', [5,7,10,7,5], 1/2, 1/8)*3 + getchord_by_interv
 ### (Both of these examples are written without using progressions, using progressions makes the musicpy language look more compact and shorter)
 ```python
 a = C('Am7') % (1/8,0)
-play(a%4 | a.up(2)%4 | chd(a[0].up(3), 'maj7').set(interval=1/8))
+play(a%4 | a.up(2)%4 | chd(a[0].up(3), 'maj7').set(interval=1/8), 80)
 ```
 
 ### 3.
