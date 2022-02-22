@@ -4,6 +4,7 @@
 - [Reset MIDI channel number and track number](#Reset-MIDI-channel-number-and-track-number)
 - [Chord type extracts notes from the index list to form a new chord type](#Chord-type-extracts-notes-from-the-index-list-to-form-a-new-chord-type)
 - [Modify the properties of the music theory type and return the new piece type](#Modify-the-properties-of-the-music-theory-type-and-return-the-new-music-theory-type)
+- [Get the total number of notes in a piece instance](#Get-the-total-number-of-notes-in-a-piece-instance)
 
 ## Transpose the whole piece type
 You can use the `modulation` function of a piece type to transpose the entire piece type, returning the new piece type after transposition.
@@ -93,4 +94,17 @@ a = C('C')
 [C4, E4, G4] with interval [0, 0, 0]
 >>> a.reset(interval=[1,1,1])
 [C4, E4, G4] with interval [1, 1, 1]
+```
+
+## Get the total number of notes in a piece instance
+You can use `total` function of the piece type to get the total number of notes in a piece instance. This is useful when you want to count the total number of notes in a MIDI file, you can read the MIDI file into a piece instance and use this function. This function will calculate the sum of the number of notes of all tracks in the piece instance.
+```python
+total(mode='all')
+
+# mode: If it is 'all', then return the total number of notes including pitch bend and tempo change messages of the piece instance,
+# if it is 'notes', then return the total number of notes only. The default is 'all'.
+
+>>> a = P([C('C'), C('Cmaj7')])
+>>> a.total()
+7
 ```
