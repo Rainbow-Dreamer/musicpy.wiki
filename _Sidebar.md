@@ -6,7 +6,7 @@
 
 ## Basic syntax of musicpy
 * [Basic syntax of musicpy Part 1](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-1)
-* [Basic syntax of musicpy Part 2](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy--Part-2)
+* [Basic syntax of musicpy Part 2](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-2)
 * [Basic syntax of musicpy Part 3](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-3)
 * [Basic syntax of musicpy Part 4](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-4)
 * [Basic syntax of musicpy Part 5](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-5)
