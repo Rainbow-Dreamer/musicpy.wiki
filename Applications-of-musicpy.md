@@ -35,7 +35,7 @@ a = note('A', 5)
 play(a, wait=True)
 ```
 
-* ### Play the chords
+* ### Play chords
 
 ```python
 b = chd('C', 'maj7', intervals=1, duration=2)
