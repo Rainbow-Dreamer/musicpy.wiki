@@ -15,9 +15,7 @@ I am trying my best to completely transform the entire music theory system into 
 
 For the data structure of musicpy, just see the data structures section.
 
-For the basic syntax of musicpy and other useful functionality, just see the basic syntax section.
-
-For the applications of musicpy, just see the applications section.
+For the basic syntax and useful functionality of musicpy, just see the basic syntax section.
 
 For musicpy composition codes examples, just see the musicpy composition code examples section.
 
