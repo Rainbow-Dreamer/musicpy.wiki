@@ -1,3 +1,5 @@
+# Data structures of musicpy
+
 Musicpy is a language that allows you to express the notes, rhythms, etc. of a piece of music in a very simple syntax, and can be easily exported to a midi file format. There is a lot of music theory involved in this library, so I recommend that you understand at least some of it before using it. If you have a good understanding of music theory, you should be able to use it quickly after reading the tutorials I have written.
 
 **Special reminder: In musicpy, except some music theory functions, the indexing of the music theory types starts from 0 (0-based), such as chord type, scale type, piece type, etc.**
@@ -200,37 +202,37 @@ There are detailed introductions of piece type in `Basic syntax of piece type`.
 
 The track type is a data structure used to store information about a single track in a piece type. Although the piece type itself does not consist of track types, the track type can be extracted from or added to the piece type, and the track type itself can be played and written to MIDI files directly.
 
-There are detailed introductions of track type in `Basic syntax of track type`
+There are detailed introductions of track type in `Basic syntax of track type`.
 
 ## drum
 
 The drum type is a special data structure dedicated to representing drum beats, also known as percussion rhythms. The drum type is essentially very similar to the chord type, which also internally stores note types that can correspond to different types of drum beats on the drum track when written to a MIDI file. The most important feature of the drum type is that it can be built using a unique syntax for writing drums. This syntax is relatively simple, does not require consideration of which note corresponds to which type of drum beat in the MIDI file, and supports a certain degree of batch processing.
 
-There are detailed introductions of drum type in `Basic syntax of drum type`
+There are detailed introductions of drum type in `Basic syntax of drum type`.
 
 ## tempo (tempo change)
 
 The tempo type can be used to change the tempo of the current piece in real time (BPM). Instances of the tempo type can be inserted as note types into chord types, and the tempo of the current piece can be changed between any two note types, or you can set your own start time in bars, so that you can set a more precise start time for the tempo change. The tempo types can be applied to chord types, piece types and track types, and are also stored as MIDI events in the MIDI file after being written to it.
 
-There are detailed introductions of tempo type in `Basic syntax of tempo type`
+There are detailed introductions of tempo type in `Basic syntax of tempo type`.
 
 ## pitch_bend
 
 The pitch_bend type can be used to change the pitch of notes of a fragment in real time, allowing very subtle pitch changes. Like the tempo type, the pitch_bend type can be inserted into a chord type as a note type, or you can set your own time, in bars, when the pitch change begins. The pitch_bend types can be applied to chord types, piece types and track types, and are also stored as MIDI events in the MIDI file after being written to it.
 
-There are detailed introductions of pitch_bend type in `Basic syntax of pitch_bend type`
+There are detailed introductions of pitch_bend type in `Basic syntax of pitch_bend type`.
 
 ## pan
 
 The pan type is a type specifically used to store the position of the left and right channel mixing. Using the pan types in the piece type allows you to set the pan of each track.
 
-There are detailed introductions of pan type in `Basic syntax of pan type`
+There are detailed introductions of pan type in `Basic syntax of pan type`.
 
 ## volume
 
 Volume type is a type dedicated to storing the overall volume level of a track. Using the volume type in the piece type allows you to set the overall volume level of each track.
 
-There are detailed introductions of volume type in `Basic syntax of volume type`
+There are detailed introductions of volume type in `Basic syntax of volume type`.
 
 ## rest
 
