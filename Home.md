@@ -13,17 +13,18 @@ The initial purpose of why I design this language is to write music in codes wit
 
 I am trying my best to completely transform the entire music theory system into pure mathematical models (and structures) and computerized system in this project, to build a whole system of music theory that the computers could understand easily, which makes everybody can do researches in designing and developing algorithms about music theory and music itself, intellectualized analysis of music, making experimental music and so on in the world of musicpy. (and of course you can use musicpy to compose any genres of music you like, classical music, jazz, rock, pop, edm and so on)
 
-For the data structure of musicpy, just see the page ["Data structures of musicpy"](https://github.com/Rainbow-Dreamer/musicpy/wiki/Data-structures-of-musicpy).
+For the data structure of musicpy, just see the data structures section.
 
-For the basic syntax of musicpy, just see the page ["Basic syntax of musicpy"](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-1).
+For the basic syntax of musicpy and other useful functionality, just see the basic syntax section.
 
-For how to use musicpy, just see the page ["How to use musicpy"](https://github.com/Rainbow-Dreamer/musicpy/wiki/How-to-use-musicpy).
+For the applications of musicpy, just see the applications section.
 
-For musicpy composition codes examples, just see the page ["musicpy composition code examples"](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy-composition-code-examples-part-1)
+For musicpy composition codes examples, just see the musicpy composition code examples section.
 
 I added a new module called `sampler` for musicpy in June 2021, this module can load sound modules such as audio files and soundfonts files (.sf2, .sf3, .dls) and play or export audio files with musicpy, it is very easy and convenient to use.  
-To learn how to use this module, please refer to the documentation here ["musicpy sampler module"](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy-sampler-module)
 
-If you want to explore more on the music analysis algorithms side with musicpy, you can start from here ["the algorithm to split the main melody and chords from a piece of music"](https://github.com/Rainbow-Dreamer/musicpy/wiki/the-algorithm-to-split-the-main-melody-and-chords-from-a-piece-of-music)
+To learn how to use this module, please refer to the musicpy sampler module section.
 
-**Note: If you encounter any issue when using musicpy, you can firstly look at this chapter [Some issues you may encounter when using musicpy with the solutions](https://github.com/Rainbow-Dreamer/musicpy/wiki/Some-issues-you-may-encounter-when-using-musicpy-with-the-solutions) to see if your issue is one of them and find the solutions here.**
+If you want to explore more on the music analysis algorithms side with musicpy, you can see the algorithms section, this section contains the analyzing algorithms based on music theory I designed using musicpy.
+
+**Note: If you encounter any issue when using musicpy, you can firstly look at this chapter [Some issues you may encounter when using musicpy with solutions](https://github.com/Rainbow-Dreamer/musicpy/wiki/Some-issues-you-may-encounter-when-using-musicpy-with-solutions) to see if your issue is one of them and find the solutions here.**
