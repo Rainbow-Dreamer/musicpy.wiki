@@ -18,11 +18,7 @@
 * [Basic syntax of pan type](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-pan-type)
 * [Basic syntax of volume type](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-volume-type)
 * [Basic syntax of drum type](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-drum-type)
-* [Other useful functionality](https://github.com/Rainbow-Dreamer/musicpy/wiki/Other-useful-functionality)
-
-## Applications
-
-* [Applications of musicpy](https://github.com/Rainbow-Dreamer/musicpy/wiki/Applications-of-musicpy)
+* [Useful functionality](https://github.com/Rainbow-Dreamer/musicpy/wiki/Useful-functionality)
 
 ## Musicpy composition code examples
 
