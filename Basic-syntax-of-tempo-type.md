@@ -6,7 +6,8 @@
 
 ## Inserting real-time tempo changes into a piece
 
-You can use tempo types to insert into a chord type, and you can set the exact position where the tempo type is inserted.  
+You can use tempo types to insert into a chord type, and you can set the exact position where the tempo type is inserted.
+
 It is also possible to directly follow the position of the insertion as the position of the tempo change. Inserting a real-time tempo change allows you to dynamically change the tempo of your piece.
 
 ### The composition of tempo type
