@@ -1,5 +1,3 @@
-# Data structures of musicpy
-
 Musicpy is a language that allows you to express the notes, rhythms, etc. of a piece of music in a very simple syntax, and can be easily exported to a midi file format. There is a lot of music theory involved in this library, so I recommend that you understand at least some of it before using it. If you have a good understanding of music theory, you should be able to use it quickly after reading the tutorials I have written.
 
 **Special reminder: In musicpy, except some music theory functions, the indexing of the music theory types starts from 0 (0-based), such as chord type, scale type, piece type, etc.**
@@ -17,7 +15,7 @@ In this chapter, we will introduce some of the most important and most commonly 
   - [piece](#piece)
   - [track](#track)
   - [drum](#drum)
-  - [tempo (tempo change)](#tempo-tempo-change)
+  - [tempo](#tempo)
   - [pitch_bend](#pitch_bend)
   - [pan](#pan)
   - [volume](#volume)
@@ -210,7 +208,7 @@ The drum type is a special data structure dedicated to representing drum beats, 
 
 There are detailed introductions of drum type in `Basic syntax of drum type`.
 
-## tempo (tempo change)
+## tempo
 
 The tempo type can be used to change the tempo of the current piece in real time (BPM). Instances of the tempo type can be inserted as note types into chord types, and the tempo of the current piece can be changed between any two note types, or you can set your own start time in bars, so that you can set a more precise start time for the tempo change. The tempo types can be applied to chord types, piece types and track types, and are also stored as MIDI events in the MIDI file after being written to it.
 
