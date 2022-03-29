@@ -8,21 +8,21 @@
 
 ## Basic syntax
 
-* [Basic syntax of note type](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-1)
-* [Basic syntax of chord type](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-2)
-* [Basic syntax of scale type](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-3)
-* [Basic syntax of piece type](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-4)
-* [Basic syntax of track type](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-5)
-* [Basic syntax of tempo type](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-6)
-* [Basic syntax of pitch_bend type](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-7)
-* [Basic syntax of pan type](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-8)
-* [Basic syntax of volume type](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-9)
-* [Basic syntax of drum type](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-musicpy-Part-10)
-* [Other useful functionality]()
+* [Basic syntax of note type](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-note-type)
+* [Basic syntax of chord type](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-chord-type)
+* [Basic syntax of scale type](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-scale-type)
+* [Basic syntax of piece type](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-piece-type)
+* [Basic syntax of track type](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-track-type)
+* [Basic syntax of tempo type](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-tempo-type)
+* [Basic syntax of pitch_bend type](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-pitch_bend-type)
+* [Basic syntax of pan type](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-pan-type)
+* [Basic syntax of volume type](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-volume-type)
+* [Basic syntax of drum type](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-drum-type)
+* [Other useful functionality](https://github.com/Rainbow-Dreamer/musicpy/wiki/Other-useful-functionality)
 
 ## Applications
 
-* [Applications of musicpy](https://github.com/Rainbow-Dreamer/musicpy/wiki/How-to-use-musicpy)
+* [Applications of musicpy](https://github.com/Rainbow-Dreamer/musicpy/wiki/Applications-of-musicpy)
 
 ## Musicpy composition code examples
 
