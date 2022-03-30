@@ -7,11 +7,11 @@
 
 ## Added support for drum types, and a new set of syntax for writing drums
 
-Added in early May 2021, the drum type is a new music theory type that reads a string that follows a specific syntax rule and converts it to a drum beat.  
+Added in early May 2021, the drum type is a new music theory type that reads a string that follows a specific syntax rule and converts it to a drum beat.
 
 I have designed a new syntax for writing drum beats, and have successfully written an interpreter function that can parse strings that conform to this syntax into a midi file of drum notes. I'll explain this syntax for drum beats in code.
 
-First of all, you can define your own dictionary of numbers or letters or special characters to map to different midi drum notes, I have defined a default drum mapping dictionary in the database.  
+First of all, you can define your own dictionary of numbers or letters or special characters to map to different midi drum notes, I have defined a default drum mapping dictionary in the database.
 
 Here the length of numbers, letters and special characters can be greater than 1, which means you can write multiple digits, words and multiple special characters as a whole for mapping.
 This is the current default drum mapping dictionary.
@@ -31,13 +31,13 @@ drum_mapping = {
 }
 ```
 
-Here different strings of numbers map to values that are midi's drum note values, different values represent different pitches, and in the case of drums it means different kinds of drums.  
+Here different strings of numbers map to values that are midi's drum note values, different values represent different pitches, and in the case of drums it means different kinds of drums.
 
-For example, 0 maps to 36 which corresponds to Electric Bass Drum for midi, 1 maps to Closed Hi-hat, and 2 maps to Electric Snare.  
+For example, 0 maps to 36 which corresponds to Electric Bass Drum for midi, 1 maps to Closed Hi-hat, and 2 maps to Electric Snare.
 
-I have also written the names of the drums mapped to different values in the database, you can see the dictionary drum_types.  
+I have also written the names of the drums mapped to different values in the database, you can see the dictionary drum_types.
 
-In short, 0,1,2 now corresponds to bass drum, pedal cymbal and snare drum respectively, now we can write a music theory type drum, its 1st parameter is a string, in this string you can write drums according to the drum syntax I designed, it's very simple and powerful, you can play a lot of macro's minimal operation.  
+In short, 0,1,2 now corresponds to bass drum, pedal cymbal and snare drum respectively, now we can write a music theory type drum, its 1st parameter is a string, in this string you can write drums according to the drum syntax I designed, it's very simple and powerful, you can play a lot of macro's minimal operation.
 
 The syntax I designed for writing drums has a total of 12 rules, plus some special cases.
 
