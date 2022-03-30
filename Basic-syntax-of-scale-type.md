@@ -9,7 +9,6 @@
 - [The up/down transposition of a scale (overall up/down or up/down of individual notes)](#The-updown-transposition-of-a-scale-overall-updown-or-updown-of-individual-notes)
 - [Parsing of a scale (mode) name](#Parsing-of-a-scale-mode-name)
 - [Extract chord progressions by scale degrees](#Extract-chord-progressions-by-scale-degrees)
-- [Get the negative harmony of a chord according to the set scale](#Get-the-negative-harmony-of-a-chord-according-to-the-set-scale)
 - [Get a list of all the notes of a scale according to the standard notation](#Get-a-list-of-all-the-notes-of-a-scale-according-to-the-standard-notation)
 - [Get the negative harmony of a piece of music about a key](#Get-the-negative-harmony-of-a-piece-of-music-about-a-key)
 - [Get the retrograde and inversion of a piece of music](#Get-the-retrograde-and-inversion-of-a-piece-of-music)
@@ -203,36 +202,6 @@ Advanced syntax:
 S('C major') % 6451
 S('C major') % (6451, 1/2, 0)
 ```
-
-## Get the negative harmony of a chord according to the set scale
-
-For example, if chord A is a C major 7th chord and you want to get the negative harmony of chord A with respect to the C major scale, then you can write.
-
-```python
-negative_harmony(scale('C', 'major'), A)
-```
-
-What you get is a new chord composed of the notes of chord A about the negative harmony of the C major scale after the transformation.
-
-Other parameters of the negative_harmony function.
-
-get_map_dict, when True, returns a dictionary of the notes of the first parameter scale mapped to the negative harmony.
-
-When False, if no chord type is passed in, then the negative harmonic scale type is returned for the passed in scale type, e.g.
-
-```python
-negative_harmony(scale('C', 'major'))
-```
-
-gets
-
-```python
-scale name: C5 minor scale
-scale intervals: [2, 1, 2, 2, 1, 2, 2]
-scale notes: [C5, D5, D#5, F5, G5, G#5, A#5, C6]
-```
-
-There is also a parameter sort, which, when True, will sort the notes by pitch from lowest to highest after converting the chord a to a negative harmonic version. The default value is True.
 
 ## Get a list of all the notes of a scale according to the standard notation
 
