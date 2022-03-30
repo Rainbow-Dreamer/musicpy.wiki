@@ -1,6 +1,6 @@
 ## Contents
 
-  - [Construct scales according to interval relationships or key names](#Construct-scales-according-to-interval-relationships-or-key-names)
+- [Construct scales according to interval relationships or key names](#Construct-scales-according-to-interval-relationships-or-key-names)
 - [A concrete example of modulation](#A-concrete-example-of-modulation)
 - [Selecting the chords according to the number of steps in the scale](#Selecting-the-chords-according-to-the-number-of-steps-in-the-scale)
 - [modulation according to the circle of fifths](#modulation-according-to-the-circle-of-fifths)
