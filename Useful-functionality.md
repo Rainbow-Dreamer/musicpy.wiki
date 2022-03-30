@@ -576,15 +576,15 @@ tuning(tuning_dict,
        realTime=True,
        tuningProgam=0)
 
-* tuning_dict: A dictionary representing the rhythm system, in the form of note:frequency, the note can be a string or a note type, e.g.: {'C5': 530, 'D5': 590}
+# tuning_dict: A dictionary representing the rhythm system, in the form of note:frequency, the note can be a string or a note type, e.g.: {'C5': 530, 'D5': 590}
 
-* track: number of tracks
+# track: number of tracks
 
-* sysExChannel: SysEx channel (0 - 127)
+# sysExChannel: SysEx channel (0 - 127)
 
-* realTime: Set the real time flags
+# realTime: Set the real time flags
 
-* tuningProgram: adjusts the program number
+# tuningProgram: adjusts the program number
 
 part1 = C('C')
 part1.append(tuning({'C5': 530, 'D5': 590}))
