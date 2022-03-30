@@ -141,9 +141,6 @@ A = a + b + c + d
 
 The chord A is composed of the notes a, b, c, d
 
-At this point, one may ask how to set the note interval for a chord obtained by joining multiple notes with a + sign. (The note length is a property of each note itself)
-Here I will explain how to set the note interval and note length for a chord.
-
 ## Note types have a new music theory function that allows you to add chord names to get chord types
 
 Note types can be passed in as functions or generators to get chord types, e.g.
