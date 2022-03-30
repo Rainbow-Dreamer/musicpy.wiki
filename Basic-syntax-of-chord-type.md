@@ -1360,8 +1360,7 @@ a = a % (1/8,1/8,80)
 
 ## Get only note types of a chord type
 
-If you want to keep only the note types of a chord type and remove all other types (such as tempo types, pitch_bend types, etc.)  
-then you can use the built-in function `only_notes`.
+If you want to keep only the note types of a chord type and remove all other types (such as tempo types, pitch_bend types, etc.), then you can use the built-in function `only_notes`.
 
 ```python
 bpm, a, start_time = read('example.mid').merge()
