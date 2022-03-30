@@ -29,6 +29,7 @@
 - [Transpose all the notes of a chord to within one octave](#Transpose-all-the-notes-of-a-chord-to-within-one-octave)
 - [Normalizing a chord](#Normalizing-a-chord)
 - [Sorting a chord by pitch number](#Sorting-a-chord-by-pitch-number)
+- [Get the negative harmony of a chord according to the set scale](#Get-the-negative-harmony-of-a-chord-according-to-the-set-scale)
 - [Extracting the notes within a chord by index value, including the higher and lower octaves of the note shift](#Extracting-the-notes-within-a-chord-by-index-value-including-the-higher-and-lower-octaves-of-the-note-shift)
 - [Build a set of chord processing rules for any chord type](#Build-a-set-of-chord-processing-rules-for-any-chord-type)
 - [View a list of note intervals and note lengths for a chord type](#View-a-list-of-note-intervals-and-note-lengths-for-a-chord-type)
@@ -998,6 +999,36 @@ A.sortchord()
 ```
 
 The return is a new chord with the notes of chord A sorted from lowest to highest in pitch.
+
+## Get the negative harmony of a chord according to the set scale
+
+For example, if chord A is a C major 7th chord and you want to get the negative harmony of chord A with respect to the C major scale, then you can write.
+
+```python
+negative_harmony(scale('C', 'major'), A)
+```
+
+What you get is a new chord composed of the notes of chord A about the negative harmony of the C major scale after the transformation.
+
+Other parameters of the negative_harmony function.
+
+get_map_dict, when True, returns a dictionary of the notes of the first parameter scale mapped to the negative harmony.
+
+When False, if no chord type is passed in, then the negative harmonic scale type is returned for the passed in scale type, e.g.
+
+```python
+negative_harmony(scale('C', 'major'))
+```
+
+gets
+
+```python
+scale name: C5 minor scale
+scale intervals: [2, 1, 2, 2, 1, 2, 2]
+scale notes: [C5, D5, D#5, F5, G5, G#5, A#5, C6]
+```
+
+There is also a parameter sort, which, when True, will sort the notes by pitch from lowest to highest after converting the chord a to a negative harmonic version. The default value is True.
 
 ## Extracting the notes within a chord by index value, including the higher and lower octaves of the note shift
 
