@@ -1558,7 +1558,7 @@ chord_progression(chords,
                   volumes=None,
                   chords_interval=None,
                   merge=True)
-chords: string of chord names or a list of chord types, where chord names can also be meta-ancestors of C function arguments
+chords: string of chord names or a list of chord types, where chord names can also be meta-tuples of C function arguments
 durations: the length of each chord, either as a value or as a list
 intervals: the interval of each chord, either as a value or as a list
 volumes: default volume of each chord, can be a value or a list, if None, no setting
@@ -1610,8 +1610,7 @@ print(a1.sus(2))
 ## Delay the same chord type n times or play it n times at intervals
 
 Recently, the syntax to delay a chord type n times and play it n times at intervals has been added, using the `&` and `|` symbols, respectively.
-These two symbols are used to play a chord type simultaneously or sequentially with another chord type, but now if you pass in an ancestor  
-then you can get the result of repeating the same chord type with a delay.
+These two symbols are used to play a chord type simultaneously or sequentially with another chord type, but now if you pass in an tuple then you can get the result of repeating the same chord type with a delay.
 
 ```python
 a1 = chord('C, E, G')
@@ -1625,7 +1624,9 @@ print(a1 | (3, 1/8)) plays the chord type a1 3 times, each time after the other,
 ## Input chord name parsing with new add and sus syntax
 
 You can use the `C` function to parse a string of chord names to get the corresponding chord type, by adding parentheses to the chord type and entering the chord name.  
+
 You can also use the C function to input the chord name and then input advanced music theory operations such as alteration, omission, etc. with `,` as interval.  
+
 The syntax of add and sus has been added, so that by entering `addN` you can add a certain number of degrees from the lowest note, and by entering `susN` you can get the previous chord type sus2 or sus4 chords.
 
 ```python
