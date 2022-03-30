@@ -8,9 +8,11 @@
 ## Added support for drum types, and a new set of syntax for writing drums
 
 Added in early May 2021, the drum type is a new music theory type that reads a string that follows a specific syntax rule and converts it to a drum beat.  
+
 I have designed a new syntax for writing drum beats, and have successfully written an interpreter function that can parse strings that conform to this syntax into a midi file of drum notes. I'll explain this syntax for drum beats in code.
 
 First of all, you can define your own dictionary of numbers or letters or special characters to map to different midi drum notes, I have defined a default drum mapping dictionary in the database.  
+
 Here the length of numbers, letters and special characters can be greater than 1, which means you can write multiple digits, words and multiple special characters as a whole for mapping.
 This is the current default drum mapping dictionary.
 
@@ -30,9 +32,13 @@ drum_mapping = {
 ```
 
 Here different strings of numbers map to values that are midi's drum note values, different values represent different pitches, and in the case of drums it means different kinds of drums.  
+
 For example, 0 maps to 36 which corresponds to Electric Bass Drum for midi, 1 maps to Closed Hi-hat, and 2 maps to Electric Snare.  
+
 I have also written the names of the drums mapped to different values in the database, you can see the dictionary drum_types.  
+
 In short, 0,1,2 now corresponds to bass drum, pedal cymbal and snare drum respectively, now we can write a music theory type drum, its 1st parameter is a string, in this string you can write drums according to the drum syntax I designed, it's very simple and powerful, you can play a lot of macro's minimal operation.  
+
 The syntax I designed for writing drums has a total of 12 rules, plus some special cases.
 
 ## Rule 1
@@ -62,7 +68,9 @@ If there is an interval between two drums (drums can be monophonic or polyphonic
 ## Rule 4
 
 Set the length for each drum beat. If you want to set the interval, you can insert the interval between two drum beats using the syntax of case 3, which can also be set as the second parameter.  
-that is, each drum beat can be followed by a `[length;interval;volume level]` setting block, and also drums played at the same time (drums that are joined with `;`).  
+
+That is, each drum beat can be followed by a `[length;interval;volume level]` setting block, and also drums played at the same time (drums that are joined with `;`).  
+
 If the 2nd parameter is the same as the 1st, then it can also be omitted by writing `.` as in the advanced syntax for chords, the default volume is 100, or you can pass the length list, the interval list, and the volume list into the build function of the drum type.
 
 ```python
@@ -80,10 +88,15 @@ Please note that if drums are played at the same time (drums that are joined wit
 ## Rule 6
 
 Batch set the length, interval and volume level of all drums, after the `!` can be followed by 1 to 3 arguments, also similar to the syntax for drums played simultaneously, which uses the `;` to link together.  
+
 If only 1 parameter is written, then only the length of all drums is set in bulk, if 2 are written, then the length and interval of all drums is set, and the 3rd parameter is the volume level of all drums.  
+
 Please note that the interval of the part where multiple drums are played at the same time will not be set, that is, the part where multiple drums were written to be played at the same time will still be played at the same time (interval of 0).  
+
 Only the set length and volume level will be set, and only the interval of the last note in the drums played at the same time will be set, because it is the interval between the next drum beat.  
+
 This batch setting can only be set at the beginning or at the end, i.e. at the position of the first drum beat or at the position of the last drum beat.  
+
 If there are parameters that you don't want to set (you want to follow the default or you want to follow each one individually), you can write `n` to indicate that you don't want to set them, write `.` to set the same value as the previous parameter. Also, the 3 arguments can be lists, in addition to numbers  
 
 ```python
@@ -128,8 +141,8 @@ For syntax where multiple drums are played at the same time, you only need to ad
 
 ## Rule 11
 
-If you want to batch one of the drum beats or repeat it n times, you can use `{!1/4;1/4}` and `{n}` and just write it as if it were a normal drum beat after a drum beat  
-It will follow the beginning to this truncated statement or the previous truncated statement as the drum passage to be batch processed, and the the batch processing statement can be written inside `{}`.  
+If you want to batch one of the drum beats or repeat it n times, you can use `{!1/4;1/4}` and `{n}` and just write it as if it were a normal drum beat after a drum beat, it will follow the beginning to this truncated statement or the previous truncated statement as the drum passage to be batch processed, and the the batch processing statement can be written inside `{}`.  
+
 If you only write a number, it means repeat the drum passage n times, if you want to use a combination of the two, you can use the `|` connection, for example, `{!1/4;1/4|2}` means batch set the specified drum passage and repeat 2 times, the order of the two settings can be arbitrary  
 
 ```python
@@ -155,8 +168,7 @@ The numbered statement can be used as a general drumbeat when called after it is
 ## Caution
 
 1. Note that when the parameters are lists, `|` must be used as the interval when setting multiple drums that are played simultaneously (or when setting all drums in a batch), and `` ` `` as the interval, in both cases the interval between the three parameters can be `;`  
-2. Please note that in syntax where multiple drums are played at the same time, it is ungrammatical to use a set block for each drum,  
-   e.g. `'1[1/4;1/4];2[1/8;1/8]'` is ungrammatical  
+2. Please note that in syntax where multiple drums are played at the same time, it is ungrammatical to use a set block for each drum, e.g. `'1[1/4;1/4];2[1/8;1/8]'` is ungrammatical  
 3. If you want to set the length of each drum beat for multiple drums playing at the same time, put the setting block after the last drum beat, you can use a list as a parameter, in which case you must omit the brackets (`[]`). If you are batch processing in a truncated statement or if you are batch setting all drums using a list as a parameter, you can use `[]`  
 4. You can place any numbers of spaces and newline characters, they do not affect the contents that the interpreter function converts to, so you can write the drum codes prettier and more organized.  
 5. The durations and intervals of notes could also use the syntactic sugar, use `.n` to represent `1/n`, which is the nth note.
