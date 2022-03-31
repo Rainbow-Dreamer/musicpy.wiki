@@ -57,19 +57,19 @@ piece(tracks,
 
 * start_times: a list of the start times of each track (in bars)
 
-* track_names: the name of each track (can be left blank)
+* track_names: the name of each track
 
-* channels: a list of channel numbers corresponding to each track, 0-based (can be left blank)
+* channels: a list of channel numbers corresponding to each track, 0-based
 
-* name: the name of the piece (can be left blank)
+* name: the name of the piece
 
-* pan: a list of pan messages of each channel (can be left blank)
+* pan: a list of pan messages of each channel
 
-* volume: a list of volume messages of each channel (can be left blank)
+* volume: a list of volume messages of each channel
 
-* other_messages: other messages of the piece (you can see supported types of midi messages at Basic Syntax 8) (can be left blank)
+* other_messages: list of other MIDI messages of the piece
 
-* sampler_channels: specify the corresponding sampler channel number of each track in the sampler module (can be left blank)
+* sampler_channels: specify the corresponding sampler channel number of each track in the sampler module
 
 For our current requirements, we can build a piece class like this.
 
@@ -98,7 +98,7 @@ If there are drum tracks, you can set its corresponding channel to 9, so that th
 
 When the number of the instrument is 1, it is the Standard drum set (when the corresponding channel is 9).
 
-Now the new_piece is an instrument type that stores the information we want about the piece, and the four tracks are named piano, bass, harp, drum.
+Now the new_piece is a piece type that stores the information we want about the piece, and the four tracks are named piano, bass, harp, drum.
 
 To write this piece to a midi file, you just need
 
@@ -192,7 +192,7 @@ a = piece(tracks=[A1, B1, C1, D1],
 # If you want to repeat this track type exactly n times, then you can write
 b = a | n
 
-# If you want to copy and paste all midi channels of this instrument type n times, then you can write
+# If you want to copy and paste all midi channels of this piece type n times, then you can write
 b = a * n
 b = a % n
 # The chord types are written in different add modes, see the symbolic logic of the chord types
