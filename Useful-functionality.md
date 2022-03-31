@@ -165,7 +165,7 @@ write(current_chord,
 
 * save_as_file: When set to True, the midi file is written or generated locally and no value is returned. When set to False, a midi file stream is returned. The default value is True.
 
-* msg: other midi messages you want to write to the midi file, you can see supported types of midi messages at Basic Syntax 8
+* msg: list of other MIDI messages you want to write to the midi file
 
 * nomsg: set whether write other midi messages to midi file or not, if set to True, then not written
 
