@@ -1,17 +1,17 @@
 ## Contents
 
-- [Play a chord, a note, or any piece of musicpy language code](#Play-a-chord-a-note-or-any-piece-of-musicpy-language-code)
-- [Read midi files and convert them to chord types for various music theory operations](#Read-midi-files-and-convert-them-to-chord-types-for-various-music-theory-operations)
-- [Write chord types to midi files for easy viewing and editing in DAW](#Write-chord-types-to-midi-files-for-easy-viewing-and-editing-in-DAW)
+- [Play note, chord, piece and other music theory types](#Play-note-chord-piece-and-other-music-theory-types)
+- [Read MIDI files and convert them to piece types for various music theory operations](#Read-MIDI-files-and-convert-them-to-piece-types-for-various-music-theory-operations)
+- [Write music theory types to MIDI files for easy viewing and editing in DAW](#Write-music-theory-types-to-MIDI-files-for-easy-viewing-and-editing-in-DAW)
 - [I wrote an efficient IDE specifically for musicpy for everyone to use](#I-wrote-an-efficient-IDE-specifically-for-musicpy-for-everyone-to-use)
 - [Storing musicpy's data structures as a separate data file](#Storing-musicpys-data-structures-as-a-separate-data-file)
 - [Conversion between notes and frequencies](#Conversion-between-notes-and-frequencies)
 - [The play function can be abbreviated when selecting an instrument](#The-play-function-can-be-abbreviated-when-selecting-an-instrument)
-- [When reading a midi file with all the notes of different instruments in one midi track, how to convert it to a piece type](#When-reading-a-midi-file-with-all-the-notes-of-different-instruments-in-one-midi-track-how-to-convert-it-to-a-piece-type)
+- [When reading a MIDI file with all the notes of different instruments in one MIDI track, how to convert it to a piece type](#When-reading-a-MIDI-file-with-all-the-notes-of-different-instruments-in-one-MIDI-track-how-to-convert-it-to-a-piece-type)
 - [Added support for lowercase note names](#Added-support-for-lowercase-note-names)
 - [eval_time function has been added to return time value](#eval_time-function-has-been-added-to-return-time-value)
 - [Redesign of the reverse function](#Redesign-of-the-reverse-function)
-- [Added the ability to read other types of midi messages](#Added-the-ability-to-read-other-types-of-midi-messages)
+- [Added the ability to read other types of MIDI messages](#Added-the-ability-to-read-other-types-of-MIDI-messages)
 - [Change the temperament of chord type and piece type](#Change-the-temperament-of-chord-type-and-piece-type)
 - [Improvement of the function to clear tempo changes and pitch bends for chord type and piece type](#Improvement-of-the-function-to-clear-tempo-changes-and-pitch-bends-for-chord-type-and-piece-type)
 - [Stop all currently playing sounds](#Stop-all-currently-playing-sounds)
@@ -20,10 +20,10 @@
 
 
 
-## Play a chord, a note, or any piece of musicpy language code
+## Play note, chord, piece and other music theory types
 
-musicpy has a function called `play`, which plays any sentences that matches the correct syntax of musicpy, and generates a midi file at the same time.
-The first argument of the `play` function is sentences which results in musicpy data structures, followed by several important keyword arguments: `bpm` (tempo), `name` (name of the midi file), `instrument` (the type of instrument). For other parameters, you can refer to the parameters of the `write` function, which I will talk about in the documentation later.
+musicpy has a function called `play`, which can play note, chord, piece and other music theory types, and generates a MIDI file at the same time.
+The first argument of the `play` function is music theory type, supported music theory types include note, chord, piece, track and drum, followed by several important keyword arguments: `bpm` (tempo), `name` (name of the MIDI file), `instrument` (the type of instrument). For other parameters, you can refer to the parameters of the `write` function, which I will talk about in the documentation later.
 
 **Note: In some IDEs (e.g. VS Code) this play function may not make sound, this is because the program exits early before the playing starts. You can set the `wait` parameter in the `play` function to True, this will allow the program to wait before the playing is guaranteed to finish and you will be able to hear the sound.**
 
@@ -51,17 +51,12 @@ play(b, 150)
 
 Play a broken chord of a C major seventh chord at 150 BPM.
 
-* ### Play any piece of musicpy language code
-
-  As long as the code matches the musicpy syntax, the result can be played as long as it is a note type or a chord type, e.g.
-
 ```python
 c = chd('D', 'm7', intervals=1)*2 + chd('E', 'maj9', intervals=0.5).reverse()
 play(c, 100)
 ```
 
 Play the D minor seventh chord twice at 100 BPM (each note spacing is 1 bar), then play the E major ninth chord backwards (each note spacing is 0.5 bars).
-There is much, much more grammar left to cover, so the examples given here can only be demonstrated by taking what we have covered first.
 
 * ### Selecting the instrument type
 
@@ -71,15 +66,15 @@ There is much, much more grammar left to cover, so the examples given here can o
 play(c, 100, instrument='Violin')
 ```
 
-will play the same thing as before with the midi sound of a violin.
+will play the same thing as before with the MIDI sound of a violin.
 
 * ### The mechanism for running the play function
 
-  When the play function is run, it automatically generates a midi file in the musicpy folder, which contains the musicpy code that the play function receives.
+  When the play function is run, it automatically generates a MIDI file in the musicpy folder, which contains the musicpy code that the play function receives.
 
-In fact, the mechanism of the play function is to write the content of the musicpy code to a new midi file, and then call pygame's function to play the midi file (previously, the local player was called, recently it has been improved to play directly internally with pygame, without calling the local player).
+In fact, the mechanism of the play function is to write the content of the musicpy code to a new MIDI file, and then call pygame's function to play the MIDI file (previously, the local player was called, recently it has been improved to play directly internally with pygame, without calling the local player).
 
-This generated midi file is also easy to keep in the DAW for later viewing and use.
+This generated MIDI file is also easy to keep in the DAW for later viewing and use.
 
 In addition, any of the note and chord types can also be played by calling their own play function, for example, to play chord A, you can write
 
@@ -87,11 +82,11 @@ In addition, any of the note and chord types can also be played by calling their
 A.play(150)
 ```
 
-play chord A with 150 BPM
+which is to play chord A with 150 BPM.
 
-## Read midi files and convert them to chord types for various music theory operations
+## Read MIDI files and convert them to piece types for various music theory operations
 
-Using the read function you can read a midi file and convert the contents of the midi file to a piece type.
+Using the read function you can read a MIDI file and convert the contents of the MIDI file to a piece type.
 
 ```python
 read(name,
@@ -102,36 +97,33 @@ read(name,
      clear_other_channel_msg=False)
 ```
 
-* name: the name of the midi file (including the .mid filename extension)
+* name: the name of the MIDI file (including the .mid filename extension)
 
-* is_file: is used to handle the case when the first parameter name is passed in as a midi file stream. If the first parameter name is a midi file stream, is_file needs to be set to True for normal reading. The default value is False, which is not used when the first parameter is a midi file name.
+* is_file: is used to handle the case when the first parameter name is passed in as a MIDI file stream. If the first parameter name is a MIDI file stream, is_file needs to be set to True for normal reading. The default value is False, which is not used when the first parameter is a MIDI file name.
 
 * get_off_drums: When set to True, filter out the drum track. The default value of get_off_drums is False.
 
-* split_channels: When reading a midi file that puts all the notes of all the different instruments in one midi channel, set this parameter to True to convert to the correct piece type.
+* split_channels: When reading a MIDI file that puts all the notes of all the different instruments in one MIDI channel, set this parameter to True to convert to the correct piece type.
 
 * clear_empty_notes: set to True to remove all note types with duration <= 0 when converting each track to a chord type.
 
-* clear_other_channel_msg: When it is set to True, it will clear the midi messages that do not belong to the channel number of current track of each track returned.
+* clear_other_channel_msg: When it is set to True, it will clear the MIDI messages that do not belong to the channel number of current track of each track returned.
 
 ### Example of read function usage:
 
-For example, now there is a midi file `Clair de Lune.mid`, this midi file has only one track with notes, the information of all the notes of the whole song is stored in it. This midi file is placed in the musicpy folder, now read it using the read function
+For example, now there is a MIDI file `Clair de Lune.mid`, we can read it using the read function, convert it to piece type.
 
 ```python
 current_piece = read('Clair de Lune.mid')
-A = current_piece.tracks[0]
 ```
 
-Now we can perform various music theory operations on chord type A. The chord type A stores information about the whole piece, including all the notes and their intervals. You can use many of the syntaxes mentioned in the basic syntax section to play with the music theory of chord type A, such as modulation, key changes upwards and downwards, slice, invert, etc.
+Now we can perform various music theory operations on piece type current_piece. The piece type current_piece stores information about the whole piece, including all the tracks, instruments, notes and note intervals. You can use many of the syntaxes mentioned in the basic syntax section to play with the music theory of piece type current_piece, such as modulation, key changes upwards and downwards, slice, invert, etc.
 
-The algorithm for determining the tonality of a piece I am currently developing can also be used here directly, but it is still in the development stage and there is still a lot of room for improvement, see the detect_scale function for details.
+## Write music theory types to MIDI files for easy viewing and editing in DAW
 
-## Write chord types to midi files for easy viewing and editing in DAW
+Use the write function to write a music theory type like note type, chord type, piece type to a MIDI file.
 
-Use the write function to write a music theory type like note type, chord type, piece type to a midi file.
-
-In fact, the write function is used in the play function, which then uses pygame to play the generated midi file.
+In fact, the write function is used in the play function, which then uses pygame to play the generated MIDI file.
 
 ```python
 write(current_chord,
@@ -157,19 +149,19 @@ write(current_chord,
 
 * start_time: the start time of the track to be written (in bars), if it is None, then use the start_time attribute of the chord type.
 
-* name: the name of the generated midi file you want to have.
+* name: the name of the generated MIDI file you want to have.
 
 * instrument: the instrument type of the track you want to write, corresponding to the instrument of General Midi, numbered from 0 to 127, you can enter the instrument name (the instrument name in the instrument list of General Midi), or you can enter the number (0 to 127) directly.
 
 * i: same as instrument
 
-* save_as_file: When set to True, the midi file is written or generated locally and no value is returned. When set to False, a midi file stream is returned. The default value is True.
+* save_as_file: When set to True, the MIDI file is written or generated locally and no value is returned. When set to False, a MIDI file stream is returned. The default value is True.
 
-* msg: list of other MIDI messages you want to write to the midi file
+* msg: list of other MIDI messages you want to write to the MIDI file
 
-* nomsg: set whether write other midi messages to midi file or not, if set to True, then not written
+* nomsg: set whether write other MIDI messages to MIDI file or not, if set to True, then not written
 
-* other_args: some other config parameters when midi file is written, including:  
+* other_args: some other config parameters when MIDI file is written, including:  
   deinterleave=False,  
   remove_duplicates=False,  
   **midi_args  
@@ -221,7 +213,7 @@ Without print if you check the box, when you type a line of code, in each line, 
 
 This musicpy editor has several very useful functions, which will be introduced one by one.
 
-1.Adding `/` before a line of musicpy code will play the music represented by this code directly and internally, without opening any player on your computer. At the same time it will also generate the midi file corresponding to the current musicpy code in the musicpy folder. This syntax is equivalent to putting this line of code inside the play function. The parameters of the play function can be set with English commas followed by the code, such as bpm (song speed), instrument (instrument) and so on. It is recommended to run in real time while open (the default is open), you can musicpy code to write where, plus `/` can immediately hear. For example, in the editor write
+1.Adding `/` before a line of musicpy code will play the music represented by this code directly and internally, without opening any player on your computer. At the same time it will also generate the MIDI file corresponding to the current musicpy code in the musicpy folder. This syntax is equivalent to putting this line of code inside the play function. The parameters of the play function can be set with English commas followed by the code, such as bpm (song speed), instrument (instrument) and so on. It is recommended to run in real time while open (the default is open), you can musicpy code to write where, plus `/` can immediately hear. For example, in the editor write
 
 ```python
 /C('Dmaj7') % 4 | C('Em7') % 4, 150
@@ -241,7 +233,7 @@ This syntax is equivalent to representing a musicpy code for a chord placed insi
 
 3.Click the right mouse button to bring up the IDE menu, you can choose to play the selected musicpy statement, you can also choose to play the selected musicpy statement visually, the visualization window is the body of another music-related project I wrote, [Ideal Piano](https://github.com/Rainbow-Dreamer/Ideal-Piano).
 
-4.In the right mouse menu, you can choose to import a midi file, (also available in the file bar) and after selecting a midi file a code for the read function with default parameters is automatically generated and assigned to a variable new_midi_file.
+4.In the right mouse menu, you can choose to import a MIDI file, (also available in the file bar) and after selecting a MIDI file a code for the read function with default parameters is automatically generated and assigned to a variable new_midi_file.
 The variable name can be changed by yourself. Stop play is used when playing musicpy code, if you only want to listen to a section, but not the whole song, then you can stop playing immediately. Use the search function to search for keywords.
 
 5.There are many combinations of computer keyboard shortcuts built into this editor, each corresponding to a variety of different functions.
@@ -250,7 +242,7 @@ ctrl + f pops up the search box
 
 ctrl + e to stop playback  
 
-ctrl + d import a midi file  
+ctrl + d import a MIDI file  
 
 ctrl + w open file (text file)  
 
@@ -336,16 +328,14 @@ is equivalent to
 play(a, instrument=instrument)
 ```
 
-## When reading a midi file with all the notes of different instruments in one midi track, how to convert it to a piece type
+## When reading a MIDI file with all the notes of different instruments in one MIDI track, how to convert it to a piece type
 
-I was recently reading some official midi files from Touhou Project and found that ZUN seems to basically put all the notes of all the different instruments in one midi track, generally speaking, a midi file can have up to 16 midi channels, multiple midi tracks, each midi track can have its own instruments settings, notes played by its own instruments, and each midi track can have its own name, and midi channel number. Each midi channel can have its own instrument settings, its own notes, and each midi channel can also have its own name and midi channel number. However, when I tried to read some of ZUN's official midi files (downloaded from THBWiki), I found that ZUN's midi files put all the notes of all the midi channels of different instruments in one midi track, and each note has a midi channel number attribute to distinguish which midi channel each note belongs to, and there are program change messages at the beginning of the midi file to specify the instrument types of each midi channel number, but there is only one midi track actually, so I had to design some algorithm to assign these notes to the midi track they belong to, and set the instruments for each midi track, and then it was easy to convert the midi file to the piece type. And since ZUN puts all the notes of all the different midi channels (corresponding to different instruments) in one midi track, the interval between notes is not the interval between the notes in each midi track after separation, I need to recalculate the correct interval of notes for each midi track, as well as the length of the notes, and the start time of each midi track start time. If you encounter this situation when reading a midi file, set `split_channels` to True when using the read function to do the above.
-
-(That said, so far, I have used musicpy to read all kinds of midi files, only ZUN's midi file is like this lol, but it also helps me to improve the special case handling functionality of the read function, which is not a bad thing)
+I was recently reading some official MIDI files from Touhou Project and found that ZUN seems to basically put all the notes of all the different instruments in one MIDI track, generally speaking, a MIDI file can have up to 16 MIDI channels, multiple MIDI tracks, each MIDI track can have its own instruments settings, notes played by its own instruments, and each MIDI track can have its own name, and MIDI channel number. Each MIDI channel can have its own instrument settings, its own notes, and each MIDI channel can also have its own name and MIDI channel number. However, when I tried to read some of ZUN's official MIDI files (downloaded from THBWiki), I found that ZUN's MIDI files put all the notes of all the MIDI channels of different instruments in one MIDI track, and each note has a MIDI channel number attribute to distinguish which MIDI channel each note belongs to, and there are program change messages at the beginning of the MIDI file to specify the instrument types of each MIDI channel number, but there is only one MIDI track actually, so I had to design some algorithm to assign these notes to the MIDI track they belong to, and set the instruments for each MIDI track, and then it was easy to convert the MIDI file to the piece type. And since ZUN puts all the notes of all the different MIDI channels (corresponding to different instruments) in one MIDI track, the interval between notes is not the interval between the notes in each MIDI track after separation, I need to recalculate the correct interval of notes for each MIDI track, as well as the length of the notes, and the start time of each MIDI track start time. If you encounter this situation when reading a MIDI file, set `split_channels` to True when using the read function to do the above.
 
 ```python
-# Read the official midi file of the first piece of "Touhou Koumakyou",
+# Read the official MIDI file of the first piece of "Touhou Koumakyou",
 # which is the title theme piece "Scarlet Beyond a Crimson Dream", that is,
-# the midi file that ZUN made itself and made public in the game
+# the MIDI file that ZUN made itself and made public in the game
 
 # th06 refers to the sixth Touhou Project series official work games,
 # the first five works as the old work, all released in the late 90s.
@@ -409,27 +399,27 @@ Also, in addition to chord type, the `eval_time` function also works with piece 
 In June 2021, the `reverse` function has been redesigned. The redesigned algorithm of the `reverse` function gives results that are essentially the same as the reverse of the audio file (except for the sound of the beginning and end of the reverse). 
 If you want to use the algorithm of the previous reverse function, you can use the `reverse_chord` function. This change is used for chord type, piece type and track type.
 
-## Added the ability to read other types of midi messages
+## Added the ability to read other types of MIDI messages
 
-Now, in addition to the types of midi messages already defined in musicpy (including `tempo`, `pitch_bend`, `pan`, `volume`), musicpy can now read more other types of midi messages when reading midi files are stored in the property `other_messages`, which is a list of `other_messages`. `other_messages` will generally only be read for chord type and piece type.
+Now, in addition to the types of MIDI messages already defined in musicpy (including `tempo`, `pitch_bend`, `pan`, `volume`), musicpy can now read more other types of MIDI messages when reading MIDI files are stored in the property `other_messages`, which is a list of `other_messages`. `other_messages` will generally only be read for chord type and piece type.
 
-You can also set `other_messages` to put other midi messages you want to write into the `other_messages` list when building chord type and piece type.
-When using the `play` or `write` functions, the midi messages stored there will be written by default.
+You can also set `other_messages` to put other MIDI messages you want to write into the `other_messages` list when building chord type and piece type.
+When using the `play` or `write` functions, the MIDI messages stored there will be written by default.
 
-When using the `read` function, if you choose to return the chord type, then `other_messages` will be added to the chord type attribute, so that if you don't want other midi messages, then you can read them and then add the `other_messages` to the chord type attribute. If you don't want other midi messages, you can clear the `other_messages` of the chord type using the `clear` method of the list, e.g. `a.other_messages.clear()`.
+When using the `read` function, if you choose to return the chord type, then `other_messages` will be added to the chord type attribute, so that if you don't want other MIDI messages, then you can read them and then add the `other_messages` to the chord type attribute. If you don't want other MIDI messages, you can clear the `other_messages` of the chord type using the `clear` method of the list, e.g. `a.other_messages.clear()`.
 
-If you choose to return the track type, then `other_messages` will be added to the chord type of each track, and the other midi messages of all the tracks will be merged as a whole `other_messages` and added to the track type property. When extracting a track for a read track type, the `content` of the extracted track type (which is a chord type) will also have the `other_messages` added during the previous read.
+If you choose to return the track type, then `other_messages` will be added to the chord type of each track, and the other MIDI messages of all the tracks will be merged as a whole `other_messages` and added to the track type property. When extracting a track for a read track type, the `content` of the extracted track type (which is a chord type) will also have the `other_messages` added during the previous read.
 
-Since the other midi messages defined in musicpy includes `program_change`, that is, information about changing the instrument, if you modify the instrument of the piece type or track type, it is very likely that the instrument will not change after writing to the midi file because `other_messages` has the information of `program_change`. You can set the `nomsg` parameter in the `play` and `write` functions to True to ignore the `other_messages` (i.e., no writing), which will allow the instrument to change. Or you can clear the list of `other_messages`. If you still want to keep the other midi messages in `other_messages`, you can remove the midi messages in `other_messages` that are of type 'program_change', e.g. `a.other_messages = [i for i in a if type(i) ! = program_change]`
+Since the other MIDI messages defined in musicpy includes `program_change`, that is, information about changing the instrument, if you modify the instrument of the piece type or track type, it is very likely that the instrument will not change after writing to the MIDI file because `other_messages` has the information of `program_change`. You can set the `nomsg` parameter in the `play` and `write` functions to True to ignore the `other_messages` (i.e., no writing), which will allow the instrument to change. Or you can clear the list of `other_messages`. If you still want to keep the other MIDI messages in `other_messages`, you can remove the MIDI messages in `other_messages` that are of type 'program_change', e.g. `a.other_messages = [i for i in a if type(i) ! = program_change]`
 
-When using the `play` function or the `write` function, when the chord type or the piece type (or other music theory type) written does not have the `other_messages` attribute or the list of `other_messages` is empty/None, you can specify the `msg` parameter and it will write the midi messages in the list of `msg` parameters. If the written piece type has the attribute `other_messages` and is not empty/None, it will write the piece type's own `other_messages`, and the `msg` argument of the `play` function or `write` function will be ignored.
+When using the `play` function or the `write` function, when the chord type or the piece type (or other music theory type) written does not have the `other_messages` attribute or the list of `other_messages` is empty/None, you can specify the `msg` parameter and it will write the MIDI messages in the list of `msg` parameters. If the written piece type has the attribute `other_messages` and is not empty/None, it will write the piece type's own `other_messages`, and the `msg` argument of the `play` function or `write` function will be ignored.
 
 If you don't want to write any `other_messages`, then you can set the `nomsg` parameter to True (the default is False), which will ignore the `other_messages` of the incoming piece type and the `other_messages` of the specified `msg` parameter.
 
-### Other types of midi messages currently defined by musicpy
+### Other types of MIDI messages currently defined by musicpy
 
-The types of other midi messages are standardized on General MIDI.
-Most of the midi message types have three parameters `track` (track number, starting from 0), `channel` (channel number, starting from 0), `time` (start time, starting from 0, in bars), they are all used in the same way, so they are not described below.
+The types of other MIDI messages are standardized on General MIDI.
+Most of the MIDI message types have three parameters `track` (track number, starting from 0), `channel` (channel number, starting from 0), `time` (start time, starting from 0, in bars), they are all used in the same way, so they are not described below.
 
 1. controller event  
    controller_event(track=0,
@@ -549,9 +539,9 @@ Most of the midi message types have three parameters `track` (track number, star
 
 * name: name assigned to the track, string
 
-### You can use the event function to generate any other types of midi messages
+### You can use the event function to generate any other types of MIDI messages
 
-You can use the `event` function to get any other types of midi messages
+You can use the `event` function to get any other types of MIDI messages
 
 ```python
 event(mode='controller', *args, **kwargs)
@@ -567,7 +557,7 @@ new_event = event('controller', track=1, channel=2, controller_number=12, parame
 ## Change the temperament of chord type and piece type
 
 You can use the `tuning` type to change the temperament (customize the frequency of each note) by inserting it as a note into the track of the chord type and the tune type. 
-When you write the chord type and piece type to the midi file, the midi messages of the changed temperament will be written to the midi file as well.
+When you write the chord type and piece type to the MIDI file, the MIDI messages of the changed temperament will be written to the MIDI file as well.
 
 ```python
 tuning(tuning_dict,
