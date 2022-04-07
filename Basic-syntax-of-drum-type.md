@@ -9,9 +9,9 @@
 
 Added in early May 2021, the drum type is a new music theory type that reads a string that follows a specific syntax rule and converts it to a drum beat.
 
-I have designed a new syntax for writing drum beats, and have successfully written an interpreter function that can parse strings that conform to this syntax into a midi file of drum notes. I'll explain this syntax for drum beats in code.
+I have designed a new syntax for writing drum beats, and have successfully written an interpreter function that can parse strings that conform to this syntax into a MIDI file of drum notes. I'll explain this syntax for drum beats in code.
 
-First of all, you can define your own dictionary of numbers or letters or special characters to map to different midi drum notes, I have defined a default drum mapping dictionary in the database.
+First of all, you can define your own dictionary of numbers or letters or special characters to map to different MIDI drum notes, I have defined a default drum mapping dictionary in the database.
 
 Here the length of numbers, letters and special characters can be greater than 1, which means you can write multiple digits, words and multiple special characters as a whole for mapping.
 This is the current default drum mapping dictionary.
@@ -31,9 +31,9 @@ drum_mapping = {
 }
 ```
 
-Here different strings of numbers map to values that are midi's drum note values, different values represent different pitches, and in the case of drums it means different kinds of drums.
+Here different strings of numbers map to values that are MIDI's drum note values, different values represent different pitches, and in the case of drums it means different kinds of drums.
 
-For example, 0 maps to 36 which corresponds to Electric Bass Drum for midi, 1 maps to Closed Hi-hat, and 2 maps to Electric Snare.
+For example, 0 maps to 36 which corresponds to Electric Bass Drum for MIDI, 1 maps to Closed Hi-hat, and 2 maps to Electric Snare.
 
 I have also written the names of the drums mapped to different values in the database, you can see the dictionary drum_types.
 
@@ -175,13 +175,13 @@ The numbered statement can be used as a general drumbeat when called after it is
 
 ## Introduction to the construction and usage of drum types
 
-Drum types are similar to chord types in that they have a list of notes, can be repeated n times, merged, set overall note parameters, etc., and can also be played directly. Note that when you play a drum type using the play function (either using the built-in drum type function or the global function), the drum type is automatically coded into a track type and the midi channel number is set to 9 (starting from 0 as the first, i.e. the 10th midi channel, specifically for drum tracks).  
+Drum types are similar to chord types in that they have a list of notes, can be repeated n times, merged, set overall note parameters, etc., and can also be played directly. Note that when you play a drum type using the play function (either using the built-in drum type function or the global function), the drum type is automatically coded into a track type and the MIDI channel number is set to 9 (starting from 0 as the first, i.e. the 10th MIDI channel, specifically for drum tracks).  
 
 Note that the drum type itself does not contain tempo, or tempo, or bpm, because the drum type is designed to be viewed on the same level as the chord type. Neither the drum type (drum) nor the chord type (chord) contain parameters for tempo; the piece type (piece) and track type (track) do.  
 
-The drum type can be constructed by passing a string or a chord type, where the default position of the 1st parameter is a string, or can be specified with the pattern keyword parameter, or with the notes keyword parameter if you want to pass a chord type. If a string is passed in, the incoming string is parsed for drum syntax and converted to a chord type for storage in the drum type when the drum type is constructed. You can use the name keyword argument to name the drums you write, and you can use the mapping keyword argument to specify a dictionary of characters mapped to drum values, where drum values means the numbers corresponding to the different drums in the general midi, and I have written which numbers correspond to the different drums in the drum_types in the database.  
+The drum type can be constructed by passing a string or a chord type, where the default position of the 1st parameter is a string, or can be specified with the pattern keyword parameter, or with the notes keyword parameter if you want to pass a chord type. If a string is passed in, the incoming string is parsed for drum syntax and converted to a chord type for storage in the drum type when the drum type is constructed. You can use the name keyword argument to name the drums you write, and you can use the mapping keyword argument to specify a dictionary of characters mapped to drum values, where drum values means the numbers corresponding to the different drums in the general MIDI, and I have written which numbers correspond to the different drums in the drum_types in the database.  
 
-You can use the i keyword parameter to set the timbre of the drum kit, see the numbers corresponding to the timbre of the drum kit in the general midi.  
+You can use the i keyword parameter to set the timbre of the drum kit, see the numbers corresponding to the timbre of the drum kit in the general MIDI.  
 
 Also, for chord types you can use the translate function, which uses the same set of syntax as writing drums to write chord types or a piece, just replace the custom characters with note names.
 
