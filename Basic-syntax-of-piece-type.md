@@ -7,11 +7,11 @@
 - [New attribute of piece name and BPM display for piece type](#New-attribute-of-piece-name-and-BPM-display-for-piece-type)
 - [Some new syntax for piece type](#Some-new-syntax-for-piece-type)
 - [Clear pan and volume of piece type](#Clear-pan-and-volume-of-piece-type)
-- [Clear midi messages of program changes](#Clear-midi-messages-of-program-changes)
-- [Clear other midi messages](#Clear-other-midi-messages)
+- [Clear MIDI messages of program changes](#Clear-MIDI-messages-of-program-changes)
+- [Clear other MIDI messages](#Clear-other-MIDI-messages)
 - [Quickly change the instruments of tracks of the piece type](#Quickly-change-the-instruments-of-tracks-of-the-piece-type)
 - [Move the position of tracks of the piece type by bar length](#Move-the-position-of-tracks-of-the-piece-type-by-bar-length)
-- [Filtering a type of MIDI message in chord type and piece type](#filtering-a-type-of-midi-message-in-chord-type-and-piece-type)
+- [Filtering a type of MIDI message in chord type and piece type](#filtering-a-type-of-MIDI-message-in-chord-type-and-piece-type)
 - [Transpose the whole piece type](#Transpose-the-whole-piece-type)
 - [Apply function to the piece type as a whole](#Apply-function-to-the-piece-type-as-a-whole)
 - [Reset MIDI channel number and track number](#Reset-MIDI-channel-number-and-track-number)
@@ -100,7 +100,7 @@ When the number of the instrument is 1, it is the Standard drum set (when the co
 
 Now the new_piece is a piece type that stores the information we want about the piece, and the four tracks are named piano, bass, harp, drum.
 
-To write this piece to a midi file, you just need
+To write this piece to a MIDI file, you just need
 
 ```python
 play(new_piece)
@@ -108,13 +108,13 @@ play(new_piece)
 new_piece.play()
 ```
 
-That is, the play function is written to the midi file and then played directly, you can hear the music immediately, if you just write the midi file without playing, then write
+That is, the play function is written to the MIDI file and then played directly, you can hear the music immediately, if you just write the MIDI file without playing, then write
 
 ```python
 write(new_piece, name=the_name_of_the_midi_file_you_want)
 ```
 
-The play and write functions will check if what you pass in is a piece class, and if it is, then they will write the full information about the piece class to the midi file. That is, each part is written to a separate track, each track has its own separate instrument, its own start time, its own name (if one is given), and the channel of each track corresponds to the channel you gave it (if given). So the written midi file is a complete piece of music with multiple instruments and voices.
+The play and write functions will check if what you pass in is a piece class, and if it is, then they will write the full information about the piece class to the MIDI file. That is, each part is written to a separate track, each track has its own separate instrument, its own start time, its own name (if one is given), and the channel of each track corresponds to the channel you gave it (if given). So the written MIDI file is a complete piece of music with multiple instruments and voices.
 
 ```python
 piece(...) could be written in simplified form as
@@ -174,9 +174,9 @@ new_piece = build([track(A1, instrument='Acoustic Grand Piano', start_time=0, ch
 
 ## List of piece type editing operations
 
-The piece type (piece type) can store information about a whole song with several different instruments and different midi channels.  
+The piece type (piece type) can store information about a whole song with several different instruments and different MIDI channels.  
 
-In addition to editing the chord type of any midi channel in a piece type, you can also edit the chord type of the whole piece type.  
+In addition to editing the chord type of any MIDI channel in a piece type, you can also edit the chord type of the whole piece type.  
 
 You can also do a lot of editing on the whole piece type level.
 
@@ -192,7 +192,7 @@ a = piece(tracks=[A1, B1, C1, D1],
 # If you want to repeat this track type exactly n times, then you can write
 b = a | n
 
-# If you want to copy and paste all midi channels of this piece type n times, then you can write
+# If you want to copy and paste all MIDI channels of this piece type n times, then you can write
 b = a * n
 b = a % n
 # The chord types are written in different add modes, see the symbolic logic of the chord types
@@ -205,7 +205,7 @@ BPM: 150
 channel 0 piano | instrument: Acoustic Grand Piano | start time: 0 | [C4, E4, G4, B4] with interval [0, 0, 0, 0]
 
 # Use the syntax of a(n) to get a list with the chord type, instrument, BPM, start time,
-# channel number, track name, channel pan, channel volume of the nth midi channel
+# channel number, track name, channel pan, channel volume of the nth MIDI channel
 >>> a(0)
 [[C4, E4, G4, B4] with interval [0, 0, 0, 0], 'Acoustic Grand Piano', 150, 0, 0, 'piano', [], []]
 
@@ -217,28 +217,35 @@ b = a.down()
 b = -a
 b = a - 2
 
+# sometimes you don't want to change the notes of the drum track when raise or lower
+# the piece type, when use up/down functions of piece type,
+# you can set parameter `mode` to 1 in order to
+# raise or lower the whole piece except the drum track,
+# the track with channel number 9 will be considered as the drum track
+b = a.up(mode=1)
+
 # You can add a real-time speed change to the specified position
 a.add_tempo_change(bpm=100, start_time=None, ind=None, track_ind=None)
 # bpm: the speed you want to change to, in BPM
 # start_time: time when the speed change occurs, in bars, if not set then ind prevails
 # ind: the position where the tempo change message is inserted, needs to be used with track_ind
-# track_ind: you can choose how many midi channels to insert the tempo change message, with 0 as the first midi channel, ind is the selected midi channel in the first position
-# If ind and track_ind are not set, then by default the tempo change message is added to the end of the first midi channel
+# track_ind: you can choose how many MIDI channels to insert the tempo change message, with 0 as the first MIDI channel, ind is the selected MIDI channel in the first position
+# If ind and track_ind are not set, then by default the tempo change message is added to the end of the first MIDI channel
 
 # You can add real-time pitch bend to the specified position (pitch bend can simulate the effect of note bend, glissando, vibrato, etc.)
 a.add_pitch_bend(value, start_time=0, channel='all', track=0, mode='cents', ind=None)
 # value: the amount of pitch change of the note
 # start_time: the time at which the pitch change of the note occurs, in bars
-# channel: select the channel to insert the pitch bend message into, 0 is the first midi channel, if 'all' then the same pitch bend message is inserted into all midi channels
-# track: midi track, normally no need to set it
+# channel: select the channel to insert the pitch bend message into, 0 is the first MIDI channel, if 'all' then the same pitch bend message is inserted into all MIDI channels
+# track: MIDI track, normally no need to set it
 # mode: the unit of the pitch bend messages, as explained in detail before
 # ind: the position where the pitch bend messages is inserted, if start_time is set, then the position of start_time is used
 
-# View the number of midi channels of the piece type
+# View the number of MIDI channels of the piece type
 >> len(a)
 4
 
-# Add a new midi channel
+# Add a new MIDI channel
 a.append(new_track)
 # new_track: the newly added track, must be a track type
 
@@ -262,7 +269,7 @@ then we can use the built-in function `merge` of the piece type.
 
 ```python
 a = read('example.mid') # a is the piece type to convert to after reading
-# the midi file example.mid
+# the MIDI file example.mid
 
 a.merge(add_labels=True, add_pan_volume=False)
 
@@ -315,12 +322,12 @@ a.clear_pan()
 a.clear_volume()
 ```
 
-## Clear midi messages of program changes
+## Clear MIDI messages of program changes
 
-When you read a midi file, often other midi messages is read into `other_messages` as attributes of the musicpy data structure it was converted to. If there is `program_change` messages in it, it will be written to the midi file the same way when it is written again, forcing the instrument of the track to change, which will be done before This can cause problems when you reset the instruments written to the midi file. You can set the value of `nomsg` to `True` in the `write` function that writes to the midi file, so that no other midi messages will be written, but sometimes you want to keep the midi messages of other instruments that are not changed, so what can you do? To solve this problem, you can use the `clear_program_change` function to clear the `program_change` messages of a chord type or a piece type individually, so that when you write the midi file again, each track of the midi file will be played according to the instrument you set.
+When you read a MIDI file, often other MIDI messages is read into `other_messages` as attributes of the musicpy data structure it was converted to. If there is `program_change` messages in it, it will be written to the MIDI file the same way when it is written again, forcing the instrument of the track to change, which will be done before This can cause problems when you reset the instruments written to the MIDI file. You can set the value of `nomsg` to `True` in the `write` function that writes to the MIDI file, so that no other MIDI messages will be written, but sometimes you want to keep the MIDI messages of other instruments that are not changed, so what can you do? To solve this problem, you can use the `clear_program_change` function to clear the `program_change` messages of a chord type or a piece type individually, so that when you write the MIDI file again, each track of the MIDI file will be played according to the instrument you set.
 
 ```python
-a = read('test.mid') # Read a midi file and convert it to a piece type
+a = read('test.mid') # Read a MIDI file and convert it to a piece type
 
 a.clear_program_change() # Clear the program_change messages for the piece type
 
@@ -334,18 +341,18 @@ b = a.tracks[0] # extracts the first track of track type a, which is a chord typ
 b.clear_program_change() # clear program_change messages for chord types
 ```
 
-## Clear other midi messages
+## Clear other MIDI messages
 
-You can use the `clear_other_messages` function to clear all other midi messages for a chord type or a track type, or to filter the clearing by midi message type.  
-If you just want to clear all other midi messages for a chord type or a piece type, you can just clear the list of their `other_messages` attributes, or reassign them to an empty list.
+You can use the `clear_other_messages` function to clear all other MIDI messages for a chord type or a track type, or to filter the clearing by MIDI message type.  
+If you just want to clear all other MIDI messages for a chord type or a piece type, you can just clear the list of their `other_messages` attributes, or reassign them to an empty list.
 
 ```python
-# Both of these methods can completely empty other midi messages for a chord type or a piece type
+# Both of these methods can completely empty other MIDI messages for a chord type or a piece type
 a.other_messages.clear()
 a.other_messages = []
 
-a.clear_other_messages() # Clear all other midi messages
-a.clear_other_messages(program_change) # clear other midi messages of type program_change
+a.clear_other_messages() # Clear all other MIDI messages
+a.clear_other_messages(program_change) # clear other MIDI messages of type program_change
 
 # When a is a piece type, similar to the clear_program_change function, there is an apply_tracks argument
 # The usage is similar, and the default value is True
@@ -353,13 +360,13 @@ a.clear_other_messages(program_change) # clear other midi messages of type progr
 
 ## Quickly change the instruments of tracks of the piece type
 
-You can use the `change_instruments` function of a track type to quickly change the instruments of each track of the track type as a whole or the instruments of a single track without having to modify the `instruments_list` and `instruments_numbers` properties to make changes to the instruments of the track. You can pass in the instrument name or the midi number of the instrument, and you can do the replacement of instruments for all tracks as a whole, or specify the replacement of instruments for a particular track. Note: If you want to change the instrument of a track by modifying the attributes, you have to change the midi numbers in `instruments_numbers`, because they are the real valid messages when writing to the midi file, and changes to `instruments_list` only affect the instrument names when the track type is displayed.
+You can use the `change_instruments` function of a track type to quickly change the instruments of each track of the track type as a whole or the instruments of a single track without having to modify the `instruments_list` and `instruments_numbers` properties to make changes to the instruments of the track. You can pass in the instrument name or the MIDI number of the instrument, and you can do the replacement of instruments for all tracks as a whole, or specify the replacement of instruments for a particular track. Note: If you want to change the instrument of a track by modifying the attributes, you have to change the MIDI numbers in `instruments_numbers`, because they are the real valid messages when writing to the MIDI file, and changes to `instruments_list` only affect the instrument names when the track type is displayed.
 
 ```python
 change_instruments(instruments_list, ind=None)
 
-# instruments_list: list of instruments (instrument substitution for all tracks) or individual instruments, either by instrument name or midi number.
-# General MIDI instrument name and midi number correspondence can be seen by printing the variable 'instruments' or 'reverse_instruments'
+# instruments_list: list of instruments (instrument substitution for all tracks) or individual instruments, either by instrument name or MIDI number.
+# General MIDI instrument name and MIDI number correspondence can be seen by printing the variable 'instruments' or 'reverse_instruments'
 
 # ind: If None, then the whole instrument of the track of the type of music is replaced, and the instrument_list must be a list or a tuple.
 # If it is an integer, then the instrument of the track with the corresponding index is replaced, the index starts from 0
@@ -381,7 +388,7 @@ track 2 | instrument: Orchestral Harp | start time: 0 | [D4, F#4, A4] with inter
 # Or you can write
 piece1.change_instruments(['Bright Acoustic Piano', 'Orchestral Harp'])
 
-piece1.change_instruments(5, 0) # Change the instrument on track 1 to the midi number 5
+piece1.change_instruments(5, 0) # Change the instrument on track 1 to the MIDI number 5
 >>> piece1
 [piece] 
 BPM: 120
