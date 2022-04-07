@@ -70,7 +70,7 @@
 - [Adjust the notes of the current chord type to a place closer to the notes of another chord type](#Adjust-the-notes-of-the-current-chord-type-to-a-place-closer-to-the-notes-of-another-chord-type)
 - [Make arpeggios quickly](#Make-arpeggios-quickly)
 - [Reset the overall octave of chord type](#Reset-the-overall-octave-of-chord-type)
-- [Construct chord types with other midi messages](#Construct-chord-types-with-other-midi-messages)
+- [Construct chord types with other MIDI messages](#Construct-chord-types-with-other-MIDI-messages)
 - [Write chord types by polyphony](#Write-chord-types-by-polyphony)
 - [Concatenate chord types in a list](#Concatenate-chord-types-in-a-list)
 - [Distribute multiple notes evenly in proportion to their length to the specified bar length](#Distribute-multiple-notes-evenly-in-proportion-to-their-length-to-the-specified-bar-length)
@@ -1414,7 +1414,7 @@ If we want to extract a slice of a chord type from bar 6 to bar 8, we can use th
 ```python
 cut(ind1=0, ind2=None, start_time=0)
 # ind1, ind2: the range of the number of bars to extract, ind2 if not set, then extract to the end, ind1 default value is 0, that is, from the beginning of bar 0 to extract.
-# start_time: When reading a midi file, the notes of a midi channel will have their own start time, which can be set here as a chord type delay, the unit here is bars
+# start_time: When reading a MIDI file, the notes of a MIDI channel will have their own start time, which can be set here as a chord type delay, the unit here is bars
 # The cut function returns a new chord type with a slice in the range of the specified number of bars
 a.cut(6, 8)
 # Extracts the part of the chord type a from the 6th bar to the 8th bar (from the beginning of the 6th bar to the beginning of the 8th bar)
@@ -1492,16 +1492,16 @@ a = a.standard_notation()
 
 ## Re-quantize the chord type with note length and note interval according to the tempo change inside
 
-For example, now we have a chord type that holds a piece with some tempo types (tempo change types), i.e. different parts of a piece will have different tempos. If we want to unify the tempo of the whole piece, but still want to keep the different tempos of the previous parts, then we need to re-quantize the different tempos of each part in proportion to the tempo we want to unify If we want to unify the tempo of the whole piece, but still want to keep the different tempo of the previous parts, then we need to recalculate the note length and note spacing of each part in proportion to the different tempo of each part relative to the desired unified tempo. In some classical music midi files, there are many complex, frequent, fast and subtle tempo changes, and unifying the tempo of the whole piece can facilitate the music theory processing afterwards, because unifying the tempo is equivalent to recalculating the note lengths and note intervals of each part to the actual equivalent of the relatively unified tempo. The note lengths and note intervals of each tempo are recalculated to their actual equivalents, which facilitates algorithmic processing during the analysis of the music theory (since there is no need to consider the actual playing time changes due to tempo changes in each part)
+For example, now we have a chord type that holds a piece with some tempo types (tempo change types), i.e. different parts of a piece will have different tempos. If we want to unify the tempo of the whole piece, but still want to keep the different tempos of the previous parts, then we need to re-quantize the different tempos of each part in proportion to the tempo we want to unify If we want to unify the tempo of the whole piece, but still want to keep the different tempo of the previous parts, then we need to recalculate the note length and note spacing of each part in proportion to the different tempo of each part relative to the desired unified tempo. In some classical music MIDI files, there are many complex, frequent, fast and subtle tempo changes, and unifying the tempo of the whole piece can facilitate the music theory processing afterwards, because unifying the tempo is equivalent to recalculating the note lengths and note intervals of each part to the actual equivalent of the relatively unified tempo. The note lengths and note intervals of each tempo are recalculated to their actual equivalents, which facilitates algorithmic processing during the analysis of the music theory (since there is no need to consider the actual playing time changes due to tempo changes in each part)
 
 ```python
 # Use the built-in function normalize_tempo to re-quantize notes according to the tempo change type stored in a chord type.
 # The normalize_tempo function supports both chord types (chord types) and piece types (piece types)
-a = read('example.mid') # a is the piece type converted to after reading the midi file example.mid
+a = read('example.mid') # a is the piece type converted to after reading the MIDI file example.mid
 a.normalize_tempo() # parameter bpm, default value is None, if bpm is None, use the tempo parameter that comes with the piece type
 a.normalize_tempo(100) # set bpm to 100, unify bpm to 100 for the whole piece, re-quantize each part of the notes
 
-bpm, b, start_time = read('example.mid').merge() # b is the chord type after reading the midi file example.mid and merging all the tracks
+bpm, b, start_time = read('example.mid').merge() # b is the chord type after reading the MIDI file example.mid and merging all the tracks
 b.normalize_tempo(bpm=100, start_time=0) # The bpm parameter is the tempo you want to normalize, and the start_time parameter is the time in bars when the chord type starts playing, the default is 0
 # Here we unify the speed of the chord type b to 100 BPM
 ```
@@ -1687,10 +1687,10 @@ b = a.filter(lambda s: 20 <= s.volume <80, action=lambda s: s.setvolume(50), act
 
 ## Filter the notes within the specified pitch range of the chord type
 
-You can use the `pitch_filter` function of the chord type to filter the notes within the specified pitch range of the chord type. This function is very important in many occasions, such as when you read a midi file,
-It is necessary to map the notes of the midi file to a piano in the software for display. Generally speaking, the piano has 88 keys and the pitch range is A0 ~ C8, but the midi file can store notes that exceed this pitch range.
-It may be lower than A0 or higher than C8, so we need to limit the pitch of the notes of the read midi file to between A0 and C8, and the notes that do not belong to this range need to be removed. This function can do this,
-And it will recalculate the interval of all the notes after filtering, so it will not affect the position of the notes when outputting to midi files again. The more generalized `filter` function also recalculates the interval of all notes.
+You can use the `pitch_filter` function of the chord type to filter the notes within the specified pitch range of the chord type. This function is very important in many occasions, such as when you read a MIDI file,
+It is necessary to map the notes of the MIDI file to a piano in the software for display. Generally speaking, the piano has 88 keys and the pitch range is A0 ~ C8, but the MIDI file can store notes that exceed this pitch range.
+It may be lower than A0 or higher than C8, so we need to limit the pitch of the notes of the read MIDI file to between A0 and C8, and the notes that do not belong to this range need to be removed. This function can do this,
+And it will recalculate the interval of all the notes after filtering, so it will not affect the position of the notes when outputting to MIDI files again. The more generalized `filter` function also recalculates the interval of all notes.
 
 ```python
 pitch_filter(self, x='A0', y='C8')
@@ -1901,9 +1901,9 @@ b = a.reset_octave(3)
 [C3, E3, G3, B3] with interval [0, 0, 0, 0]
 ```
 
-## Construct chord types with other midi messages
+## Construct chord types with other MIDI messages
 
-Generally, you can pass in the `other_messages` attribute to add other midi messages when building a chord type, but if you want to add other midi messages after the chord type is built, you can either set the `other_messages` attribute of the chord type directly, or you can use the chord type's `with_other _messages` function to get a new chord type with additional midi messages. Note that `other_messages` is a list of other midi messages.
+Generally, you can pass in the `other_messages` attribute to add other MIDI messages when building a chord type, but if you want to add other MIDI messages after the chord type is built, you can either set the `other_messages` attribute of the chord type directly, or you can use the chord type's `with_other _messages` function to get a new chord type with additional MIDI messages. Note that `other_messages` is a list of other MIDI messages.
 
 ```python
 a = C('Cmaj7')
