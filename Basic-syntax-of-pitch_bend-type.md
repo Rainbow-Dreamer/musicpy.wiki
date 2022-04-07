@@ -11,7 +11,7 @@ When constructing the pitch_bend type, three different units can be selected usi
 
 * semitone (any integer, decimal or fraction between -2 and 2, not including -2 and 2 itself)
 * cent (1 semitone = 100 cents, any integer, decimal or fraction between -200 and 200, not including -200 and 200 itself, cent is the default unit)
-* midi pitch bend value (any integer between -8192 and 8192, not including -8192 and 8192 itself)
+* MIDI pitch bend value (any integer between -8192 and 8192, not including -8192 and 8192 itself)
 
 ### The composition of pitch_bend type
 
@@ -21,7 +21,7 @@ pitch_bend(value, start_time=None, mode='cents', channel=None, track=None)
 
 - value: the amount of pitch change of the note
 - start_time: the position of the pitch change of the note in bars, if not set, the exact position of the pitch_bend type inserted into the chord type
-- mode: mode == 'cents' selects cents as unit, default value, mode selects cents as unit if not set; mode == 'semitones' selects semitones as the unit; mode == 'values' selects midi pitch bend values as the unit
+- mode: mode == 'cents' selects cents as unit, default value, mode selects cents as unit if not set; mode == 'semitones' selects semitones as the unit; mode == 'values' selects MIDI pitch bend values as the unit
 - channel: MIDI channel number
 - track: MIDI track number
 
