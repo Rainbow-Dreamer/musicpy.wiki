@@ -10,6 +10,7 @@
 - [Note types have a new music theory function that allows you to add chord names to get chord types](#Note-types-have-a-new-music-theory-function-that-allows-you-to-add-chord-names-to-get-chord-types)
 - [Note type adds the function of generating chords according to the interval relationship](#Note-type-adds-the-function-of-generating-chords-according-to-the-interval-relationship)
 - [Usage of dotted notes](#Usage-of-dotted-notes)
+- [Reset note pitch](#Reset-note-pitch)
 
 
 
@@ -217,4 +218,30 @@ a = chord('C5[.8.;.] , D5[.8;.] , E5[.8.;.] , F5[.8;.]')
 a = translate('C5[.8.;.] , D5[.8;.] , E5[.8.;.] , F5[.8;.]') # Same as above, using the translate function
 
 a = drum('0[.8.;.] , 1, 2[.8.;.] , 1') # Same as above, drum type
+```
+
+## Reset note pitch
+
+You can use `reset_pitch` function of the note type to reset the note name of a note type, while the octave remain unchanged, `reset_octave` function to reset the octave of a note type, while the note name remain unchanged, `reset_name` function to reset the note name along with the octave by a note name string like `C5`. All of these functions return a new note instance with the new note pitch, while other attributes remain unchanged.
+
+```python
+a = N('C5', duration=2)
+
+b = a.reset_name('A5')
+
+>>> b
+A5
+
+>>> b.duration
+2
+
+c = a.reset_pitch('E')
+
+>>> c
+E5
+
+d = a.reset_octave(3)
+
+>>> d
+C3
 ```
