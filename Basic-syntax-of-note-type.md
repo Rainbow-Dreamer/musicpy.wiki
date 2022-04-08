@@ -222,7 +222,7 @@ a = drum('0[.8.;.] , 1, 2[.8.;.] , 1') # Same as above, drum type
 
 ## Reset note pitch
 
-You can use `reset_pitch` function of the note type to reset the note name of a note type, while the octave remain unchanged, `reset_octave` function to reset the octave of a note type, while the note name remain unchanged, `reset_name` function to reset the note name along with the octave by a note name string like `C5`. All of these functions return a new note instance with the new note pitch, while other attributes remain unchanged.
+You can use `reset_pitch` function of the note type to reset the note name of a note type, while the octave remains unchanged, `reset_octave` function to reset the octave of a note type, while the note name remains unchanged, `reset_name` function to reset the note name along with the octave by a note name string like `C5`. All of these functions return a new note instance with the new note pitch, while other attributes remain unchanged.
 
 ```python
 a = N('C5', duration=2)
