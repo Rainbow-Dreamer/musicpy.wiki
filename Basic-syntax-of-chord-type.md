@@ -77,6 +77,7 @@
 - [Use translate function to write chord types according to drum syntax](#Use-translate-function-to-write-chord-types-according-to-drum-syntax)
 - [Reset the overall pitch of chord types](#Reset-the-overall-pitch-of-chord-types)
 - [Chord type extracts notes from the index list to form a new chord type](#Chord-type-extracts-notes-from-the-index-list-to-form-a-new-chord-type)
+- [Replace notes and chords in a chord type](#Replace-notes-and-chords-in-a-chord-type)
 
 
 
@@ -2051,4 +2052,49 @@ When you have picked some notes from the chord type by index and want to take th
 pick(indlist)
 
 # indlist: a list of the indices of the notes
+```
+
+## Replace notes and chords in a chord type
+
+To replace a note in a chord type with index, you can simply write `a[index] = new_note`, where `a` is a chord type.
+
+To replace a chord in a chord type, which is to replace multiple notes in a chord type, you can use `replace_chord` function of the chord type to replace the notes between 2 indices.
+
+```python
+replace_chord(ind1, ind2=None, value=None, mode=0)
+
+# ind1: the start index
+
+# ind2: the end index, if set to None, then it will be calculated as `ind1 + len(value)`
+
+# value: the chord to replace, could be a chord type or any data structures that `chord` function could parse
+
+# mode: if set to 0, the notes and intervals between ind1 and ind2 will be replaced by the notes and intervals of the new chord type,
+# if set to 1, only the note pitch will be replaced, other attributes of the notes between ind1 and ind2 and the intervals remain unchanged
+
+a = chord('C5, D5, E5, F5, G5, A5, B5', interval=1/8)
+
+>>> a
+[C5, D5, E5, F5, G5, A5, B5] with interval [0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125]
+
+a.replace_chord(ind1=1, value=C('A', duration=2))
+
+>>> a
+[C5, A4, C#5, E5, G5, A5, B5] with interval [0.125, 0, 0, 0, 0.125, 0.125, 0.125]
+
+>>> a.get_duration()
+[0.25, 2, 2, 2, 0.25, 0.25, 0.25]
+
+b = chord('C5, D5, E5, F5, G5, A5, B5', interval=1/8)
+
+>>> b
+[C5, D5, E5, F5, G5, A5, B5] with interval [0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125]
+
+b.replace_chord(ind1=1, value=C('A'), mode=1)
+
+>>> b
+[C5, A4, C#5, E5, G5, A5, B5] with interval [0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125]
+
+>>> b.get_duration()
+[0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25]
 ```
