@@ -368,7 +368,7 @@ Let say you have already written a function called `delay` which takes a pydub A
 
 The parameters of the `delay` function are `interval`, `unit`, with default values of 0.5 (in seconds) and 6.
 
-So now you if you want to make an effect instance called `delay_effect` with the effect name `delay`, you can write:
+So now if you want to make an effect instance called `delay_effect` with the effect name `delay`, you can write:
 
 ```python
 delay_effect = effect(delay, 'delay')
