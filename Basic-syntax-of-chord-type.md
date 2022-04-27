@@ -1577,21 +1577,22 @@ print(chord_progression_example)
 
 ## View information about the musical analysis of a chord type
 
-Using the built-in function `info` for chord types, you can view the chord type, root note, and chord peculiarities (root position, inversion, polychord, etc.) of a chord type's notes.
+Using the built-in function `info` for chord types, you can view the chord type, root note, and chord peculiarities (root position, inversion, polychord, etc.) of a chord type's notes, as well as omitted notes, altered notes, chord voicings, non-chord bass note if it has.
 
 ```python
 print(chord('A,C,F').info())
 >>> chord name: Fmajor/A
+    chord name: Fmajor/A
     root position: Fmajor
     root: F
     chord speciality: inverted chord
-    inversion: 1st inversion
+    inversion: 1 inversion
 
-print(C('Am7').info())
->>> chord name: Am7
-    root position: Am7
-    root: A
-    chord speciality: root position
+# you can set `get_dict=True` to get a chord info dictionary,
+# the `other` key contains another dictionary which contains the info of
+# omitted notes, altered notes, non-chord bass note and voicings
+print(C('Cmaj9,omit3').info(get_dict=True))
+>>> {'chord name': 'Cmaj9 omit 3', 'root position': 'Cmaj9', 'root': 'C', 'chord speciality': 'root position', 'inversion': None, 'other': {'omit': [3], 'altered': None, 'non-chord bass note': None, 'voicing': None}}
 ```
 
 ## Getting a chord type for a sus
