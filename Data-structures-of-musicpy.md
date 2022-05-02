@@ -70,6 +70,8 @@ Because of this basic property of pitch number, the note class itself is equival
 
 This should be the most important class. In musicpy, a chord class is defined as "a set of notes", which is perhaps more general than the definition of a chord in music theory. This definition is perhaps more general than the definition of chords in music theory, because a complete piece of music can fit into a chord class, and it does in this library.
 
+You can use the chord type to represent a chord, and also a melody, or the combination of both.
+
 To initialize a chord instance, you just need to give a list of notes. You can also set the duration (the length of all notes), the interval (the interval between notes, expressed as a list). One of the more user-friendly things here is that you don't need to initialize the note list with the note class first. Instead, you can just write the names of the notes (strings).
 
 For example:
@@ -92,6 +94,20 @@ This C major seventh chord is represented as follows.
 
 ```python
 [C5, E5, G5, B5] with interval [0, 0, 0, 0]
+```
+
+If you want to create a melody in musicpy, the logic is the same as creating a chord, here is an example
+
+```python
+melody = chord('C5, C5, G5, G5, A5, A5, G5, F5, F5, E5, E5, D5, D5, C5',
+                duration=[1/8, 1/8, 1/8, 1/8, 1/8, 1/8, 1/4, 1/8, 1/8, 1/8, 1/8, 1/8, 1/8, 1/4],
+                interval=[1/8, 1/8, 1/8, 1/8, 1/8, 1/8, 1/4, 1/8, 1/8, 1/8, 1/8, 1/8, 1/8, 1/4])
+```
+
+You can play this melody, for example, at 80 BPM
+
+```python
+play(melody, bpm=80)
 ```
 
 ### The composition of chord type
