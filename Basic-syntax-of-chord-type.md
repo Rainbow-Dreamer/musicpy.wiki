@@ -1585,6 +1585,7 @@ print(chord('A,C,F').info())
     chord name: Fmajor/A
     root position: Fmajor
     root: F
+    chord type: major
     chord speciality: inverted chord
     inversion: 1 inversion
 
@@ -1592,7 +1593,7 @@ print(chord('A,C,F').info())
 # the `other` key contains another dictionary which contains the info of
 # omitted notes, altered notes, non-chord bass note and voicings
 print(C('Cmaj9,omit3').info(get_dict=True))
->>> {'chord name': 'Cmaj9 omit 3', 'root position': 'Cmaj9', 'root': 'C', 'chord speciality': 'root position', 'inversion': None, 'other': {'omit': [3], 'altered': None, 'non-chord bass note': None, 'voicing': None}}
+>>> {'chord name': 'Cmaj9 omit 3', 'root position': 'Cmaj9', 'root': 'C', 'chord type': 'maj9', 'chord speciality': 'root position', 'inversion': None, 'other': {'omit': [3], 'altered': None, 'non-chord bass note': None, 'voicing': None}}
 ```
 
 ## Getting a chord type for a sus
