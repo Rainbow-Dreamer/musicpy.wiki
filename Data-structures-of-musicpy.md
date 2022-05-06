@@ -187,9 +187,7 @@ The scaleTypes in database.py are all musicpy's own scales, but users can also c
 scale(start=None,
       mode=None,
       interval=None,
-      name=None,
-      notels=None,
-      pitch=4)
+      notes=None)
 ```
 
 - start: The main note of the scale (start note), which is a note class
@@ -198,11 +196,7 @@ scale(start=None,
 
 - interval: The interval of a scale, 1 for a seminote, 2 for a whole note, 3 for an increasing second, and so on, in the form of a list, e.g. the interval of a major scale is [2,2,1,2,2,2,1].
 
-- name: is used as the name of the scale when the interval is entered directly instead of the mode to build the scale
-
-- notels: The list of notes, see the list of notes in the chord class, a scale itself is a definite set of notes, so notels is all the notes in a scale class
-
-- pitch: When the start (the main note of the scale) has only the name of the note and no octave when building the scale, pitch is used as the octave of the main note of the scale, the default value is 4.
+- notes: The list of notes, see the list of notes in the chord class, a scale itself is a definite set of notes, so notels is all the notes in a scale class
 
 The built-in methods of the scale class are rich in musical logic functions, such as harmonic functions, tonic chord, dominant chord, subdominant chord, secondary dominant chord of a degree, and so on. Extraction of natural triads and natural seventh chords from the scale in a certain number of steps, modulation in a circle of fifths in a certain number of steps in clockwise or counterclockwise direction, relative key, parallel key, negative harmony (mirror harmony), chord progression extraction by step, modulation to a specified key, derivation of the key from a degree of the note and get the standardized note name notation (the sharp and flat notation of the note names in each key), etc. I will explain the details in the section on basic syntax and how to use it.
 
