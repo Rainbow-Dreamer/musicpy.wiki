@@ -139,7 +139,7 @@ chord(notes,
 This class can represent a specific scale. Using this class you can quickly build a scale according to the interval of the notes, for example, the arrangement of the major notes is whole whole half whole whole whole half (whole for whole step, half for half step), so if you want to build a C major scale, you can write
 
 ```python
-scale('C5', interval = [2, 2, 1, 2, 2, 2, 2, 1], name='major')
+scale('C5', interval=[2, 2, 1, 2, 2, 2, 2, 1], name='major')
 ```
 
 This gives us the C major scale with C5 as the root note, expressed as follows
