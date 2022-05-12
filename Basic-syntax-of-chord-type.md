@@ -2043,7 +2043,7 @@ b = translate('C5[.8;.] (3), D5[.16;.] (2), E5[.8;.] , {2}')
 
 c = translate('C5, E5, G5')
 
->> c
+>>> c
 [C5, E5, G5] with interval [0, 0, 0]
 ```
 
