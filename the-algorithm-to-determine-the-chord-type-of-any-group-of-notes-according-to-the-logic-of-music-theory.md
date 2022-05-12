@@ -55,15 +55,15 @@ For example `Cmaj7`, `Cmaj9(omit 3)`, `Em/G`
 ```python
 # These examples are all correct, they all perform a musical logic analysis on the group of notes A5, C5, E5, G5, and return the chord type (including the root note's name) for the group of notes.
 
-detect(chord(['A5', 'C5', 'E5', 'G5']))
-detect(chord('A, C, E, G'))
-detect([N('A5'), N('C5'), N('E5'), N('G5')])
-detect([N('A'), N('C'), N('E'), N('G')])
-detect(['A5', 'C5', 'E5', 'G5'])
-detect(['A', 'C', 'E', 'G'])
-detect('A5, C5, E5, G5')
-detect('A, C, E, G')
->> Am7
+>>> detect(chord(['A5', 'C5', 'E5', 'G5']))
+>>> detect(chord('A, C, E, G'))
+>>> detect([N('A5'), N('C5'), N('E5'), N('G5')])
+>>> detect([N('A'), N('C'), N('E'), N('G')])
+>>> detect(['A5', 'C5', 'E5', 'G5'])
+>>> detect(['A', 'C', 'E', 'G'])
+>>> detect('A5, C5, E5, G5')
+>>> detect('A, C, E, G')
+Am7
 ```
 
 When the algorithm first receives a set of notes, it first normalizes the chords formed by this set of notes. This is a unique concept in musicpy's music theory system, please go to the chapter on basic syntax for the exact definition, which simply means removing all notes with repeated names (octave equivalents), and then adjusting the number of octaves of all notes without affecting their order. This is done so that the lowest note is within 15 degrees of the highest note. The key point of the standardization is that the two groups of notes before and after the standardization are actually equivalent chords, because we just remove the octave equivalents and make the group more concentrated without affecting the note order, with the benefit that the algorithm can analyze the chord types of the group of notes in a more fluid musical logic.
