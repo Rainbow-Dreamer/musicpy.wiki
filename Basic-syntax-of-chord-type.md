@@ -1387,9 +1387,9 @@ guitar_chord(frets,
 # detect_args: parameters to determine the specific type of chord, i.e. parameters of the detect function, set by keyword parameters
 
 # For example, if a standard guitar C major triad in the first three frets is 3 frets on the 5th string, 2 frets on the 4th string, 3 frets on the 3rd string, 1 frets on the 2nd string, and 1 frets on the 1st string, then you can write
->> guitar_chord([None, 3, 2, 0, 1, 0], True)
+>>> guitar_chord([None, 3, 2, 0, 1, 0], True)
 [C3, E3, G3, C4, E4] with interval [0, 0, 0, 0, 0, 0]
->> guitar_chord([None, 3, 2, 0, 1, 0])
+>>> guitar_chord([None, 3, 2, 0, 1, 0])
 'Cmajor'
 ```
 
@@ -1405,7 +1405,8 @@ a = C('Cmaj7') | C('Dm7') | C('E9sus') | C('Amaj9', 3)
 eval_time(bpm, ind1=None, ind2=None, mode='seconds', start_time=0)
 # bpm: the specified speed BPM
 # ind1, ind2: select the bar interval, 0 as the first bar, if not set then default to the whole song
-# mode: you can choose 'seconds' to return the format of seconds, or 'hms' to return the format of hours, minutes, seconds time
+# mode: you can choose 'seconds' to return the string of time in seconds, or 'hms' to return the string of time in hours, minutes, seconds,
+# or 'number' to return the float of time in seconds
 ```
 
 ## Slicing chord types by range of bars
@@ -1484,10 +1485,10 @@ a.most_appear()
 # convert all the notes with a falling sign to the equivalent of the notes with a rising sign in pitch
 # that is, C5, D#5, G5, A#5, D#6, A#6, F5, then we can write
 a = chord('C5, Eb5, G5, A#5, D#6, Bb6, F5')
->> print(a)
+>>> print(a)
 [C5, Eb5, G5, A#5, D#6, Bb6, F5] with interval [0, 0, 0, 0, 0, 0, 0, 0]
 a = a.standard_notation()
->> print(a)
+>>> print(a)
 [C5, D#5, G5, A#5, D#6, A#6, F5] with interval [0, 0, 0, 0, 0, 0, 0, 0, 0]
 ```
 
@@ -1520,11 +1521,11 @@ count_bars(ind1, ind2, bars_range=True)
 # False returns the length of the bars elapsed between the two indices, the value is a numeric value
 a = chord('A5, B5, C6, G5, G#5, ...') % (duration, interval) # chord a has 100 notes
 bar_length = a.count_bars(2, 10)
-print(bar_length)
->>> [1.5, 7.5]
+>>> print(bar_length)
+[1.5, 7.5]
 bar_length = a.count_bars(2, 10, False)
-print(bar_length)
->>> 6
+>>> print(bar_length)
+6
 # The values here are for example only
 ```
 
@@ -1539,12 +1540,12 @@ split(return_type, get_time=False, sort=False)
 # get_time is True to calculate the start time for a tempo type or a pitch_bend type that does not have a specified start time, and to specify the start time.
 # sort is True to sort the tempo types or pitch_bend types in order of their start times.
 a = chord(['A5', 'B5', 'C5', tempo(150), 'D5', pitch_bend(50), 'E5', 'F5', tempo(170)])
-print(a.split(tempo))
->>> [tempo change to 150, tempo change to 170] with interval [0, 0]
-print(a.split(pitch_bend))
->>> [pitch bend up by 50.0 cents] with interval [0]
-print(a.split(note))
->>> [A5, B5, C5, D5, E5, F5] with interval [0, 0, 0, 0, 0, 0, 0]
+>>> print(a.split(tempo))
+[tempo change to 150, tempo change to 170] with interval [0, 0]
+>>> print(a.split(pitch_bend))
+[pitch bend up by 50.0 cents] with interval [0]
+>>> print(a.split(note))
+[A5, B5, C5, D5, E5, F5] with interval [0, 0, 0, 0, 0, 0, 0]
 # The chord type returned is the set of music types you want to extract and can be used as a list.
 ```
 
@@ -1569,8 +1570,8 @@ merge: if True, returns the chord type after merging all chords in the chord pro
 chord_progression_example = chord_progression(['F', 'G', 'Am', 'Em'])
 chord_progression_example = chord_progression([('F',4), ('G',4), ('C',5), ('Am',4)])
 chord_progression_example = chord_progression([C('F')^2, C('G')^2, C('Am')^2, C('Em')^2])
-print(chord_progression_example)
->>> [F4, C5, A5, G4, D5, B5, A4, E5, C6, E4, B4, G5] with interval [0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0, 0, 0.25, 0, 0, 0, 0]
+>>> print(chord_progression_example)
+[F4, C5, A5, G4, D5, B5, A4, E5, C6, E4, B4, G5] with interval [0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0, 0, 0.25, 0, 0, 0, 0]
 # If there is a higher requirement for the arrangement of the notes of each chord (such as inversion or playing in a certain pattern of note arrangement, etc.), it is recommended to pass in the chord type, and the chord type can also be written directly to the melody.
 # If it is a string it is limited to the range that the C function can parse.
 ```
