@@ -1577,23 +1577,35 @@ print(chord_progression_example)
 
 ## View information about the musical analysis of a chord type
 
-Using the built-in function `info` for chord types, you can view the chord type, root note, and chord peculiarities (root position, inversion, polychord, etc.) of a chord type's notes, as well as omitted notes, altered notes, chord voicings, non-chord bass note if it has.
+Using the built-in function `info` for chord types, you can view the chord type, root note, and chord peculiarities (root position, inversion, polychord, etc.) of a chord type's notes, as well as omitted notes, altered notes, chord voicings, non-chord bass note if it has. If the chord instance does not contain a chord, which means it contains only a note or interval, the info will show the note name or interval name.
 
 ```python
-print(chord('A,C,F').info())
->>> chord name: Fmajor/A
-    chord name: Fmajor/A
-    root position: Fmajor
-    root: F
-    chord type: major
-    chord speciality: inverted chord
-    inversion: 1 inversion
+>>> print(chord('A,C,F').info())
+chord name: Fmajor/A
+root position: Fmajor
+root: F
+chord type: major
+chord speciality: inverted chord
+inversion: 1 inversion
+
+>>> print(chord('A').info())
+note name: A4
+
+>>> print(chord('C,E').info())
+interval name: major third
+root: C4
 
 # you can set `get_dict=True` to get a chord info dictionary,
 # the `other` key contains another dictionary which contains the info of
 # omitted notes, altered notes, non-chord bass note and voicings
-print(C('Cmaj9,omit3').info(get_dict=True))
->>> {'chord name': 'Cmaj9 omit 3', 'root position': 'Cmaj9', 'root': 'C', 'chord type': 'maj9', 'chord speciality': 'root position', 'inversion': None, 'other': {'omit': [3], 'altered': None, 'non-chord bass note': None, 'voicing': None}}
+>>> print(C('Cmaj9,omit3').info(get_dict=True))
+{'chord name': 'Cmaj9 omit 3', 'root position': 'Cmaj9', 'root': 'C', 'chord type': 'maj9', 'chord speciality': 'root position', 'inversion': None, 'other': {'omit': [3], 'altered': None, 'non-chord bass note': None, 'voicing': None}, 'type': 'chord'}
+
+>>> print(chord('A').info(get_dict=True))
+{'note name': 'A4', 'type': 'note'}
+
+>>> print(chord('C,E').info(get_dict=True))
+{'interval name': 'major third', 'root': 'C4', 'type': 'interval'}
 ```
 
 ## Getting a chord type for a sus
@@ -1617,11 +1629,11 @@ These two symbols are used to play a chord type simultaneously or sequentially w
 
 ```python
 a1 = chord('C, E, G')
-print(a1 & (3, 1/8)) # Play the chord type a1 3 times, each time with 1/8 more bars of delay than the beginning
->>> [C4, E4, G4, C4, E4, G4, C4, E4, G4] with interval [0, 0, 0.125, 0.0, 0.0, 0.0, 0.125, 0.0, 0.0, 0.0, 0.25]
+>>> print(a1 & (3, 1/8)) # Play the chord type a1 3 times, each time with 1/8 more bars of delay than the beginning
+[C4, E4, G4, C4, E4, G4, C4, E4, G4] with interval [0, 0, 0.125, 0.0, 0.0, 0.0, 0.125, 0.0, 0.0, 0.0, 0.25]
 
-print(a1 | (3, 1/8)) plays the chord type a1 3 times, each time after the other, but with an interval of 1/8 of a bar first
->>> [C4, E4, G4, C4, E4, G4, C4, E4, G4] with interval [0, 0, 0.375, 0, 0, 0, 0.375, 0, 0, 0, 0]
+>>> print(a1 | (3, 1/8)) plays the chord type a1 3 times, each time after the other, but with an interval of 1/8 of a bar first
+[C4, E4, G4, C4, E4, G4, C4, E4, G4] with interval [0, 0, 0.375, 0, 0, 0, 0.375, 0, 0, 0, 0]
 ```
 
 ## Input chord name parsing with new add and sus syntax
@@ -1633,17 +1645,17 @@ You can also use the C function to input the chord name and then input advanced 
 The syntax of add and sus has been added, so that by entering `addN` you can add a certain number of degrees from the lowest note, and by entering `susN` you can get the previous chord type sus2 or sus4 chords.
 
 ```python
-print(C('C,add9'))
->>> [C4, E4, G4, D5] with interval [0, 0, 0, 0]
+>>> print(C('C,add9'))
+[C4, E4, G4, D5] with interval [0, 0, 0, 0]
 
-print(C('Cm7,add11'))
->>> [C4, D#4, G4, A#4, F5] with interval [0, 0, 0, 0, 0, 0]
+>>> print(C('Cm7,add11'))
+[C4, D#4, G4, A#4, F5] with interval [0, 0, 0, 0, 0, 0]
 
-print(C(Cmaj7,sus4))
->>> [C4, F4, G4, B4] with interval [0, 0, 0, 0, 0]
+>>> print(C(Cmaj7,sus4))
+[C4, F4, G4, B4] with interval [0, 0, 0, 0, 0]
 
-print(C('Bb9,sus'))
->>> [Bb4, D#5, F5, G#5, C6] with interval [0, 0, 0, 0, 0, 0]
+>>> print(C('Bb9,sus'))
+[Bb4, D#5, F5, G#5, C6] with interval [0, 0, 0, 0, 0, 0]
 ```
 
 ## Unify accidentals of chord type
