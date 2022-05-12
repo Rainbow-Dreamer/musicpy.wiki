@@ -301,31 +301,31 @@ a.pitch_inversion().retrograde()
 If we want to see if a note or chord is contained within a scale, we can use the `in` keyword to determine whether a string indicating the name of a note (with or without the pitch), note type or chord type is contained within a scale type, for example
 
 ```python
-print('A' in S('C major'))
->>> True
+>>> print('A' in S('C major'))
+True
 
-print('Ab' in S('C major'))
->>> False
+>>> print('Ab' in S('C major'))
+False
 
-print('E4' in S('C major', 5)) 
->>> True
+>>> print('E4' in S('C major', 5)) 
+True
 # The actual pitch number of the note will be ignored and True will be returned as long as the note name is in the scale, if you want to consider the pitch number,
 # you can use 'E4' in S('C major', 5).getScale()
 
-print('A#' in S('Bb major')) # If it's a homophonic allophone (under the standard of the twelve averages), it will be judged as contained and return True
->>> True
+>>> print('A#' in S('Bb major')) # If it's a homophonic allophone (under the standard of the twelve averages), it will be judged as contained and return True
+True
 
-print(N('A#') in S('Bb major'))
->>> True
+>>> print(N('A#') in S('Bb major'))
+True
 
-print(N('C5') in S('Bb major', 5))
->>> True
+>>> print(N('C5') in S('Bb major', 5))
+True
 
-print(C('Am7') in S('C major'))
->>> True
+>>> print(C('Am7') in S('C major'))
+True
 
-print(C('Em9') in S('C major'))
->>> False
+>>> print(C('Em9') in S('C major'))
+False
 ```
 
 ## Scale type extracts chords according to scale degrees expressed using Roman numerals
