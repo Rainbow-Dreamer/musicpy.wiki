@@ -1758,7 +1758,7 @@ getchord_by_interval(start,
 [C5, E5, G5, B5] with interval [0, 0, 0, 0] # Get the C major seventh chord
 
 a = N('C5')
-a.getchord_by_interval([major_third, perfect_fifth, major_seventh]) #The note type calls this function
+>>> a.getchord_by_interval([major_third, perfect_fifth, major_seventh]) #The note type calls this function
 [C5, E5, G5, B5] with interval [0, 0, 0, 0]
 ```
 
