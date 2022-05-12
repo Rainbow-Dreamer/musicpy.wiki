@@ -242,7 +242,7 @@ a.add_pitch_bend(value, start_time=0, channel='all', track=0, mode='cents', ind=
 # ind: the position where the pitch bend messages is inserted, if start_time is set, then the position of start_time is used
 
 # View the number of MIDI channels of the piece type
->> len(a)
+>>> len(a)
 4
 
 # Add a new MIDI channel
