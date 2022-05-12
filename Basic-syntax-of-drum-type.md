@@ -208,9 +208,10 @@ drum_example = drum('0,1,2,1,0;1,0;1,2,1,{2}')
 # This is an example of a drum section with 4 monophonic drums in front, then 2 diatonic drums, then 2 monophonic drums, and finally the whole section repeated 2 times,
 # where 0,1,2 means bass drum, pedal and snare respectively, so 0;1 means bass drum and pedal playing at the same time
 play(drum_example, 150) # Play the drums at 150bpm
-print(drum_example)
->>> [drum] 
-   [C2, F#2, E2, F#2, C2, F#2, C2, F#2, E2, F#2, C2, F#2, E2, F#2, C2, F#2, C2, F#2, C2, F#2, C2, F#2, E2, F#2] with interval [0.125, 0.125, 0.125, 0.125, 0, 0.125, 0, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0, 0.125, 0, 0.125, 0.125, 0.125, 0.125]
+>>> print(drum_example)
+[drum] 
+[C2, F#2, E2, F#2, C2, F#2, C2, F#2, E2, F#2, C2, F#2, E2, F#2, C2, F#2, C2, F#2, E2, F#2] with interval [0.125, 0.125, 0.125, 0.125, 0, 0.125, 0, 
+0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0, 0.125, 0, 0.125, 0.125, 0.125]
 
 # If you use drum type as track in a piece type, you must use the notes attribute of the drum type as chord type,
 # and set the corresponding channel number to 9
