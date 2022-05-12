@@ -1614,10 +1614,10 @@ If we want to get a chord type sus4 or a variant of sus2, then we can use the bu
 
 ```python
 a1 = chord('C, E, G')
-print(a1.sus())
->>> [C4, F4, G4] with interval [0, 0, 0]
-print(a1.sus(2))
->>> [C4, D4, G4] with interval [0, 0, 0]
+>>> print(a1.sus())
+[C4, F4, G4] with interval [0, 0, 0]
+>>> print(a1.sus(2))
+[C4, D4, G4] with interval [0, 0, 0]
 # The sus function can take 2 or 4 as arguments, and sus a chord type with a 3rd for the lowest note, replacing it with a 2nd or 4th note.
 # Not only for triads, but also for more complex chords such as 7th, 9th, 11th, etc.
 ```
