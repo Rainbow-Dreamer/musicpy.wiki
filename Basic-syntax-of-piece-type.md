@@ -524,7 +524,7 @@ total(mode='all')
 # mode: If it is 'all', then return the total number of notes including pitch bend and tempo change messages of the piece instance,
 # if it is 'notes', then return the total number of notes only. The default is 'all'.
 
->>> a = P([C('C'), C('Cmaj7')])
+a = P([C('C'), C('Cmaj7')])
 >>> a.total()
 7
 ```
