@@ -148,8 +148,8 @@ Note types can be passed in as functions or generators to get chord types, e.g.
 
 ```python
 A3 = N('A3')
-print(A3('sus'))
->>> [A3, D4, E4] with interval [0, 0, 0]
+>>> print(A3('sus'))
+[A3, D4, E4] with interval [0, 0, 0]
 # Also supports inversion, polychords, and other C functions that support the syntax of parsed chord names
 ```
 
