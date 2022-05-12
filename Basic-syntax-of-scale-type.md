@@ -95,7 +95,7 @@ Since the pickchord_by_degree function can be abbreviated to a pair of parenthes
 c_major_scale = S('C major')
 # Extract the 3rd degree natural 7th chord of the C major scale
 a = c_major_scale(2, num=4)
->> print(a)
+>>> print(a)
 # Show the chord. The natural 7th chord of the 3rd degree of the C major scale is the Em7 chord
 [E4, G4, B4, D5] with interval [0, 0, 0, 0]
 ```
