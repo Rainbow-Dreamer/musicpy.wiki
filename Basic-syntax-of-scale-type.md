@@ -226,33 +226,33 @@ For example, if you type `S('D# major')` the first note is `D#`, and if you type
 For example, the sound of `S('D# major')` is `scale notes: [D#4, F4, G4, G#4, A#4, C5, D5, D#5]`,  `S('Gb major')` is `scale notes: [Gb4, G#4, A#4, B4, C#5, D#5, F5, F#5]`. This representation is intended to minimize the amount of arithmetic involved in processing note types, and to try to keep  note names have one and only one, making the arithmetic logic more concise. However, if you want to get the scale's notes according to the standard notation of note names, you can use the built-in function standard for the scale type, for example
 
 ```python
-S('Gb major').standard()
->>> ['Gb', 'Ab', 'Bb', 'Cb', 'Db', 'Eb', 'F']
-S('D# major').standard()
->>> ['D#', 'E#', 'Fx', 'G#', 'A#', 'B#', 'Cx']
-S('Eb major').standard()
->>> ['Eb', 'F', 'G', 'Ab', 'Bb', 'C', 'D']
-S('C# minor').standard()
->>> ['C#', 'D#', 'E', 'F#', 'G#', 'A', 'B']
-S('Ab minor').standard()
->>> ['Ab', 'Bb', 'Cb', 'Db', 'Eb', 'Fb', 'Gb']
-S('C minor').standard()
->>> ['C', 'D', 'Eb', 'F', 'G', 'Ab', 'Bb']
+>>> S('Gb major').standard()
+['Gb', 'Ab', 'Bb', 'Cb', 'Db', 'Eb', 'F']
+>>> S('D# major').standard()
+['D#', 'E#', 'Fx', 'G#', 'A#', 'B#', 'Cx']
+>>> S('Eb major').standard()
+['Eb', 'F', 'G', 'Ab', 'Bb', 'C', 'D']
+>>> S('C# minor').standard()
+['C#', 'D#', 'E', 'F#', 'G#', 'A', 'B']
+>>> S('Ab minor').standard()
+['Ab', 'Bb', 'Cb', 'Db', 'Eb', 'Fb', 'Gb']
+>>> S('C minor').standard()
+['C', 'D', 'Eb', 'F', 'G', 'Ab', 'Bb']
 ```
 
 There is also the relative_note function, which takes two arguments, both of which are strings that represent the sound name, and can return the name of the subsequent sound using the standard sound name notation for the preceding sound name. For example
 
 ```python
-relative_note('C', 'D')
->>> Dbb
-relative_note('A', 'A#')
->>> A♮
-relative_note('F', 'E')
->>> E#
-relative_note('B', 'C')
->>> Cb
-relative_note('G', 'F')
->>> Fx
+>>> relative_note('C', 'D')
+Dbb
+>>> relative_note('A', 'A#')
+A♮
+>>> relative_note('F', 'E')
+E#
+>>> relative_note('B', 'C')
+Cb
+>>> relative_note('G', 'F')
+Fx
 ```
 
 ## Get the negative harmony of a piece of music about a key
