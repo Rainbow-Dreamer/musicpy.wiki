@@ -1404,10 +1404,14 @@ a = C('Cmaj7') | C('Dm7') | C('E9sus') | C('Amaj9', 3)
 
 eval_time(bpm, ind1=None, ind2=None, mode='seconds', start_time=0)
 # bpm: the specified speed BPM
+
 # ind1, ind2: select the bar interval, 0 as the first bar, if not set then default to the whole song
+
 # mode: you can choose 'seconds' to return the string of time in seconds,
 # or 'hms' to return the string of time in hours, minutes, seconds,
 # or 'number' to return the float of time in seconds
+
+# start_time: the start time of the chord
 ```
 
 ## Slicing chord types by range of bars
