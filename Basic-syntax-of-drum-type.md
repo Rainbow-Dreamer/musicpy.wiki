@@ -97,7 +97,7 @@ Only the set length and volume level will be set, and only the interval of the l
 
 This batch setting can only be set at the beginning or at the end, i.e. at the position of the first drum beat or at the position of the last drum beat.  
 
-If there are parameters that you don't want to set (you want to follow the default or you want to follow each one individually), you can write `n` to indicate that you don't want to set them, write `.` to set the same value as the previous parameter. Also, the 3 arguments can be lists, in addition to numbers  
+If there are parameters that you don't want to set (you want to follow the default or you want to follow each one individually), you can write `n` to indicate that you don't want to set them, write `.` to set the same value as the previous parameter. Also, the 3 arguments can be lists, in addition to numbers.
 
 ```python
 '0,0;1,2,1,0,0;1;5,1;2,1,!1/4;1/4;1/4'
