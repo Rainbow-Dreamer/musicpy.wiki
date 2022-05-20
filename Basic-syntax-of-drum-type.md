@@ -82,7 +82,7 @@ If the 2nd parameter is the same as the 1st, then it can also be omitted by writ
 Please note that if drums are played at the same time (drums that are joined with `;`) for setting blocks, please put them after the last note
 
 ```python
- '0[1/4;.] ,1[1/4;1/2],2[1/4;1/8],1;2[1/4;1/8],0[1/4],1[1/4;1/8;80],2[1/4],1[1/4]'
+ '0[1/4;.],1[1/4;1/2],2[1/4;1/8],1;2[1/4;1/8],0[1/4],1[1/4;1/8;80],2[1/4],1[1/4]'
 ```
 
 ## Rule 6
