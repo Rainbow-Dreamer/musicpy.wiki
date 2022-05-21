@@ -1374,22 +1374,22 @@ You can use the `guitar_chord` function to get the chord type by the number of f
 
 ```python
 guitar_chord(frets,
-             return_chord=False,
+             return_chord=True,
              tuning=['E2', 'A2', 'D3', 'G3', 'B3', 'E4'],
              duration=0.25,
              interval=0,
              **detect_args)
 # frets: A list of the number of frets from the lowest to the highest note of the 6 strings of your guitar, the number of frets is an integer, if it is an empty string write 0, if it is a non-playing string write None
-# return_chord: Whether or not to return the chord type, if False it will determine what chord is played by the number of frets you pressed and return the specific chord name, default is False.
+# return_chord: Whether or not to return the chord type, if False it will determine what chord is played by the number of frets you pressed and return the specific chord name, default is True.
 # tuning: the tuning of the guitar, the default value is the standard tuning of a 6-string guitar, you can also customize the tuning of your guitar
 # duration: a list of note lengths for the type of chord returned
 # interval: A list of note intervals for the chord type
 # detect_args: parameters to determine the specific type of chord, i.e. parameters of the detect function, set by keyword parameters
 
 # For example, if a standard guitar C major triad in the first three frets is 3 frets on the 5th string, 2 frets on the 4th string, 3 frets on the 3rd string, 1 frets on the 2nd string, and 1 frets on the 1st string, then you can write
->>> guitar_chord([None, 3, 2, 0, 1, 0], True)
-[C3, E3, G3, C4, E4] with interval [0, 0, 0, 0, 0, 0]
 >>> guitar_chord([None, 3, 2, 0, 1, 0])
+[C3, E3, G3, C4, E4] with interval [0, 0, 0, 0, 0, 0]
+>>> guitar_chord([None, 3, 2, 0, 1, 0], return_chord=True)
 'Cmajor'
 ```
 
