@@ -167,7 +167,7 @@ Note that the drum type itself does not contain tempo, or tempo, or bpm, because
 
 The drum type can be constructed by passing a string or a chord type, where the default position of the 1st parameter is a string, or can be specified with the pattern keyword parameter, or with the notes keyword parameter if you want to pass a chord type. If a string is passed in, the incoming string is parsed for drum syntax and converted to a chord type for storage in the drum type when the drum type is constructed. You can use the name keyword argument to name the drums you write, and you can use the mapping keyword argument to specify a dictionary of characters mapped to drum values, where drum values means the numbers corresponding to the different drums in the general MIDI, and I have written which numbers correspond to the different drums in the drum_types in the database.  
 
-You can use the i keyword parameter to set the timbre of the drum kit, see the numbers corresponding to the timbre of the drum kit in the general MIDI.  
+You can use `i` keyword parameter to set the timbre of the drum kit, see the numbers corresponding to the timbre of the drum kit in the general MIDI.  
 
 Also, for chord types you can use the translate function, which uses the same set of syntax as writing drums to write chord types or a piece, just replace the custom characters with note names.
 
@@ -179,7 +179,10 @@ drum(pattern='',
      name=None,
      notes=None,
      i=1,
-     start_time=None)
+     start_time=None,
+     default_duration=1 / 8,
+     default_interval=1 / 8,
+     default_volume=100)
 ```
 
 - pattern: the string to be parsed to drum beats
@@ -188,6 +191,9 @@ drum(pattern='',
 - notes: the chord type of the drum beat, could be passed in directly as drum beat, the default value is None, which is converting the pattern as drum beat
 - i: the instrument type of the drum beat, corresponding to the instrument number of General MIDI
 - start_time: the start time of the drum beat, if it is None, then use the start time of the chord type of the drum beat
+- default_duration: default duration of drum beat
+- default_interval: default interval of drum beat
+- default_volume: default volume of drum beat
 
 ```python
 drum_example = drum('0,1,2,1,0;1,0;1,2,1,{2}')
