@@ -67,25 +67,25 @@ If there is an interval between two drums (drums can be monophonic or polyphonic
 
 ## Rule 4
 
-Set the length for each drum beat. If you want to set the interval, you can insert the interval between two drum beats using the syntax of case 3, which can also be set as the second parameter.  
-
-That is, each drum beat can be followed by a `[length;interval;volume level]` setting block, and also drums played at the same time (drums that are joined with `;`).  
-
-If the 2nd parameter is the same as the 1st, then it can also be omitted by writing `.` as in the advanced syntax for chords, the default volume is 100, or you can pass the length list, the interval list, and the volume list into the build function of the drum type.
+Set the duration, interval and volume for each drum beat, each drum beat can be followed by a `[length;interval;volume level]` setting block, and also drums played at the same time (drums that are joined with `;`). If the 2nd parameter is the same as the 1st, then it can also be omitted by writing `.` as in the advanced syntax for chords, the default volume is 100, or you can pass the length list, the interval list, and the volume list into the build function of the drum type.
 
 ```python
 '0[1/4],1[1/4],2[1/4],1[1/4],0[1/4],1[1/4],2[1/4],1[1/4]'
 ```
 
-## Rule 5
+In the setting block, if there are parameters that you don't want to set, you can write `n` to indicate that you don't want to set them, and use it to set them if there is a batch setting statement afterwards. Please note that the batch setting statement will overwrite the settings of each drum block, unless `n` is written to indicate that it is not set.
 
-Please note that if drums are played at the same time (drums that are joined with `;`) for setting blocks, please put them after the last note
+```python
+'0[1/4;n;80],1[1/4;1/2],2[1/4;1/8],1[1/4];2[1/8]'
+```
+
+Please note that if drums are played at the same time (drums that are joined with `;`) for setting blocks, please put them after the last note.
 
 ```python
  '0[1/4;.],1[1/4;1/2],2[1/4;1/8],1;2[1/4;1/8],0[1/4],1[1/4;1/8;80],2[1/4],1[1/4]'
 ```
 
-## Rule 6
+## Rule 5
 
 Batch set the length, interval and volume level of all drums, after the `!` can be followed by 1 to 3 arguments, also similar to the syntax for drums played simultaneously, which uses the `;` to link together.  
 
@@ -104,29 +104,15 @@ If there are parameters that you don't want to set (you want to follow the defau
 '!1/4;1/4;1/4,0,0;1,2,1,0,0;1;5,1;2,1'
 ```
 
+## Rule 6
+
+If no settings are made, the default drum duration is 1/8, the drum interval is 1/8 (the intervals in the syntax played at the same time are all 0), and the volume level of the drums is 100. The default duration, interval and volume could be set when initializing the drum instance, or be specified in the block like `{de:duration;interval;volume}`, which will set the default duration, interval and volume for each drum beat between the last block and current block. The following example set the drum beat with default duration at 1/16 bar and default interval at 1/16 bar.
+
+```python
+'0,[.16],1,1,2,[.16],0,[.16],0,1,0,0,2,[.16],0,[.16],{de:.16;.}'
+```
+
 ## Rule 7
-
-If no settings are made, the default drum length is 1/8, the drum interval is 1/8 (the intervals in the syntax played at the same time are all 0), and the volume level of the drums is 100
-
-## Rule 8
-
-In the setting block, if there are parameters that you don't want to set, you can write `n` to indicate that you don't want to set them, and use it to set them if there is a batch setting statement afterwards. Please note that the batch setting statement will overwrite the settings of each drum block, unless `n` is written to indicate that it is not set
-
-```python
-'0[1/4;n;80],1[1/4;1/2],2[1/4;1/8],1[1/4];2[1/8]'
-```
-
-## Rule 9
-
-The syntax of multiple drums playing at the same time combined with a set block can also be used to set multiple drums with the same length or spacing or volume level in batches, e.g.
-
-```python
-'0,1,2,1,0,0;1[1/4;1/4;80],2,1'
-```
-
-The syntax of the batch setting here can be referred to the 6th case, except that it can only be written at the end in the bulge block, and also supports the same syntactic sugar without setting and the same value, and also the same parameters can be set as a list
-
-## Rule 10
 
 If you want to repeat the same drum beat n times, you can add `(n)` after a drum beat, or you can add it after a drum beat with a set block.
 Or it can be followed by a set block as well, in either case, the drum beat will be set first according to the set block, and then repeated n times
@@ -139,20 +125,20 @@ For syntax where multiple drums are played at the same time, you only need to ad
 '0,1;2(3),2,1;2[1/4;1/8](3),1;2[1/4;1/4;80](3)'
 ```
 
-## Rule 11
+## Rule 8
 
-If you want to batch one of the drum beats or repeat it n times, you can use `{!1/4;1/4}` and `{n}` and just write it as if it were a normal drum beat after a drum beat, it will follow the beginning to this truncated statement or the previous truncated statement as the drum passage to be batch processed, and the the batch processing statement can be written inside `{}`.  
+If you want to batch one of the drum beats or repeat it n times, you can use `{!1/4;1/4}` and `{n}` and just write it as if it were a normal drum beat after a drum beat, it will follow the beginning to this truncated statement or the previous truncated statement as the drum passage to be batch processed, and the the batch processing statement can be written inside `{}`.
 
-If you only write a number, it means repeat the drum passage n times, if you want to use a combination of the two, you can use the `|` connection, for example, `{!1/4;1/4|2}` means batch set the specified drum passage and repeat 2 times, the order of the two settings can be arbitrary  
+If you only write a number, it means repeat the drum passage n times, if you want to use a combination of the two, you can use the `|` connection, for example, `{!1/4;1/4|2}` means batch set the specified drum passage and repeat 2 times, the order of the two settings can be arbitrary.
 
 ```python
 '0,1[1/4;1/4](3),2,1[1/4;1/4](3),{2},0,1[1/4;1/4](2),3,2,1[1/4;1/4](2),3,{2}'
 ```
 
-## Rule 12
+## Rule 9
 
 If you want to number, or name, a section of drums, then you can write `$n` in the truncated statement, where `n` is the number, either a number or a letter, and can be greater than 1 in length.
-This can also be used in combination with the other two settings, so that if you want to use the numbered drum beat later on, you can write `$n` as if it were a normal drum beat
+This can also be used in combination with the other two settings, so that if you want to use the numbered drum beat later on, you can write `$n` as if it were a normal drum beat.
 
 ```python
 '0,1[1/4;1/4](3),2,1[1/4;1/4](3),{$1},0,1[1/4;1/4](2),3,2,1[1/4;1/4](2),3,{$2},$1,$2'
@@ -161,7 +147,7 @@ This can also be used in combination with the other two settings, so that if you
 The numbered statement can be used as a general drumbeat when called after it is defined, and the same can be done with set blocks, repeating statements like
 
 ```python
-'$1[1/4;1/4]' # The set block in this case indicates a bulk setting of `$1`, with parameters referable to case 6
+'$1[1/4;1/4]' # The set block in this case indicates a bulk setting of `$1`, with parameters referable to case 5
 '$1(2)' # repeat the numbered 1 drum passage 2 times
 ```
 
