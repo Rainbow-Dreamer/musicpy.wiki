@@ -66,12 +66,11 @@ or
 write(melody, bpm, name='example melody.mid')
 ```
 
-Then the MIDI file of the main melody of example will be generated in the musicpy folder, which you can take to compose the host piece or use in other occasions as needed.
+Then the MIDI file of the main melody of the example will be generated in the musicpy folder, which you can take to DAW or use on other occasions as needed.
 
-You can use split_chord function to extract chord notes of a song, which is actually doing the same thing as split_melody, similar to the above, but the output MIDI file becomes the chord part of a song, for example, called example_chords.
+You can use the `split_chord` function to extract the chord notes of a piece, which actually does the same thing as `split_melody`, similar to the above, except that the output MIDI file becomes the chord notes of a piece, for example, called `example_chords`.
 
-Using the split_all function you can get both the main melody and chord notes of a song in 2 chord types, and everyone can output them as new MIDI files in the same way. But the split_all function, when mode='chord'
-This value indicates how many bars later the chord starts than the main melody (if the chord starts before the main melody, the shift value is a negative number).
+Using the `split_all` function, you can get both the main melody and the chord notes of a piece in 2 chord types, and everyone can output them separately as new MIDI files in the same way. But the `split_all` function, when `mode='chord'`, returns not only the two chord types of the main melody and the chord note, but also a third return value, shift, which indicates how many bars further back the chord note starts than the main melody (if the chord note starts before the main melody, the shift value is a negative number). The shift return value is useful when you want to merge a new piece in musicpy after making changes to the main melody or chord notes, and you want to start it in the same position as the beginning of the previous piece.
 
 ```python
 example_melody & (example_chords, shift)
