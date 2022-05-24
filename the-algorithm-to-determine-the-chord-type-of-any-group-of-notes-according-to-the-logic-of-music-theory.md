@@ -12,7 +12,6 @@ The algorithm for chord determination is in the detect function, and the content
 
 ```python
 detect(current_chord,
-       mode='chord',
        inv_num=False,
        change_from_first=True,
        original_first=True,
@@ -27,8 +26,6 @@ detect(current_chord,
 * current_chord: a set of notes you enter, which can be represented in many different ways, either as a chord type, or as a list of note types.  
   It can also be a list of strings that represent notes, or it can be a separate string (with notes separated by commas).  
   The notes can have only the note name and no octave number, in which case the chord construction will be done for the note name according to the rules of normalized chords.
-
-* mode: Selects the mode parameter to determine whether the chord type or the scale type (mode type) is the musical logic for a chord type consisting of a set of notes if `chord`, or the musical logic for a scale type (mode type) consisting of a set of notes if `scale`. The default value is `chord`.
 
 * inv_num: is True, the chord type is presented as "nth inversion" if it is an inversion of a chord, with n being a number, i.e. 1st inversion of a chord, 2nd inversion of a chord, etc. If inv_num is False, then If inv_num is False, the name of the inverted note is written, e.g. Am/C. The default value is False.
 
@@ -55,14 +52,16 @@ For example `Cmaj7`, `Cmaj9(omit 3)`, `Em/G`
 ```python
 # These examples are all correct, they all perform a musical logic analysis on the group of notes A5, C5, E5, G5, and return the chord type (including the root note's name) for the group of notes.
 
->>> detect(chord(['A5', 'C5', 'E5', 'G5']))
->>> detect(chord('A, C, E, G'))
->>> detect([N('A5'), N('C5'), N('E5'), N('G5')])
->>> detect([N('A'), N('C'), N('E'), N('G')])
->>> detect(['A5', 'C5', 'E5', 'G5'])
->>> detect(['A', 'C', 'E', 'G'])
->>> detect('A5, C5, E5, G5')
->>> detect('A, C, E, G')
+import musicpy as mp
+
+>>> mp.alg.detect(chord(['A5', 'C5', 'E5', 'G5']))
+>>> mp.alg.detect(chord('A, C, E, G'))
+>>> mp.alg.detect([N('A5'), N('C5'), N('E5'), N('G5')])
+>>> mp.alg.detect([N('A'), N('C'), N('E'), N('G')])
+>>> mp.alg.detect(['A5', 'C5', 'E5', 'G5'])
+>>> mp.alg.detect(['A', 'C', 'E', 'G'])
+>>> mp.alg.detect('A5, C5, E5, G5')
+>>> mp.alg.detect('A, C, E, G')
 Am7
 ```
 
