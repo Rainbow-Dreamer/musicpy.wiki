@@ -26,7 +26,7 @@ split_melody(current_chord,
 
 - current_chord: the chord type you want to separate the main melody from the chord notes (a chord type itself can store a complete piece for a single instrument, such as a piano piece)
 
-- mode: an expression of what is returned after separating the main melody, mode='index' returns the position of all the main melody notes in x (the first note), mode='notes' returns a list of all the main melody notes, mode='hold' returns a new chord type composed of all the main melody notes, whose note intervals The note spacing is recalculated so that it is the same as the spacing of the remaining notes after the chord notes are actually removed.
+- mode: an expression of what is returned after separating the main melody, mode='index' returns the position of all the main melody notes in x (the first note), mode='notes' returns a list of all the main melody notes, mode='chord' returns a new chord type composed of all the main melody notes, whose note intervals The note spacing is recalculated so that it is the same as the spacing of the remaining notes after the chord notes are actually removed.
 
 - melody_tol: This parameter is the melody tolerance threshold that I described above when describing my algorithm.
 
@@ -51,7 +51,7 @@ The read function returns a piece type, using the `merge` function you can get a
 Then we can use
 
 ```python
-example_melody = a.split_melody(mode='hold')
+example_melody = a.split_melody(mode='chord')
 ```
 
 Then we can use the play function or write function to write the main melody into a new MIDI file (the name of the play function can be left out, the name of the output MIDI file is temp.mid by default)
@@ -70,7 +70,7 @@ Then the MIDI file of the main melody of example will be generated in the musicp
 
 You can use split_chord function to extract chord notes of a song, which is actually doing the same thing as split_melody, similar to the above, but the output MIDI file becomes the chord part of a song, for example, called example_chords.
 
-Using the split_all function you can get both the main melody and chord notes of a song in 2 chord types, and everyone can output them as new MIDI files in the same way. But the split_all function, when mode='hold'
+Using the split_all function you can get both the main melody and chord notes of a song in 2 chord types, and everyone can output them as new MIDI files in the same way. But the split_all function, when mode='chord'
 This value indicates how many bars later the chord starts than the main melody (if the chord starts before the main melody, the shift value is a negative number).
 
 ```python
