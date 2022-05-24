@@ -43,7 +43,9 @@ Next I will describe how to do this.
 First we prepare the piece, which can be any MIDI file, and then use the read function to read (I wrote about the use of the read function in the chapter "How to use musicpy") the track you want to separate. (Remember to write the file path of the MIDI file correctly in order to read it correctly) for example
 
 ```python
-bpm, a, start_time = read('example.mid').merge()
+import musicpy as mp
+
+bpm, a, start_time = mp.read('example.mid').merge()
 ```
 
 The read function returns a piece type, using the `merge` function you can get a tuple with 3 elements, respectively the tempo of the piece (BPM), the chord type of the piece, and the start time of the piece (in bars)
