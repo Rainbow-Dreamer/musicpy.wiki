@@ -10,9 +10,9 @@ The range of this piano piece is very wide, with the main melody spanning about 
 
 Now for my algorithm. First, find all the groups of notes that are spaced at 0, (that is, the notes played together at the same time) and keep only the highest notes. This is because if there is a main melody and some notes are played at the same time, then these notes are generally chord notes or ornamental notes that enrich the harmony. Next, a loop is started, traversing the entire list of notes. Two original concepts of my algorithm are mentioned here: melody tolerance and chord tolerance, which have been tested many times and have default values of minor seventh and major sixth. First, for the first note, if the pitch difference between the second note and the first note is greater than or equal to the chord tolerance threshold, then the first note is judged to be a chord note and the second note is the first note judged to be a melody, otherwise the second note is a chord note and the first note is the main melody note. Now we have the first melodic note. In the process of traversing the entire list of notes, the average pitch of the notes classified as melodic within the length of the last bar (8 units of note length) is calculated, and if the total length of the notes currently classified as melodic is less than one bar, the average pitch of all the notes currently classified as melodic is calculated. If the pitch of the current note is higher than this average pitch, it is determined to be the main melody note. If it is lower than the average pitch, but the pitch difference is less than or equal to the melodic categorization tolerance threshold, then the current note is most likely the main melodic note. On the basis of this condition, if the difference in pitch between the most recent note judged to be the dominant melody and the current note is less than the chord categorization tolerance threshold, then the current note is judged to be the dominant melody. (Because if the nearest note of the main melody needs to suddenly jump a long way down to the current note, then even if the composer intended the current note to be the main melody as well, it would be difficult for the listener to develop a sense of melodic coherence, since a melody is essentially a set of notes of relatively similar pitch, contrasted with chord notes of large pitch difference and treated as melodic.) If the current note is lower than the average pitch and the pitch difference exceeds the melodic categorization tolerance threshold, the current note is determined to be the melodic note when and only when the pitch difference between the nearest melodic note and the current note and the pitch difference between the next note and the current note are both less than the chord categorization tolerance threshold. This is the end of the algorithm. I have tested this algorithm with many of my own compositions, and it works surprisingly well, extracting almost 100% of the complete and correct melody notes, regardless of the range of the melody. Once the main melody purification algorithm is successful, the chord extraction is very simple, which means that after the main melody is found, the remaining notes are the chord notes or the main melodic ornamental harmonies. I also came up with an algorithm to decompose the chord parts into individual chords, which I will leave for the next issue. This morning I finally wrote an algorithm with a high accuracy rate, including pieces with modulation and tonicization, various church modes and so on. I will explain these algorithms in other wiki entries.
 
-In musicpy I wrote this original algorithm for separating the main melody and chord notes of a piece as a function called split_melody, which can separate the main melody of a piece with a chord type as a new chord type. There is also the split_chord function that separates out chord notes as new chord types. The split_all function returns 2 chord types, the main melody and chord notes of the piece.
+In musicpy I wrote this original algorithm for separating the main melody and chord notes of a piece as a function called `split_melody`, which can separate the main melody of a piece with a chord type as a new chord type. There is also the `split_chord` function that separates out chord notes as new chord types. The `split_all` function returns 2 chord types, the main melody and chord notes of the piece.
 
-The arguments to the split_melody function are, in order
+The arguments to the `split_melody` function are, in order
 
 ```python
 split_melody(current_chord,
@@ -40,13 +40,13 @@ split_melody(current_chord,
 
 Next I will describe how to do this.
 
-First we prepare the piece, which can be any MIDI file, and then use the read function to read (I wrote about the use of the read function in the chapter "How to use musicpy") the track you want to separate. (Remember to write the file path of the MIDI file correctly in order to read it correctly) for example
+First we prepare the piece, which can be any MIDI file, and then use the `read` function to read the track you want to separate. for example
 
 ```python
 bpm, a, start_time = read('example.mid').merge()
 ```
 
-The read function returns a piece type, using the `merge` function you can get a tuple with 3 elements, respectively the tempo of the piece (BPM), the chord type of the piece, and the start time of the piece (in bars)
+The `read` function returns a piece type, using the `merge` function you can get a tuple with 3 elements, respectively the tempo of the piece (BPM), the chord type of the piece, and the start time of the piece (in bars)
 
 Then we can use
 
@@ -54,7 +54,7 @@ Then we can use
 example_melody = a.split_melody(mode='chord')
 ```
 
-Then we can use the play function or write function to write the main melody into a new MIDI file (the name of the play function can be left out, the name of the output MIDI file is temp.mid by default)
+Then we can use the `play` function or `write` function to write the main melody into a new MIDI file (the name of the `play` function can be left out, the name of the output MIDI file is temp.mid by default)
 
 ```python
 play(melody, bpm, name='example melody.mid')
