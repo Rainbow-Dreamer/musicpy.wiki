@@ -1,5 +1,3 @@
-# Introduction of musicpy algorithms module
-
 There are some music analysis algorithms I am developing based on musicpy, you can find them in the algorithms module in musicpy package.
 
 The algorithms module is imported in musicpy as `alg` as default, so you can use the muiscpy algorithms module like:
