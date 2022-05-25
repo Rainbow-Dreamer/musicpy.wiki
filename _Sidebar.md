@@ -33,5 +33,6 @@
 
 ## Algorithms
 
+* [Introduction of musicpy algorithms module](https://github.com/Rainbow-Dreamer/musicpy/wiki/Introduction-of-musicpy-algorithms-module)
 * [the algorithm to split the main melody and chords from a piece of music](https://github.com/Rainbow-Dreamer/musicpy/wiki/the-algorithm-to-split-the-main-melody-and-chords-from-a-piece-of-music)
 * [the algorithm to determine the chord type of any group of notes according to the logic of music theory](https://github.com/Rainbow-Dreamer/musicpy/wiki/the-algorithm-to-determine-the-chord-type-of-any-group-of-notes-according-to-the-logic-of-music-theory)
