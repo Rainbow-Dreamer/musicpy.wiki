@@ -1605,13 +1605,13 @@ root: C4
 # the `other` key contains another dictionary which contains the info of
 # omitted notes, altered notes, non-chord bass note and voicings
 >>> print(C('Cmaj9,omit3').info(get_dict=True))
-{'chord name': 'Cmaj9 omit 3', 'root position': 'Cmaj9', 'root': 'C', 'chord type': 'maj9', 'chord speciality': 'root position', 'inversion': None, 'other': {'omit': [3], 'altered': None, 'non-chord bass note': None, 'voicing': None}, 'type': 'chord'}
+{'type': 'chord', 'chord name': 'Cmaj9 omit 3', 'root position': 'Cmaj9', 'root': 'C', 'chord type': 'maj9', 'chord speciality': 'root position', 'inversion': None, 'other': {'omit': [3], 'altered': None, 'non-chord bass note': None, 'voicing': None}}
 
 >>> print(chord('A').info(get_dict=True))
-{'note name': 'A4', 'type': 'note'}
+{'type': 'note', 'note name': 'A4', 'whole name': 'note A4'}
 
 >>> print(chord('C,E').info(get_dict=True))
-{'interval name': 'major third', 'root': 'C4', 'type': 'interval'}
+{'type': 'interval', 'interval name': 'major third', 'root': 'C4', 'whole name': 'C with major third'}
 ```
 
 ## Getting a chord type for a sus
