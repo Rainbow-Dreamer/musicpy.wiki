@@ -1,6 +1,6 @@
 有一些我正在开发的基于musicpy的音乐分析算法，你可以在musicpy包的algorithms模块中找到它们。
 
-algorithms模块在musicpy中默认以`alg`的名称导入，所以你可以像这样使用muiscpy的algorithms模块:
+algorithms模块在musicpy中默认以`alg`的名称导入，所以你可以像这样使用musicpy的algorithms模块:
 
 ```python
 import musicpy as mp
