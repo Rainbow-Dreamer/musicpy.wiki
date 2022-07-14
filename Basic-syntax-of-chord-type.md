@@ -293,13 +293,13 @@ The intervalof function returns the interval relationship between the constituen
 chd('C','maj').intervalof()
 ```
 
-You will get [4,7], which means that there are four semitones between the second note and the root note inside the C major triad (C,E,G) (major third), and seven semitones between the third note and the root note (pure fifth). If you want to see the names of the intervals in music theory, then you can set the parameter translate to True, then you can see the names of the corresponding intervals. For example.
+You will get [4,7], which means that there are four semitones between the second note and the root note inside the C major triad (C,E,G) (major third), and seven semitones between the third note and the root note (perfect fifth). If you want to see the names of the intervals in music theory, then you can set the parameter translate to True, then you can see the names of the corresponding intervals. For example.
 
 ```python
 chd('C','maj').intervalof(translate = True)
 ```
 
-will get ['major third', 'perfect fifth'], which means major third and pure fifth.
+will get ['major third', 'perfect fifth'], which means major third and perfect fifth.
 
 When cummulative is set to False returns the interval between every two notes of the chord from low to high, e.g.
 
