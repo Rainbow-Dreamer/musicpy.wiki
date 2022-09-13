@@ -37,7 +37,7 @@ The parameters of the piece class (in positional order) are:
 
 ```python
 piece(tracks,
-      instruments_list=None,
+      instruments=None,
       bpm=120,
       start_times=None,
       track_names=None,
@@ -51,7 +51,7 @@ piece(tracks,
 
 * tracks: a list of chord types for each track
 
-* instruments_list: a list of instruments for each track
+* instruments: a list of instruments for each track
 
 * bpm: the tempo of the track (BPM)
 
@@ -80,7 +80,7 @@ C3 = (chord('F#6, G6') % (1/8, 1/8) % 8 | chord('A5, B5') % (1/8, 1/8) % 8) % 2
 C4 = chord('G3, G3, G3, G3') % ([3/8,1/8,1/4,1/4], [3/8,1/8,1/4,1/4]) % 4
 
 new_piece = piece(tracks=[C1, C2, C3, C4],
-                  instruments_list=['Acoustic Grand Piano', 'Electric Bass (finger)', 'Orchestral Harp', 'Synth Drum'],
+                  instruments=['Acoustic Grand Piano', 'Electric Bass (finger)', 'Orchestral Harp', 'Synth Drum'],
                   bpm=120,
                   start_times=[0, 2, 2, 6],
                   track_names=['piano', 'bass', 'harp', 'drum'])
@@ -183,7 +183,7 @@ You can also do a lot of editing on the whole piece type level.
 ```python
 # First build a piece type, A1, B1, C1, D1 are all chord types already written
 a = piece(tracks=[A1, B1, C1, D1],
-          instruments_list=[1, 35, 1, 49],
+          instruments=[1, 35, 1, 49],
           bpm=150,
           start_times=[0, 8, 8, 16],
           channels=[0,1,9,2],
@@ -360,12 +360,12 @@ a.clear_other_messages(program_change) # clear other MIDI messages of type progr
 
 ## Quickly change the instruments of tracks of the piece type
 
-You can use the `change_instruments` function of a track type to quickly change the instruments of each track of the track type as a whole or the instruments of a single track without having to modify the `instruments_list` and `instruments_numbers` properties to make changes to the instruments of the track. You can pass in the instrument name or the MIDI number of the instrument, and you can do the replacement of instruments for all tracks as a whole, or specify the replacement of instruments for a particular track. Note: If you want to change the instrument of a track by modifying the attributes, you have to change the MIDI numbers in `instruments_numbers`, because they are the real valid messages when writing to the MIDI file, and changes to `instruments_list` only affect the instrument names when the track type is displayed.
+You can use the `change_instruments` function of a track type to quickly change the instruments of each track of the track type as a whole or the instruments of a single track without having to modify the `instruments` and `instruments_numbers` properties to make changes to the instruments of the track. You can pass in the instrument name or the MIDI number of the instrument, and you can do the replacement of instruments for all tracks as a whole, or specify the replacement of instruments for a particular track. Note: If you want to change the instrument of a track by modifying the attributes, you have to change the MIDI numbers in `instruments_numbers`, because they are the real valid messages when writing to the MIDI file, and changes to `instruments` only affect the instrument names when the track type is displayed.
 
 ```python
-change_instruments(instruments_list, ind=None)
+change_instruments(instruments, ind=None)
 
-# instruments_list: list of instruments (instrument substitution for all tracks) or individual instruments, either by instrument name or MIDI number.
+# instruments: list of instruments (instrument substitution for all tracks) or individual instruments, either by instrument name or MIDI number.
 # General MIDI instrument name and MIDI number correspondence can be seen by printing the variable 'instruments' or 'reverse_instruments'
 
 # ind: If None, then the whole instrument of the track of the type of music is replaced, and the instrument_list must be a list or a tuple.
