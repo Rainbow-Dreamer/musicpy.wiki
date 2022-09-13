@@ -530,3 +530,23 @@ a = P([C('C'), C('Cmaj7')])
 >>> a.total()
 7
 ```
+
+## Exclude the drum tracks of a piece type
+
+You can use `get_off_drums` function of the piece type to exclude the drum tracks of a piece type. This function works when the channels attribute is not None.
+
+```python
+a = P([C('C'), drum('0,1,2,1').notes], channels=[0, 9])
+
+>>> a
+[piece] 
+BPM: 120
+track 1 channel 0 | instrument: Acoustic Grand Piano | start time: 0 | [C4, E4, G4] with interval [0, 0, 0]
+track 2 channel 9 | instrument: Acoustic Grand Piano | start time: 0 | [C2, F#2, E2, F#2] with interval [0.125, 0.125, 0.125, 0.125]
+
+>>> a.get_off_drums()
+>>> a
+[piece] 
+BPM: 120
+track 1 channel 0 | instrument: Acoustic Grand Piano | start time: 0 | [C4, E4, G4] with interval [0, 0, 0]
+```
