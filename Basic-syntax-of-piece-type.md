@@ -16,6 +16,7 @@
 - [Apply function to the piece type as a whole](#Apply-function-to-the-piece-type-as-a-whole)
 - [Reset MIDI channel number and track number](#Reset-MIDI-channel-number-and-track-number)
 - [Get the total number of notes in a piece instance](#Get-the-total-number-of-notes-in-a-piece-instance)
+- [Exclude the drum tracks of a piece type](#Exclude-the-drum-tracks-of-a-piece-type)
 
 
 
