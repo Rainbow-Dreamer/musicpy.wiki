@@ -366,7 +366,7 @@ You can use the `change_instruments` function of a track type to quickly change 
 change_instruments(instruments, ind=None)
 
 # instruments: list of instruments (instrument substitution for all tracks) or individual instruments, either by instrument name or MIDI number.
-# General MIDI instrument name and MIDI number correspondence can be seen by printing the variable 'instruments' or 'reverse_instruments'
+# General MIDI instrument name and MIDI number correspondence can be seen by printing the variable 'INSTRUMENTS' or 'reverse_instruments'
 
 # ind: If None, then the whole instrument of the track of the type of music is replaced, and the instrument_list must be a list or a tuple.
 # If it is an integer, then the instrument of the track with the corresponding index is replaced, the index starts from 0
