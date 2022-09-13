@@ -271,7 +271,7 @@ then we can use the built-in function `merge` of the piece type.
 a = read('example.mid') # a is the piece type to convert to after reading
 # the MIDI file example.mid
 
-a.merge(add_labels=True, add_pan_volume=False)
+a.merge(add_labels=True, add_pan_volume=False, get_off_drums=False)
 
 # add_labels: when set to True, adds a new attribute track_num to each note of each track of the
 # piece type with the value of index of the current channel, index is the current number of channels
@@ -280,6 +280,8 @@ a.merge(add_labels=True, add_pan_volume=False)
 
 # add_pan_volume: When set to True, the pan and volume messages will be converted to MIDI CC messages,
 # and stored in other_messages in the returned chord type
+
+# get_off_drums: when set to True, the result will exclude the drum tracks
 
 bpm, b, start_time = a.merge()
 # Use the built-in function merge of the piece type to get the tuple of
