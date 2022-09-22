@@ -1003,33 +1003,28 @@ The return is a new chord with the notes of chord A sorted from lowest to highes
 
 ## Get the negative harmony of a chord according to the set scale
 
-For example, if chord A is a C major 7th chord and you want to get the negative harmony of chord A with respect to the C major scale, then you can write.
+For example, if chord A is a Cmaj7 chord and you want to get the negative harmony of chord A with respect to the C major scale, then you can write:
 
 ```python
-negative_harmony(scale('C', 'major'), A)
+A = C('Cmaj7')
+>>> alg.negative_harmony(scale('C', 'major'), A)
+[G3, D#4, C5, G#4] with interval [0, 0, 0, 0]
 ```
 
 What you get is a new chord composed of the notes of chord A about the negative harmony of the C major scale after the transformation.
 
-Other parameters of the negative_harmony function.
+Other parameters of the negative_harmony function:
 
-get_map_dict, when True, returns a dictionary of the notes of the first parameter scale mapped to the negative harmony.
-
-When False, if no chord type is passed in, then the negative harmonic scale type is returned for the passed in scale type, e.g.
+`get_map_dict`: when set to True, returns a dictionary of the notes of the first parameter scale mapped to the negative harmony, when set to False, if no chord type is passed in, then the negative harmonic scale type is returned for the passed in scale type, e.g.
 
 ```python
-negative_harmony(scale('C', 'major'))
-```
-
-gets
-
-```python
+>>> alg.negative_harmony(scale('C', 'major'))
 scale name: C5 minor scale
 scale intervals: [2, 1, 2, 2, 1, 2, 2]
 scale notes: [C5, D5, D#5, F5, G5, G#5, A#5, C6]
 ```
 
-There is also a parameter sort, which, when True, will sort the notes by pitch from lowest to highest after converting the chord a to a negative harmonic version. The default value is True.
+There is also a parameter `sort`, when set to True, will sort the notes by pitch from lowest to highest after converting the chord a to a negative harmonic version. The default value is True.
 
 ## Extracting the notes within a chord by index value, including the higher and lower octaves of the note shift
 
