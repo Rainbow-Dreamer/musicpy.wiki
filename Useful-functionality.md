@@ -1,7 +1,3 @@
-# Useful functionality
-
-
-
 ## Contents
 
 - [Play note, chord, piece and other music theory types](#play-note-chord-piece-and-other-music-theory-types)
