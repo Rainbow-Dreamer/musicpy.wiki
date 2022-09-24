@@ -1,6 +1,6 @@
 ## Contents
 
-- [Adjusting the overall volume of a track](#Adjusting-the-overall-volume-of-a-track)
+- [Adjusting the overall volume of a track](#adjusting-the-overall-volume-of-a-track)
 
 
 
@@ -31,3 +31,4 @@ a.add_volume(value, ind, start_time=0, mode='percentage') # value, start_time, m
 In addition, when building the piece type, the two parameters `pan` and `volume` can be used to set the left and right channel mixes and the overall volume level of each track. The values of both parameters are a list with the pan/volume types as elements, which represents the pan/volume settings of each track. If not set, the default value is None, which will be converted to a list of empty lists when building the piece type, with the number of elements being the number of tracks contained in the constructed piece type. When you pass in the pan/volume list when constructing a piece type, the pan/volume of each track could be a single pan/volume type or a list of pan/volume types.
 
 Note: If you want to set the value of the pan and volume parameters, make sure the number of elements in the list is exactly the same as the number of tracks, and if there are some tracks you don't want to set, you can write an empty list in that track's place.
+
