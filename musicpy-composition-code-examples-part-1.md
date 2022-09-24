@@ -1,5 +1,3 @@
-# musicpy composition code examples part 1
-
 ## 1. Touhou Project main theme
 ```python
 play((getchord_by_interval('D#4', [5,7,10,7,5], 1/2, 1/8)*3 + getchord_by_interval('F4', [1,0,-4], 1/2, 1/8)) * 3, 150)
