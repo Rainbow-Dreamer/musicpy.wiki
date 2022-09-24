@@ -1,6 +1,6 @@
 ## Contents
 
-- [Inserting real time pitch bends, glissandos, and vibrato changes into a piece](#Inserting-real-time-pitch-bends-glissandos-and-vibrato-changes-into-a-piece)
+- [Inserting real time pitch bends, glissandos, and vibrato changes into a piece](#inserting-real-time-pitch-bends-glissandos-and-vibrato-changes-into-a-piece)
 
 
 
@@ -53,3 +53,4 @@ a = chord('C5, D5, E5, F5, G5, A5, B5, C6, pitch;1.37;1.5;semitones') % (1/8,1/8
 # There is no syntax for setting the length, interval, etc. of a note type using parentheses, e.g. pitch_bend;30(.8;.) This does not work.
 # In syntax written in a string, the mode argument is the third argument, after value and start_time, and the next two arguments are channel and track
 ```
+
