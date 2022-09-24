@@ -1,7 +1,7 @@
 ## Contents
 
-- [The introduction of track type](#The-introduction-of-track-type)
-- [Some new syntax for track type](#Some-new-syntax-for-track-type)
+- [The introduction of track type](#the-introduction-of-track-type)
+- [Some new syntax for track type](#some-new-syntax-for-track-type)
 
 
 
@@ -87,3 +87,4 @@ The track types represent the information contained in each track, including cho
 ## Some new syntax for track type
 
 The syntax for `a + i`, `a - i`, `a | i`, `a & i`, `a % i` in the chord type has now been added to the track type as well, see the usage in the chord type.
+
