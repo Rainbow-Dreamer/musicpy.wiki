@@ -42,4 +42,4 @@
 
 ## Frequently Asked Questions
 
-* [Frequently Asked Questions](https://github.com/Rainbow-Dreamer/musicpy/wiki/Some-issues-you-may-encounter-when-using-musicpy-with-solutions)
+* [Frequently Asked Questions](https://github.com/Rainbow-Dreamer/musicpy/wiki/Frequently-Asked-Questions)
