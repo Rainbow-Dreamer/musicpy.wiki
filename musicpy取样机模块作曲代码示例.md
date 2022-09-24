@@ -1,9 +1,8 @@
-### 使用musicpy的取样机模块，你可以制作更加真实的音乐，也可以不仅限于MIDI文件，可以读取和输出mp3, ogg, wav等音频文件，加载音频采样，SoundFont音源文件等作为取样机的音轨上的音源。这个章节是一些使用musicpy的取样机模块作曲的代码示例。
+使用musicpy的取样机模块，你可以制作更加真实的音乐，也可以不仅限于MIDI文件，可以读取和输出mp3, ogg, wav等音频文件，加载音频采样，SoundFont音源文件等作为取样机的音轨上的音源。这个章节是一些使用musicpy的取样机模块作曲的代码示例。
 
-### **请注意，这些示例里加载的音源文件，有些是SoundFont文件，因为可能的版权问题，在这里不提供下载，可以到网上按照名字找这些SoundFont文件。在每个示例的最后都会提供这些代码示例生成的音乐文件的试听链接。**
+**请注意，这些示例里加载的音源文件，有些是SoundFont文件，因为可能的版权问题，在这里不提供下载，可以到网上按照名字找这些SoundFont文件。在每个示例的最后都会提供这些代码示例生成的音乐文件的试听链接。**
 
-### 1.
-### 一小段电子舞曲
+## 1. 一小段电子舞曲
 ```python
 from musicpy.sampler import *
 
@@ -46,8 +45,7 @@ current_sampler.play(result)
 ```
 [点击这里试听](https://drive.google.com/file/d/1j66Ux0KYMiOW6yHGBidIhwF9zcbDG5W0/view?usp=sharing)
 
-### 2.
-### 使用musicpy还原一小段Iron Maiden的The Trooper
+## 2. 使用musicpy还原一小段Iron Maiden的The Trooper
 ```python
 from musicpy.sampler import *
 
@@ -88,8 +86,7 @@ current_sampler.play(result)
 ```
 [点击这里试听](https://drive.google.com/file/d/1lspnOVY4GGQGQTkV8j-yOA581hESkD8-/view?usp=sharing)
 
-### 3.
-### 使用musicpy还原一小段Rolling Star - Yui
+## 3. 使用musicpy还原一小段Rolling Star - Yui
 ```python
 from musicpy.sampler import *
 
@@ -132,8 +129,7 @@ current_sampler.play(result)
 ```
 [点击这里试听](https://drive.google.com/file/d/1vWXdNa232J500rlYxlziKwMA75x5SElS/view?usp=sharing)
 
-### 4.
-### 有点神秘空灵的电钢琴配乐
+## 4. 有点神秘空灵的电钢琴配乐
 ```python
 from musicpy.sampler import *
 
