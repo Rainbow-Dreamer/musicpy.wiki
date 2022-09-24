@@ -1,7 +1,7 @@
 ## Contents
 
-- [Added support for drum types, and a new set of syntax for writing drums](#Added-support-for-drum-types-and-a-new-set-of-syntax-for-writing-drums)
-- [Introduction to the construction and usage of drum types](#Introduction-to-the-construction-and-usage-of-drum-types)
+- [Added support for drum types, and a new set of syntax for writing drums](#added-support-for-drum-types-and-a-new-set-of-syntax-for-writing-drums)
+- [Introduction to the construction and usage of drum types](#introduction-to-the-construction-and-usage-of-drum-types)
 
 
 
@@ -211,3 +211,4 @@ piano1 = C('Cmaj7') % (1, 1/8)
 piece_example = P([piano1, drum_example.notes], [1, 1], channels=[0, 9])
 play(piece_example)
 ```
+
