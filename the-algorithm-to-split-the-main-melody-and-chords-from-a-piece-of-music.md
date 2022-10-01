@@ -17,8 +17,8 @@ The arguments to the `split_melody` function are, in order
 ```python
 split_melody(current_chord,
              mode='index',
-             melody_tol=minor_seventh,
-             chord_tol=major_sixth,
+             melody_tol=database.minor_seventh,
+             chord_tol=database.major_sixth,
              get_off_overlap_notes=True,
              average_degree_length=8,
              melody_degree_tol=toNote('B4'))
@@ -98,3 +98,4 @@ else:
 For different pieces, setting different 3 tolerance thresholds may give better results. The default 3 tolerance thresholds will work for most pop or jazz piano pieces.
 
 This algorithm I developed based on musicpy to extract the main melody and all the chords from a complete song is so good that it has been used by a programmer who developed a DAW for arranging music and a development team who researched AI music composition and asked me to license it for practical use. I have also included this algorithm as one of the features in an intelligent piano software I wrote, where you can choose to separate the main melody and listen to the chords only after selecting the MIDI file.
+
