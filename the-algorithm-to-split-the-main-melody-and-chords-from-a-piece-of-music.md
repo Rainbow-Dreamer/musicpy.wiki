@@ -43,10 +43,10 @@ Next I will describe how to do this.
 First we prepare the piece, which can be any MIDI file, and then use the `read` function to read the track you want to separate. for example
 
 ```python
-bpm, a, start_time = read('example.mid').merge()
+a, bpm, start_time = read('example.mid').merge()
 ```
 
-The `read` function returns a piece type, using the `merge` function you can get a tuple with 3 elements, respectively the tempo of the piece (BPM), the chord type of the piece, and the start time of the piece (in bars)
+The `read` function returns a piece type, using the `merge` function you can get a tuple with 3 elements, respectively the chord type of the piece, the tempo of the piece (BPM), and the start time of the piece (in bars)
 
 Then we can use
 
