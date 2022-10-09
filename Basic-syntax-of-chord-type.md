@@ -2124,4 +2124,3 @@ b.replace_chord(ind1=1, value=C('A'), mode=1)
 >>> b.get_duration()
 [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25]
 ```
-
