@@ -81,7 +81,7 @@ In the settings block, if there are parameters you don't want to set, you can wr
 'K[l:1/4;i:n;v:80]'
 ```
 
-Note that if drums that are played simultaneously (drums that are joined with ;) are set for the setup block, put it after the last note.
+Note that if drums that are played simultaneously (drums that are joined with ;) are set for the settings block, put it after the last note.
 
 ```python
 'H;S[l:1/4;i:1/8]'
@@ -122,7 +122,7 @@ for example: K, H, S, H | K, K, S, H, !r:2
 
 ## Caution
 
-1. Please note that in the setup block, when the parameter is a list, you need to set a separate setup block, use `;` to separate the elements of the list, you can put multiple setup blocks together.
+1. Please note that in the settings block, when the parameter is a list, you need to set a separate settings block, use `;` to separate the elements of the list, you can put multiple settings blocks together.
 2. you can place any spaces and newlines, they will not affect the content after parser conversion, so you can write the drum code more beautiful and hierarchical.  
 3. Note length and spacing can also be set using syntactic sugar, using `.n` for `1/n`, which is an nth note.
 
