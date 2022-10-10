@@ -75,7 +75,7 @@ Set the length, interval and volume for each drum beat, each drum beat can be fo
 'K[l:1/4]'
 ```
 
-In the settings block, if there are parameters you don't want to set, you can write `n` to indicate that you don't want to set them, and use them to set to the batch setting statement if there is one later. Please note that the bulk setting statement will overwrite the setting of each drum block, unless `n` is written to indicate no setting.
+In the settings block, if there are parameters you don't want to set, you can write `n` to indicate that you don't want to set them, and use them to set to the batch setting statement if there is one later. Please note that the batch setting statement will overwrite the setting of each drum block, unless `n` is written to indicate no setting.
 
 ```python
 'K[l:1/4;i:n;v:80]'
