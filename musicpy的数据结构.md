@@ -147,6 +147,7 @@ scale('C5', interval=[2, 2, 1, 2, 2, 2, 1], name='major')
 这样就得到了以C5为根音的C大调音阶，表示出来是这样：
 
 ```python
+[scale]
 scale name: C5 major scale
 scale intervals: [2, 2, 1, 2, 2, 2, 1]
 scale notes: [C5, D5, E5, F5, G5, A5, B5, C6]
@@ -161,6 +162,7 @@ scale('C5', 'major')
 就可以得到以C5为根音的C大调音阶，
 
 ```python
+[scale]
 scale name: C5 major scale
 scale intervals: [2, 2, 1, 2, 2, 2, 1]
 scale notes: [C5, D5, E5, F5, G5, A5, B5, C6]
@@ -175,6 +177,7 @@ scale('C5', 'minor')
 得到以C5为根音的C小调音阶，
 
 ```python
+[scale]
 scale name: C5 minor scale
 scale intervals: [2, 1, 2, 2, 1, 2, 2]
 scale notes: [C5, D5, D#5, F5, G5, G#5, A#5, C6]
@@ -280,3 +283,4 @@ C3 = C1 | rest(1/2) | C2
 >>> C3
 [C4, E4, G4, B4, D4, F#4, A4, C#5] with interval [0, 0, 0, 0.75, 0, 0, 0, 0]
 ```
+
