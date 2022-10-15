@@ -1,7 +1,3 @@
-# Basic syntax of note type
-
-
-
 ## Contents
 
 - [Construct a note using its name and octave number](#construct-a-note-using-its-name-and-octave-number)
