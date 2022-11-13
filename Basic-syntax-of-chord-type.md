@@ -249,16 +249,7 @@ If you want to repeat a chord A n times, then you just need
 A * n
 ```
 
-and that's it. What you get is a new chord repeated n times.
-
-Note that if chord A is a chord with all intervals of 0 (all notes start playing together at the same time), then A * n will make the notes of the repeated A's overlap.
-In this case, if you want to make multiple chord A repeats not overlap, then you need to write
-
-```python
-A % n
-```
-
-This syntax will make A repeat without overlapping the previous chord.
+and that's it. What you get is a new chord repeated chord A n times.
 
 
 ## Arranging a chord in reverse order
@@ -557,7 +548,7 @@ For example, there are two pieces of music (the chord type itself can also be a 
 
 The parameter mode can be used to select the mode of merging.
 
-When mode == 'head', the
+When mode == 'head',
 
 ```python
 A.add(B, mode='head')
@@ -582,7 +573,7 @@ A & B
 A & (B, start)
 ```
 
-When mode == 'tail', the
+When mode == 'tail',
 
 ```python
 A.add(B, mode='tail')
@@ -590,13 +581,7 @@ A.add(B, mode='tail')
 
 You can get the new music clip after the music clip B is appended to the music clip A. Note, however, that this mode appends the note list of B directly to the note list of A. If the last few notes of music clip A have 0 intervals, then the beginning notes of music clip B may overlap with the last few notes of A. If you are sure that the last few notes of A are not 0 intervals, then this mode can be used safely.
 
-Advanced syntax:
-
-```python
-A + B
-```
-
-When mode == 'after', the
+When mode == 'after',
 
 ```python
 A.add(B, mode='after')
@@ -607,13 +592,8 @@ You can get the new music clip after the music clip B is appended to the music c
 Advanced syntax:
 
 ```python
-A // B
-```
-
-or
-
-```python
 A | B
+A + B
 ```
 
 ## Making changes to the notes within a chord
