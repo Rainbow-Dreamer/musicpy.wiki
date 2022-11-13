@@ -602,8 +602,7 @@ When mode == 'after', the
 A.add(B, mode='after')
 ```
 
-You can get the new music clip after the music clip B is appended to the music clip A. The difference with the tail mode is that this mode will specifically calculate whether more notes need to be spaced between A and B
-This mode differs from the tail mode in that it specifically calculates whether more notes need to be spaced between A and B to avoid the situation where the end of A and the beginning of B overlap in some cases in the tail mode. So it is best to use this mode when you are not sure if the last few notes of A are zero.
+You can get the new music clip after the music clip B is appended to the music clip A. This mode differs from the tail mode in that it specifically calculates whether more notes need to be spaced between A and B to avoid the situation where the end of A and the beginning of B overlap in some cases in the tail mode. So it is best to use this mode when you are not sure if the last few intervals of A are zero.
 
 Advanced syntax:
 
