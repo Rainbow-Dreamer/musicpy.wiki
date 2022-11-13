@@ -706,12 +706,6 @@ which adds a rest of n bars to chord A. The result is a new chord with chord A p
 Advanced syntax:
 
 ```python
-A // n
-```
-
-or
-
-```python
 A | n
 ```
 
