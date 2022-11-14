@@ -478,3 +478,4 @@ a = C('C')
 >>> a.reset(interval=[1,1,1])
 [C4, E4, G4] with interval [1, 1, 1]
 ```
+
