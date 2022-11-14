@@ -1897,8 +1897,8 @@ multi_voice(*current_chord, method=chord, start_times=None)
 # start_times: a list of the start times of the chord types after the first chord type.
 # If you want to set the start times of the other voices after the first chord type relative to the first chord type, you can set this parameter in bars
 
-a = multi_voice(chord('C2') % (1, 1) % 2,
-                C('G') % (1/8, 1/8) % 4)
+a = multi_voice(chord('C2') % (1, 1) * 2,
+                C('G') % (1/8, 1/8) * 4)
 
 >>> a
 [C2, G4, B4, D5, G4, B4, D5, G4, B4, C2, D5, G4, B4, D5] with interval [0, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125, 0.0, 0.125, 0.125, 0.125, 0.125, 0.125]
@@ -1906,14 +1906,14 @@ a = multi_voice(chord('C2') % (1, 1) % 2,
 
 ## Concatenate chord types in a list
 
-You can use the `concat` function to merge all the chord types in a list by specifying a merge method, resulting in a new merged chord type, which can be specified as `tail`, `head`, `after`, with `+`, `&`, `|` respectively.
+You can use the `concat` function to merge all the chord types in a list by specifying a merge method, resulting in a new merged chord type.
 
 ```python
 concat(chordlist, mode='+', extra=None, start=None)
 
 # chordlist: list of chord types to merge
 
-# mode: mode of concatenation, can receive values '+', '&', '|', corresponding to 'tail', 'head', 'after' respectively, default value is '+'
+# mode: mode of concatenation, can receive values '+', '|', '&', the first 2 values correspond to 'after', the third value corresponds to 'head', the default value is '+'
 
 # extra: extra interval to be added when merging two adjacent chord types, in bars
 
