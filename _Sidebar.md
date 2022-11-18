@@ -2,6 +2,10 @@
 
 * [Home](https://github.com/Rainbow-Dreamer/musicpy/wiki)
 
+## Quickstart and Cheat Sheet
+
+* [Musicpy Quickstart and Cheat Sheet](https://github.com/Rainbow-Dreamer/musicpy/wiki/Musicpy-Quickstart-and-Cheat-Sheet)
+
 ## Data structures
 
 * [Data structures of musicpy](https://github.com/Rainbow-Dreamer/musicpy/wiki/Data-structures-of-musicpy)
