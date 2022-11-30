@@ -22,6 +22,7 @@
 * [Basic syntax of pan type](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-pan-type)
 * [Basic syntax of volume type](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-volume-type)
 * [Basic syntax of drum type](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-drum-type)
+* [Basic syntax of rhythm type](https://github.com/Rainbow-Dreamer/musicpy/wiki/Basic-syntax-of-rhythm-type)
 
 ## Useful functionality
 
