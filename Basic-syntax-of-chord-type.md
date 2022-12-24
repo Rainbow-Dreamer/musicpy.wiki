@@ -1642,11 +1642,11 @@ filter(self, cond, action=None, mode=0, action_mode=0)
 
 a = chord('C, E, G, B') # Initialize a chord
 a.set_volume([10, 20, 50, 90]) # Set the volume of the note
->>> a.filter(lambda s: 20 <= s.volume <80) # Filter the notes with a volume between 20 and 80 in the chord type
+>>> a.filter(lambda s: 20 <= s.volume < 80) # Filter the notes with a volume between 20 and 80 in the chord type
 ([E4, G4] with interval [0, 0], 0) # Return the chord type composed of the filtered notes and the start time of the first filtered note
 
 # For notes with a volume between 20 and 80, the volume is set to 50
-b = a.filter(lambda s: 20 <= s.volume <80, action=lambda s: s.set_volume(50), action_mode=1)
+b = a.filter(lambda s: 20 <= s.volume < 80, action=lambda s: s.set_volume(50), action_mode=1)
 >>> b
 [C4, E4, G4, B4] with interval [0, 0, 0, 0] # Return the chord type whose volume is modified by the action function
 >>> b.get_volume() # Get the volume of the new chord type
