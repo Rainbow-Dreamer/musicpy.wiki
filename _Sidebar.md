@@ -34,10 +34,10 @@
 * [Musicpy composition code examples Part 2](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy-composition-code-examples-part-2)
 * [Musicpy composition code examples Part 3](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy-composition-code-examples-part-3)
 
-## Musicpy sampler module
+## Musicpy daw module
 
-* [Musicpy sampler module](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy-sampler-module)
-* [Musicpy sampler module composition code examples](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy-sampler-module-composition-code-examples)
+* [Musicpy daw module](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy-daw-module)
+* [Musicpy daw module composition code examples](https://github.com/Rainbow-Dreamer/musicpy/wiki/musicpy-daw-module-composition-code-examples)
 
 ## Algorithms
 
