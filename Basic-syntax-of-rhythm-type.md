@@ -221,7 +221,7 @@ chord(notes=[C5, C5, C5, C5, C5], interval=[0.25, 0.1875, 0.1875, 0.125, 0.25], 
 
 >>> analyze_rhythm(chord1)
 [rhythm]
-rhythm: beat(1/8), continue(1/8), beat(1/8.), beat(1/8.), beat(1/8), beat(1/8), continue(1/8)
+rhythm: beat(1/4), beat(1/8.), beat(1/8.), beat(1/8), beat(1/4)
 total bar length: 1
 time signature: 4 / 4
 ```
