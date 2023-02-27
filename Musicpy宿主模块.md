@@ -22,7 +22,7 @@
 
 ## 导入前的准备工作
 
-首先，打开cmd/terminal，运行`pip install sf2_loader`来安装运行musicpy daw所有需要的python模块和包。如果你使用的是Linux或者macOS，依赖库sf2_loader有一些必须的配置步骤，详情请看[这里](https://github.com/Rainbow-Dreamer/sf2_loader#installation)。
+首先，打开cmd/terminal，运行`pip install sf2_loader pedalboard scipy numpy`来安装运行musicpy daw所有需要的python模块和包。如果你使用的是Linux或者macOS，依赖库sf2_loader有一些必须的配置步骤，详情请看[这里](https://github.com/Rainbow-Dreamer/sf2_loader#installation)。
 
 接下来，请在[Release](https://github.com/Rainbow-Dreamer/musicpy/releases/latest)中下载`ffmpeg.zip`，从文件中提取ffmpeg文件夹，然后把文件夹放到`C:`，如果你是在Windows上，或者在macOS/Linux上的同等根路径。
 
@@ -640,7 +640,7 @@ from pydub.generators import SignalGenerator
 
 在musicpy宿主模块中写有一个音高变换器，用于改变音频片段的音高。
 
-**请注意: 使用这部分的功能需要安装一些额外的python库, 你可以在cmd/terminal里运行`pip install librosa soundfile numpy==1.20.3 numba==0.48`来进行安装。**
+**请注意: 使用这部分的功能需要安装一些额外的python库, 你可以在cmd/terminal里运行`pip install librosa soundfile`来进行安装。**
 
 你可以通过半音或更多的微调单位来改变音频片段的音高或降低。
 
