@@ -88,7 +88,7 @@ new_song.load(0, 'piano') # load a folder named 'piano' with audio files as an i
 
 new_song.load(0, 'test.sf2') # load a soundfont file named 'test.sf2' as an instrument for the first channel
 
-new_song.load(0, mdi='piano.mdi') # load an mdi file as an instrument for the first channel
+new_song.load(0, 'piano.mdi') # load an mdi file as an instrument for the first channel
 ```
 
 ## Play and export audio files
@@ -769,7 +769,7 @@ F#2,CH1
 ```
 and then use
 ```python
-new_song.load(2, mdi='drum.mdi')
+new_song.load(2, 'drum.mdi')
 ```
 to load drum instruments (if the name of drum's MDI file is called drum.mdi).
 
