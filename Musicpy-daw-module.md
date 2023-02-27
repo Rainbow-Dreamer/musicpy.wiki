@@ -10,15 +10,15 @@ Making new timbres using these basic waveforms with musicpy daw will probably be
 
 - [Preparation before importing](#preparation-before-importing)
 - [Initialize a daw object](#initialize-a-daw-object)
-- [Supported instruments](#supported-sound-modules)
-- [Load instruments](#load-sound-modules)
+- [Supported instruments](#supported-instruments)
+- [Load instruments](#load-instruments)
 - [Play and export audio files](#play-and-export-audio-files)
 - [Modify daw's attributes](#modify-daws-attributes)
 - [Adding, deleting and clearing channels](#adding-deleting-and-clearing-channels)
 - [Audio mixing and editing](#audio-mixing-and-editing)
 - [Generating and playing with waveforms](#generating-and-playing-with-waveforms)
-- [Pitch shifter (make a whole instrument using only one recording audio file)](#pitch-shifter-make-a-whole-sound-module-using-only-one-recording-audio-file)
-- [More about MDI instrument format](#more-about-mdi-sound-module-format)
+- [Pitch shifter (make a whole instrument using only one recording audio file)](#pitch-shifter-make-a-whole-instrument-using-only-one-recording-audio-file)
+- [More about MDI instrument format](#more-about-mdi-instrument-format)
 - [Some other reminders and thoughts](#some-other-reminders-and-thoughts)
 
 ## Preparation before importing
