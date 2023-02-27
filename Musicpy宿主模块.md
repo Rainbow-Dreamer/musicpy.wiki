@@ -85,7 +85,7 @@ new_song.load(channel_number, path_of_instruments) # channel number从0开始
 
 new_song.load(0, 'piano') #加载一个名为'piano'的其中有音频文件的文件夹作为第一个通道的音源
 
-new_song.load(0, 'test.sf2') # 加载一个名为'test.sf2'的sondfont音源文件作为第一个通道的音源
+new_song.load(0, 'test.sf2') # 加载一个名为'test.sf2'的soundfont音源文件作为第一个通道的音源
 
 new_song.load(0, 'piano.mdi') # 载入一个mdi文件作为第一个通道的音源
 ```
