@@ -23,7 +23,7 @@ Making new timbres using these basic waveforms with musicpy daw will probably be
 
 ## Preparation before importing
 
-Firstly, open cmd/terminal and run `pip install sf2_loader` to install all of the required python modules and packages to run musicpy daw. If you are using Linux or macOS, there are some necessary configuration steps for the required module sf2_loader, you can refer to [here](https://github.com/Rainbow-Dreamer/sf2_loader#installation) for details.
+Firstly, open cmd/terminal and run `pip install sf2_loader pedalboard scipy numpy` to install all of the required python modules and packages to run musicpy daw. If you are using Linux or macOS, there are some necessary configuration steps for the required module sf2_loader, you can refer to [here](https://github.com/Rainbow-Dreamer/sf2_loader#installation) for details.
 
 Next, please download `ffmpeg.zip` in [Releases](https://github.com/Rainbow-Dreamer/musicpy/releases/latest), extract the ffmpeg folder from the file, and then put the folder to `C:\` if you are on Windows or equivalent root path on macOS/Linux.
 
@@ -646,7 +646,7 @@ write a new class that inherits SignalGenerator (which is set SignalGenerator as
 
 There is a pitch shifter written in musicpy daw module to make pitch changes of audio clips.
 
-**Please note: some extra python libraries are required for using this part of functionality, you can run `pip install librosa soundfile numpy==1.20.3 numba==0.48` in cmd/terminal to install.**
+**Please note: some extra python libraries are required for using this part of functionality, you can run `pip install librosa soundfile` in cmd/terminal to install.**
 
 You can change the pitch of audio clips to higher or lower by semitones, or more microtonal unit.
 
