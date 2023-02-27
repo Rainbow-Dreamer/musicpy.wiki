@@ -87,7 +87,7 @@ new_song.load(0, 'piano') #加载一个名为'piano'的其中有音频文件的�
 
 new_song.load(0, 'test.sf2') # 加载一个名为'test.sf2'的sondfont音源文件作为第一个通道的音源
 
-new_song.load(0, mdi='piano.mdi') # 载入一个mdi文件作为第一个通道的音源
+new_song.load(0, 'piano.mdi') # 载入一个mdi文件作为第一个通道的音源
 ```
 
 ## 播放和导出音频文件
@@ -757,7 +757,7 @@ F#2,CH1
 ```
 然后使用
 ```python
-new_song.load(2, mdi='drum.mdi')
+new_song.load(2, 'drum.mdi')
 ```
 来加载鼓的音源 (如果鼓的MDI文件的名称是drum.mdi)
 
