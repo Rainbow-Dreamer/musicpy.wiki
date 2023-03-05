@@ -99,6 +99,8 @@ Supported musicpy data structures to export or play include note, chord, piece a
 
 You can also specify using which channel to play or export if the input is not a piece type. If the input is a piece type, you can specify using which channel for each track using the `daw_channels` attribute of the piece type.
 
+Use `stop_playing` method of daw object to stop all playing sounds from the daw instance.
+
 ```python
 play(current_chord,
      channel_num=0,
@@ -196,6 +198,8 @@ new_song.export(current_song, filename='my first song.wav') # export the piece t
 new_song.export(current_song, action='play') # this will play the piece type current_song,
 # but firstly compiled it to an audio object, this is different from play function which is
 # playing on the fly, this method will be slower to start playing but will have more stable playing
+
+new_song.stop_playing() # stop all playing sounds from new_song
 ```
 
 ## Modify daw's attributes
@@ -564,10 +568,11 @@ curren_audio = audio_chord([sound_effect_1.sounds, other_audio_objects])
 
 ### Globally play and stop audio clips
 You can use `play_audio` function to globally play AudioSegment objects and sound objects 
-(and pitch objects as well, which will be talked about later), and you can use `stop` function to stop all sounds playing currently.
+(and pitch objects as well, which will be talked about later), and you can use `stopall` function to stop all sounds playing currently.
+
 ```python
 play_audio(sound_effect_1) # play the audio clip of sound object sound_effect_1
-stop() # stop all sounds playing currently
+stopall() # stop all sounds playing currently
 ```
 
 ## Generating and playing with waveforms
