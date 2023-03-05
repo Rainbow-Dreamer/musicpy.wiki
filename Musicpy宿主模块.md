@@ -98,6 +98,8 @@ new_song.load(0, 'piano.mdi') # 载入一个mdi文件作为第一个通道的音
 
 如果输入的不是乐曲类型，你还可以指定使用哪个通道来播放或导出。如果输入的是乐曲类型，你可以用乐曲类型的`daw_channels`属性来指定每个音轨使用哪个通道。
 
+使用宿主对象的`stop_playing`方法来停止播放所有来自宿主实例的声音。
+
 ```python
 play(current_chord,
      channel_num=0,
@@ -195,6 +197,8 @@ new_song.export(current_song, filename='my first song.wav') # 将current_song的
 new_song.export(current_song, action='play') # 这将播放current_song的乐曲类型
 # 但首先要把它编译成一个音频对象，这与play函数不同，后者是
 # 即时播放，这种方法在开始播放时会比较慢，但会有更稳定的播放效果
+
+new_song.stop_playing() # 停止播放所有来自new_song的声音
 ```
 
 ## 修改宿主的属性
@@ -552,10 +556,10 @@ curren_audio = audio_chord([sound_effect_1.sounds, other_audio_objects])
 ```
 
 ### 全局性地播放和停止音频片段
-你可以使用`play_audio`函数来全局播放AudioSegment对象和声音对象(和音调对象，这将在后面讲到），你可以使用`stop`函数来停止当前播放的所有声音。
+你可以使用`play_audio`函数来全局播放AudioSegment对象和声音对象(和音调对象，这将在后面讲到），你可以使用`stopall`函数来停止当前播放的所有声音。
 ```python
 play_audio(sound_effect_1) # 播放声音对象sound_effect_1的音频片段
-stop() # 停止当前播放的所有声音
+stopall() # 停止当前播放的所有声音
 ```
 
 ## 生成和播放波形
