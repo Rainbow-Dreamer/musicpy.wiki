@@ -1,6 +1,6 @@
 ## Contents
 
-- [Setting the interval and length of a chord](#setting-the-interval-and-length-of-a-chord)
+- [Setting the interval and duration of a chord](#setting-the-interval-and-duration-of-a-chord)
 - [Get a chord based on its root note and chord name](#get-a-chord-based-on-its-root-note-and-chord-name)
 - [Constructing chords by entering note names, note durations and note intervals](#constructing-chords-by-entering-note-names-note-durations-and-note-intervals)
 - [Chord representation](#chord-representation)
@@ -80,7 +80,7 @@
 
 
 
-## Setting the interval and length of a chord
+## Setting the interval and duration of a chord
 
 For example, if you have a chord A and you want to set the note interval to 1 bar and the note duration to 1.5 bars, you can use the built-in method set of the chord class. The first parameter of set is the note duration duration, and the second parameter is the note interval interval.
 
@@ -124,7 +124,7 @@ get_chord('A4', 'm7'), and if you specify a specific pitch for the root note, fo
 Dmaj7 = get_chord('D6', 'maj7')
 ```
 
-In addition, the get_chord function has a very large number of parameters that can be used to set the chord's omission, altered notes, added notes, as well as the exact length of each note of the chord, the interval of the notes, etc. You can even enter the intervals of the notes to build the chords (you can also set the value of cummulative to determine whether you want to enter the interval of each note to the root note or the interval between each two notes). In musicpy, the name of each interval is already defined and can be used directly, for example, the value of major_third is 4, which is the number of semitones in the major third. For example, to construct a C major seventh chord according to the intervals, you can write it like this
+In addition, the get_chord function has a very large number of parameters that can be used to set the chord's omission, altered notes, added notes, as well as the exact duration of each note of the chord, the interval of the notes, etc. You can even enter the intervals of the notes to build the chords (you can also set the value of cummulative to determine whether you want to enter the interval of each note to the root note or the interval between each two notes). In musicpy, the name of each interval is already defined and can be used directly, for example, the value of major_third is 4, which is the number of semitones in the major third. For example, to construct a C major seventh chord according to the intervals, you can write it like this
 
 ```python
 get_chord('C', interval=[database.major_third, database.perfect_fifth, database.major_seventh])
@@ -261,7 +261,7 @@ You can also get the chord A in reverse order.
 
 ```python
 '''
-Note that chord A here is not necessarily just a chord in music theory, but can be a melody, or even a melody with a chord underlay. This is because the definition of a chord class in musicpy is "a collection of notes". Therefore, an instance of a chord class in musicpy can store information about a whole piece. This information includes all the notes in the piece, the length of each note, the velocity, and the interval between each two notes.
+Note that chord A here is not necessarily just a chord in music theory, but can be a melody, or even a melody with a chord underlay. This is because the definition of a chord class in musicpy is "a collection of notes". Therefore, an instance of a chord class in musicpy can store information about a whole piece. This information includes all the notes in the piece, the duration of each note, the velocity, and the interval between each two notes.
 '''
 ```
 
@@ -703,7 +703,7 @@ Regarding the current definition of rest in musicpy, rest itself is a data struc
 ## Chord name parsing structure
 
 The trans function can be used to parse the full chord name and return the corresponding chord. It supports root position chord representation, inverted chord representation, polychord representation, etc.
-The first parameter of the trans function is the chord name, the second parameter is the pitch of the root note of the chord (the default value is 4), and the third parameter is the duration (the length of the note, default is 0.25), and the fourth parameter is interval (the interval of the note, default is None, the returned chord interval is 0), or you can write `note:chord_type` to indicate the specific note octave.
+The first parameter of the trans function is the chord name, the second parameter is the pitch of the root note of the chord (the default value is 4), and the third parameter is the duration (the duration of the note, default is 0.25), and the fourth parameter is interval (the interval of the note, default is None, the returned chord interval is 0), or you can write `note:chord_type` to indicate the specific note octave.
 For example:
 
 Dmaj7 chord and Dmaj7 chord with D5 as the root note
@@ -1006,7 +1006,7 @@ A @ [1, 3, 2, 3, 1.1, 3, 2, 3]
 
 The easiest way to do this is to use the syntax of python's own lambda function, e.g.
 
-Enter a chord name and then form a new chord type (a chord accompaniment) with this chord in the order of 1st note, 2nd note, 3rd note, 1st note 1 octave higher, 2nd note 1 octave higher, 3rd note, 1st note 1 octave higher, 2nd note 1 octave higher, and then set the length of each note of the chord accompaniment to 0.5 bars and the interval of each note to 0.5 bars, and repeat the chord accompaniment twice.
+Enter a chord name and then form a new chord type (a chord accompaniment) with this chord in the order of 1st note, 2nd note, 3rd note, 1st note 1 octave higher, 2nd note 1 octave higher, 3rd note, 1st note 1 octave higher, 2nd note 1 octave higher, and then set the duration of each note of the chord accompaniment to 0.5 bars and the interval of each note to 0.5 bars, and repeat the chord accompaniment twice.
 
 ```python
 rules = lambda x: C(x) @ [1, 2, 3, 1.1, 2.1, 3, 1.1, 2.1] % (1/8, 1/8) * 2
@@ -1443,7 +1443,7 @@ chord_progression(chords,
 '''
 chords: string of chord names or a list of chord types, where chord names can also be meta-tuples of C function arguments
 
-durations: the length of each chord, either as a value or as a list
+durations: the duration of each chord, either as a value or as a list
 
 intervals: the interval of each chord, either as a value or as a list
 
