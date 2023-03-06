@@ -1170,57 +1170,6 @@ An empty chord can be used as an initial chord for adding new chords in a loop, 
 chord([]) | C('Am') | C('F') | C('G')
 ```
 
-## Advanced syntax for setting length and volume of notes
-
-When using the to_note function or the N function, it is possible to write the note length and volume in a string with a new syntax
-For example, now we want a note type with note length of 1 and volume of 80 for C5, so we can write
-
-```python
-N('C5(1;80)')
-```
-
-If you only want to set the note length, then you can write
-
-```python
-N('C5(1)')
-```
-
-Note that the symbol separating the arguments inside the brackets must be `;`.
-Then the brackets can be any of parentheses(), middle brackets[], or curly brackets{}, for example
-
-```python
-N('C5(1;80)')
-```
-
-can also be written as
-
-```python
-N('C5[1;80]')
-```
-
-or
-
-```python
-N('C5{1;80}')
-```
-
-All arguments inside the brackets can have spaces between them, except for the left bracket after the note name, which must be immediately after the note name.
-Note length and volume can be integers, decimals or fractions. I also added a syntactic sugar here, if you want to input notes like 2nd, 4th, 8th, 16th, etc.
-then you can write `.n` for nth note, which is the equivalent of 1/n note length. If it's a note length like 3/4, then you can just write 3/4, because the to_note function supports fractional representation.
-For example, now we want a D5 quarter note with no volume setting (the default is 100), so we can write
-
-```python
-N('D5(.4)')
-```
-
-In addition, it is also supported that the string indicating the name of the note without specifying the pitch is followed by these setting parameters, and the specific number of pitches can be specified with pitch, which has a default value of 4, for example
-
-```python
-N('D(.4)', pitch=5)
-```
-
-will get the note type D5, with a note length of 1/4 bar (quarter note)
-
 ## Advanced syntax for chord setting note length and note interval and note volume
 
 When using the chord function, when writing a string of note names or a list of string of note names, it is possible to write the note length, note interval and volume in the string with a new syntax.
@@ -1256,7 +1205,7 @@ example = chord('G5[3/4;3/4], F5[.8;.8], E5[.8;.8], F5[3/4;.3/4], E5[.8;.8], D5[
 chord(notes=[G5, F5, E5, F5, E5, D5, E5, D5, C5, B4, ...], interval=[0.75, 0.125, 0.125, 0.75, 0.125, 0.125, 0.25, 0.25, 0.5, 0.5, ...], start_time=0)
 ```
 
-The format and syntactic sugar of the chord function to receive the sound name string of this new syntax is the same as that of the to_note function written before, which also uses `;` as the separator between arguments, and can also use any of the parentheses, brackets, or braces, and can also have spaces between arguments, and also has `.n` for the syntactic sugar of n notes, and the order of the arguments is [note length The order of the parameters is [note length; note interval; note volume], and the parameters are also variable, so you can set only the note length, or only the note length and note interval, or all three parameters. The biggest advantage of this new syntax is that if you need to change the note length of a note or the note interval between a note and the next note when writing a melody, you can change it directly after the note name, instead of going to the note length list and the note interval list to find the position of the note you want to change. chord function also supports this new syntax for the note name string The chord function also supports this new syntax for the list of note names.
+The format and syntactic sugar of the chord function to receive the sound name string of this new syntax is the same as that of the to_note function written before, which also uses `;` as the separator between arguments, and also use brackets, and can also have spaces between arguments, and also has `.n` for the syntactic sugar of n notes, and the order of the arguments is [note length The order of the parameters is [note length; note interval; note volume], and the parameters are also variable, so you can set only the note length, or only the note length and note interval, or all three parameters. The biggest advantage of this new syntax is that if you need to change the note length of a note or the note interval between a note and the next note when writing a melody, you can change it directly after the note name, instead of going to the note length list and the note interval list to find the position of the note you want to change. chord function also supports this new syntax for the note name string The chord function also supports this new syntax for the list of note names.
 
 In addition, the new syntax of the chord function has a unique syntactic sugar, that is, when the note length and note interval are the same, the note interval can be abbreviated as `. `, and you can follow this abbreviation with any addition, subtraction, multiplication or division operation, such as `. *2`, `. /2`, and the chord function will also do the calculation. When the note interval is abbreviated as `. `, it means that the note interval takes the same value as the note length. For example
 
