@@ -895,7 +895,7 @@ pitch_1.stop()
 
 MDI是我自己发明的一种乐器格式，把一个文件夹的音频文件（可能还有设置文件）打包成一个二进制文件，更方便操作和存储。MDI的名字是Musicpy Daw Instrument的缩写。
 
-Musicpy daw是我的其他项目之一，它主要是一个与musicpy完全兼容的纯文本音乐DAW。你可以用musicpy daw加载乐器，用musicpy制作音乐，用各种音频文件格式导出音频文件。Musicpy daw有图形用户界面，所以你可以用musicpy和一些图形用户界面的帮助来制作音乐。我建议你看一下这个我花了很多时间的项目。这个项目在github上（点击[这里](https://github.com/Rainbow-Dreamer/musicpy-daw)），如果你喜欢它，你可以加个星或叉。
+Musicpy daw是我的其他项目之一，它主要是一个与musicpy完全兼容的纯文本音乐DAW。你可以用musicpy daw加载乐器，用musicpy制作音乐，用各种音频文件格式导出音频文件。Musicpy daw有图形用户界面，所以你可以用musicpy和一些图形用户界面的帮助来制作音乐。我建议你看一下这个我花了很多时间的项目。这个项目在github上（点击[这里](https://github.com/Rainbow-Dreamer/musicpy-daw)），如果你喜欢它，你可以star或者fork。
 
 事实上，musicpy daw模块是musicpy中musicpy daw的移植。我首先完成了musicpy daw的开发，然后把musicpy daw的功能移植到musicpy中，这样就形成了musicpy中的一个新模块，叫做musicpy daw。所以musicpy daw模块本质上是musicpy daw的非GUI版本。我几乎把musicpy daw的所有功能都移植到了musicpy daw模块中，所以musicpy daw和musicpy daw模块几乎共享同一套功能。正如MDI的名字一样，这种乐器格式来自musicpy daw，你可以在musicpy daw中制作、加载和解压MDI文件。
 
