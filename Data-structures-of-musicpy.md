@@ -27,7 +27,7 @@ In this chapter, we will introduce some of the most important and most commonly 
   - [rest_symbol](#rest_symbol)
   - [continue_symbol](#continue_symbol)
   - [rhythm](#rhythm)
-  - [Interval](#Interval)
+  - [Interval](#interval)
   - [chord_type](#chord_type)
 
 
