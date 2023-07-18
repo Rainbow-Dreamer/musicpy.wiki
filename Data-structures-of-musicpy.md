@@ -27,6 +27,8 @@ In this chapter, we will introduce some of the most important and most commonly 
   - [rest_symbol](#rest_symbol)
   - [continue_symbol](#continue_symbol)
   - [rhythm](#rhythm)
+  - [Interval](#Interval)
+  - [chord_type](#chord_type)
 
 
 
@@ -391,4 +393,67 @@ A rhythm instance can be applied to a chord instance to change the intervals and
 You can think of this data structure as a higher level abstraction of the drum type.
 
 There are detailed introductions of rhythm type in `Basic syntax of rhythm type`.
+
+
+
+## Interval
+
+This is a data structure that represents a pitch interval, such as major third, perfect fifth in music theory.
+
+These pitch intervals are stored in `database` module, each pitch interval has several ways to retrieve, such as abbreviation like `P5, M3, m7` (perefect fifth, major third, minor seventh), or full name like `perfect_fifth, major_third, minor_seventh`.
+
+You can add pitch interval to a note or a chord, which will raise the note or chord by the given pitch interval, for example:
+
+```python
+note1 = N('C4')
+>>> note1 + database.m3
+Eb4
+
+chord1 = C('Cmaj7', pitch=4)
+>>> chord1 + database.m3
+chord(notes=[Eb4, G4, Bb4, D5], interval=[0, 0, 0, 0], start_time=0)
+```
+
+### The composition of Interval type
+
+```python
+Interval(number, quality, name=None, direction=1)
+```
+
+* number: the interval number, should be an integer between 1 and 17
+* quality: the interval quality, should be one of` ['P', 'M', 'm', 'd', 'A', 'dd', 'AA'] ` or multiples of each
+* name: the name of the pitch interval
+* direction: the direction of the pitch interval, set to 1 to be positive, -1 to be negative
+
+You can initialize a pitch interval instance like this:
+
+```python
+interval1 = database.Interval(number=3, quality='M')
+>>> interval1
+M3
+```
+
+
+
+## chord_type
+
+This is a data structure that represents how a chord is derived in details, include the root note, chord type, inversions, omissions, alternations, chord voicings, compound chords and so on. This data structure is currently used mainly in the chord analysis functions in algorithm module, which helps to store the informations and procedures of how a set of notes turn into a chord in the desired order.
+
+### The composition of chord_type type
+
+```python
+root: str = None
+chord_type: str = None
+chord_speciality: str = 'root position'
+inversion: int = None
+omit: list = None
+altered: list = None
+non_chord_bass_note: str = None
+voicing: list = None
+type: str = 'chord'
+note_name: str = None
+interval_name: str = None
+polychords: list = None
+order: list = None
+```
 
