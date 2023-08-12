@@ -30,3 +30,24 @@ chord_analysis(chords,
   * 'bars start': get the start bars of each chord
 * is_chord: if set to False, the algorithm will firstly perform a melody and chord split operation to the given chord instance, if set to True, use the given chord instance directly to analyze
 * new_chord_tol: the new chord tolerance, pitch interval
+* get_original_order: if set to True, get the original order of each chord that appears in the given chord instance
+* formatted: if set to True, format the output results
+* formatted_mode: format mode for the output string, could be 0 or 1
+* output_as_file: when `formatted` is set to True, set this parameter to True to output the results as file
+* each_line_chords_number: the number of chords in each line in the output string
+* functions_interval: the number of spaces between each 2 chords in the output string
+* split_symbol: the split symbol between each 2 chords in the output string
+* space_lines: the number of empty lines between each 2 lines in the output string
+* detect_args: the arguments for `detect` function
+* split_chord_args: the arguments for `split_chord` function
+
+## Examples
+
+```python
+import musicpy as mp
+current_piece = mp.read('test.mid')
+current_chord, current_bpm, current_start_time = current_piece.merge()
+current_chord_progressions = mp.alg.chord_analysis(current_chord)
+>>> print(current_chord_progressions)
+['Dm7 omit F', 'Bm7 sort as [1, 3, 4, 2]', 'Em7 omit G', 'Dm7 omit F']
+```
