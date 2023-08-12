@@ -23,3 +23,16 @@ detect_scale3(current_chord,
 * unit: the unit length in bars to analyze tonality and modulations
 * key_accuracy_tol: the minimum percentage of the ratio of notes matched with a scale to be determined as the scale in the analysis range
 * is_chord: if set to True, use the given chord instance directly to analyze, if set to False, merge the input as a list of chord instances to a chord instance and analyze
+
+The outputs when `get_scales` is set to False is in the format `[start1, end1] scale1, scale2, ..., [start2, end2] scale1, scale2, ..., [startn, endn] scale1, scale2, ...`, each start and end is the bar range for each tonality that appears in the given input.
+
+## Examples
+
+```python
+import musicpy as mp
+current_piece = mp.read(r'G:\music project files\mp3 and midi files\midi files\2023.1.9.mid')
+current_chord, current_bpm, current_start_time = current_piece.merge()
+current_scales = mp.alg.detect_scale3(current_chord)
+>>> print(current_scales)
+[0, 25] G major, E minor, [25, 44.25] G minor, A# major
+```
