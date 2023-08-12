@@ -24,7 +24,7 @@ detect_scale3(current_chord,
 * key_accuracy_tol: the minimum percentage of the ratio of notes matched with a scale to be determined as the scale in the analysis range
 * is_chord: if set to True, use the given chord instance directly to analyze, if set to False, merge the input as a list of chord instances to a chord instance and analyze
 
-The outputs when `get_scales` is set to False is in the format `[start1, end1] scale1, scale2, ..., [start2, end2] scale1, scale2, ..., [startn, endn] scale1, scale2, ...`, each start and end is the bar range for each tonality that appears in the given input.
+The output when `get_scales` is set to False is in the format `[start1, end1] scale1, scale2, ..., [start2, end2] scale1, scale2, ..., [startn, endn] scale1, scale2, ...`, each start and end is the bar range for each tonality that appears in the given input.
 
 ## Examples
 
