@@ -58,7 +58,7 @@
 * [Introduction of musicpy algorithms module](https://github.com/Rainbow-Dreamer/musicpy/wiki/Introduction-of-musicpy-algorithms-module)
 * [The algorithm to split the main melody and chords from a piece of music](https://github.com/Rainbow-Dreamer/musicpy/wiki/the-algorithm-to-split-the-main-melody-and-chords-from-a-piece-of-music)
 * [The algorithm to determine the chord type of any group of notes according to the logic of music theory](https://github.com/Rainbow-Dreamer/musicpy/wiki/the-algorithm-to-determine-the-chord-type-of-any-group-of-notes-according-to-the-logic-of-music-theory)
-* [The algorithm to analyze the chord progressions of piece of music](https://github.com/Rainbow-Dreamer/musicpy/wiki/The-algorithm-to-analyze-the-chord-progressions-of-piece-of-music)
+* [The algorithm to analyze the chord progressions of a piece of music](https://github.com/Rainbow-Dreamer/musicpy/wiki/The-algorithm-to-analyze-the-chord-progressions-of-a-piece-of-music)
 * [The algorithm to analyze tonality and modulations in a piece of music](https://github.com/Rainbow-Dreamer/musicpy/wiki/The-algorithm-to-analyze-tonality-and-modulations-in-a-piece-of-music)
 
 
