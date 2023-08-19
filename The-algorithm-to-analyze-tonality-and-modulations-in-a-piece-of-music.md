@@ -30,7 +30,7 @@ The output when `get_scales` is set to False is in the format `[start1, end1] sc
 
 ```python
 import musicpy as mp
-current_piece = mp.read(r'G:\music project files\mp3 and midi files\midi files\2023.1.9.mid')
+current_piece = mp.read('test.mid')
 current_chord, current_bpm, current_start_time = current_piece.merge()
 current_scales = mp.alg.detect_scale3(current_chord)
 >>> print(current_scales)
