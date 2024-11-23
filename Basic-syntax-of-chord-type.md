@@ -1199,7 +1199,7 @@ When False, if no chord type is passed in, then the negative harmonic scale type
 >>> alg.negative_harmony(scale('C', 'major'))
 [scale]
 scale name: C4 minor scale
-scale intervals: [2, 1, 2, 2, 1, 2, 2]
+scale intervals: [M2, A1, d3, M2, A1, M2, d3]
 scale notes: [C4, D4, D#4, F4, G4, G#4, A#4, C5]
 ```
 
