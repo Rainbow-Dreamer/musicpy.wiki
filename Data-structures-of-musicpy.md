@@ -1,3 +1,5 @@
+# Data structures of musicpy
+
 Musicpy is a language that allows you to express the notes, rhythms, etc. of a piece of music in a very simple syntax, and can be easily exported to a MIDI file format. There is a lot of music theory involved in this library, so I recommend that you understand at least some of it before using it. If you have a good understanding of music theory, you should be able to use it quickly after reading the tutorials I have written.
 
 **Special reminder: In musicpy, except some music theory functions, the indexing of the music theory types starts from 0 (0-based), such as chord type, scale type, piece type, etc.**
@@ -163,7 +165,7 @@ chord(notes,
 This class can represent a specific scale. Using this class you can quickly build a scale according to the interval of the notes, for example, the arrangement of the major notes is whole whole half whole whole whole half (whole for whole step, half for half step), so if you want to build a C major scale, you can write
 
 ```python
-scale('C5', interval=[2, 2, 1, 2, 2, 2, 2, 1], name='major')
+scale('C5', interval=[2, 2, 1, 2, 2, 2, 1], mode='major')
 ```
 
 This gives us the C major scale with C5 as the root note, expressed as follows
@@ -186,7 +188,7 @@ and you get the C major scale with C5 as the root note.
 ```python
 [scale]
 scale name: C5 major scale
-scale intervals: [2, 2, 1, 2, 2, 2, 2, 1]
+scale intervals: [M2, M2, m2, M2, M2, M2, m2]
 scale notes: [C5, D5, E5, F5, G5, A5, B5, C6]
 ```
 
@@ -201,8 +203,8 @@ Get the C minor scale with C5 as the root note.
 ```python
 [scale]
 scale name: C5 minor scale
-scale intervals: [2, 1, 2, 2, 2, 1, 2, 2]
-scale notes: [C5, D5, D#5, F5, G5, G#5, A#5, C6]
+scale intervals: [M2, m2, M2, M2, m2, M2, M2]
+scale notes: [C5, D5, Eb5, F5, G5, Ab5, Bb5, C6]
 ```
 
 etc.
