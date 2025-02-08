@@ -4,7 +4,7 @@ a = C('Cm7',4,1,1/8) @ [1,3,4,2.1,4.1] | 3/8
 piano = a * 4 | (a - 3) * 4
 bass = (chord('C2, C2, G2, C2, A#2, C2, C3, C2') * 4) % (1/8, 1/8)
 bass += (bass - 3)
-play(P([piano, bass], [1, 34], 165, [0, 0]) * 2)
+play(P([piano, bass], [1, 34], 165, [0, 0]) * (2, -1/2))
 ```
 
 
@@ -17,7 +17,7 @@ bass = (chord('C2, C2, G2, C2, A#2, C2, C3, C2') * 4) % (1/8, 1/8)
 bass += (bass + 3)
 import random
 drum = concat([chord(random.choice(['D2','E2','G2'])) for i in range(64)]) % (1/8, 1/8)
-play(P([piano, bass, drum], [1, 34, 1], 500, [0, 0, 0], channels=[1,2,9]) * 2)
+play(P([piano, bass, drum], [1, 34, 1], 500, [0, 0, 0], channels=[1,2,9]) * (2, -1/2))
 ```
 
 
@@ -30,7 +30,7 @@ bass = (chord('C2, C2, G2, C2, A#2, C2, C3, C2') * 4) % (1/8, 1/8)
 bass += (bass + 3)
 import random
 drum = concat([chord(random.choice(['D2','E2','G2'])) for i in range(64)]) % (1/8, 1/8)
-play(P([piano, bass, drum], [31, 34, 1], 25, [0, 0, 0], channels=[1,2,9]) * 8)
+play(P([piano, bass, drum], [31, 34, 1], 25, [0, 0, 0], channels=[1,2,9]) * (2, -1/2))
 ```
 
 
