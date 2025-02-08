@@ -1733,18 +1733,16 @@ interval_note(self, interval, mode=0)
 # mode: When it is 0, if the note of the specified degree cannot be found, None will be returned. When it is 1, the starting note of the chord type plus the note type of the specified degree will be returned.
 
 >>> C('Cm11') # C minor eleven chord
-chord(notes=[C4, D#4, G4, A#4, D5, F5], interval=[0, 0, 0, 0, 0, 0], start_time=0)
+chord(notes=[C4, Eb4, G4, Bb4, D5, F5], interval=[0, 0, 0, 0, 0, 0], start_time=0)
 
 >>> C('Cm11').interval_note(3) # Find the 3rd note of the C minor eleventh chord
-D#4 # Return to the 3rd of the C minor eleventh chord. If it is more musically rigorous, it should be Eb4.
-# The reason why this is D#4 is because musicpy’s default note representation is to give priority to the # number
+Eb4 # Return to the 3rd of the C minor eleventh chord
 
 >>> C('Cm11').interval_note(9) # Find the 9th note of the C minor eleventh chord
 D5 # Returns the 9th degree of the C minor eleventh chord
 
->>> C('Cm11').interval_note(d5, mode=1) # Returns the first 5th of the C minor eleventh chord,
-# Note that the degree here cannot be a string, because the note type plus the string will be interpreted as forming a chord type
-F#4 # Return to the first note of the C minor eleventh chord with a 5th falling pitch (here, strictly speaking, it should be Gb4, for the same reason as before)
+>>> C('Cm11').interval_note('b5', mode=1) # Returns the first 5th of the C minor eleventh chord
+Gb4
 ```
 
 
