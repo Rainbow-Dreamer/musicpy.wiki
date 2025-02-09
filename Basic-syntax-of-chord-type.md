@@ -257,6 +257,7 @@ Sometimes relative pitch can be more convenient when constructing chords without
 * Use `+no` to indicate that the previous note is raised by n octaves, and `+nom` to indicate that the previous note is raised by m semitones and then being raised by n octaves, which also supports the `++` syntax
 * Change the above syntax to `-` to lower pitch
 * Syntax using relative pitch must be preceded by at least one absolute pitch
+* The syntax `C4(+n)` can be used to indicate that the current note is n semitones higher with `C4` as the base note, and change to `-` to indicate n semitones lower, and the syntaxes `+no` and `+nom` are also supported
 
 Here are some examples:
 
@@ -268,6 +269,10 @@ chord(notes=[A#4, F5, G#5, C6, C#6, D#6, C#6, C6], interval=[1/8, 1/8, 1/8, 1/8,
 example2 = chord('C5, ++2, ++2, ++1, ++2', default_interval=1/8, default_duration=1/8)
 >> example2
 chord(notes=[C5, D5, E5, F5, G5], interval=[1/8, 1/8, 1/8, 1/8, 1/8], start_time=0)
+
+example3 = chord('C5(+1)[.8;.], E5, G5', default_interval=1/8, default_duration=1/8)
+>>> example3
+chord(notes=[C#5, E5, G5], interval=[1/8, 1/8, 1/8], start_time=0)
 ```
 
 
