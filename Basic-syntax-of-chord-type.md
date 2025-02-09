@@ -1341,6 +1341,35 @@ chord(notes=[C3, E3, G3, C4, E4], interval=[0, 0, 0, 0, 0], start_time=0)
 'Cmajor'
 ```
 
+You can use the `guitar_pattern` function of the Algorithm Library to get the guitar melody by the number of guitar frets, and the chord type by the number of frets of the 6 strings of the guitar and the guitar tuning standard (which can be left unset, defaulting to the standard 6-string guitar tuning), here is the syntax:
+
+The first parameter of the function is a string, separated by `,`, using `sn` to switch the current string to the `nth` string, which corresponds to strings 1-6 of the guitar (more strings are supported as well, just need to be supported by the guitar tuning standard), and using an integer to indicate the number of fret numbers that need to be played at the current time, and the same is also supported for the relative pitch syntax with the syntax for constructing a drum beat. Note that fret 0 will conflict with the default rest symbol `0` in the drum build syntax, which is currently interpreted as fret 0, so if you need to use a rest, use the `i:n` syntax, or change the drum mapping dictionary.
+
+```python
+guitar_pattern(frets,
+               tuning=database.guitar_standard_tuning,
+               default_duration=1 / 8,
+               default_interval=1 / 8,
+               default_volume=100,
+               mapping=database.drum_mapping)
+# frets: a string written according to the number of frets of the guitar
+# tuning: the tuning of the guitar, defaults to the standard tuning of a 6-string guitar, but you can customize the tuning to suit your needs
+# default_duration: The default note length for the returned chord type
+# default_interval: The default note interval for the returned chord type
+# default_volume: The default note volume for the returned chord type
+# mapping: a dictionary of drum mappings, customizable, default value is drum_mapping
+
+# For example, a standard C major triad chord in the first three frets of a guitar is 5-string 3rd fret, 4-string 2nd fret, 3-string null, 2-string 1st fret, and 1-string null, then you can write
+>>> alg.guitar_pattern('s3,0,11,s1,12,0,12,s3,11,0,9,s3,0,11,s1,14,0,14,s3,11,0,9', tuning=[N(i)-2 for i in database.guitar_standard_tuning])
+chord(notes=[F3, E4, D5, D4, D5, E4, F3, D4, F3, E4, ...], interval=[1/8, 1/8, 1/8, 1/8, 1/8, 1/8, 1/8, 1/8, 1/8, 1/8, ...], start_time=0)
+
+# The drum mapping dictionary can be replaced to use the rest syntax
+drum_mapping_new = copy(database.drum_mapping)
+drum_mapping_new['x'] = drum_mapping_new.pop('0')
+>>> alg.guitar_pattern('i:1,s3,0,11,s1,12,0,12,s3,11,0,9,x,x,x,x,s3,0,11,s1,14,0,14,s3,11,0,9,-,-,-,-', tuning=[N(i)-2 for i in database.guitar_standard_tuning], mapping=drum_mapping_new)
+chord(notes=[F3, E4, D5, D4, D5, E4, F3, D4, F3, E4, ...], interval=[1/8, 1/8, 1/8, 1/8, 1/8, 1/8, 1/8, 5/8, 1/8, 1/8, ...], start_time=1)
+```
+
 
 
 ## Calculate the actual playing time of a chord type according to the specified BPM
